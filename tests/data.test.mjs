@@ -285,7 +285,7 @@ test('built pages retain the locked project list, evidence, attribution, and app
   const expectedIds = projects.map((project) => project.id);
   assert.deepEqual([...home.matchAll(/<li[^>]*data-island="([^"]+)"/g)].map((match) => match[1]), expectedIds);
   assert.deepEqual(readdirSync(new URL('projects/', root)).sort(), [...expectedIds].sort());
-  const indexedPaths = ['', 'consulting/', 'background/', 'property/', 'now/', 'resume/', 'art/', ...expectedIds.map((id) => `projects/${id}/`)];
+  const indexedPaths = ['', 'consulting/', 'hire/', 'background/', 'property/', 'now/', 'resume/', 'art/', ...expectedIds.map((id) => `projects/${id}/`)];
   const unindexedPaths = ['meet-eve/'];
   const locations = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
   assert.deepEqual(locations, indexedPaths.map((path) => new URL(path, base).href));
@@ -635,4 +635,18 @@ test('tested results stay in the source and are not published', () => {
     const html = readFileSync(new URL(String(entry), root), 'utf8');
     assert.doesNotMatch(html, /independent tester|Last verified builds/i, String(entry));
   }
+});
+
+test('hire page is full-time focused, links the public résumé, and keeps private details out', () => {
+  const hire = readFileSync(new URL('../src/pages/hire.astro', import.meta.url), 'utf8');
+  const sitemap = readFileSync(new URL('../src/pages/sitemap.xml.ts', import.meta.url), 'utf8');
+  assert.match(hire, /<Layout /);
+  assert.match(hire, /title="Hire me \| Dan Gilles"/);
+  assert.match(hire, /full-time role/);
+  assert.match(hire, /resume\.pdf/);
+  assert.match(hire, /mailto:dan@dangilles\.dev/);
+  assert.match(hire, /id="eyrie"/);
+  assert.match(hire, /id="commander"/);
+  assert.match(sitemap, /\$\{base\}hire\//);
+  assert.doesNotMatch(hire, /superbuilders|gmail\.com|\+?1[ -(]*\d{3}[ -)]*\d{3}[ -]?\d{4}/i, 'No employer name, personal email or phone numbers');
 });
