@@ -128,6 +128,15 @@
         },
       },
       {
+        name: 'hire',
+        description: 'View hire page',
+        action: () => {
+          setLastCommand(':hire');
+          window.location.href = `${base}hire/`;
+          closePalette();
+        },
+      },
+      {
         name: 'github',
         description: 'Open GitHub profile',
         action: () => {

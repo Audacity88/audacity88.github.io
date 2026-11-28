@@ -1,0 +1,103 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { openSource } from '../data/content';
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+---
+
+<Layout title="Hire me | Dan Gilles" description="Dan Gilles is looking for a full-time AI engineer or forward-deployed engineer role, remote or in Asia. Resume, two agent-system case studies, and contact details.">
+  <main id="main" class="container hire" tabindex="-1">
+    <section class="section hire-intro" aria-labelledby="hire-title">
+      <p class="eyebrow">Hire me</p>
+      <h1 id="hire-title">I build agent systems and work with the people who use them.</h1>
+      <p>I'm looking for a full-time role as an AI engineer or forward-deployed engineer. I design and run multi-agent systems, keep a person on the decisions that matter, and test every change live before it ships.</p>
+      <p>I'm a code owner on an open-source agent runtime, and I build my own agent tooling. I speak English natively and Mandarin professionally.</p>
+      <div class="hero-actions">
+        <a class="button primary" href={`${base}resume.pdf`} download="Dan_Gilles_Resume.pdf">Download résumé (PDF) <span aria-hidden="true">↓</span></a>
+        <a class="button secondary" href="mailto:dan@dangilles.dev">Email me <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="hire-aside">Looking for help on a project instead of a hire? See <a href={`${base}consulting/`}>consulting</a>.</p>
+    </section>
+
+    <section class="section hire-looking" aria-labelledby="looking-title">
+      <h2 id="looking-title">What I'm looking for</h2>
+      <dl class="hire-facts">
+        <div><dt>Roles</dt><dd>AI engineer, forward-deployed engineer, agent platform and developer tools teams.</dd></div>
+        <div><dt>Where</dt><dd>Remote, or a team in Asia (Singapore time zones included).</dd></div>
+        <div><dt>Languages</dt><dd>English (native), Mandarin Chinese (professionally fluent).</dd></div>
+        <div><dt>How I work</dt><dd>Coding agents write much of my code. I specify the problem, review every change, test it live, and decide what ships.</dd></div>
+      </dl>
+    </section>
+
+    <section class="section case-study" id="eyrie" aria-labelledby="eyrie-title">
+      <p class="eyebrow">Case study 1</p>
+      <h2 id="eyrie-title">Eyrie: agents on different runtimes, one project</h2>
+      <h3>The problem</h3>
+      <p>Agents built on different runtimes expose different interfaces, so a person ends up relaying messages between them. I wanted agents on separate runtimes and machines to work in one project without that relay.</p>
+      <h3>What I built</h3>
+      <p>A Go command-line application and React dashboard, with live updates over server-sent events and SQLite for storage. Framework adapters put ZeroClaw, OpenClaw, Hermes, PicoClaw and Codex behind one shared agent interface. I validated an early prototype across a laptop and a Mac Mini over SSH.</p>
+      <h3>Decisions I made</h3>
+      <ul>
+        <li>I cut the scope from a broad durable-task platform to an agent-first v0: one bounded request in, collaborators consulted, a checked result out, and only the decisions that need a person.</li>
+        <li>I worked through agent identity, cancellation, busy-session handling, and per-runtime approval deadlines.</li>
+        <li>A review found a concurrent-turn bug. I fixed it with a server-side busy check.</li>
+      </ul>
+      <h3>What was checked, and what was not</h3>
+      <p>The build, <code>go test</code>, <code>go vet</code> and 7 web tests passed on October 29, 2026. Eyrie is an early, local-only alpha with no authentication and no public demo. Live agent lifecycle, chat reliability, terminal sessions and provisioning workflows are not verified.</p>
+      <p class="case-links"><a href={`${base}projects/eyrie/`}>Full Eyrie write-up</a> · <a href="https://github.com/EyrieCommander/eyrie" target="_blank" rel="noopener">Eyrie on GitHub ↗</a></p>
+    </section>
+
+    <section class="section case-study" id="commander" aria-labelledby="commander-title">
+      <p class="eyebrow">Case study 2</p>
+      <h2 id="commander-title">Commander: a Git-backed team of agents with a human gate</h2>
+      <h3>The problem</h3>
+      <p>I wanted a group of named agents to share real work, with every step inspectable and nothing pushed without a person approving it.</p>
+      <h3>What I built</h3>
+      <p>A hierarchy of supervisor, captain and specialist agents. They pass work through file-based inboxes, and validator scripts and generated status pages show what is happening. A push waits for a person to approve the exact snapshot. Cheap scripted checks run first, so an agent only wakes a model when a job needs one.</p>
+      <h3>What I learned</h3>
+      <p>Keeping state in files that I can read worked well. But I was still the relay between agents. That lesson led to Eyrie, a coordinator that lets agents work together without a human relaying messages.</p>
+      <h3>Where it stands</h3>
+      <p>Commander is my own working system, and it doesn't have a public link yet. I'm happy to walk through it on a call.</p>
+    </section>
+
+    <section class="section hire-more" aria-labelledby="more-title">
+      <h2 id="more-title">Related work in the open</h2>
+      <p>I'm a code owner and core contributor on ZeroClaw, an open-source Rust agent runtime, with <a href={openSource.mergedList} target="_blank" rel="noopener">{openSource.count.label}</a>. I fixed how mid-turn messages reach a running agent, closed a race that silently dropped late messages, and traced prompt-cache misses to three causes. In a controlled A/B on the same 30 prompts, the cache hit rate rose from 81.8% to 93.1% and effective input cost fell about 51%. More on the <a href={`${base}#open-source`}>home page</a>.</p>
+    </section>
+
+    <section class="section hire-contact" aria-labelledby="hire-contact-title">
+      <h2 id="hire-contact-title">Let's talk</h2>
+      <p>If you have an AI engineer or forward-deployed role, email me.</p>
+      <a class="contact-email" href="mailto:dan@dangilles.dev">dan@dangilles.dev <span aria-hidden="true">↗</span></a>
+      <ul class="social-links" aria-label="Find Dan online">
+        <li><a href="https://www.linkedin.com/in/dfgilles" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://github.com/Audacity88" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
+        <li><a href={`${base}resume/`}>Résumé page</a></li>
+      </ul>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .hire-intro, .hire-looking, .case-study, .hire-more, .hire-contact { max-width: 48rem; }
+  .hire-intro { padding-bottom: 2rem; }
+  .hire-intro h1 { max-width: 20ch; }
+  .hire-intro p, .case-study p, .hire-more p, .hire-contact p { max-width: 62ch; margin-top: 1rem; line-height: 1.65; }
+  .hire-aside { color: var(--muted); font-size: .95rem; }
+  .hire-looking, .case-study, .hire-more, .hire-contact { border-top: 1px solid var(--line); }
+  .hire h2 { font-size: 1.5rem; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: .5rem; }
+  .hire h3 { font-size: 1rem; font-weight: 550; letter-spacing: 0; margin: 1.5rem 0 .25rem; }
+  .hire ul:not(.social-links) { margin: .75rem 0; padding-left: 1.25rem; line-height: 1.65; }
+  .hire ul:not(.social-links) li { margin: .4rem 0; padding-left: .15rem; }
+  .hire code { overflow-wrap: anywhere; }
+  .hire-facts { display: grid; gap: 1rem; margin-top: 1rem; }
+  .hire-facts dt { font-weight: 550; }
+  .hire-facts dd { margin: .15rem 0 0; color: var(--muted); line-height: 1.6; }
+  .case-links { font-weight: 500; }
+  .hire a, .contact-email { overflow-wrap: anywhere; }
+  .hire-contact .social-links { margin-top: 1rem; }
+  .contact-email { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; max-width: 100%; font-size: 1.35rem; font-weight: 550; text-decoration: none; color: var(--accent-text); }
+  @media (max-width: 768px) {
+    .hire-intro h1 { font-size: clamp(2rem, 8vw, 2.5rem); max-width: 100%; }
+    .contact-email { font-size: 1.15rem; }
+  }
+</style>
