@@ -795,3 +795,18 @@ Validation in `/agent/repos/audacity88.github.io`:
 
 The portfolio build does not verify the projects.
 
+## Pass: Hire page, 2026-11-28
+
+Applied the supplied hire-page patch without editing its content. `facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged, including approval flags and the published demo/pilot, not-production wording.
+
+`/hire/` links the public résumé PDF, includes the Eyrie and Commander case studies and a ZeroClaw block, and lists contact details. The home contact section and `/now/` link to it. The sitemap includes `/hire/`.
+
+Validation in `/agent/repos/audacity88.github.io`:
+
+- `npm ci` installed 274 packages.
+- `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. Astro check: 0 errors, 0 warnings, 0 hints. 16 pages. `check:links` checked 581 local references across 16 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- `npm test` passed all 21 tests, with no failures and no skips.
+- Built `/hire/` includes the résumé link, the Eyrie and Commander sections, and the contact email. The home contact section and `/now/` link to `/hire/`. The sitemap lists `https://audacity88.github.io/hire/`. Lighthouse was not run, and no preview server was started.
+
+The portfolio build does not verify the projects.
+
