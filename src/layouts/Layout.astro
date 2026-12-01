@@ -21,8 +21,7 @@ const {
 const base = import.meta.env.BASE_URL;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const socialImage = new URL(`${base}og-card.png`, Astro.site);
-// Build-time gate. Null means the city is left out of the HTML entirely.
-// The browser repeats the time checks when a payload was included.
+// Inline only coarse fields. Null leaves the city out of the HTML.
 const whereIAmPayload = whereIAmClientPayload(whereIAmData, new Date());
 const whereIAmJson = JSON.stringify(whereIAmPayload).replaceAll('<', '\\u003c');
 ---
@@ -103,7 +102,7 @@ const whereIAmJson = JSON.stringify(whereIAmPayload).replaceAll('<', '\\u003c');
     </footer>
     <script id="where-i-am-data" type="application/json" is:inline set:html={whereIAmJson}></script>
     <script>
-      import { whereIAmLine } from '../lib/whereIAm';
+      import { whereIAmCoarseLine } from '../lib/whereIAmCoarse';
 
       const el = document.getElementById('where-i-am');
       const dataEl = document.getElementById('where-i-am-data');
@@ -112,7 +111,7 @@ const whereIAmJson = JSON.stringify(whereIAmPayload).replaceAll('<', '\\u003c');
           el.hidden = true;
           el.textContent = '';
           const payload = JSON.parse(dataEl?.textContent || 'null');
-          const line = whereIAmLine(payload, new Date());
+          const line = whereIAmCoarseLine(payload, new Date());
           if (line) {
             el.textContent = line;
             el.hidden = false;
