@@ -1,0 +1,312 @@
+---
+import Layout from '../layouts/Layout.astro';
+import tested from '../data/tested.json';
+
+const reviews = tested.reviews.map((review) => {
+  const pulls = String(review.pr).split('+').map((part) => {
+    const number = Number(part);
+    return { number, href: `${tested.pullRequestBase}${number}` };
+  });
+  return { ...review, pulls };
+});
+---
+
+<Layout title={tested.pageTitle} description={tested.oneLiner} robots="noindex">
+  <main id="main" class="container" tabindex="-1">
+    <section class="section tested-intro" aria-labelledby="tested-title">
+      <p class="eyebrow">Tested</p>
+      <h1 id="tested-title">{tested.title}</h1>
+      <p>{tested.oneLiner}</p>
+      <p class="tested-scope">{tested.scope}</p>
+    </section>
+
+    <section class="tested-list" aria-label="Verified builds">
+      {reviews.map((review) => {
+        const stats = (
+          <dl class="tested-stats">
+            <div>
+              <dt>Pages built</dt>
+              <dd>{review.pagesBuilt}</dd>
+            </div>
+            <div>
+              <dt>Local links checked</dt>
+              <dd>{review.linksChecked}</dd>
+            </div>
+            <div>
+              <dt>Tests passed out of total</dt>
+              <dd>{review.testsPassed} of {review.testsTotal}</dd>
+            </div>
+            <div>
+              <dt>Widths checked</dt>
+              <dd>{review.widthsChecked.join(', ')}</dd>
+            </div>
+          </dl>
+        );
+        const heading = (
+          <div class="tested-card-top">
+            <div class="tested-card-heading">
+              <p class="tested-meta">
+                <time datetime={review.date}>{review.date}</time>
+                <code>{review.commit}</code>
+                {review.pulls.length === 1 && <span>Pull request #{review.pulls[0].number}</span>}
+              </p>
+              <h2>{review.title}</h2>
+            </div>
+            <p class="tested-badge"><span class="sr-only">Verdict </span>{review.verdict}</p>
+          </div>
+        );
+        return review.pulls.length === 1 ? (
+          <a class="tested-card" href={review.pulls[0].href}>
+            {heading}
+            {stats}
+            <p class="tested-note">{review.note}</p>
+          </a>
+        ) : (
+          <article class="tested-card">
+            {heading}
+            <p class="tested-prs">
+              {review.pulls.map((pull) => (
+                <a href={pull.href}>#{pull.number}<span aria-hidden="true"> ↗</span></a>
+              ))}
+            </p>
+            {stats}
+            <p class="tested-note">{review.note}</p>
+          </article>
+        );
+      })}
+    </section>
+
+    <section class="section tested-limits" aria-labelledby="tested-limits-title">
+      <h2 id="tested-limits-title">{tested.limitsHeading}</h2>
+      <ul>
+        {tested.limits.map((item) => <li>{item}</li>)}
+      </ul>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .tested-intro {
+    max-width: 48rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .tested-intro h1 {
+    max-width: 100%;
+  }
+
+  .tested-intro p {
+    max-width: 65ch;
+    margin-top: 1.15rem;
+    line-height: 1.65;
+  }
+
+  .tested-scope {
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--tint);
+    color: var(--text);
+  }
+
+  .tested-list {
+    display: grid;
+    gap: 1rem;
+    max-width: 48rem;
+    min-width: 0;
+  }
+
+  .tested-card {
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+    padding: 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a.tested-card:is(:hover, :focus-visible) {
+    border-color: var(--accent);
+    text-decoration: none;
+  }
+
+  .tested-card-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    min-width: 0;
+  }
+
+  .tested-card-heading {
+    min-width: 0;
+    flex: 1 1 12rem;
+  }
+
+  .tested-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.75rem;
+    margin: 0 0 0.45rem;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+  }
+
+  .tested-meta code {
+    font-family: inherit;
+    overflow-wrap: anywhere;
+  }
+
+  .tested-card h2 {
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  .tested-badge {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 0.3rem 0.65rem;
+    border: 1px solid #178a42;
+    border-radius: 999px;
+    background: #e7f6ec;
+    color: #0b6b32;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  :root[data-palette='dark'] .tested-badge,
+  :root[data-palette='ocean'] .tested-badge {
+    border-color: #3dbe6e;
+    background: #143322;
+    color: #b6f0c8;
+  }
+
+  :root[data-palette='mono'] .tested-badge {
+    border-color: #7dcca0;
+    background: #12301c;
+    color: #d8ffe6;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-palette]) .tested-badge {
+      border-color: #3dbe6e;
+      background: #143322;
+      color: #b6f0c8;
+    }
+  }
+
+  .tested-prs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin: 0.85rem 0 0;
+  }
+
+  .tested-prs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--mono);
+    font-size: 0.85rem;
+  }
+
+  .tested-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 1rem 0 0;
+  }
+
+  .tested-stats div {
+    min-width: 0;
+    padding: 0.7rem 0.75rem;
+    border-radius: 6px;
+    background: var(--subtle);
+  }
+
+  .tested-stats dt {
+    margin-bottom: 0.3rem;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.04em;
+    line-height: 1.35;
+    text-transform: uppercase;
+  }
+
+  .tested-stats dd {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 550;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+  }
+
+  .tested-note {
+    margin: 1rem 0 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  .tested-limits {
+    max-width: 44rem;
+  }
+
+  .tested-limits h2 {
+    font-size: clamp(1.5rem, 3vw, 1.75rem);
+  }
+
+  .tested-limits ul {
+    margin: 1rem 0 0;
+    padding-left: 1.25rem;
+    line-height: 1.6;
+  }
+
+  .tested-limits li {
+    margin: 0.55rem 0;
+  }
+
+  @media (max-width: 760px) {
+    .tested-intro {
+      max-width: 100%;
+      padding-bottom: 1.5rem;
+    }
+
+    .tested-intro h1 {
+      font-size: clamp(2.05rem, 8.5vw, 2.6rem);
+    }
+
+    .tested-list {
+      max-width: 100%;
+    }
+
+    .tested-card {
+      padding: 1rem;
+    }
+
+    .tested-card h2 {
+      font-size: 1.2rem;
+    }
+
+    .tested-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tested-limits h2 {
+      font-size: 1.5rem;
+    }
+  }
+</style>
