@@ -92,7 +92,7 @@ const base = import.meta.env.BASE_URL;
             <option>Just exploring</option>
           </select>
         </div>
-        <button class="button primary demo-submit" type="submit">Send (demo)</button>
+        <button class="button primary demo-submit" type="submit" disabled>Send (demo)</button>
       </form>
       <p id="demo-thanks" class="demo-thanks" role="status" tabindex="-1" hidden>Thanks. This is a demo, so nothing was sent.</p>
       <p class="hire-link">Looking to hire me full-time? See <a href={`${base}hire/`}>Hire me</a>.</p>
@@ -102,6 +102,7 @@ const base = import.meta.env.BASE_URL;
     (function () {
       var form = document.getElementById('demo-form');
       if (!form) return;
+      var submit = form.querySelector('[type="submit"]');
       form.addEventListener('submit', function (event) {
         event.preventDefault();
         var thanks = document.getElementById('demo-thanks');
@@ -110,6 +111,7 @@ const base = import.meta.env.BASE_URL;
         form.replaceWith(thanks);
         thanks.focus();
       });
+      if (submit) submit.disabled = false;
     })();
   </script>
 </Layout>
@@ -237,6 +239,11 @@ const base = import.meta.env.BASE_URL;
     width: 100%;
     margin-top: 1.25rem;
     min-height: 44px;
+  }
+
+  .demo-submit:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
   }
 
   .demo-thanks {

@@ -356,6 +356,8 @@ test('work with me demo stays out of the nav and sitemap and is a command', () =
   assert.match(page, /Demo only\. Nothing is sent\./);
   assert.match(page, /Thanks\. This is a demo, so nothing was sent\./);
   assert.match(page, /preventDefault/);
+  assert.match(page, /<button class="button primary demo-submit" type="submit" disabled>Send \(demo\)<\/button>/);
+  assert.ok(page.indexOf("form.addEventListener('submit'") < page.indexOf('submit.disabled = false'));
   assert.match(page, /<label for="demo-name">Name<\/label>/);
   assert.match(page, /<label for="demo-email">Email<\/label>/);
   assert.match(page, /<label for="demo-company">Company or project \(optional\)<\/label>/);
@@ -378,6 +380,7 @@ test('work with me demo stays out of the nav and sitemap and is a command', () =
   const html = readFileSync(built, 'utf8');
   assert.match(html, /<meta name="robots" content="noindex"\s*\/?>/);
   assert.doesNotMatch(html, /content="noindex,\s*follow"/);
+  assert.match(html, /<button\b[^>]*\bdisabled\b[^>]*>Send \(demo\)<\/button>/);
   assert.doesNotMatch(html, /<form\b[^>]*\baction\s*=/i);
   assert.doesNotMatch(html, /mailto:/i);
   const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map((match) => match[1]).join('\n');
