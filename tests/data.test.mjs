@@ -285,7 +285,7 @@ test('built pages retain the locked project list, evidence, attribution, and app
   assert.deepEqual([...home.matchAll(/<article[^>]*data-project="([^"]+)"/g)].map((match) => match[1]), expectedIds);
   assert.deepEqual(readdirSync(new URL('projects/', root)).sort(), [...expectedIds].sort());
   assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]),
-    ['', 'consulting/', 'now/', 'resume/', 'art/', ...expectedIds.map((id) => `projects/${id}/`)].map((path) => new URL(path, base).href));
+    ['', 'consulting/', 'caching/', 'now/', 'resume/', 'art/', ...expectedIds.map((id) => `projects/${id}/`)].map((path) => new URL(path, base).href));
   const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
   for (const project of projects) {
     const html = readFileSync(new URL(`projects/${project.id}/index.html`, root), 'utf8');
@@ -374,4 +374,21 @@ test('consulting page is /consulting/ and /offers/ only refreshes to it', () => 
     }
   }
   walk(new URL('../src/', import.meta.url));
+});
+
+test('caching explainer is listed, stays out of the main nav, and uses illustrative numbers only', () => {
+  const page = readFileSync(new URL('../src/pages/caching.astro', import.meta.url), 'utf8');
+  const sitemap = readFileSync(new URL('../src/pages/sitemap.xml.ts', import.meta.url), 'utf8');
+  const palette = readFileSync(new URL('../src/components/CommandPalette.astro', import.meta.url), 'utf8');
+  const layout = readFileSync(new URL('../src/layouts/Layout.astro', import.meta.url), 'utf8');
+  const nav = layout.slice(layout.indexOf('<nav'), layout.indexOf('</nav>'));
+  assert.match(page, /title="Why agent prompts miss the cache \| Dan Gilles"/);
+  assert.match(page, /Numbers on this page are illustrative\./);
+  assert.match(page, /Illustrative example, not measured: 1,000 input tokens, 800 cached/);
+  assert.match(page, /byte-identical/);
+  assert.match(page, /<figcaption/);
+  assert.doesNotMatch(page, /81\.8|93\.1|51%/);
+  assert.match(sitemap, /\$\{base\}caching\//);
+  assert.match(palette, /\$\{base\}caching\//);
+  assert.doesNotMatch(nav, /caching\//);
 });

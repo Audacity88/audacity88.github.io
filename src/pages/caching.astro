@@ -1,0 +1,240 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Why agent prompts miss the cache | Dan Gilles" description="What prompt caching is, why agent loops miss it when earlier history changes, and how to keep the start of a prompt stable.">
+  <main id="main" class="container caching-page" tabindex="-1">
+    <section class="section caching-intro" aria-labelledby="caching-title">
+      <p class="eyebrow">Prompt caching</p>
+      <h1 id="caching-title">Why agent prompts miss the cache.</h1>
+      <p>A provider can reuse work it has already done. It reuses the start of a prompt when that start is byte-identical to the last one.</p>
+      <p>Agent loops often change that start. The cache then misses. The provider reads the whole prompt again.</p>
+      <p class="caching-numbers-note">Numbers on this page are illustrative.</p>
+    </section>
+
+    <section class="section caching-copy" aria-labelledby="what-title">
+      <h2 id="what-title">What prompt caching is</h2>
+      <p>The provider reads a prompt from the beginning. It can save that work. On a later call, it compares the new prompt with the saved one, starting at the front.</p>
+      <p>If those opening bytes match, the provider reuses the already-processed start. That reuse is a cache hit. The provider still reads the new ending. It does not read the matching prefix again.</p>
+      <p>The check is exact. The start has to be byte-identical. One changed character, or one changed image byte, makes a different prefix.</p>
+    </section>
+
+    <section class="section caching-copy" aria-labelledby="loops-title">
+      <h2 id="loops-title">Why agent loops break it</h2>
+      <p>An agent does not send one prompt. It sends a series. Each turn should add something at the end. Caching holds up when the earlier history stays the same and only the ending is new.</p>
+      <p>Loops often edit the past. They evict old messages to make room. They rewrite a summary in place. They drop or replace an image that was already in the thread. Any of those edits changes the prefix.</p>
+      <p>A changed prefix cannot be reused. The provider reads the prompt from the first byte again. That full re-read is a cache miss. The model did not forget. The history in front of it is no longer the same history.</p>
+    </section>
+
+    <section class="section caching-copy" aria-labelledby="fix-title">
+      <h2 id="fix-title">Keep the early history stable</h2>
+      <p>Append only. Put new turns at the end. Leave the earlier messages, tool results, and images as they were.</p>
+      <p>If the transcript is too long, cut at a planned boundary. Expect one full re-read. Then keep that new start stable, so later turns can hit again.</p>
+      <p>Keep unrelated bugs separate from the cache fix. A bad tool call, a broken parser, and a cache miss are different faults. Change the prefix behavior on its own. Ship the other fixes apart from it.</p>
+    </section>
+
+    <section class="section caching-diagram" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">A stable prefix, then new turns</h2>
+      <p class="caching-lead">The same shape, two outcomes. The prefix comes first. New turns follow it. A hit needs the prefix to stay byte-identical.</p>
+      <figure class="cache-compare">
+        <div class="cache-panels">
+          <article class="cache-panel" aria-labelledby="cache-hit-title">
+            <h3 id="cache-hit-title">Cache hit</h3>
+            <ol class="cache-stack">
+              <li class="cache-block cache-block-stable">
+                <p class="cache-kicker">Stable prefix</p>
+                <p>System instructions and earlier messages. Same bytes as the last call.</p>
+              </li>
+              <li class="cache-block cache-block-new">
+                <p class="cache-kicker">Then, a new turn</p>
+                <p>The latest message is appended. Nothing above it moved.</p>
+              </li>
+            </ol>
+            <p class="cache-outcome">The provider reuses the already-processed start and reads the new turn.</p>
+            <p class="cache-example">Illustrative example, not measured: 1,000 input tokens, 800 cached.</p>
+          </article>
+          <article class="cache-panel" aria-labelledby="cache-miss-title">
+            <h3 id="cache-miss-title">Cache miss when the prefix changes</h3>
+            <ol class="cache-stack">
+              <li class="cache-block cache-block-changed">
+                <p class="cache-kicker">Prefix changed</p>
+                <p>An old message was evicted or rewritten, or an earlier image was replaced.</p>
+              </li>
+              <li class="cache-block cache-block-new">
+                <p class="cache-kicker">Then, a new turn</p>
+                <p>The latest message is here too. It now follows different bytes.</p>
+              </li>
+            </ol>
+            <p class="cache-outcome">The prefix no longer matches. The provider reads the whole prompt again.</p>
+            <p class="cache-example">Illustrative example, not measured: 1,000 input tokens, 0 cached.</p>
+          </article>
+        </div>
+        <figcaption id="cache-diagram-text">
+          Text version of the diagram. Cache hit: a stable prefix block comes first, then a new turn is appended. The start is byte-identical, so the provider reuses it. Cache miss when the prefix changes: the earlier block is different, and the new turn follows that new prefix. The provider does a full re-read. The token counts in the panels are an illustrative example, not a measurement.
+        </figcaption>
+      </figure>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .caching-intro,
+  .caching-copy,
+  .caching-diagram {
+    max-width: 48rem;
+  }
+
+  .caching-intro {
+    padding-bottom: 2.5rem;
+  }
+
+  .caching-intro h1 {
+    font-size: clamp(2.15rem, 5vw, 3.75rem);
+    max-width: 14ch;
+  }
+
+  .caching-intro p,
+  .caching-copy p,
+  .caching-lead {
+    max-width: 62ch;
+    margin-top: 1.15rem;
+    line-height: 1.65;
+  }
+
+  .caching-numbers-note {
+    display: block;
+    max-width: 62ch;
+    margin-top: 1.5rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 550;
+  }
+
+  .caching-copy h2,
+  .caching-diagram h2 {
+    font-size: clamp(1.6rem, 3vw, 2.15rem);
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+
+  .caching-copy {
+    padding-block: 2.75rem;
+  }
+
+  .cache-compare {
+    margin: 1.5rem 0 0;
+  }
+
+  .cache-panels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .cache-panel {
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+  }
+
+  .cache-panel h3 {
+    font-size: 1.15rem;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+  }
+
+  .cache-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin: 1rem 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cache-block {
+    min-width: 0;
+    padding: 0.8rem 0.9rem;
+    border-radius: 8px;
+  }
+
+  .cache-block p {
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .cache-block-stable {
+    background: var(--tint);
+    border: 2px solid var(--accent-text);
+  }
+
+  .cache-block-changed {
+    background: var(--subtle);
+    border: 2px dashed var(--text);
+  }
+
+  .cache-block-new {
+    background: var(--bg);
+    border: 2px solid var(--line);
+  }
+
+  .cache-kicker {
+    margin-bottom: 0.35rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .cache-outcome,
+  .cache-example {
+    margin: 0.75rem 0 0;
+    line-height: 1.55;
+  }
+
+  .cache-example {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .cache-compare figcaption {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    max-width: 70ch;
+  }
+
+  @media (max-width: 720px) {
+    .caching-intro {
+      padding-bottom: 1.5rem;
+    }
+
+    .caching-copy {
+      padding-block: 2rem;
+    }
+
+    .cache-panels {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cache-panel h3 {
+      font-size: 1.05rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .caching-diagram {
+      max-width: 60rem;
+    }
+  }
+</style>
