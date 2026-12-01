@@ -5,6 +5,22 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { checkSite } from '../scripts/check-links.mjs';
 
+test('a missing hire page is allowed and every other missing page is not', (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'portfolio-hire-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const site = 'https://example.com/';
+  const write = (name, text) => writeFileSync(join(root, name), text);
+  write('sitemap.xml', `<loc>${site}</loc>`);
+  write('site.webmanifest', JSON.stringify({ id: '/', scope: '/', start_url: '/', icons: [] }));
+  write('index.html', `<link rel="canonical" href="${site}"><a href="/hire/">Hire me</a>`);
+  assert.equal(checkSite(root).pages, 1);
+  mkdirSync(join(root, 'hire'));
+  write('hire/index.html', '<h1>Hire</h1>');
+  assert.equal(checkSite(root).pages, 2);
+  write('index.html', `<link rel="canonical" href="${site}"><a href="/missing/">Missing</a>`);
+  assert.throws(() => checkSite(root), /Broken built-site references/);
+});
+
 test('built links resolve for root and subpath sites, including 404, assets, and fragments', (t) => {
   for (const base of ['/', '/portfolio/']) {
     const root = mkdtempSync(join(tmpdir(), 'portfolio-links-'));

@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { resolve, join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { assertHiddenProjectsAbsent } from './check-hidden-projects.mjs';
@@ -51,8 +51,17 @@ export function checkSite(directory = 'dist') {
       const pathname = decodeURIComponent(url.pathname.slice(base.length));
       let target = resolve(root, pathname || 'index.html');
       if (target !== root && !target.startsWith(`${root}/`)) throw new Error('outside dist');
+      // /hire/ is linked from the work-with-me demo. That page is not in this repo yet.
+      const optionalHire = pathname === 'hire' || pathname === 'hire/' || pathname === 'hire/index.html';
+      if (!existsSync(target)) {
+        if (optionalHire) return;
+        throw new Error('not a file');
+      }
       if (statSync(target).isDirectory()) target = join(target, 'index.html');
-      if (!statSync(target).isFile()) throw new Error('not a file');
+      if (!existsSync(target) || !statSync(target).isFile()) {
+        if (optionalHire) return;
+        throw new Error('not a file');
+      }
       if (url.hash && pages.has(target)) {
         const fragment = decodeURIComponent(url.hash.slice(1));
         if (!pages.get(target).some((tag) => tag.id === fragment || tag.name === fragment)) throw new Error(`missing fragment ${fragment}`);
