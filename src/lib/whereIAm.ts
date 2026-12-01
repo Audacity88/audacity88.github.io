@@ -1,3 +1,7 @@
+import { formatWhereIAmLine, type WhereIAmFreshness, type WhereIAmPayload } from './whereIAmCoarse.ts';
+
+export type { WhereIAmPayload } from './whereIAmCoarse.ts';
+
 /** Minimum time after `since` (arrival in the city) before the line may appear. */
 export const REVEAL_DELAY_MS = 6 * 60 * 60 * 1000;
 
@@ -133,15 +137,19 @@ function readCity(value: unknown): string | null {
   return city;
 }
 
-export type WhereIAmPayload = {
-  city: string;
-  time_zone: string;
-  utc_offset: string;
-  since: string;
-  updated_at: string;
-  in_transit: false;
-  show: true;
-};
+const HOUR_MS = 60 * 60 * 1000;
+
+function floorToHour(ms: number): number {
+  return Math.floor(ms / HOUR_MS) * HOUR_MS;
+}
+
+function ceilToHour(ms: number): number {
+  return Math.ceil(ms / HOUR_MS) * HOUR_MS;
+}
+
+function formatCoarseInstant(ms: number): string {
+  return `${new Date(ms).toISOString().slice(0, 19)}Z`;
+}
 
 function localDayKey(ms: number, timeZone: string): string | null {
   try {
@@ -161,17 +169,23 @@ function localDayKey(ms: number, timeZone: string): string | null {
 }
 
 /** Coarse freshness only. Never minutes or hours. */
-function freshnessLabel(updatedMs: number, nowMs: number, timeZone: string): string {
+function freshnessBucket(updatedMs: number, nowMs: number, timeZone: string): WhereIAmFreshness {
   const age = nowMs - updatedMs;
   const updatedDay = localDayKey(updatedMs, timeZone);
   const today = localDayKey(nowMs, timeZone);
-  if ((updatedDay !== null && updatedDay === today) || age <= TODAY_WINDOW_MS) return 'updated today';
-  return 'updated yesterday';
+  if ((updatedDay !== null && updatedDay === today) || age <= TODAY_WINDOW_MS) return 'today';
+  return 'yesterday';
 }
 
-type VisibleWhereIAm = { line: string; payload: WhereIAmPayload };
+type ParsedWhereIAm = {
+  city: string;
+  timeLabel: string;
+  sinceMs: number;
+  updatedMs: number;
+  timeZone: string;
+};
 
-function evaluateWhereIAm(input: unknown, now: Date): VisibleWhereIAm | null {
+function parseWhereIAm(input: unknown, now: Date): ParsedWhereIAm | null {
   if (!(now instanceof Date) || !Number.isFinite(now.getTime())) return null;
   let value = input;
   if (typeof value === 'string') {
@@ -182,49 +196,67 @@ function evaluateWhereIAm(input: unknown, now: Date): VisibleWhereIAm | null {
     }
   }
   const record = readRecord(value);
-  if (!record) return null;
-  if (record.show !== true) return null;
-  if (record.in_transit !== false) return null;
-
+  if (!record || record.show !== true || record.in_transit !== false) return null;
   if (typeof record.since !== 'string' || typeof record.updated_at !== 'string') return null;
   const sinceMs = parseInstant(record.since);
   const updatedMs = parseInstant(record.updated_at);
   if (sinceMs === null || updatedMs === null) return null;
   const nowMs = now.getTime();
   if (sinceMs > nowMs || updatedMs > nowMs) return null;
-  if (nowMs - sinceMs < REVEAL_DELAY_MS) return null;
   if (nowMs - updatedMs > STALE_AFTER_MS) return null;
-
   const city = readCity(record.city);
   if (!city || typeof record.time_zone !== 'string' || typeof record.utc_offset !== 'string') return null;
   const offsetMinutes = parseOffsetMinutes(record.utc_offset);
   const zoneOffset = zoneOffsetMinutes(record.time_zone, nowMs);
   if (offsetMinutes === null || zoneOffset === null || offsetMinutes !== zoneOffset) return null;
-
-  const payload: WhereIAmPayload = {
+  return {
     city,
-    time_zone: record.time_zone,
-    utc_offset: record.utc_offset,
-    since: record.since,
-    updated_at: record.updated_at,
-    in_transit: false,
-    show: true,
+    timeLabel: formatOffset(offsetMinutes),
+    sinceMs,
+    updatedMs,
+    timeZone: record.time_zone,
   };
-  const line = `Last seen in ${city} · ${city} time (${formatOffset(offsetMinutes)}) · ${freshnessLabel(updatedMs, nowMs, record.time_zone)}`;
-  return { line, payload };
+}
+
+function coarsePayload(parsed: ParsedWhereIAm, nowMs: number): WhereIAmPayload | null {
+  const hideMs = floorToHour(parsed.updatedMs + STALE_AFTER_MS);
+  if (nowMs >= hideMs) return null;
+  const payload: WhereIAmPayload = {
+    city: parsed.city,
+    timeLabel: parsed.timeLabel,
+    freshness: freshnessBucket(parsed.updatedMs, nowMs, parsed.timeZone),
+    hideAfter: formatCoarseInstant(hideMs),
+  };
+  if (nowMs - parsed.sinceMs < REVEAL_DELAY_MS) {
+    const revealMs = ceilToHour(parsed.sinceMs + REVEAL_DELAY_MS);
+    if (revealMs >= hideMs) return null;
+    payload.revealAfter = formatCoarseInstant(revealMs);
+  }
+  return payload;
 }
 
 /**
- * Return the footer line, or null when the record must stay hidden.
- * The browser calls this again so a page built earlier fails closed once a threshold is crossed.
+ * Return the footer line, or null when the record must stay hidden at `now`.
+ * The 6 hour delay is measured from `since` (arrival), not from `updated_at`.
  */
 export function whereIAmLine(input: unknown, now: Date): string | null {
-  return evaluateWhereIAm(input, now)?.line ?? null;
+  const parsed = parseWhereIAm(input, now);
+  if (!parsed) return null;
+  const nowMs = now.getTime();
+  if (nowMs - parsed.sinceMs < REVEAL_DELAY_MS) return null;
+  return formatWhereIAmLine(
+    parsed.city,
+    parsed.timeLabel,
+    freshnessBucket(parsed.updatedMs, nowMs, parsed.timeZone),
+  );
 }
 
 /**
- * Data to inline at build time. Null drops the city from the page entirely.
+ * Coarse data to inline. Null leaves the city out of the HTML.
+ * Raw arrival and update timestamps are never included.
  */
 export function whereIAmClientPayload(input: unknown, now: Date): WhereIAmPayload | null {
-  return evaluateWhereIAm(input, now)?.payload ?? null;
+  const parsed = parseWhereIAm(input, now);
+  if (!parsed) return null;
+  return coarsePayload(parsed, now.getTime());
 }
