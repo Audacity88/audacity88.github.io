@@ -284,8 +284,18 @@ test('built pages retain the locked project list, evidence, attribution, and app
   const expectedIds = projects.map((project) => project.id);
   assert.deepEqual([...home.matchAll(/<article[^>]*data-project="([^"]+)"/g)].map((match) => match[1]), expectedIds);
   assert.deepEqual(readdirSync(new URL('projects/', root)).sort(), [...expectedIds].sort());
-  assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]),
-    ['', 'consulting/', 'now/', 'resume/', 'art/', ...expectedIds.map((id) => `projects/${id}/`)].map((path) => new URL(path, base).href));
+  const indexedPaths = ['', 'consulting/', 'now/', 'resume/', 'art/', ...expectedIds.map((id) => `projects/${id}/`)];
+  const unindexedPaths = ['meet-eve/'];
+  const locations = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
+  assert.deepEqual(locations, indexedPaths.map((path) => new URL(path, base).href));
+  for (const path of unindexedPaths) {
+    assert.ok(existsSync(new URL(`${path}index.html`, root)), `${path} must be built`);
+    assert.ok(!locations.includes(new URL(path, base).href), `${path} must stay out of the sitemap`);
+    const html = readFileSync(new URL(`${path}index.html`, root), 'utf8');
+    assert.match(html, /<meta name="robots" content="noindex"\s*\/?>/);
+    assert.doesNotMatch(html, /tel:/i);
+    assert.doesNotMatch(html, /<meta name="robots" content="noindex,/);
+  }
   const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
   for (const project of projects) {
     const html = readFileSync(new URL(`projects/${project.id}/index.html`, root), 'utf8');
@@ -349,6 +359,38 @@ test('art page lists only sourced works with links back and stays out of the mai
   const nav = layout.slice(layout.indexOf('<nav'), layout.indexOf('</nav>'));
   assert.doesNotMatch(nav, /art\//);
   assert.match(layout.slice(layout.indexOf('<footer')), /art\//);
+});
+
+test('meet-eve demo is an unlisted noindex page opened by :eve', () => {
+  const page = readFileSync(new URL('../src/pages/meet-eve.astro', import.meta.url), 'utf8');
+  const layout = readFileSync(new URL('../src/layouts/Layout.astro', import.meta.url), 'utf8');
+  const sitemap = readFileSync(new URL('../src/pages/sitemap.xml.ts', import.meta.url), 'utf8');
+  const palette = readFileSync(new URL('../src/components/CommandPalette.astro', import.meta.url), 'utf8');
+  const nav = layout.slice(layout.indexOf('<nav'), layout.indexOf('</nav>'));
+  const footer = layout.slice(layout.indexOf('<footer'));
+  assert.match(page, /<Layout /);
+  assert.match(page, /robots="noindex"/);
+  assert.ok(page.includes('Meet Eve, the AI who answers my phone.'));
+  assert.ok(page.includes("Eve is my AI assistant. She answers my personal phone line so callers get a real response instead of voicemail. She tells every caller up front that she's an AI. She takes a name, a reason and a callback number, and can transfer a call to me when it's right. After every call I get an email with a summary and what I need to do."));
+  assert.ok(page.includes('Example call, fictional caller'));
+  assert.ok(page.includes("Hi, you've reached Dan's phone. I'm Eve, his AI assistant. How can I help?"));
+  assert.ok(page.includes("Sure, it's [number]. We want to automate our invoice processing."));
+  assert.ok(page.includes('What Eve will do'));
+  assert.ok(page.includes("What Eve won't do"));
+  assert.ok(page.includes('People Dan trusts get more help than strangers, and strangers get a polite message-taker.'));
+  assert.ok(page.includes('QR code from my LinkedIn banner'));
+  assert.ok(page.includes('Demo only.'));
+  assert.match(page, /<button\b[^>]*\bdisabled\b[^>]*\baria-disabled="true"/);
+  assert.match(page, />Ring Eve</);
+  assert.doesNotMatch(page, /\bhref\s*=/);
+  assert.doesNotMatch(page, /tel:/i);
+  assert.doesNotMatch(page, /(?:\+?\d[\d\s().-]{6,}\d)/);
+  assert.doesNotMatch(nav, /meet-eve/);
+  assert.doesNotMatch(footer, /meet-eve/);
+  assert.doesNotMatch(sitemap, /meet-eve/);
+  assert.match(palette, /name:\s*'eve'/);
+  assert.match(palette, /setLastCommand\(':eve'\)/);
+  assert.match(palette, /meet-eve\//);
 });
 
 test('consulting page is /consulting/ and /offers/ only refreshes to it', () => {
