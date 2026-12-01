@@ -383,6 +383,9 @@ test('caching explainer stays out of the main nav and sitemap, and uses illustra
   const palette = readFileSync(new URL('../src/components/CommandPalette.astro', import.meta.url), 'utf8');
   const layout = readFileSync(new URL('../src/layouts/Layout.astro', import.meta.url), 'utf8');
   const nav = layout.slice(layout.indexOf('<nav'), layout.indexOf('</nav>'));
+  const shell = readFileSync(new URL('../src/components/DesktopShell.astro', import.meta.url), 'utf8');
+  const skip = shell.slice(shell.indexOf('function shouldSkipDesktop'), shell.indexOf('function isDesktopRequested'));
+  assert.match(skip, /pathname\.includes\('\/caching'\)/);
   assert.match(page, /title="Why agent prompts miss the cache \| Dan Gilles"/);
   assert.match(page, /robots="noindex"/);
   assert.match(page, /\bnoindex\b/);
@@ -394,7 +397,7 @@ test('caching explainer stays out of the main nav and sitemap, and uses illustra
   assert.match(page, /type="range"/);
   assert.match(page, /min="0"/);
   assert.match(page, /max="100"/);
-  assert.match(page, /step="1"/);
+  assert.match(page, /step="10"/);
   assert.match(page, /value=\{DEFAULT_ILLUSTRATIVE_HIT_RATE\}/);
   assert.match(page, /aria-live="polite"/);
   assert.match(page, /<noscript>/);
