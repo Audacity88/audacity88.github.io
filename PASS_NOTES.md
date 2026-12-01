@@ -795,3 +795,16 @@ Validation in `/agent/repos/audacity88.github.io`:
 
 The portfolio build does not verify the projects.
 
+## Pass: Add noindex /tested/ page, 2026-12-01
+
+`facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged, including approval flags and the published demo/pilot, not-production wording.
+
+Added `/tested/` from `src/data/tested.json`. The page reuses the shared layout, sets `noindex`, and stays out of the sitemap and the main nav. `:tested` opens it from the command palette. The sitemap page list in `tests/data.test.mjs` is the indexable URL list, so `/tested/` was not added there. Each review is one card with the date, commit, PASS verdict, and the four recorded counts. Single reviews link to their pull request. The combined review links to pull requests 23 and 24.
+
+- `npm ci` installed 274 packages.
+- `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. Astro check: 0 errors, 0 warnings, 0 hints. 16 pages. `check:links` checked 572 local references across 16 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- `npm test` passed all 21 tests, with no failures and no skips.
+- Headless Chrome: `scrollWidth` equaled `clientWidth` at 375px and 1280px in light and dark. Lighthouse was not run.
+
+The portfolio build does not verify the projects.
+

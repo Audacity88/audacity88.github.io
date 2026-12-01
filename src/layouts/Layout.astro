@@ -53,7 +53,7 @@ const whereIAmJson = JSON.stringify(whereIAmPayload).replaceAll('<', '\\u003c');
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImage.toString()} />
     <meta name="twitter:image:alt" content="Dan Gilles. I set up AI agents your team can trust. ZeroClaw and Eyrie." />
-    {!noindex && <link rel="canonical" href={canonical.toString()} />}
+    {!robotsContent && <link rel="canonical" href={canonical.toString()} />}
     <link rel="sitemap" type="application/xml" href={`${base}sitemap.xml`} />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <link rel="manifest" href={`${base}site.webmanifest`} />
