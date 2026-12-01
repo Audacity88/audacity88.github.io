@@ -797,7 +797,7 @@ The portfolio build does not verify the projects.
 
 ## Pass: Workshop diagram demo at /workshop/, 2026-12-01
 
-`facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged, including approval flags and the published demo/pilot, not-production wording.
+`facts.md` was not available in this workspace. `src/data/experience.json` was re-read and left unchanged, including approval flags and the published demo/pilot, not-production wording.
 
 Added a noindex demo page, `src/pages/workshop.astro`, at `/workshop/`. It reuses `Layout` and sets `<meta name="robots" content="noindex">`. It is not in the main nav or `sitemap.xml`. The command palette command is `:workshop`. The page is a selectable diagram of generic workshop roles. At 375px the roles stack as cards. At 1280px the same controls form a diagram: asks, one report, assignments, the review loop, inbox leads, the verdict, and Connector as a shared board under the benches. Selecting a role shows the job, the handoffs that touch it, one sample handoff, and what it may not do alone. Copy stays generic: no real names, private counts, file paths, immigration, money amounts, health details, or family details. The rules strip and the note "Sample handoffs, simplified." are visible.
 
@@ -813,7 +813,7 @@ The portfolio build does not verify the projects.
 
 ## Pass: Workshop role radios expose aria-expanded and aria-controls, 2026-12-01
 
-`facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged.
+`facts.md` was not available in this workspace. `src/data/experience.json` was re-read and left unchanged.
 
 Each workshop role radio now has `aria-controls="panel-{id}"` and `aria-expanded`. Captain starts expanded. The change listener sets `aria-expanded="true"` only on the checked radio and `"false"` on the others. Each panel keeps `id="panel-{id}"`.
 
