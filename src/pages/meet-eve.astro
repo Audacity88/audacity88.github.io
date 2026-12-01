@@ -1,0 +1,245 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const transcript = [
+  { speaker: 'Eve', text: "Hi, you've reached Dan's phone. I'm Eve, his AI assistant. How can I help?" },
+  { speaker: 'Caller', text: 'Hi, this is Sam from Acme. I wanted to ask Dan about a consulting project.' },
+  { speaker: 'Eve', text: 'Thanks, Sam. Could I get your callback number, and a line on what the project is?' },
+  { speaker: 'Caller', text: "Sure, it's [number]. We want to automate our invoice processing." },
+  { speaker: 'Eve', text: "Got it. Invoice automation for Acme. I'll pass that to Dan with your number, and he'll decide whether to follow up. I can't promise a time or a price, but you'll get a reply if he's interested. Anything else?" },
+  { speaker: 'Caller', text: 'Is he in the US right now?' },
+  { speaker: 'Eve', text: "I can't share where Dan is or his personal details with callers I don't know, but I'll mention you asked. Thanks for calling, Sam." },
+];
+---
+
+<Layout title="Meet Eve | Dan Gilles" description="Eve is Dan Gilles's AI assistant. She answers his personal phone line, says she is an AI, and emails him a summary after every call." robots="noindex">
+  <main id="main" class="container eve-page" tabindex="-1">
+    <section class="section eve-intro" aria-labelledby="eve-title">
+      <p class="eyebrow">Demo</p>
+      <h1 id="eve-title">Meet Eve, the AI who answers my phone.</h1>
+      <p>Eve is my AI assistant. She answers my personal phone line so callers get a real response instead of voicemail. She tells every caller up front that she's an AI. She takes a name, a reason and a callback number, and can transfer a call to me when it's right. After every call I get an email with a summary and what I need to do.</p>
+    </section>
+
+    <section class="section eve-ring" aria-labelledby="ring-title">
+      <h2 id="ring-title">Ring Eve</h2>
+      <div class="qr-placeholder">
+        <p>QR code from my LinkedIn banner</p>
+      </div>
+      <div class="ring-block">
+        <button type="button" class="button primary ring-eve" disabled aria-disabled="true" aria-describedby="ring-eve-note">Ring Eve</button>
+        <p id="ring-eve-note" class="demo-note">Demo only.</p>
+      </div>
+    </section>
+
+    <section class="section eve-sample" aria-labelledby="sample-title">
+      <h2 id="sample-title">Example call, fictional caller</h2>
+      <ol class="call-transcript">
+        {transcript.map((line) => (
+          <li data-speaker={line.speaker.toLowerCase()}>
+            <span class="call-speaker">{line.speaker}</span>
+            <p>{line.text}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="section eve-will" aria-labelledby="will-title">
+      <h2 id="will-title">What Eve will do</h2>
+      <ul>
+        <li>Say she's an AI.</li>
+        <li>Take your name, reason and callback number.</li>
+        <li>Transfer a call to Dan when it's appropriate.</li>
+        <li>Email Dan a summary after every call.</li>
+        <li>Ask for an email or company if you won't give a number.</li>
+      </ul>
+    </section>
+
+    <section class="section eve-wont" aria-labelledby="wont-title">
+      <h2 id="wont-title">What Eve won't do</h2>
+      <ul>
+        <li>Make promises, commitments or price quotes for Dan.</li>
+        <li>Share his private details such as his location, schedule or cell number with callers she doesn't know.</li>
+        <li>Pretend to be human.</li>
+        <li>Reveal how she recognizes trusted people.</li>
+      </ul>
+      <p class="eve-trust">People Dan trusts get more help than strangers, and strangers get a polite message-taker.</p>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .eve-page {
+    min-width: 0;
+  }
+
+  .eve-intro {
+    max-width: 48rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .eve-intro p,
+  .eve-will,
+  .eve-wont,
+  .eve-ring,
+  .eve-sample {
+    max-width: 48rem;
+  }
+
+  .eve-intro p {
+    max-width: 62ch;
+    margin-top: 1.15rem;
+    line-height: 1.65;
+    overflow-wrap: break-word;
+  }
+
+  .eve-page h1,
+  .eve-page h2,
+  .eve-page p,
+  .eve-page li {
+    overflow-wrap: break-word;
+  }
+
+  .eve-page h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .qr-placeholder {
+    display: grid;
+    place-items: center;
+    width: min(100%, 12.5rem);
+    aspect-ratio: 1;
+    margin: 0.25rem 0 1.25rem;
+    padding: 1rem;
+    border: 1px dashed var(--line);
+    border-radius: 8px;
+    background: var(--subtle);
+    text-align: center;
+  }
+
+  .qr-placeholder p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  .ring-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+    max-width: 100%;
+  }
+
+  .ring-eve {
+    max-width: 100%;
+  }
+
+  .ring-eve:disabled {
+    cursor: not-allowed;
+    color: var(--muted);
+    background: var(--surface);
+    border-color: var(--line);
+    opacity: 1;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .ring-eve:disabled:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .demo-note {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  .call-transcript {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 100%;
+  }
+
+  .call-transcript li {
+    width: min(100%, 36rem);
+    min-width: 0;
+    margin: 0;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+
+  .call-transcript li[data-speaker='caller'] {
+    margin-left: auto;
+    background: var(--tint);
+  }
+
+  .call-speaker {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .call-transcript p {
+    margin: 0;
+    line-height: 1.55;
+  }
+
+  .eve-will ul,
+  .eve-wont ul {
+    margin: 0;
+    padding-left: 1.25rem;
+    line-height: 1.7;
+  }
+
+  .eve-will li,
+  .eve-wont li {
+    margin: 0.4rem 0;
+    padding-left: 0.15rem;
+  }
+
+  .eve-trust {
+    margin: 1.5rem 0 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 768px) {
+    .eve-intro,
+    .eve-intro p,
+    .eve-will,
+    .eve-wont,
+    .eve-ring,
+    .eve-sample {
+      max-width: 100%;
+    }
+
+    .eve-intro {
+      padding-bottom: 1.5rem;
+    }
+
+    .eve-intro h1 {
+      font-size: clamp(2.05rem, 8.5vw, 2.6rem);
+    }
+
+    .eve-page h2 {
+      font-size: 1.35rem;
+    }
+  }
+</style>
