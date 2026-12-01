@@ -1,0 +1,302 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<Layout
+  title="Work with me | Dan Gilles"
+  description="I set up AI assistants and phone lines for founders, consultants and small teams, so you spend less time on calls, scheduling and busywork."
+  noindex
+  robots="noindex"
+>
+  <main id="main" class="container" tabindex="-1">
+    <section class="section page-intro" aria-labelledby="work-title">
+      <h1 id="work-title">Work with me</h1>
+      <p class="subhead">I set up AI assistants and phone lines for founders, consultants and small teams, so you spend less time on calls, scheduling and busywork.</p>
+    </section>
+
+    <section class="section" aria-labelledby="what-title">
+      <h2 id="what-title">What I do</h2>
+      <p>I help small teams put AI to work on the repetitive parts of their day. I set it up around how you work, then hand it over with simple instructions so you can change it yourself.</p>
+    </section>
+
+    <section class="section" aria-labelledby="packages-title">
+      <h2 id="packages-title">Packages</h2>
+      <div class="package-grid">
+        <article class="package-card">
+          <h3>AI phone-line setup</h3>
+          <p class="package-price">$500 one-time</p>
+          <p>Setup and handover of an AI phone assistant on a dedicated number, configured around your call-handling needs, with instructions for changing its behavior. Not a SaaS subscription. Third-party phone, calling, hosting and AI usage costs are separate. Calendar booking and texting are subject to verified integration scope.</p>
+          <ul>
+            <li>Answers calls on a dedicated number</li>
+            <li>Offers your services the way you want them offered</li>
+            <li>Politely declines sales and spam calls</li>
+            <li>Takes messages and sends you a summary after each call</li>
+            <li>Playbook for changing what it says and screens out</li>
+          </ul>
+          <p>Good for: founders, consultants and small teams who miss calls or lose time to sales pitches.</p>
+          <p class="package-proof">Proof: I run this line myself. It is the number on my business card.</p>
+        </article>
+
+        <article class="package-card">
+          <h3>Grok Bot assistant / fleet setup</h3>
+          <p class="package-price">Price set after scoping</p>
+          <p>Set up a personal AI assistant with your accounts, routines and approvals, in one session. Scoped before I quote.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="how-title">
+      <h2 id="how-title">How it works</h2>
+      <ol class="steps">
+        <li>Tell me what you want to automate.</li>
+        <li>I scope it and quote it before we start.</li>
+        <li>I set it up and hand it over.</li>
+      </ol>
+    </section>
+
+    <section class="section" aria-labelledby="contact-title">
+      <h2 id="contact-title">Get in touch</h2>
+      <form id="demo-form" aria-describedby="demo-note">
+        <p id="demo-note" class="demo-note">Demo only. Nothing is sent.</p>
+        <div class="field">
+          <label for="demo-name">Name</label>
+          <input id="demo-name" name="name" type="text" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="demo-email">Email</label>
+          <input id="demo-email" name="email" type="email" autocomplete="email" inputmode="email" required />
+        </div>
+        <div class="field">
+          <label for="demo-company">Company or project (optional)</label>
+          <input id="demo-company" name="company" type="text" autocomplete="organization" />
+        </div>
+        <div class="field">
+          <label for="demo-automate">What would you like to automate?</label>
+          <textarea id="demo-automate" name="automate" rows="5" required></textarea>
+        </div>
+        <div class="field">
+          <label for="demo-package">Which package?</label>
+          <select id="demo-package" name="package" required>
+            <option>Phone line</option>
+            <option>Assistant setup</option>
+            <option>Not sure</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="demo-timeline">Timeline</label>
+          <select id="demo-timeline" name="timeline" required>
+            <option>This month</option>
+            <option>Next 1-3 months</option>
+            <option>Just exploring</option>
+          </select>
+        </div>
+        <button class="button primary demo-submit" type="submit">Send (demo)</button>
+      </form>
+      <p id="demo-thanks" class="demo-thanks" role="status" tabindex="-1" hidden>Thanks. This is a demo, so nothing was sent.</p>
+      <p class="hire-link">Looking to hire me full-time? See <a href={`${base}hire/`}>Hire me</a>.</p>
+    </section>
+  </main>
+  <script is:inline>
+    (function () {
+      var form = document.getElementById('demo-form');
+      if (!form) return;
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var thanks = document.getElementById('demo-thanks');
+        if (!thanks) return;
+        thanks.hidden = false;
+        form.replaceWith(thanks);
+        thanks.focus();
+      });
+    })();
+  </script>
+</Layout>
+
+<style>
+  .page-intro {
+    max-width: 48rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .page-intro h1 {
+    max-width: 16ch;
+  }
+
+  .subhead,
+  .section p,
+  .package-card p {
+    max-width: 62ch;
+    margin-top: 1.15rem;
+    line-height: 1.65;
+  }
+
+  .section {
+    max-width: 48rem;
+  }
+
+  .section h2 {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    letter-spacing: -0.04em;
+  }
+
+  .package-grid {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+
+  .package-card {
+    min-width: 0;
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+
+  .package-card h3 {
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  .package-price {
+    font-size: 1.1rem;
+    font-weight: 550;
+    color: var(--accent-text);
+    margin-top: 0.75rem;
+  }
+
+  .package-card ul {
+    margin: 1rem 0;
+    padding-left: 1.25rem;
+    line-height: 1.7;
+  }
+
+  .package-card li {
+    margin: 0.4rem 0;
+    padding-left: 0.15rem;
+  }
+
+  .package-proof {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .steps {
+    margin: 1.15rem 0 0;
+    padding-left: 1.25rem;
+    line-height: 1.7;
+  }
+
+  .steps li {
+    margin: 0.55rem 0;
+    padding-left: 0.25rem;
+  }
+
+  .demo-note {
+    font-weight: 550;
+    margin-top: 1.15rem;
+  }
+
+  .field {
+    margin-top: 1rem;
+  }
+
+  .field label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 550;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 0.65rem 0.75rem;
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1.4;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+
+  .field textarea {
+    min-height: 8rem;
+    resize: vertical;
+  }
+
+  .demo-submit {
+    justify-content: center;
+    width: 100%;
+    margin-top: 1.25rem;
+    min-height: 44px;
+  }
+
+  .demo-thanks {
+    margin-top: 1.15rem;
+    font-size: 1.15rem;
+  }
+
+  .demo-thanks:focus {
+    outline: none;
+  }
+
+  .demo-thanks:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 5px;
+  }
+
+  .hire-link {
+    margin-top: 2rem;
+  }
+
+  .hire-link a {
+    overflow-wrap: anywhere;
+  }
+
+  @media (min-width: 760px) {
+    .package-grid {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+
+    .demo-submit {
+      width: auto;
+      min-width: 12rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .page-intro {
+      max-width: 100%;
+      padding-bottom: 1.5rem;
+    }
+
+    .section {
+      max-width: 100%;
+    }
+
+    .section h2 {
+      font-size: 1.5rem;
+    }
+
+    .package-card {
+      padding: 1.15rem;
+    }
+
+    .package-card h3 {
+      font-size: 1.2rem;
+    }
+
+    .package-price {
+      font-size: 1rem;
+    }
+  }
+</style>

@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+const base = import.meta.env.BASE_URL;
 ---
 
 <Layout title="Consulting | Dan Gilles" description="AI workflow audits, agent team setup, reliability and cost reviews, fractional AI engineering, and a $500 AI phone-line setup.">
@@ -84,6 +86,7 @@ import Layout from '../layouts/Layout.astro';
     <section class="section contact-cta" aria-labelledby="offers-contact-title">
       <h2 id="offers-contact-title">Ready to get started?</h2>
       <p>Questions or ready to set something up?</p>
+      <p>See <a href={`${base}work-with-me/`}>Work with me</a>.</p>
       <a class="contact-email" href="mailto:dan@dangilles.dev">dan@dangilles.dev <span aria-hidden="true">↗</span></a>
     </section>
   </main>
