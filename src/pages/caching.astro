@@ -1,5 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { DEFAULT_ILLUSTRATIVE_HIT_RATE, illustrativeCacheCost } from '../lib/illustrative-cache-cost.mjs';
+
+const initialCost = illustrativeCacheCost(DEFAULT_ILLUSTRATIVE_HIT_RATE);
 ---
 
 <Layout title="Why agent prompts miss the cache | Dan Gilles" description="What prompt caching is, why agent loops miss it when earlier history changes, and how to keep the start of a prompt stable.">
@@ -31,6 +34,36 @@ import Layout from '../layouts/Layout.astro';
       <p>Append only. Put new turns at the end. Leave the earlier messages, tool results, and images as they were.</p>
       <p>If the transcript is too long, cut at a planned boundary. Expect one full re-read. Then keep that new start stable, so later turns can hit again.</p>
       <p>Keep unrelated bugs separate from the cache fix. A bad tool call, a broken parser, and a cache miss are different faults. Change the prefix behavior on its own. Ship the other fixes apart from it.</p>
+    </section>
+
+    <section class="section caching-copy" aria-labelledby="cost-title">
+      <h2 id="cost-title">An illustrative cost</h2>
+      <p>This is a fictional prompt. It is not a measured bill. Move the slider to change the illustrative hit rate.</p>
+      <div class="cache-slider">
+        <label for="cache-hit-rate">Cache hit rate</label>
+        <p id="cache-hit-rate-help">Illustrative scale from 0% to 100%. Each step is 1 percentage point.</p>
+        <input
+          id="cache-hit-rate"
+          class="cache-hit-rate"
+          type="range"
+          min="0"
+          max="100"
+          step="1"
+          value={DEFAULT_ILLUSTRATIVE_HIT_RATE}
+          aria-valuetext={initialCost.ariaValueText}
+          aria-describedby="cache-hit-rate-help cache-cost-readout"
+        />
+        <div id="cache-cost-readout" class="cache-readout" aria-live="polite">
+          <p id="cache-hit-rate-readout">{initialCost.readout.hitRate}</p>
+          <p id="cache-cost-assumption">{initialCost.readout.assumption}</p>
+          <p id="cache-cost-cached">{initialCost.readout.cached}</p>
+          <p id="cache-cost-full">{initialCost.readout.fullPrice}</p>
+          <p id="cache-cost-relative">{initialCost.readout.relative}</p>
+        </div>
+        <noscript>
+          <p>The readout stays on the starting illustrative rate. Moving the slider needs JavaScript.</p>
+        </noscript>
+      </div>
     </section>
 
     <section class="section caching-diagram" aria-labelledby="diagram-title">
@@ -232,9 +265,77 @@ import Layout from '../layouts/Layout.astro';
     }
   }
 
+  .cache-slider {
+    min-width: 0;
+    max-width: 36rem;
+    margin-top: 1.5rem;
+  }
+
+  .cache-slider label {
+    display: block;
+    font-weight: 550;
+  }
+
+  #cache-hit-rate-help {
+    margin-top: 0.35rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .cache-hit-rate {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 0.35rem 0 0;
+    accent-color: var(--accent);
+    min-height: 44px;
+  }
+
+  .cache-readout {
+    min-width: 0;
+    max-width: 100%;
+    margin-top: 0.35rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+
+  .cache-readout p,
+  .cache-slider noscript p {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
   @media (min-width: 1280px) {
     .caching-diagram {
       max-width: 60rem;
     }
   }
 </style>
+
+<script>
+  import { illustrativeCacheCost } from '../lib/illustrative-cache-cost.mjs';
+
+  function renderCost() {
+    const input = document.getElementById('cache-hit-rate');
+    const hitRate = document.getElementById('cache-hit-rate-readout');
+    const cached = document.getElementById('cache-cost-cached');
+    const fullPrice = document.getElementById('cache-cost-full');
+    const relative = document.getElementById('cache-cost-relative');
+    if (!(input instanceof HTMLInputElement) || !hitRate || !cached || !fullPrice || !relative) return;
+
+    const cost = illustrativeCacheCost(input.value);
+    hitRate.textContent = cost.readout.hitRate;
+    cached.textContent = cost.readout.cached;
+    fullPrice.textContent = cost.readout.fullPrice;
+    relative.textContent = cost.readout.relative;
+    input.setAttribute('aria-valuetext', cost.ariaValueText);
+  }
+
+  const input = document.getElementById('cache-hit-rate');
+  if (input instanceof HTMLInputElement) {
+    input.addEventListener('input', renderCost);
+    if (input.value !== input.defaultValue) renderCost();
+  }
+</script>

@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assertHiddenProjectsAbsent } from '../scripts/check-hidden-projects.mjs';
+import { illustrativeCacheCost } from '../src/lib/illustrative-cache-cost.mjs';
 
 const directory = new URL('../src/data/', import.meta.url);
 const read = (name) => JSON.parse(readFileSync(new URL(`${name}.json`, directory), 'utf8'));
@@ -387,7 +388,26 @@ test('caching explainer is listed, stays out of the main nav, and uses illustrat
   assert.match(page, /Illustrative example, not measured: 1,000 input tokens, 800 cached/);
   assert.match(page, /byte-identical/);
   assert.match(page, /<figcaption/);
-  assert.doesNotMatch(page, /81\.8|93\.1|51%/);
+  assert.match(page, /<label for="cache-hit-rate">Cache hit rate<\/label>/);
+  assert.match(page, /type="range"/);
+  assert.match(page, /min="0"/);
+  assert.match(page, /max="100"/);
+  assert.match(page, /step="1"/);
+  assert.match(page, /value=\{DEFAULT_ILLUSTRATIVE_HIT_RATE\}/);
+  assert.match(page, /aria-live="polite"/);
+  assert.match(page, /<noscript>/);
+  assert.doesNotMatch(page, /81\.8|93\.1|\b51\b/);
+  const built = new URL('../dist/caching/index.html', import.meta.url);
+  if (existsSync(built)) {
+    const html = readFileSync(built, 'utf8');
+    const cost = illustrativeCacheCost(50);
+    assert.ok(html.includes('value="50"'), 'Slider starts at the illustrative default');
+    assert.ok(html.includes('aria-live="polite"'));
+    for (const line of [cost.readout.assumption, cost.readout.hitRate, cost.readout.cached, cost.readout.fullPrice, cost.readout.relative]) {
+      assert.ok(html.includes(line), `Built page keeps the static readout: ${line}`);
+    }
+    assert.doesNotMatch(html, /81\.8|93\.1|\b51\b/);
+  }
   assert.match(sitemap, /\$\{base\}caching\//);
   assert.match(palette, /\$\{base\}caching\//);
   assert.doesNotMatch(nav, /caching\//);
