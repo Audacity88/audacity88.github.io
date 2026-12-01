@@ -285,7 +285,13 @@ test('built pages retain the locked project list, evidence, attribution, and app
   assert.deepEqual([...home.matchAll(/<article[^>]*data-project="([^"]+)"/g)].map((match) => match[1]), expectedIds);
   assert.deepEqual(readdirSync(new URL('projects/', root)).sort(), [...expectedIds].sort());
   assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]),
+    // /workshop/ is a noindex demo, reached from the command palette, and stays off this page list.
     ['', 'consulting/', 'now/', 'resume/', 'art/', ...expectedIds.map((id) => `projects/${id}/`)].map((path) => new URL(path, base).href));
+  const workshopPage = readFileSync(new URL('workshop/index.html', root), 'utf8');
+  assert.match(workshopPage, /<meta name="robots" content="noindex"\s*\/?>/);
+  assert.doesNotMatch(workshopPage.slice(workshopPage.indexOf('<nav'), workshopPage.indexOf('</nav>')), /workshop/);
+  assert.ok(workshopPage.includes('Sample handoffs, simplified.'));
+  assert.ok(workshopPage.includes('The doer owns the work end to end. Reviewers send verdicts to the owner, never straight to Captain. One report per piece of work. Nothing is sent, paid or posted without Captain\'s own yes.'));
   const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
   for (const project of projects) {
     const html = readFileSync(new URL(`projects/${project.id}/index.html`, root), 'utf8');
@@ -374,4 +380,38 @@ test('consulting page is /consulting/ and /offers/ only refreshes to it', () => 
     }
   }
   walk(new URL('../src/', import.meta.url));
+});
+
+test('workshop demo is noindex, off the sitemap and main nav, and on the command palette', () => {
+  const workshop = readFileSync(new URL('../src/pages/workshop.astro', import.meta.url), 'utf8');
+  const layout = readFileSync(new URL('../src/layouts/Layout.astro', import.meta.url), 'utf8');
+  const palette = readFileSync(new URL('../src/components/CommandPalette.astro', import.meta.url), 'utf8');
+  const sitemap = readFileSync(new URL('../src/pages/sitemap.xml.ts', import.meta.url), 'utf8');
+  const nav = layout.slice(layout.indexOf('<nav'), layout.indexOf('</nav>'));
+  assert.match(workshop, /<Layout[\s\S]*robots="noindex"/);
+  assert.match(layout, /<meta name="robots" content=\{robotsContent\}/);
+  assert.doesNotMatch(nav, /workshop/);
+  assert.doesNotMatch(sitemap, /workshop/);
+  assert.match(palette, /name: 'workshop'/);
+  assert.match(palette, /\$\{base\}workshop\//);
+  assert.ok(workshop.includes('Sample handoffs, simplified.'));
+  assert.ok(workshop.includes('The doer owns the work end to end. Reviewers send verdicts to the owner, never straight to Captain. One report per piece of work. Nothing is sent, paid or posted without Captain\'s own yes.'));
+  for (const label of [
+    'Captain (the owner)',
+    'Chief of Staff',
+    'Connector (ops and routing)',
+    'Builder (Coding)',
+    'Tester',
+    'Integrations',
+    'Career',
+    'Work',
+    'Travel',
+    'Finances',
+    'Social',
+    'Websites',
+    'Health',
+  ]) {
+    assert.ok(workshop.includes(label), `missing role ${label}`);
+  }
+  assert.doesNotMatch(workshop, /immigration|\$\d|\/Users\//);
 });

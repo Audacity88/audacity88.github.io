@@ -795,3 +795,19 @@ Validation in `/agent/repos/audacity88.github.io`:
 
 The portfolio build does not verify the projects.
 
+## Pass: Workshop diagram demo at /workshop/, 2026-12-01
+
+`facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged, including approval flags and the published demo/pilot, not-production wording.
+
+Added a noindex demo page, `src/pages/workshop.astro`, at `/workshop/`. It reuses `Layout` and sets `<meta name="robots" content="noindex">`. It is not in the main nav or `sitemap.xml`. The command palette command is `:workshop`. The page is a selectable diagram of generic workshop roles. At 375px the roles stack as cards. At 1280px the same controls form a diagram: asks, one report, assignments, the review loop, inbox leads, the verdict, and Connector as a shared board under the benches. Selecting a role shows the job, the handoffs that touch it, one sample handoff, and what it may not do alone. Copy stays generic: no real names, private counts, file paths, immigration, money amounts, health details, or family details. The rules strip and the note "Sample handoffs, simplified." are visible.
+
+Validation in `/agent/repos/audacity88.github.io`:
+
+- `npm ci` installed 274 packages.
+- `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. Astro check: 0 errors, 0 warnings, 0 hints. 16 pages. `check:links` checked 572 local references across 16 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- `npm test` passed all 21 tests, with no failures and no skips.
+- Headless Chrome at 375px: `documentElement.scrollWidth` equaled `clientWidth` (375). No element crossed the viewport. Roles were full-width cards. ArrowDown moved from Captain to Chief of Staff and swapped the detail panel. Activating Travel showed that role's sample and its limit.
+- Headless Chrome at 1280px: `scrollWidth` equaled `clientWidth` (1265 inside the 1280 window, with a vertical scrollbar). No element crossed the viewport. The wide layout showed the diagram, arrows, and Connector board. The same keyboard and click checks passed. Lighthouse was not run.
+
+The portfolio build does not verify the projects.
+

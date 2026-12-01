@@ -1,0 +1,731 @@
+---
+import Layout from '../layouts/Layout.astro';
+import WorkshopBox from '../components/WorkshopBox.astro';
+
+type Role = {
+  id: string;
+  name: string;
+  job: string;
+  hands: string[];
+  receives: string[];
+  sample: string;
+  alone: string;
+};
+
+const roles: Role[] = [
+  {
+    id: 'captain',
+    name: 'Captain (the owner)',
+    job: 'Sets goals, gives the only yes for money, sends and public posts.',
+    hands: ['Chief of Staff (asks).', 'A yes or no on an approval card.'],
+    receives: [
+      'Chief of Staff (one report).',
+      'Any bench (an approval card) when the work would spend money, send a message, or post publicly.',
+    ],
+    sample: 'Three flight options found, cheapest has a long layover. Booking is held as a card for Captain\'s yes; nothing is purchased until he approves.',
+    alone: 'Does not send, pay, or post from a bench\'s request alone. A draft or a held card stays unsent, unpaid, and unpublished until Captain\'s own yes.',
+  },
+  {
+    id: 'cos',
+    name: 'Chief of Staff',
+    job: 'Takes Captain\'s asks, routes them to the right bench, keeps the rules.',
+    hands: ['Any bench (assignments).', 'Captain (one report).'],
+    receives: ['Captain (asks).', 'Tester (verdict).'],
+    sample: 'Captain asks for a pass on open work. Chief of Staff assigns it to the right bench and keeps the rules. Tester\'s verdict comes back to Chief of Staff, who sends Captain one report.',
+    alone: 'Never sends a reviewer\'s verdict straight to Captain. Never approves money, a message, or a public post.',
+  },
+  {
+    id: 'connector',
+    name: 'Connector (ops and routing)',
+    job: 'Keeps shared tools, boards and machines running; passes work between benches.',
+    hands: ['Every bench (handoffs, status, and the shared board).'],
+    receives: ['Every bench (handoffs and status).'],
+    sample: 'Shared board shows the site demo is the next open item. Handing over the brief and the privacy rules: no live location, private numbers or family details.',
+    alone: 'Never decides the work is done. Never sends a message, spends money, or posts publicly.',
+  },
+  {
+    id: 'builder',
+    name: 'Builder (Coding)',
+    job: 'Writes and ships code.',
+    hands: [
+      'Tester (review loop).',
+      'Captain (an approval card) if a change would spend money, send a message, or post publicly.',
+    ],
+    receives: [
+      'Chief of Staff (assignments).',
+      'Tester (review loop).',
+      'Connector (handoffs, status, and the shared board).',
+    ],
+    sample: 'Change ready for review. Tester runs the required checks and reports pass on required checks only, plus one flagged informational failure. Builder fixes it and resubmits. The owner then sends one report to Captain.',
+    alone: 'Never calls the work done before Tester checks it. Never sends, pays, or posts on its own.',
+  },
+  {
+    id: 'tester',
+    name: 'Tester',
+    job: 'Independently checks work before it counts as done.',
+    hands: ['Builder (review loop).', 'Chief of Staff (verdict).'],
+    receives: [
+      'Builder (review loop).',
+      'Chief of Staff (assignments).',
+      'Connector (handoffs, status, and the shared board).',
+    ],
+    sample: 'Change ready for review. Tester runs the required checks and reports pass on required checks only, plus one flagged informational failure. Builder fixes it and resubmits. The owner then sends one report to Captain.',
+    alone: 'Never sends a verdict straight to Captain. Never changes the work under review.',
+  },
+  {
+    id: 'integrations',
+    name: 'Integrations',
+    job: 'Reads Slack, meeting notes and email, drafts replies, never sends.',
+    hands: [
+      'Career, Work, and Travel (leads and notices found in inboxes).',
+      'Captain (an approval card) before a draft is sent.',
+    ],
+    receives: [
+      'Chief of Staff (assignments).',
+      'Connector (handoffs, status, and the shared board).',
+    ],
+    sample: 'Found a hiring post in a community channel matching the target roles. Passing the link and the three requirements. Career tailors a draft; Captain approves before anything is submitted.',
+    alone: 'Never sends.',
+  },
+  {
+    id: 'career',
+    name: 'Career',
+    job: 'Finds roles and tailors applications.',
+    hands: ['Captain (an approval card) before anything is submitted.'],
+    receives: [
+      'Integrations (leads and notices).',
+      'Chief of Staff (assignments).',
+      'Connector (handoffs, status, and the shared board).',
+    ],
+    sample: 'Found a hiring post in a community channel matching the target roles. Passing the link and the three requirements. Career tailors a draft; Captain approves before anything is submitted.',
+    alone: 'Never submits an application without Captain\'s yes.',
+  },
+  {
+    id: 'work',
+    name: 'Work',
+    job: 'Handles consulting leads and client prep.',
+    hands: ['Captain (an approval card) before a message is sent or money is spent.'],
+    receives: [
+      'Integrations (leads and notices).',
+      'Chief of Staff (assignments).',
+      'Connector (handoffs, status, and the shared board).',
+    ],
+    sample: 'Integrations passes a consulting lead found in an inbox. Work drafts the prep notes and a reply. The reply stays a draft until Captain approves the send.',
+    alone: 'Never contacts a client or sends a reply on its own. Never spends money without Captain\'s yes.',
+  },
+  {
+    id: 'travel',
+    name: 'Travel',
+    job: 'Searches and books trips.',
+    hands: ['Captain (an approval card) before a booking or a payment.'],
+    receives: [
+      'Integrations (leads and notices).',
+      'Chief of Staff (assignments).',
+      'Connector (handoffs, status, and the shared board).',
+    ],
+    sample: 'Three flight options found, cheapest has a long layover. Booking is held as a card for Captain\'s yes; nothing is purchased until he approves.',
+    alone: 'Never books or pays without Captain\'s yes.',
+  },
+  {
+    id: 'finances',
+    name: 'Finances',
+    job: 'Tracks spending and savings.',
+    hands: ['Captain (an approval card) before anything is paid.'],
+    receives: [
+      'Chief of Staff (assignments).',
+      'Connector (handoffs, status, and the shared board).',
+    ],
+    sample: 'A payment is coming due. Finances prepares an approval card naming the payee and what it is for. Nothing is paid until Captain says yes.',
+    alone: 'Never pays, transfers, or moves money without Captain\'s yes.',
+  },
+  {
+    id: 'social',
+    name: 'Social',
+    job: 'Drafts posts and tracks replies.',
+    hands: ['Captain (an approval card) before a public post.'],
+    receives: [
+      'Chief of Staff (assignments).',
+      'Connector (handoffs, status, and the shared board).',
+    ],
+    sample: 'Draft post ready with two image options. Held as a draft; it goes public only when Captain says post it.',
+    alone: 'Never posts publicly without Captain\'s yes.',
+  },
+  {
+    id: 'websites',
+    name: 'Websites',
+    job: 'Builds and maintains the sites.',
+    hands: ['Captain (an approval card) before a public change is posted.'],
+    receives: [
+      'Connector (handoffs, including the brief and the privacy rules).',
+      'Chief of Staff (assignments).',
+    ],
+    sample: 'Shared board shows the site demo is the next open item. Handing over the brief and the privacy rules: no live location, private numbers or family details.',
+    alone: 'Never publishes live location, private numbers, or family details. Never posts or spends without Captain\'s yes.',
+  },
+  {
+    id: 'health',
+    name: 'Health',
+    job: 'Keeps daily fitness and recovery notes.',
+    hands: ['Captain (an approval card) if the work would spend money, send a message, or be posted publicly.'],
+    receives: [
+      'Chief of Staff (assignments).',
+      'Connector (handoffs, status, and the shared board).',
+    ],
+    sample: 'The day\'s fitness and recovery notes are written for the record and left on the bench. Nothing is booked, shared, or paid without Captain\'s yes.',
+    alone: 'Never shares the notes, never books care, and never spends money without Captain\'s yes.',
+  },
+];
+
+const byId: Record<string, Role> = Object.fromEntries(roles.map((role) => [role.id, role]));
+---
+
+<Layout
+  title="How the workshop works | Dan Gilles"
+  description="A demo of how workshop roles hand work to each other, and the rules for sending, paying, and posting."
+  robots="noindex"
+>
+  <main id="main" class="container workshop" tabindex="-1">
+    <section class="section workshop-intro" aria-labelledby="workshop-title">
+      <p class="eyebrow">Demo</p>
+      <h1 id="workshop-title">How the workshop works</h1>
+      <p>Boxes are roles. Arrows are the handoffs drawn on the diagram. Select a role to see its job, what it hands off and receives, a sample handoff, and what it may not do alone.</p>
+      <p class="workshop-hint">Select a role with a click, a tap, or the arrow keys.</p>
+    </section>
+
+    <section class="section workshop-body" aria-label="Workshop diagram">
+      <fieldset class="diagram-field">
+        <legend class="sr-only">Workshop roles</legend>
+        <div class="diagram">
+          <div class="command">
+            <WorkshopBox id="captain" checked name={byId.captain.name} job={byId.captain.job} />
+            <div class="command-flows">
+              <p class="flow-line">
+                <span>asks</span>
+                <svg class="arrow-icon" viewBox="0 0 72 12" aria-hidden="true" focusable="false">
+                  <path d="M1 6 H64" fill="none" stroke="currentColor" stroke-width="1.5" />
+                  <path d="M58 1.5 68 6 58 10.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                </svg>
+              </p>
+              <p class="flow-line">
+                <span>one report</span>
+                <svg class="arrow-icon" viewBox="0 0 72 12" aria-hidden="true" focusable="false">
+                  <path d="M71 6 H8" fill="none" stroke="currentColor" stroke-width="1.5" />
+                  <path d="M14 1.5 4 6 14 10.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                </svg>
+              </p>
+            </div>
+            <WorkshopBox id="cos" name={byId.cos.name} job={byId.cos.job} />
+          </div>
+
+          <p class="flow-line flow-down">
+            <span>assignments · any bench</span>
+            <svg class="arrow-icon vertical" viewBox="0 0 12 28" width="12" height="28" aria-hidden="true" focusable="false">
+              <path d="M6 1 V20" fill="none" stroke="currentColor" stroke-width="1.5" />
+              <path d="M1.5 15 6 25 10.5 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+            </svg>
+          </p>
+
+          <div class="benches">
+            <div class="review">
+              <p class="flow-line flow-up">
+                <svg class="arrow-icon vertical" viewBox="0 0 12 28" width="12" height="28" aria-hidden="true" focusable="false">
+                  <path d="M6 27 V8" fill="none" stroke="currentColor" stroke-width="1.5" />
+                  <path d="M1.5 13 6 3 10.5 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                </svg>
+                <span>verdict · Tester → Chief of Staff</span>
+              </p>
+              <div class="review-row">
+                <WorkshopBox id="builder" name={byId.builder.name} job={byId.builder.job} />
+                <div class="loop">
+                  <svg class="arrow-icon" viewBox="0 0 72 12" aria-hidden="true" focusable="false">
+                    <path d="M1 6 H64" fill="none" stroke="currentColor" stroke-width="1.5" />
+                    <path d="M58 1.5 68 6 58 10.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                  </svg>
+                  <span class="loop-label">review loop</span>
+                  <span class="sr-only">Builder to Tester, then back to Builder.</span>
+                  <svg class="arrow-icon" viewBox="0 0 72 12" aria-hidden="true" focusable="false">
+                    <path d="M71 6 H8" fill="none" stroke="currentColor" stroke-width="1.5" />
+                    <path d="M14 1.5 4 6 14 10.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <WorkshopBox id="tester" name={byId.tester.name} job={byId.tester.job} />
+              </div>
+            </div>
+
+            <div class="leads">
+              <p class="group-label">leads and notices</p>
+              <div class="leads-grid">
+                <div class="source">
+                  <WorkshopBox id="integrations" name={byId.integrations.name} job={byId.integrations.job} />
+                </div>
+                <div class="branches">
+                  <div class="branch">
+                    <span class="branch-line" aria-hidden="true"></span>
+                    <WorkshopBox id="career" name={byId.career.name} job={byId.career.job} />
+                  </div>
+                  <div class="branch">
+                    <span class="branch-line" aria-hidden="true"></span>
+                    <WorkshopBox id="work" name={byId.work.name} job={byId.work.job} />
+                  </div>
+                  <div class="branch">
+                    <span class="branch-line" aria-hidden="true"></span>
+                    <WorkshopBox id="travel" name={byId.travel.name} job={byId.travel.job} />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="rest">
+              <WorkshopBox id="finances" name={byId.finances.name} job={byId.finances.job} />
+              <WorkshopBox id="social" name={byId.social.name} job={byId.social.job} />
+              <WorkshopBox id="websites" name={byId.websites.name} job={byId.websites.job} />
+              <WorkshopBox id="health" name={byId.health.name} job={byId.health.job} />
+            </div>
+          </div>
+
+          <WorkshopBox
+            id="connector"
+            extraClass="connector"
+            kicker="Shared board"
+            meta="Handoffs, status, shared board · every bench"
+            name={byId.connector.name}
+            job={byId.connector.job}
+          />
+        </div>
+      </fieldset>
+
+      <p class="diagram-legend">Drawn here: asks, one report, assignments, the review loop, leads and notices, and the verdict. Connector is the shared board under the benches, not a separate line to each role. Approval cards are listed when you select a role.</p>
+
+      <section class="rules" aria-labelledby="rules-title">
+        <h2 id="rules-title">Rules</h2>
+        <p>The doer owns the work end to end. Reviewers send verdicts to the owner, never straight to Captain. One report per piece of work. Nothing is sent, paid or posted without Captain's own yes.</p>
+      </section>
+
+      <div class="detail">
+        <p class="sample-note">Sample handoffs, simplified.</p>
+        <div class="panels">
+          {roles.map((role) => (
+            <article class="panel" id={`panel-${role.id}`} aria-labelledby={`panel-title-${role.id}`}>
+              <h2 id={`panel-title-${role.id}`}>{role.name}</h2>
+              <p>{role.job}</p>
+              <h3>Hands to</h3>
+              <ul>
+                {role.hands.map((item) => <li>{item}</li>)}
+              </ul>
+              <h3>Receives from</h3>
+              <ul>
+                {role.receives.map((item) => <li>{item}</li>)}
+              </ul>
+              <h3>Sample handoff</h3>
+              <p>{role.sample}</p>
+              <h3>Not allowed to do alone</h3>
+              <p>{role.alone}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+      <p class="sr-only" id="workshop-live" aria-live="polite"></p>
+    </section>
+  </main>
+</Layout>
+
+<script>
+  const root = document.querySelector('.workshop');
+  const live = document.getElementById('workshop-live');
+  if (root && live) {
+    root.addEventListener('change', () => {
+      const selected = root.querySelector('.role-radio:checked');
+      if (!(selected instanceof HTMLInputElement)) return;
+      const panel = document.getElementById(`panel-${selected.value}`);
+      live.textContent = panel?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
+    });
+  }
+</script>
+
+<style>
+  .workshop { min-width: 0; }
+
+  .workshop-intro {
+    border-top: 0;
+    max-width: 48rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .workshop-intro p {
+    max-width: 62ch;
+    margin-top: 1.15rem;
+    line-height: 1.65;
+  }
+
+  .workshop-hint {
+    color: var(--muted);
+    font-size: .95rem;
+  }
+
+  .workshop-body {
+    padding-top: 2.5rem;
+    min-width: 0;
+  }
+
+  .diagram-field {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .diagram,
+  .command,
+  .command-flows,
+  .benches,
+  .review,
+  .review-row,
+  .leads,
+  .leads-grid,
+  .source,
+  .branches,
+  .branch,
+  .rest {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    min-width: 0;
+  }
+
+  .flow-line,
+  .group-label,
+  .loop-label {
+    margin: 0;
+    color: var(--accent-text);
+    font-family: var(--mono);
+    font-size: .72rem;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .flow-line {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .3rem;
+  }
+
+  .arrow-icon {
+    display: block;
+    width: min(100%, 7rem);
+    height: 12px;
+    margin-inline: auto;
+  }
+
+  .arrow-icon.vertical {
+    width: 12px;
+    height: 28px;
+  }
+
+  .loop {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .25rem;
+    min-width: 0;
+    color: var(--accent-text);
+  }
+
+  .branch-line { display: none; }
+
+  .workshop :global(.role-box) {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    min-width: 0;
+    min-height: 44px;
+    padding: .9rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    text-align: left;
+    touch-action: manipulation;
+  }
+
+  .workshop :global(.role-radio) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .workshop :global(.role-name) {
+    font-weight: 550;
+    letter-spacing: -.02em;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  .workshop :global(.role-job) {
+    color: var(--muted);
+    font-size: .82rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .workshop :global(.role-kicker),
+  .workshop :global(.role-meta) {
+    font-family: var(--mono);
+    font-size: .68rem;
+    line-height: 1.4;
+    color: var(--accent-text);
+  }
+
+  .workshop :global(.role-meta) {
+    color: var(--muted);
+    font-size: .75rem;
+  }
+
+  .workshop :global(.role-box:hover) { border-color: var(--accent); }
+
+  .workshop :global(.role-box:focus-within) {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  .workshop :global(.role-box:has(:checked)) {
+    border-color: var(--accent);
+    background: var(--tint);
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+
+  .workshop :global(.connector) {
+    background: var(--subtle);
+    border-style: dashed;
+  }
+
+  .workshop :global(.connector:has(:checked)) {
+    border-style: solid;
+    background: var(--tint);
+  }
+
+  .diagram-legend {
+    max-width: 68ch;
+    margin: 1.25rem 0 0;
+    color: var(--muted);
+    font-size: .9rem;
+    line-height: 1.55;
+  }
+
+  .rules {
+    margin-top: 1.25rem;
+    padding: 1rem 1.15rem;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+
+  .rules h2 {
+    font-size: 1rem;
+    letter-spacing: 0;
+    margin-bottom: .4rem;
+  }
+
+  .rules p {
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .detail { margin-top: 1.75rem; min-width: 0; }
+
+  .sample-note {
+    margin: 0 0 .75rem;
+    color: var(--muted);
+    font-size: .95rem;
+  }
+
+  .panel { display: none; max-width: 44rem; min-width: 0; }
+
+  .workshop:has(#role-captain:checked) #panel-captain,
+  .workshop:has(#role-cos:checked) #panel-cos,
+  .workshop:has(#role-connector:checked) #panel-connector,
+  .workshop:has(#role-builder:checked) #panel-builder,
+  .workshop:has(#role-tester:checked) #panel-tester,
+  .workshop:has(#role-integrations:checked) #panel-integrations,
+  .workshop:has(#role-career:checked) #panel-career,
+  .workshop:has(#role-work:checked) #panel-work,
+  .workshop:has(#role-travel:checked) #panel-travel,
+  .workshop:has(#role-finances:checked) #panel-finances,
+  .workshop:has(#role-social:checked) #panel-social,
+  .workshop:has(#role-websites:checked) #panel-websites,
+  .workshop:has(#role-health:checked) #panel-health {
+    display: block;
+  }
+
+  .panel h2 {
+    font-size: 1.5rem;
+    letter-spacing: -.02em;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .panel h3 {
+    font-size: 1rem;
+    font-weight: 550;
+    letter-spacing: 0;
+    margin: 1.15rem 0 .35rem;
+  }
+
+  .panel p,
+  .panel li {
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  .panel ul {
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+
+  .panel li { margin: .3rem 0; }
+
+  @media (min-width: 1100px) {
+    .command {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 9.5rem minmax(0, 1fr);
+      gap: .75rem 1rem;
+      align-items: stretch;
+    }
+
+    .command-flows {
+      justify-content: center;
+      gap: .85rem;
+    }
+
+    .command-flows .arrow-icon { width: 100%; }
+
+    .benches {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+      grid-template-areas:
+        "review leads"
+        "rest rest";
+      gap: 1.15rem 1.5rem;
+      align-items: start;
+    }
+
+    .review { grid-area: review; }
+    .leads { grid-area: leads; }
+    .rest {
+      grid-area: rest;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: .75rem;
+    }
+
+    .review-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 5.75rem minmax(0, 1fr);
+      gap: .5rem;
+      align-items: stretch;
+    }
+
+    .loop { justify-content: center; }
+
+    .leads-grid {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+      column-gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    .source {
+      position: relative;
+      justify-content: center;
+    }
+
+    .source::after {
+      content: "";
+      position: absolute;
+      left: 100%;
+      top: 50%;
+      width: 1.5rem;
+      height: 2px;
+      background: var(--accent-text);
+    }
+
+    .branches {
+      position: relative;
+      justify-content: space-between;
+      gap: .7rem;
+    }
+
+    .branches::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 1.35rem;
+      bottom: 1.35rem;
+      width: 2px;
+      background: var(--accent-text);
+    }
+
+    .branch {
+      display: grid;
+      grid-template-columns: 1.15rem minmax(0, 1fr);
+      gap: .35rem;
+      align-items: center;
+    }
+
+    .branch-line {
+      display: block;
+      height: 2px;
+      background: var(--accent-text);
+      position: relative;
+    }
+
+    .branch-line::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 50%;
+      width: 0;
+      height: 0;
+      translate: 0 -50%;
+      border-width: 4px 0 4px 6px;
+      border-style: solid;
+      border-color: transparent transparent transparent var(--accent-text);
+    }
+
+    .workshop :global(.connector) {
+      position: relative;
+      margin-top: 1rem;
+    }
+
+    .workshop :global(.connector)::before {
+      content: "";
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      top: -0.95rem;
+      height: 0.95rem;
+      background:
+        linear-gradient(var(--accent-text), var(--accent-text)) left top / 2px 100% no-repeat,
+        linear-gradient(var(--accent-text), var(--accent-text)) 25% top / 2px 100% no-repeat,
+        linear-gradient(var(--accent-text), var(--accent-text)) center top / 2px 100% no-repeat,
+        linear-gradient(var(--accent-text), var(--accent-text)) 75% top / 2px 100% no-repeat,
+        linear-gradient(var(--accent-text), var(--accent-text)) right top / 2px 100% no-repeat;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .workshop-intro h1 { font-size: clamp(2.05rem, 8.5vw, 2.6rem); }
+    .panel h2 { font-size: 1.35rem; }
+  }
+</style>
