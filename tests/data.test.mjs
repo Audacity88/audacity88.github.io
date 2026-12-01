@@ -334,6 +334,61 @@ test('built pages retain the locked project list, evidence, attribution, and app
   inspect(root);
 });
 
+test('work with me demo stays out of the nav and sitemap and is a command', () => {
+  const page = readFileSync(new URL('../src/pages/work-with-me.astro', import.meta.url), 'utf8');
+  const consulting = readFileSync(new URL('../src/pages/consulting.astro', import.meta.url), 'utf8');
+  const sitemap = readFileSync(new URL('../src/pages/sitemap.xml.ts', import.meta.url), 'utf8');
+  const layout = readFileSync(new URL('../src/layouts/Layout.astro', import.meta.url), 'utf8');
+  const palette = readFileSync(new URL('../src/components/CommandPalette.astro', import.meta.url), 'utf8');
+  const nav = layout.slice(layout.indexOf('<nav'), layout.indexOf('</nav>'));
+  const hire = new URL('../src/pages/hire.astro', import.meta.url);
+
+  assert.match(page, /<h1 id="work-title">Work with me<\/h1>/);
+  assert.match(page, /robots="noindex"/);
+  assert.match(page, /noindex/);
+  assert.doesNotMatch(nav, /work-with-me/);
+  assert.doesNotMatch(sitemap, /work-with-me/);
+  assert.match(palette, /name: 'work'/);
+  assert.match(palette, /setLastCommand\(':work'\)/);
+  assert.match(palette, /work-with-me\//);
+  assert.match(consulting, /work-with-me\//);
+  assert.doesNotMatch(page, /\/hire\//);
+  assert.match(page, /Demo only\. Nothing is sent\./);
+  assert.match(page, /Thanks\. This is a demo, so nothing was sent\./);
+  assert.match(page, /preventDefault/);
+  assert.match(page, /<button class="button primary demo-submit" type="submit" disabled>Send \(demo\)<\/button>/);
+  assert.ok(page.indexOf("form.addEventListener('submit'") < page.indexOf('submit.disabled = false'));
+  assert.match(page, /<label for="demo-name">Name<\/label>/);
+  assert.match(page, /<label for="demo-email">Email<\/label>/);
+  assert.match(page, /<label for="demo-company">Company or project \(optional\)<\/label>/);
+  assert.match(page, /<label for="demo-automate">What would you like to automate\?<\/label>/);
+  assert.match(page, /<label for="demo-package">Which package\?<\/label>/);
+  assert.match(page, /<label for="demo-timeline">Timeline<\/label>/);
+  assert.match(page, />Send \(demo\)</);
+  assert.doesNotMatch(page, /\baction\s*=/);
+  assert.doesNotMatch(page, /fetch\s*\(|XMLHttpRequest|sendBeacon|mailto:|new\s+WebSocket/);
+  assert.doesNotMatch(page, /I reply personally, usually within two business days/);
+  assert.deepEqual(page.match(/\$\d[\d,]*/g), ['$500']);
+  if (existsSync(hire)) {
+    const hirePage = readFileSync(hire, 'utf8');
+    assert.match(hirePage, /Need help with a project instead\?/);
+    assert.match(hirePage, /work-with-me\//);
+  }
+
+  const built = new URL('../dist/work-with-me/index.html', import.meta.url);
+  if (!existsSync(built)) return;
+  const html = readFileSync(built, 'utf8');
+  assert.match(html, /<meta name="robots" content="noindex"\s*\/?>/);
+  assert.doesNotMatch(html, /content="noindex,\s*follow"/);
+  assert.match(html, /<button\b[^>]*\bdisabled\b[^>]*>Send \(demo\)<\/button>/);
+  assert.doesNotMatch(html, /<form\b[^>]*\baction\s*=/i);
+  assert.doesNotMatch(html, /mailto:/i);
+  const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map((match) => match[1]).join('\n');
+  assert.doesNotMatch(scripts, /fetch\s*\(|XMLHttpRequest|sendBeacon|mailto:|new\s+WebSocket/);
+  const builtSitemap = readFileSync(new URL('../dist/sitemap.xml', import.meta.url), 'utf8');
+  assert.doesNotMatch(builtSitemap, /work-with-me/);
+});
+
 test('art page lists only sourced works with links back and stays out of the main nav', () => {
   const art = JSON.parse(readFileSync(new URL('../src/data/art.json', import.meta.url), 'utf8'));
   assert.ok(art.length > 0);
@@ -364,6 +419,7 @@ test('consulting page is /consulting/ and /offers/ only refreshes to it', () => 
   assert.match(offers, /<a href="\/consulting\/">/);
   assert.match(sitemap, /\$\{base\}consulting\//);
   assert.doesNotMatch(sitemap, /offers\//);
+  assert.doesNotMatch(sitemap, /work-with-me/);
   function walk(folder) {
     for (const entry of readdirSync(folder, { withFileTypes: true })) {
       const file = new URL(entry.name, folder);
