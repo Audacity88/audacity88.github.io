@@ -6,6 +6,8 @@ import DesktopToggle from '../components/DesktopToggle.astro';
 import CommandPalette from '../components/CommandPalette.astro';
 import SectionStatus from '../components/SectionStatus.astro';
 import DesktopShell from '../components/DesktopShell.astro';
+import whereIAmData from '../data/where-i-am.json';
+import { whereIAmLine } from '../lib/whereIAm';
 interface Props {
   title?: string;
   description?: string;
@@ -19,6 +21,12 @@ const {
 const base = import.meta.env.BASE_URL;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const socialImage = new URL(`${base}og-card.png`, Astro.site);
+// Build-time gate. The returned line stays off the page; the browser repeats
+// the check and fills the hidden element only when every rule still passes.
+const whereIAmBuildLine = whereIAmLine(whereIAmData, new Date());
+if (whereIAmBuildLine !== null && typeof whereIAmBuildLine !== 'string') {
+  throw new Error('where-i-am build gate returned an unexpected result');
+}
 ---
 
 <!doctype html>
@@ -93,7 +101,28 @@ const socialImage = new URL(`${base}og-card.png`, Astro.site);
       <a href={`${base}art/`}>Art</a>
       <span class="command-hint" id="command-hint">Press <kbd>:</kbd> for commands</span>
       <a href="#main">Back to top <span aria-hidden="true">↑</span></a>
+      <p id="where-i-am" class="where-i-am" hidden></p>
     </footer>
+    <script>
+      import whereIAmData from '../data/where-i-am.json';
+      import { whereIAmLine } from '../lib/whereIAm';
+
+      const el = document.getElementById('where-i-am');
+      if (el instanceof HTMLElement) {
+        try {
+          el.hidden = true;
+          el.textContent = '';
+          const line = whereIAmLine(whereIAmData, new Date());
+          if (line) {
+            el.textContent = line;
+            el.hidden = false;
+          }
+        } catch {
+          el.hidden = true;
+          el.textContent = '';
+        }
+      }
+    </script>
     <script>
       import { onShellStateChange } from '../lib/portfolio-shell';
       

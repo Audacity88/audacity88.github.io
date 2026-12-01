@@ -1,0 +1,174 @@
+/** Minimum time after `since` before the line may appear. */
+export const REVEAL_DELAY_MS = 6 * 60 * 60 * 1000;
+
+/** Maximum age of `updated_at` before the line stays hidden. */
+export const STALE_AFTER_MS = 48 * 60 * 60 * 1000;
+
+const FIELDS = ['city', 'time_zone', 'utc_offset', 'since', 'updated_at', 'in_transit', 'show'] as const;
+
+// City-level fields only. A precise address, hotel, flight, or coordinate fails closed.
+const SENSITIVE_KEYS = new Set([
+  'address',
+  'hotel',
+  'flight',
+  'flightnumber',
+  'coordinates',
+  'latitude',
+  'longitude',
+  'lat',
+  'lon',
+  'lng',
+  'geo',
+]);
+
+const INSTANT = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(\.\d{1,3})?(Z|[+-]\d{2}:\d{2})$/;
+
+function normalizeKey(key: string): string {
+  return key.toLowerCase().replace(/[_-]/g, '');
+}
+
+function hasSensitiveKey(record: Record<string, unknown>): boolean {
+  return Object.keys(record).some((key) => SENSITIVE_KEYS.has(normalizeKey(key)));
+}
+
+function readRecord(input: unknown): Record<string, unknown> | null {
+  if (!input || typeof input !== 'object' || Array.isArray(input)) return null;
+  const record = input as Record<string, unknown>;
+  if (hasSensitiveKey(record)) return null;
+  const keys = Object.keys(record);
+  if (keys.length !== FIELDS.length) return null;
+  for (const field of FIELDS) {
+    if (!Object.hasOwn(record, field)) return null;
+  }
+  return record;
+}
+
+function parseOffsetMinutes(offset: string): number | null {
+  const match = /^([+-])(\d{2}):(\d{2})$/.exec(offset);
+  if (!match) return null;
+  const hours = Number(match[2]);
+  const minutes = Number(match[3]);
+  if (hours > 14 || minutes > 59) return null;
+  const total = hours * 60 + minutes;
+  if (total > 14 * 60) return null;
+  return (match[1] === '-' ? -1 : 1) * total;
+}
+
+function formatOffset(minutes: number): string {
+  const sign = minutes < 0 ? '-' : '+';
+  const absolute = Math.abs(minutes);
+  const hours = Math.floor(absolute / 60);
+  const mins = absolute % 60;
+  if (mins === 0) return `UTC${sign}${hours}`;
+  return `UTC${sign}${hours}:${String(mins).padStart(2, '0')}`;
+}
+
+function zoneOffsetMinutes(timeZone: string, instant: number): number | null {
+  if (timeZone.trim() === '' || timeZone !== timeZone.trim()) return null;
+  try {
+    const formatter = new Intl.DateTimeFormat('en-US', {
+      timeZone,
+      hourCycle: 'h23',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+    });
+    const parts = formatter.formatToParts(new Date(instant));
+    const bag: Record<string, string> = {};
+    for (const part of parts) bag[part.type] = part.value;
+    const year = Number(bag.year);
+    const month = Number(bag.month);
+    const day = Number(bag.day);
+    const hour = Number(bag.hour);
+    const minute = Number(bag.minute);
+    const second = Number(bag.second);
+    if (![year, month, day, hour, minute, second].every((part) => Number.isInteger(part))) return null;
+    // Some engines report midnight as 24:00. Date.UTC rolls that into the next day.
+    const asUTC = Date.UTC(year, month - 1, day, hour, minute, second);
+    return Math.round((asUTC - instant) / 60_000);
+  } catch {
+    return null;
+  }
+}
+
+function parseInstant(value: unknown): number | null {
+  if (typeof value !== 'string') return null;
+  const match = INSTANT.exec(value);
+  if (!match) return null;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const hour = Number(match[4]);
+  const minute = Number(match[5]);
+  const second = Number(match[6]);
+  const fraction = match[7] ? Number(match[7].slice(1).padEnd(3, '0')) : 0;
+  if (month < 1 || month > 12 || day < 1 || day > 31 || hour > 23 || minute > 59 || second > 59) return null;
+  const parsed = Date.parse(value);
+  if (!Number.isFinite(parsed)) return null;
+  const offset = match[8] === 'Z' ? 0 : parseOffsetMinutes(match[8]);
+  if (offset === null) return null;
+  const shifted = new Date(parsed + offset * 60_000);
+  if (
+    shifted.getUTCFullYear() !== year
+    || shifted.getUTCMonth() + 1 !== month
+    || shifted.getUTCDate() !== day
+    || shifted.getUTCHours() !== hour
+    || shifted.getUTCMinutes() !== minute
+    || shifted.getUTCSeconds() !== second
+    || shifted.getUTCMilliseconds() !== fraction
+  ) return null;
+  return parsed;
+}
+
+function readCity(value: unknown): string | null {
+  if (typeof value !== 'string') return null;
+  const city = value.trim();
+  if (!city || /[\u0000-\u001F\u007F]/.test(city)) return null;
+  return city;
+}
+
+function updatedAgo(updatedMs: number, nowMs: number): string {
+  const hours = Math.floor((nowMs - updatedMs) / 3_600_000);
+  if (hours < 1) return 'updated less than an hour ago';
+  if (hours === 1) return 'updated 1 hour ago';
+  return `updated ${hours} hours ago`;
+}
+
+/**
+ * Return the footer line, or null when the record must stay hidden.
+ * Build and the browser both call this so a stale static page fails closed.
+ */
+export function whereIAmLine(input: unknown, now: Date): string | null {
+  if (!(now instanceof Date) || !Number.isFinite(now.getTime())) return null;
+  let value = input;
+  if (typeof value === 'string') {
+    try {
+      value = JSON.parse(value);
+    } catch {
+      return null;
+    }
+  }
+  const record = readRecord(value);
+  if (!record) return null;
+  if (record.show !== true) return null;
+  if (record.in_transit !== false) return null;
+
+  const sinceMs = parseInstant(record.since);
+  const updatedMs = parseInstant(record.updated_at);
+  if (sinceMs === null || updatedMs === null) return null;
+  const nowMs = now.getTime();
+  if (sinceMs > nowMs || updatedMs > nowMs) return null;
+  if (nowMs - sinceMs < REVEAL_DELAY_MS) return null;
+  if (nowMs - updatedMs > STALE_AFTER_MS) return null;
+
+  const city = readCity(record.city);
+  if (!city || typeof record.time_zone !== 'string' || typeof record.utc_offset !== 'string') return null;
+  const offsetMinutes = parseOffsetMinutes(record.utc_offset);
+  const zoneOffset = zoneOffsetMinutes(record.time_zone, nowMs);
+  if (offsetMinutes === null || zoneOffset === null || offsetMinutes !== zoneOffset) return null;
+
+  return `Last seen in ${city} · ${city} time (${formatOffset(offsetMinutes)}) · ${updatedAgo(updatedMs, nowMs)}`;
+}
