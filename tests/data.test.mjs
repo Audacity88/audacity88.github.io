@@ -352,7 +352,7 @@ test('work with me demo stays out of the nav and sitemap and is a command', () =
   assert.match(palette, /setLastCommand\(':work'\)/);
   assert.match(palette, /work-with-me\//);
   assert.match(consulting, /work-with-me\//);
-  assert.match(page, /Looking to hire me full-time\? See <a href=\{`\$\{base\}hire\/`\}>Hire me<\/a>\./);
+  assert.doesNotMatch(page, /\/hire\//);
   assert.match(page, /Demo only\. Nothing is sent\./);
   assert.match(page, /Thanks\. This is a demo, so nothing was sent\./);
   assert.match(page, /preventDefault/);

@@ -1,7 +1,5 @@
 ---
 import Layout from '../layouts/Layout.astro';
-
-const base = import.meta.env.BASE_URL;
 ---
 
 <Layout
@@ -95,7 +93,6 @@ const base = import.meta.env.BASE_URL;
         <button class="button primary demo-submit" type="submit" disabled>Send (demo)</button>
       </form>
       <p id="demo-thanks" class="demo-thanks" role="status" tabindex="-1" hidden>Thanks. This is a demo, so nothing was sent.</p>
-      <p class="hire-link">Looking to hire me full-time? See <a href={`${base}hire/`}>Hire me</a>.</p>
     </section>
   </main>
   <script is:inline>
@@ -258,14 +255,6 @@ const base = import.meta.env.BASE_URL;
   .demo-thanks:focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 5px;
-  }
-
-  .hire-link {
-    margin-top: 2rem;
-  }
-
-  .hire-link a {
-    overflow-wrap: anywhere;
   }
 
   @media (min-width: 760px) {
