@@ -46,14 +46,14 @@ const initialCost = illustrativeCacheCost(DEFAULT_ILLUSTRATIVE_HIT_RATE);
       <p>This is a fictional prompt. It is not a measured bill. Move the slider to change the illustrative hit rate.</p>
       <div class="cache-slider">
         <label for="cache-hit-rate">Cache hit rate</label>
-        <p id="cache-hit-rate-help">Illustrative scale from 0% to 100%. Each step is 1 percentage point.</p>
+        <p id="cache-hit-rate-help">Illustrative scale from 0% to 100%. Each step is 10 percentage points.</p>
         <input
           id="cache-hit-rate"
           class="cache-hit-rate"
           type="range"
           min="0"
           max="100"
-          step="1"
+          step="10"
           value={DEFAULT_ILLUSTRATIVE_HIT_RATE}
           aria-valuetext={initialCost.ariaValueText}
           aria-describedby="cache-hit-rate-help cache-cost-readout"

@@ -64,6 +64,35 @@ test('100% hit rate prices the whole prompt at the cached rate', () => {
   assert.equal(cost.readout.relative, 'Illustrative: relative input cost is 10% of the no-cache cost.');
 });
 
+test('every slider step avoids private figures', () => {
+  const blocked = new Set(['51', '81.8', '93.1']);
+  const blockedPercents = new Set(['51%', '81.8%', '93.1%']);
+  const numbersIn = (text) => [...text.matchAll(/\d[\d,]*(?:\.\d+)?/g)].map((match) => match[0].replaceAll(',', ''));
+  for (let hitRate = 0; hitRate <= 100; hitRate += 10) {
+    const cost = illustrativeCacheCost(hitRate);
+    assert.equal(cost.relativeCostPercent, Math.round(cost.relativeCostPercent));
+    assert.match(cost.readout.relative, /is \d+% of the no-cache cost\./);
+    const shown = [
+      cost.readout.hitRate,
+      cost.readout.cached,
+      cost.readout.fullPrice,
+      cost.readout.relative,
+      cost.ariaValueText,
+      cost.readout.assumption,
+      String(cost.hitRatePercent),
+      String(cost.cachedTokens),
+      String(cost.fullPriceTokens),
+      String(cost.relativeCostPercent),
+    ];
+    for (const text of shown) {
+      assert.equal(blockedPercents.has(text), false, `${hitRate} formatted ${text}`);
+      for (const number of numbersIn(text)) {
+        assert.equal(blocked.has(number), false, `${hitRate} shows ${number} in ${text}`);
+      }
+    }
+  }
+});
+
 test('out-of-range hit rates clamp to the illustrative scale', () => {
   assert.deepEqual(snapshot(illustrativeCacheCost(-20)), snapshot(illustrativeCacheCost(0)));
   assert.deepEqual(snapshot(illustrativeCacheCost(140)), snapshot(illustrativeCacheCost(100)));

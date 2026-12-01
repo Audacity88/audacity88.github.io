@@ -28,18 +28,19 @@ export function illustrativeCacheCost(hitRatePercent) {
   const cachedTokens = Math.round((inputTokens * hitRate) / 100);
   const fullPriceTokens = inputTokens - cachedTokens;
   // A cached token is priced at 1/10 of a full-price token.
-  // Hundredths of a percent keep the relative cost exact for display.
-  const relativeHundredths = Math.round(
+  // Show the relative cost as a whole percent.
+  const exactHundredths = Math.round(
     ((cachedTokens * CACHED_PRICE_NUMERATOR + fullPriceTokens * CACHED_PRICE_DENOMINATOR) / (inputTokens * CACHED_PRICE_DENOMINATOR)) * 10000,
   );
+  const relativeCostPercent = Math.round(exactHundredths / 100);
   const hitRateText = formatHundredths(Math.round(hitRate * 100));
-  const relativeText = formatHundredths(relativeHundredths);
+  const relativeText = `${relativeCostPercent}%`;
   return {
     hitRatePercent: hitRate,
     inputTokens,
     cachedTokens,
     fullPriceTokens,
-    relativeCostPercent: relativeHundredths / 100,
+    relativeCostPercent,
     ariaValueText: `${hitRateText.replace('%', ' percent')}, illustrative`,
     readout: {
       assumption: 'Illustrative example: 1,000 input tokens per turn. Cached tokens cost 10% of the normal price (illustrative assumption).',
