@@ -1,7 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
-import { REVEAL_DELAY_MS, STALE_AFTER_MS, whereIAmLine } from '../src/lib/whereIAm.ts';
+import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { REVEAL_DELAY_MS, STALE_AFTER_MS, TODAY_WINDOW_MS, whereIAmClientPayload, whereIAmLine } from '../src/lib/whereIAm.ts';
 
 const HOUR = 60 * 60 * 1000;
 const NOW = Date.parse('2026-12-02T04:25:00+08:00');
@@ -44,6 +48,7 @@ const shipped = JSON.parse(shippedText);
 test('the reveal delay and stale guard are named constants', () => {
   assert.equal(REVEAL_DELAY_MS, 6 * HOUR);
   assert.equal(STALE_AFTER_MS, 48 * HOUR);
+  assert.equal(TODAY_WINDOW_MS, 24 * HOUR);
   const delayExport = moduleSource.indexOf('export const REVEAL_DELAY_MS');
   const staleExport = moduleSource.indexOf('export const STALE_AFTER_MS');
   const fn = moduleSource.indexOf('export function whereIAmLine');
@@ -55,24 +60,27 @@ test('the reveal delay and stale guard are named constants', () => {
 
 test('show false hides the line', () => {
   assert.equal(whereIAmLine(record({ show: false }), new Date(NOW)), null);
+  assert.equal(whereIAmClientPayload(record({ show: false }), new Date(NOW)), null);
   assert.equal(whereIAmLine({ ...shipped, show: false }, new Date(Date.parse('2026-12-02T04:25:00+08:00'))), null);
 });
 
 test('in transit shows nothing', () => {
   assert.equal(whereIAmLine(record({ in_transit: true }), new Date(NOW)), null);
+  assert.equal(whereIAmClientPayload(record({ in_transit: true }), new Date(NOW)), null);
   assert.equal(whereIAmLine(record({ in_transit: true, show: false }), new Date(NOW)), null);
 });
 
 test('within the 6 hour delay hides the line', () => {
-  const line = whereIAmLine(record({
+  const hidden = record({
     since: atOffset(NOW - REVEAL_DELAY_MS + 1000),
     updated_at: atOffset(NOW - HOUR),
-  }), new Date(NOW));
-  assert.equal(line, null);
+  });
+  assert.equal(whereIAmLine(hidden, new Date(NOW)), null);
+  assert.equal(whereIAmClientPayload(hidden, new Date(NOW)), null);
 });
 
 test('just past the delay shows the line', () => {
-  const expected = 'Last seen in Beijing · Beijing time (UTC+8) · updated 1 hour ago';
+  const expected = 'Last seen in Beijing · Beijing time (UTC+8) · updated today';
   assert.equal(whereIAmLine(record({
     since: atOffset(NOW - REVEAL_DELAY_MS),
     updated_at: atOffset(NOW - HOUR),
@@ -85,14 +93,16 @@ test('just past the delay shows the line', () => {
 
 test('stale updates over 48 hours hide the line', () => {
   const since = atOffset(NOW - 10 * 24 * HOUR);
-  assert.equal(whereIAmLine(record({
+  const stale = record({
     since,
     updated_at: atOffset(NOW - STALE_AFTER_MS - 1000),
-  }), new Date(NOW)), null);
+  });
+  assert.equal(whereIAmLine(stale, new Date(NOW)), null);
+  assert.equal(whereIAmClientPayload(stale, new Date(NOW)), null);
   assert.equal(whereIAmLine(record({
     since,
     updated_at: atOffset(NOW - STALE_AFTER_MS),
-  }), new Date(NOW)), 'Last seen in Beijing · Beijing time (UTC+8) · updated 48 hours ago');
+  }), new Date(NOW)), 'Last seen in Beijing · Beijing time (UTC+8) · updated yesterday');
 });
 
 test('malformed or missing fields hide the line', () => {
@@ -137,6 +147,7 @@ test('malformed or missing fields hide the line', () => {
   ];
   for (const sample of samples) {
     assert.equal(whereIAmLine(sample, now), null, `expected hidden for ${JSON.stringify(sample)}`);
+    assert.equal(whereIAmClientPayload(sample, now), null, `expected no payload for ${JSON.stringify(sample)}`);
   }
   assert.equal(whereIAmLine(valid, new Date(Number.NaN)), null);
   assert.equal(whereIAmLine(valid, /** @type {Date} */ ('now')), null);
@@ -159,26 +170,27 @@ test('a valid record renders the where I am line', () => {
   const now = new Date(NOW);
   assert.equal(
     whereIAmLine(record(), now),
-    'Last seen in Beijing · Beijing time (UTC+8) · updated 6 hours ago',
+    'Last seen in Beijing · Beijing time (UTC+8) · updated today',
   );
   assert.equal(
     whereIAmLine(JSON.stringify(record()), now),
-    'Last seen in Beijing · Beijing time (UTC+8) · updated 6 hours ago',
+    'Last seen in Beijing · Beijing time (UTC+8) · updated today',
   );
+  assert.deepEqual(whereIAmClientPayload(record(), now), record());
   assert.equal(
     whereIAmLine(record({ updated_at: atOffset(NOW - 30 * 60_000) }), now),
-    'Last seen in Beijing · Beijing time (UTC+8) · updated less than an hour ago',
+    'Last seen in Beijing · Beijing time (UTC+8) · updated today',
   );
   assert.equal(
     whereIAmLine(record({ updated_at: atOffset(NOW - HOUR) }), now),
-    'Last seen in Beijing · Beijing time (UTC+8) · updated 1 hour ago',
+    'Last seen in Beijing · Beijing time (UTC+8) · updated today',
   );
 
   const midnight = Date.parse('2026-12-02T00:00:00+08:00');
   assert.equal(whereIAmLine(record({
     since: atOffset(midnight - 7 * HOUR),
     updated_at: atOffset(midnight - 2 * HOUR),
-  }), new Date(midnight)), 'Last seen in Beijing · Beijing time (UTC+8) · updated 2 hours ago');
+  }), new Date(midnight)), 'Last seen in Beijing · Beijing time (UTC+8) · updated today');
 
   const kolkataNow = Date.parse('2026-12-02T12:00:00+05:30');
   assert.equal(whereIAmLine({
@@ -189,7 +201,7 @@ test('a valid record renders the where I am line', () => {
     updated_at: atOffset(kolkataNow - 3 * HOUR, 330),
     in_transit: false,
     show: true,
-  }, new Date(kolkataNow)), 'Last seen in Mumbai · Mumbai time (UTC+5:30) · updated 3 hours ago');
+  }, new Date(kolkataNow)), 'Last seen in Mumbai · Mumbai time (UTC+5:30) · updated today');
 
   const bostonNow = Date.parse('2026-12-02T12:00:00-05:00');
   assert.equal(whereIAmLine({
@@ -200,7 +212,39 @@ test('a valid record renders the where I am line', () => {
     updated_at: atOffset(bostonNow - 2 * HOUR, -300),
     in_transit: false,
     show: true,
-  }, new Date(bostonNow)), 'Last seen in Boston · Boston time (UTC-5) · updated 2 hours ago');
+  }, new Date(bostonNow)), 'Last seen in Boston · Boston time (UTC-5) · updated today');
+});
+
+test('freshness is today or yesterday and never hours or minutes', () => {
+  const recent = whereIAmLine(record(), new Date(NOW));
+  assert.match(recent, /updated today$/);
+  assert.doesNotMatch(recent, /hour|minute/i);
+
+  const justAfterMidnight = Date.parse('2026-12-02T00:30:00+08:00');
+  const crossedMidnight = whereIAmLine(record({
+    since: atOffset(justAfterMidnight - 10 * 24 * HOUR),
+    updated_at: atOffset(justAfterMidnight - HOUR),
+  }), new Date(justAfterMidnight));
+  assert.equal(crossedMidnight, 'Last seen in Beijing · Beijing time (UTC+8) · updated today');
+
+  const noon = Date.parse('2026-12-03T12:00:00+08:00');
+  assert.equal(whereIAmLine(record({
+    since: atOffset(noon - 10 * 24 * HOUR),
+    updated_at: atOffset(noon - TODAY_WINDOW_MS),
+  }), new Date(noon)), 'Last seen in Beijing · Beijing time (UTC+8) · updated today');
+  assert.equal(whereIAmLine(record({
+    since: atOffset(noon - 10 * 24 * HOUR),
+    updated_at: atOffset(noon - TODAY_WINDOW_MS - 1000),
+  }), new Date(noon)), 'Last seen in Beijing · Beijing time (UTC+8) · updated yesterday');
+
+  const sameDayNow = Date.parse('2026-12-02T20:00:00+08:00');
+  assert.equal(whereIAmLine(record({
+    since: atOffset(sameDayNow - 10 * 24 * HOUR),
+    updated_at: atOffset(Date.parse('2026-12-02T08:00:00+08:00')),
+  }), new Date(sameDayNow)), 'Last seen in Beijing · Beijing time (UTC+8) · updated today');
+
+  const embedded = whereIAmClientPayload(record(), new Date(NOW));
+  assert.equal(whereIAmLine(embedded, new Date(NOW + STALE_AFTER_MS + 1000)), null);
 });
 
 test('shipped where-i-am.json is the sanitized city record', () => {
@@ -225,7 +269,7 @@ test('shipped where-i-am.json is the sanitized city record', () => {
   assert.doesNotMatch(shippedText.toLowerCase(), /address|hotel|flight|coordinate|latitude|longitude/);
   assert.equal(
     whereIAmLine(shipped, new Date(Date.parse('2026-12-02T04:25:00+08:00'))),
-    'Last seen in Beijing · Beijing time (UTC+8) · updated 6 hours ago',
+    'Last seen in Beijing · Beijing time (UTC+8) · updated today',
   );
   assert.equal(
     whereIAmLine(shipped, new Date(Date.parse(shipped.updated_at) + STALE_AFTER_MS + 1000)),
@@ -236,16 +280,20 @@ test('shipped where-i-am.json is the sanitized city record', () => {
 test('the footer gate stays hidden until the client check passes', () => {
   const frontmatter = layout.split('---')[1];
   const template = layout.split('---').slice(2).join('---');
-  assert.match(frontmatter, /whereIAmLine\(whereIAmData, new Date\(\)\)/);
+  assert.match(frontmatter, /whereIAmClientPayload\(whereIAmData, new Date\(\)\)/);
   assert.match(template, /<p id="where-i-am" class="where-i-am" hidden><\/p>/);
+  assert.match(template, /id="where-i-am-data"/);
+  assert.match(template, /set:html=\{whereIAmJson\}/);
+  assert.doesNotMatch(template, /data\/where-i-am\.json/);
   assert.doesNotMatch(template, /whereIAmBuildLine/);
   assert.doesNotMatch(template, /Last seen in/);
   assert.doesNotMatch(layout, /innerHTML/);
   assert.doesNotMatch(layout, /Beijing/);
+  assert.doesNotMatch(moduleSource, /hours ago|less than an hour/);
 
   const script = template.slice(template.indexOf("getElementById('where-i-am')"));
   const clearAt = script.indexOf("el.textContent = ''");
-  const callAt = script.indexOf('whereIAmLine(whereIAmData, new Date())');
+  const callAt = script.indexOf('whereIAmLine(payload, new Date())');
   const showAt = script.indexOf('el.hidden = false');
   assert.ok(clearAt !== -1 && clearAt < callAt);
   assert.ok(callAt !== -1 && callAt < showAt);
@@ -267,5 +315,74 @@ test('built pages keep where-i-am hidden until the client gate runs', {
     const html = readFileSync(new URL(`../dist/${page}`, import.meta.url), 'utf8');
     assert.match(html, /<p id="where-i-am" class="where-i-am" hidden><\/p>/, page);
     assert.doesNotMatch(html, /Last seen in Beijing/, page);
+  }
+});
+
+const repoRoot = fileURLToPath(new URL('..', import.meta.url));
+
+function liveRecord(overrides = {}) {
+  const now = Date.now();
+  return {
+    city: 'Showville',
+    time_zone: 'Asia/Shanghai',
+    utc_offset: '+08:00',
+    since: atOffset(now - 10 * 24 * HOUR),
+    updated_at: atOffset(now - 2 * HOUR),
+    in_transit: false,
+    show: true,
+    ...overrides,
+  };
+}
+
+function outputFiles(directory) {
+  const files = [];
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    const path = join(directory, entry.name);
+    if (entry.isDirectory()) files.push(...outputFiles(path));
+    else if (/\.(?:html|js|mjs|css|map)$/.test(entry.name)) files.push(path);
+  }
+  return files;
+}
+
+function buildFixture(record) {
+  const root = mkdtempSync(join(tmpdir(), 'where-i-am-build-'));
+  cpSync(join(repoRoot, 'src'), join(root, 'src'), { recursive: true });
+  for (const file of ['package.json', 'package-lock.json', 'tsconfig.json', 'astro.config.mjs']) {
+    symlinkSync(join(repoRoot, file), join(root, file));
+  }
+  symlinkSync(join(repoRoot, 'node_modules'), join(root, 'node_modules'));
+  symlinkSync(join(repoRoot, 'public'), join(root, 'public'));
+  writeFileSync(join(root, 'src/data/where-i-am.json'), `${JSON.stringify(record, null, 2)}\n`);
+  const result = spawnSync(join(repoRoot, 'node_modules/.bin/astro'), ['build'], {
+    cwd: root,
+    env: { ...process.env, ASTRO_TELEMETRY_DISABLED: '1' },
+    encoding: 'utf8',
+  });
+  assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
+  return root;
+}
+
+test('hidden builds leave the city out of the HTML', { timeout: 180_000 }, () => {
+  const builds = [
+    { record: liveRecord({ city: 'Hideville', show: false }), city: 'Hideville', present: false },
+    { record: liveRecord({ city: 'Transitburg', in_transit: true }), city: 'Transitburg', present: false },
+    { record: liveRecord({ city: 'Showville' }), city: 'Showville', present: true },
+  ];
+  const roots = [];
+  try {
+    for (const build of builds) {
+      const root = buildFixture(build.record);
+      roots.push(root);
+      const files = outputFiles(join(root, 'dist'));
+      const html = files.filter((file) => file.endsWith('.html'));
+      assert.ok(html.length > 0, 'build produced HTML');
+      const home = readFileSync(join(root, 'dist/index.html'), 'utf8');
+      assert.match(home, /<p id="where-i-am" class="where-i-am" hidden><\/p>/);
+      const haystack = files.map((file) => readFileSync(file, 'utf8')).join('\n');
+      if (build.present) assert.match(haystack, new RegExp(build.city));
+      else assert.equal(haystack.includes(build.city), false, `${build.city} leaked into the build`);
+    }
+  } finally {
+    for (const root of roots) rmSync(root, { recursive: true, force: true });
   }
 });

@@ -1,8 +1,11 @@
-/** Minimum time after `since` before the line may appear. */
+/** Minimum time after `since` (arrival in the city) before the line may appear. */
 export const REVEAL_DELAY_MS = 6 * 60 * 60 * 1000;
 
 /** Maximum age of `updated_at` before the line stays hidden. */
 export const STALE_AFTER_MS = 48 * 60 * 60 * 1000;
+
+/** Age at or under this still reads as "updated today", including across local midnight. */
+export const TODAY_WINDOW_MS = 24 * 60 * 60 * 1000;
 
 const FIELDS = ['city', 'time_zone', 'utc_offset', 'since', 'updated_at', 'in_transit', 'show'] as const;
 
@@ -130,18 +133,45 @@ function readCity(value: unknown): string | null {
   return city;
 }
 
-function updatedAgo(updatedMs: number, nowMs: number): string {
-  const hours = Math.floor((nowMs - updatedMs) / 3_600_000);
-  if (hours < 1) return 'updated less than an hour ago';
-  if (hours === 1) return 'updated 1 hour ago';
-  return `updated ${hours} hours ago`;
+export type WhereIAmPayload = {
+  city: string;
+  time_zone: string;
+  utc_offset: string;
+  since: string;
+  updated_at: string;
+  in_transit: false;
+  show: true;
+};
+
+function localDayKey(ms: number, timeZone: string): string | null {
+  try {
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).formatToParts(new Date(ms));
+    const bag: Record<string, string> = {};
+    for (const part of parts) bag[part.type] = part.value;
+    if (!bag.year || !bag.month || !bag.day) return null;
+    return `${bag.year}-${bag.month}-${bag.day}`;
+  } catch {
+    return null;
+  }
 }
 
-/**
- * Return the footer line, or null when the record must stay hidden.
- * Build and the browser both call this so a stale static page fails closed.
- */
-export function whereIAmLine(input: unknown, now: Date): string | null {
+/** Coarse freshness only. Never minutes or hours. */
+function freshnessLabel(updatedMs: number, nowMs: number, timeZone: string): string {
+  const age = nowMs - updatedMs;
+  const updatedDay = localDayKey(updatedMs, timeZone);
+  const today = localDayKey(nowMs, timeZone);
+  if ((updatedDay !== null && updatedDay === today) || age <= TODAY_WINDOW_MS) return 'updated today';
+  return 'updated yesterday';
+}
+
+type VisibleWhereIAm = { line: string; payload: WhereIAmPayload };
+
+function evaluateWhereIAm(input: unknown, now: Date): VisibleWhereIAm | null {
   if (!(now instanceof Date) || !Number.isFinite(now.getTime())) return null;
   let value = input;
   if (typeof value === 'string') {
@@ -156,6 +186,7 @@ export function whereIAmLine(input: unknown, now: Date): string | null {
   if (record.show !== true) return null;
   if (record.in_transit !== false) return null;
 
+  if (typeof record.since !== 'string' || typeof record.updated_at !== 'string') return null;
   const sinceMs = parseInstant(record.since);
   const updatedMs = parseInstant(record.updated_at);
   if (sinceMs === null || updatedMs === null) return null;
@@ -170,5 +201,30 @@ export function whereIAmLine(input: unknown, now: Date): string | null {
   const zoneOffset = zoneOffsetMinutes(record.time_zone, nowMs);
   if (offsetMinutes === null || zoneOffset === null || offsetMinutes !== zoneOffset) return null;
 
-  return `Last seen in ${city} · ${city} time (${formatOffset(offsetMinutes)}) · ${updatedAgo(updatedMs, nowMs)}`;
+  const payload: WhereIAmPayload = {
+    city,
+    time_zone: record.time_zone,
+    utc_offset: record.utc_offset,
+    since: record.since,
+    updated_at: record.updated_at,
+    in_transit: false,
+    show: true,
+  };
+  const line = `Last seen in ${city} · ${city} time (${formatOffset(offsetMinutes)}) · ${freshnessLabel(updatedMs, nowMs, record.time_zone)}`;
+  return { line, payload };
+}
+
+/**
+ * Return the footer line, or null when the record must stay hidden.
+ * The browser calls this again so a page built earlier fails closed once a threshold is crossed.
+ */
+export function whereIAmLine(input: unknown, now: Date): string | null {
+  return evaluateWhereIAm(input, now)?.line ?? null;
+}
+
+/**
+ * Data to inline at build time. Null drops the city from the page entirely.
+ */
+export function whereIAmClientPayload(input: unknown, now: Date): WhereIAmPayload | null {
+  return evaluateWhereIAm(input, now)?.payload ?? null;
 }
