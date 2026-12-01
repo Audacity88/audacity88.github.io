@@ -10,12 +10,15 @@ interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  robots?: string;
 }
 const {
   title = 'Dan Gilles | I set up AI agents your team can trust',
   description = 'I set up AI agents your team can trust. Supporting proof includes ZeroClaw, an open-source Rust agent runtime, and Eyrie, a local control room for agents.',
   noindex = false,
+  robots,
 } = Astro.props;
+const robotsContent = robots ?? (noindex ? 'noindex, follow' : undefined);
 const base = import.meta.env.BASE_URL;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const socialImage = new URL(`${base}og-card.png`, Astro.site);
@@ -28,7 +31,7 @@ const socialImage = new URL(`${base}og-card.png`, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex, follow" />}
+    {robotsContent && <meta name="robots" content={robotsContent} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:site_name" content="Dan Gilles" />
