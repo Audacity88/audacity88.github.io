@@ -336,6 +336,10 @@ const byId: Record<string, Role> = Object.fromEntries(roles.map((role) => [role.
     root.addEventListener('change', () => {
       const selected = root.querySelector('.role-radio:checked');
       if (!(selected instanceof HTMLInputElement)) return;
+      root.querySelectorAll('.role-radio').forEach((radio) => {
+        if (!(radio instanceof HTMLInputElement)) return;
+        radio.setAttribute('aria-expanded', radio === selected ? 'true' : 'false');
+      });
       const panel = document.getElementById(`panel-${selected.value}`);
       live.textContent = panel?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
     });

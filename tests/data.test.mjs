@@ -292,6 +292,14 @@ test('built pages retain the locked project list, evidence, attribution, and app
   assert.doesNotMatch(workshopPage.slice(workshopPage.indexOf('<nav'), workshopPage.indexOf('</nav>')), /workshop/);
   assert.ok(workshopPage.includes('Sample handoffs, simplified.'));
   assert.ok(workshopPage.includes('The doer owns the work end to end. Reviewers send verdicts to the owner, never straight to Captain. One report per piece of work. Nothing is sent, paid or posted without Captain\'s own yes.'));
+  const roleRadios = [...workshopPage.matchAll(/<input\b[^>]*>/g)].map((match) => match[0]).filter((tag) => tag.includes('role-radio'));
+  assert.equal(roleRadios.length, 13);
+  for (const tag of roleRadios) {
+    const id = tag.match(/\bid="role-([^"]+)"/)[1];
+    assert.match(tag, new RegExp(`aria-controls="panel-${id}"`));
+    assert.equal(tag.match(/aria-expanded="(true|false)"/)[1], id === 'captain' ? 'true' : 'false');
+    assert.ok(workshopPage.includes(`id="panel-${id}"`), `missing panel-${id}`);
+  }
   const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
   for (const project of projects) {
     const html = readFileSync(new URL(`projects/${project.id}/index.html`, root), 'utf8');
@@ -414,4 +422,9 @@ test('workshop demo is noindex, off the sitemap and main nav, and on the command
     assert.ok(workshop.includes(label), `missing role ${label}`);
   }
   assert.doesNotMatch(workshop, /immigration|\$\d|\/Users\//);
+  const box = readFileSync(new URL('../src/components/WorkshopBox.astro', import.meta.url), 'utf8');
+  assert.match(box, /aria-controls=\{`panel-\$\{id\}`\}/);
+  assert.match(box, /aria-expanded=\{checked \? 'true' : 'false'\}/);
+  assert.match(workshop, /id=\{`panel-\$\{role\.id\}`\}/);
+  assert.match(workshop, /setAttribute\('aria-expanded', radio === selected \? 'true' : 'false'\)/);
 });

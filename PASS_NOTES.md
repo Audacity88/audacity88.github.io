@@ -811,3 +811,17 @@ Validation in `/agent/repos/audacity88.github.io`:
 
 The portfolio build does not verify the projects.
 
+## Pass: Workshop role radios expose aria-expanded and aria-controls, 2026-12-01
+
+`facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged.
+
+Each workshop role radio now has `aria-controls="panel-{id}"` and `aria-expanded`. Captain starts expanded. The change listener sets `aria-expanded="true"` only on the checked radio and `"false"` on the others. Each panel keeps `id="panel-{id}"`.
+
+Validation in `/agent/repos/audacity88.github.io`:
+
+- `npm ci` installed 274 packages.
+- `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. Astro check: 0 errors, 0 warnings, 0 hints. 16 pages. `check:links` checked 572 local references across 16 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- `npm test` passed all 21 tests, with no failures and no skips. The built workshop page asserts 13 radios, each pointing at its panel, with only Captain expanded. Lighthouse was not run.
+
+The portfolio build does not verify the projects.
+
