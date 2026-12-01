@@ -1,0 +1,20 @@
+---
+interface Props {
+  id: string;
+  name: string;
+  job: string;
+  checked?: boolean;
+  extraClass?: string;
+  kicker?: string;
+  meta?: string;
+}
+const { id, name, job, checked = false, extraClass = '', kicker, meta } = Astro.props;
+---
+
+<label class:list={['role-box', extraClass]}>
+  <input class="role-radio" type="radio" name="workshop-role" id={`role-${id}`} value={id} checked={checked} aria-controls={`panel-${id}`} aria-expanded={checked ? 'true' : 'false'} />
+  {kicker && <span class="role-kicker">{kicker}</span>}
+  <span class="role-name">{name}</span>
+  <span class="role-job">{job}</span>
+  {meta && <span class="role-meta">{meta}</span>}
+</label>
