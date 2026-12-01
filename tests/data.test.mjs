@@ -413,7 +413,7 @@ test('tested page renders recorded reviews, stays noindex, and stays off the sit
       linksChecked: 552,
       testsPassed: 19,
       testsTotal: 19,
-      widthsChecked: [1280],
+      widthsChecked: [375, 1280],
       note: 'The menu is a real button with correct expanded state and six working links. Known gaps reported at the time: Home and End keys are not supported in the menu, and Space does not activate an item.',
     },
     {
