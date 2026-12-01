@@ -128,6 +128,15 @@
         },
       },
       {
+        name: 'caching',
+        description: 'Why agent prompts miss the cache',
+        action: () => {
+          setLastCommand(':caching');
+          window.location.href = `${base}caching/`;
+          closePalette();
+        },
+      },
+      {
         name: 'github',
         description: 'Open GitHub profile',
         action: () => {
