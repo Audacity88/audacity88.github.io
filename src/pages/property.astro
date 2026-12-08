@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+const base = import.meta.env.BASE_URL;
 ---
 
 <Layout title="US AI for Property Operations | Dan Gilles" description="Helping a large China community operator explore US AI for property operations and assets.">
@@ -21,7 +22,7 @@ import Layout from '../layouts/Layout.astro';
       <h2 id="property-contact-title">Get in touch</h2>
       <p>Interested in a short call?</p>
       <p class="property-cta"><a href="mailto:dan@dangilles.dev">dan@dangilles.dev</a></p>
-      <p class="property-also">Also: <a href="../consulting/">Consulting packages</a></p>
+      <p class="property-also">Also: <a href={`${base}consulting/`}>Consulting packages</a></p>
     </section>
   </main>
 </Layout>
