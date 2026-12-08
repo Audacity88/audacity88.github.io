@@ -1,0 +1,115 @@
+---
+import Layout from '../layouts/Layout.astro';
+const base = import.meta.env.BASE_URL;
+---
+
+<Layout title="US AI for Property Operations | Dan Gilles" description="Helping a large China community operator explore US AI for property operations and assets.">
+  <main id="main" class="container" tabindex="-1">
+    <section class="section property-intro" aria-labelledby="property-title">
+      <p class="eyebrow">Property / AI</p>
+      <h1 id="property-title">US AI for property operations.</h1>
+      <p>I'm helping a large China community operator explore how US AI can help with community ops and property assets.</p>
+      <p>The operator runs on the order of ~200 communities with a large asset base. I'm facilitating intros and learning how US systems run.</p>
+    </section>
+
+    <section class="section property-looking" aria-label="Looking for">
+      <h2>Looking for</h2>
+      <p>Partnership doors and conversations with people who know how US property and community operations systems actually run.</p>
+      <p>Focus areas include back-office automation, property accounting AI, and community ops agents. Not just leasing chatbots.</p>
+    </section>
+
+    <section class="section property-contact" aria-labelledby="property-contact-title">
+      <h2 id="property-contact-title">Get in touch</h2>
+      <p>Interested in a short call?</p>
+      <p class="property-cta"><a href="mailto:dan@dangilles.dev">dan@dangilles.dev</a></p>
+      <p class="property-also">Also: <a href={`${base}consulting/`}>Consulting packages</a></p>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .property-intro {
+    max-width: 48rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .property-intro p {
+    max-width: 62ch;
+    margin-top: 1.15rem;
+    line-height: 1.65;
+  }
+
+  .property-looking {
+    max-width: 48rem;
+  }
+
+  .property-looking h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .property-looking p {
+    margin: 0.75rem 0;
+    line-height: 1.6;
+  }
+
+  .property-contact {
+    max-width: 48rem;
+    margin-top: 2.5rem;
+  }
+
+  .property-contact h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .property-contact p {
+    margin: 0.75rem 0;
+    line-height: 1.6;
+  }
+
+  .property-cta {
+    font-size: 1.1rem;
+    font-weight: 550;
+    color: var(--accent-text);
+    margin-bottom: 1.25rem;
+  }
+
+  .property-cta a {
+    overflow-wrap: anywhere;
+  }
+
+  .property-also {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 768px) {
+    .property-intro {
+      max-width: 100%;
+      padding-bottom: 1.5rem;
+    }
+
+    .property-intro h1 {
+      font-size: clamp(2.05rem, 8.5vw, 2.6rem);
+    }
+
+    .property-looking,
+    .property-contact {
+      max-width: 100%;
+    }
+
+    .property-looking h2,
+    .property-contact h2 {
+      font-size: 1.35rem;
+    }
+
+    .property-cta {
+      font-size: 1rem;
+    }
+  }
+</style>
