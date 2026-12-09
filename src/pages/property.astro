@@ -1,28 +1,24 @@
 ---
 import Layout from '../layouts/Layout.astro';
-const base = import.meta.env.BASE_URL;
 ---
 
-<Layout title="US AI for Property Operations | Dan Gilles" description="Helping a large China community operator explore US AI for property operations and assets.">
+<Layout title="Building an AI platform for property operations in China | Dan Gilles" description="Helping a property operator in China identify US advisers and implementation partners to build a platform for property teams based on US experience.">
   <main id="main" class="container" tabindex="-1">
     <section class="section property-intro" aria-labelledby="property-title">
       <p class="eyebrow">Property / AI</p>
-      <h1 id="property-title">US AI for property operations.</h1>
-      <p>I'm helping a large China community operator explore how US AI can help with community ops and property assets.</p>
-      <p>The operator runs on the order of ~200 communities with a large asset base. I'm facilitating intros and learning how US systems run.</p>
+      <h1 id="property-title">Building an AI platform for property operations in China</h1>
+      <p>I'm helping a property operator that manages about 200 residential communities in China identify US advisers and implementation partners. The goal is to build a platform for property teams in the Chinese market, drawing on experience from people who have put these systems to work in the US.</p>
+      <p>The operator is exploring three everyday workflows: how a resident's repair request becomes a completed work order, which resident questions software can handle and when staff should step in, and how property teams review vendor invoices and close the books across multiple communities.</p>
     </section>
 
-    <section class="section property-looking" aria-label="Looking for">
-      <h2>Looking for</h2>
-      <p>Partnership doors and conversations with people who know how US property and community operations systems actually run.</p>
-      <p>Focus areas include back-office automation, property accounting AI, and community ops agents. Not just leasing chatbots.</p>
+    <section class="section property-looking" aria-label="Where a partner could help">
+      <h2>Where a partner could help</h2>
+      <p>An experienced operator or consultant could help the team choose a first workflow and define what a successful pilot would look like. A product or implementation team could help the team understand what it would take to connect that workflow to the operator's existing systems and test it at a property.</p>
     </section>
 
     <section class="section property-contact" aria-labelledby="property-contact-title">
       <h2 id="property-contact-title">Get in touch</h2>
-      <p>Interested in a short call?</p>
-      <p class="property-cta"><a href="mailto:dan@dangilles.dev">dan@dangilles.dev</a></p>
-      <p class="property-also">Also: <a href={`${base}consulting/`}>Consulting packages</a></p>
+      <p>If you've done this work and would like to explore working together, email <a href="mailto:dan@dangilles.dev">dan@dangilles.dev</a>. I'd like to hear about one rollout you know firsthand and where you or your team could contribute.</p>
     </section>
   </main>
 </Layout>
@@ -72,20 +68,8 @@ const base = import.meta.env.BASE_URL;
     line-height: 1.6;
   }
 
-  .property-cta {
-    font-size: 1.1rem;
-    font-weight: 550;
-    color: var(--accent-text);
-    margin-bottom: 1.25rem;
-  }
-
-  .property-cta a {
+  .property-contact a {
     overflow-wrap: anywhere;
-  }
-
-  .property-also {
-    color: var(--muted);
-    font-size: 0.95rem;
   }
 
   @media (max-width: 768px) {
@@ -106,10 +90,6 @@ const base = import.meta.env.BASE_URL;
     .property-looking h2,
     .property-contact h2 {
       font-size: 1.35rem;
-    }
-
-    .property-cta {
-      font-size: 1rem;
     }
   }
 </style>
