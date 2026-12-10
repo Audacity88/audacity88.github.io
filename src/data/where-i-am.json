@@ -1,0 +1,9 @@
+{
+  "city": "Beijing",
+  "time_zone": "Asia/Shanghai",
+  "utc_offset": "+08:00",
+  "since": "2026-11-26T08:00:00+08:00",
+  "updated_at": "2026-12-01T22:25:00+08:00",
+  "in_transit": false,
+  "show": true
+}
