@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assertHiddenProjectsAbsent } from '../scripts/check-hidden-projects.mjs';
+import { illustrativeCacheCost } from '../src/lib/illustrative-cache-cost.mjs';
 
 const directory = new URL('../src/data/', import.meta.url);
 const read = (name) => JSON.parse(readFileSync(new URL(`${name}.json`, directory), 'utf8'));
@@ -374,4 +375,48 @@ test('consulting page is /consulting/ and /offers/ only refreshes to it', () => 
     }
   }
   walk(new URL('../src/', import.meta.url));
+});
+
+test('caching explainer stays out of the main nav and sitemap, and uses illustrative numbers only', () => {
+  const page = readFileSync(new URL('../src/pages/caching.astro', import.meta.url), 'utf8');
+  const sitemap = readFileSync(new URL('../src/pages/sitemap.xml.ts', import.meta.url), 'utf8');
+  const palette = readFileSync(new URL('../src/components/CommandPalette.astro', import.meta.url), 'utf8');
+  const layout = readFileSync(new URL('../src/layouts/Layout.astro', import.meta.url), 'utf8');
+  const nav = layout.slice(layout.indexOf('<nav'), layout.indexOf('</nav>'));
+  const shell = readFileSync(new URL('../src/components/DesktopShell.astro', import.meta.url), 'utf8');
+  const skip = shell.slice(shell.indexOf('function shouldSkipDesktop'), shell.indexOf('function isDesktopRequested'));
+  assert.match(skip, /pathname\.includes\('\/caching'\)/);
+  assert.match(page, /title="Why agent prompts miss the cache \| Dan Gilles"/);
+  assert.match(page, /robots="noindex"/);
+  assert.match(page, /\bnoindex\b/);
+  assert.match(page, /Numbers on this page are illustrative\./);
+  assert.match(page, /Illustrative example, not measured: 1,000 input tokens, 800 cached/);
+  assert.match(page, /byte-identical/);
+  assert.match(page, /<figcaption/);
+  assert.match(page, /<label for="cache-hit-rate">Cache hit rate<\/label>/);
+  assert.match(page, /type="range"/);
+  assert.match(page, /min="0"/);
+  assert.match(page, /max="100"/);
+  assert.match(page, /step="10"/);
+  assert.match(page, /value=\{DEFAULT_ILLUSTRATIVE_HIT_RATE\}/);
+  assert.match(page, /aria-live="polite"/);
+  assert.match(page, /<noscript>/);
+  assert.doesNotMatch(page, /81\.8|93\.1|\b51\b/);
+  const built = new URL('../dist/caching/index.html', import.meta.url);
+  if (existsSync(built)) {
+    const html = readFileSync(built, 'utf8');
+    const cost = illustrativeCacheCost(50);
+    assert.ok(html.includes('value="50"'), 'Slider starts at the illustrative default');
+    assert.ok(html.includes('aria-live="polite"'));
+    for (const line of [cost.readout.assumption, cost.readout.hitRate, cost.readout.cached, cost.readout.fullPrice, cost.readout.relative]) {
+      assert.ok(html.includes(line), `Built page keeps the static readout: ${line}`);
+    }
+    assert.doesNotMatch(html, /81\.8|93\.1|\b51\b/);
+    assert.match(html, /<meta name="robots" content="noindex">/);
+    assert.doesNotMatch(html, /noindex, follow/);
+    assert.doesNotMatch(html, /rel="canonical"/);
+  }
+  assert.doesNotMatch(sitemap, /caching\//);
+  assert.match(palette, /\$\{base\}caching\//);
+  assert.doesNotMatch(nav, /caching\//);
 });
