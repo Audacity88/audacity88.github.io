@@ -7,16 +7,13 @@ import Layout from '../layouts/Layout.astro';
     <section class="section offers-intro" aria-labelledby="offers-title">
       <p class="eyebrow">Consulting</p>
       <h1 id="offers-title">What I can set up for you.</h1>
-      <p>Most teams try an AI tool and then stall. The demo works. Then nobody connects it to the real tools, nobody decides what it may do on its own, and nobody checks its work. I do those three things.</p>
-      <p>Coding agents write much of the code. I specify the problem, review every change, test it live, and decide what ships. I tell you what was checked and what was not.</p>
     </section>
 
     <section class="section offers-list" aria-label="Available services">
       <article class="offer-item" id="ai-workflow-audit">
         <h2>AI workflow audit</h2>
         <p class="offer-price">Priced per project. Ask for a quote.</p>
-        <p>For a team that wants to know where agents would actually save time, before spending money on a build.</p>
-        <p>I sit with the people who do the work, not only the founder. In two or three working sessions I map the recurring tasks, the tools, and the data. I mark which tasks an agent can do alone, which need a person to check, and which to leave alone. You also get one working automation on a real task, using your own tools, before you decide anything larger.</p>
+        <p>I sit with the people who do the work, from the founder on down. In two or three working sessions I map the recurring tasks, the tools, and the data. I mark which tasks an agent can do alone, which need a person to check, and which to leave alone. You also get one working automation on a real task, using your own tools, before you decide anything larger.</p>
         <h3>What you get</h3>
         <ul>
           <li>A written audit: a map of the tasks, the top three candidates ranked by time saved against risk, the tools and access required, and a rough running cost per month.</li>
@@ -24,52 +21,6 @@ import Layout from '../layouts/Layout.astro';
           <li>A recommendation on whether to go ahead with an agent team setup.</li>
         </ul>
         <p class="offer-meta">Typical length: one to two weeks.</p>
-        <p class="offer-cta">Get in touch: <a href="mailto:dan@dangilles.dev">dan@dangilles.dev</a></p>
-      </article>
-
-      <article class="offer-item" id="agent-team-setup">
-        <h2>Agent team setup</h2>
-        <p class="offer-price">Priced per project. Ask for a quote.</p>
-        <p>For a team that has already picked two to five jobs it wants agents doing every day.</p>
-        <p>I set up named agents on the tools you already use, such as email, calendar, Slack, docs, and GitHub. Each agent has written limits: what it may do alone, what needs a person to approve, and a hard stop on sends, payments, and deletes until you say yes. Checks run before an agent starts or acts, so you are not paying for idle model calls. A status page, or a short summary, shows what the agents did.</p>
-        <h3>What you get</h3>
-        <ul>
-          <li>Two to five working agents in daily use, each with written instructions and limits.</li>
-          <li>Written steps for adding, changing, or turning an agent off.</li>
-          <li>Two weeks of tuning after the agents are in daily use.</li>
-        </ul>
-        <p class="offer-note">Your team pays its own model and tool costs.</p>
-        <p class="offer-meta">Typical length: three to six weeks.</p>
-        <p class="offer-cta">Get in touch: <a href="mailto:dan@dangilles.dev">dan@dangilles.dev</a></p>
-      </article>
-
-      <article class="offer-item" id="reliability-cost-review">
-        <h2>Agent reliability and cost review</h2>
-        <p class="offer-price">Priced per project. Ask for a quote.</p>
-        <p>For a team that ships an agent product, when the agent drops messages, loses sessions, or costs too much per task.</p>
-        <p>I reproduce the failures on a live run and trace each one to a cause in the source. I measure before and after on the same prompts, so the comparison is fair. I fix what is in scope, with tests. If you want it, I can add a check where more than one model reviews a code change before it merges.</p>
-        <h3>What you get</h3>
-        <ul>
-          <li>A findings report: each failure, its cause, and the fix or the recommended fix.</li>
-          <li>Changes merged into your codebase, with tests, or patches your team can apply.</li>
-          <li>Before-and-after numbers on your own workload.</li>
-        </ul>
-        <p class="offer-meta">Typical length: two to four weeks.</p>
-        <p class="offer-cta">Get in touch: <a href="mailto:dan@dangilles.dev">dan@dangilles.dev</a></p>
-      </article>
-
-      <article class="offer-item" id="fractional-ai-engineer">
-        <h2>Fractional AI engineer</h2>
-        <p class="offer-price">Monthly rate on request.</p>
-        <p>For a team that needs an AI engineer a few days a week, not a full-time hire.</p>
-        <p>I join your tools and standups and own one AI product or agent workstream from start to finish: requirements with the people who use it, the build, review, live testing, and the decision about what ships. I work remotely.</p>
-        <h3>What you get</h3>
-        <ul>
-          <li>The work we agree for that month.</li>
-          <li>A weekly written update on what shipped and what is blocked.</li>
-        </ul>
-        <p class="offer-note">Monthly. A three-month minimum is suggested.</p>
-        <p class="offer-cta">Get in touch: <a href="mailto:dan@dangilles.dev">dan@dangilles.dev</a></p>
       </article>
 
       <article class="offer-item" id="ai-phone-line">
@@ -90,11 +41,37 @@ import Layout from '../layouts/Layout.astro';
         <p class="offer-cta">Get started: <a href="mailto:dan@dangilles.dev">dan@dangilles.dev</a> (or call the demo number)</p>
       </article>
 
+      <article class="offer-item" id="agent-team-setup">
+        <h2>Agent team setup</h2>
+        <p class="offer-price">Priced per project. Ask for a quote.</p>
+        <p>I set up named agents on the tools you already use, such as email, calendar, Slack, docs, and GitHub. Each agent has written limits: what it may do alone, what needs a person to approve, and a hard stop on sends, payments, and deletes until you say yes. Checks run before an agent starts or acts, so you are not paying for idle model calls. A status page, or a short summary, shows what the agents did.</p>
+        <h3>What you get</h3>
+        <ul>
+          <li>Two to five working agents in daily use, each with written instructions and limits.</li>
+          <li>Written steps for adding, changing, or turning an agent off.</li>
+          <li>Two weeks of tuning after the agents are in daily use.</li>
+        </ul>
+        <p class="offer-note">Your team pays its own model and tool costs.</p>
+        <p class="offer-meta">Typical length: three to six weeks.</p>
+      </article>
+
+      <article class="offer-item" id="fractional-ai-engineer">
+        <h2>Fractional AI engineer</h2>
+        <p class="offer-price">Monthly rate on request.</p>
+        <p>For a team that needs an AI engineer a few days a week, not a full-time hire.</p>
+        <p>I join your tools and standups and own one AI product or agent workstream from start to finish: requirements with the people who use it, the build, review, live testing, and the decision about what ships. I work remotely.</p>
+        <h3>What you get</h3>
+        <ul>
+          <li>The work we agree for that month.</li>
+          <li>A weekly written update on what shipped and what is blocked.</li>
+        </ul>
+        <p class="offer-note">Monthly. A three-month minimum is suggested.</p>
+      </article>
+
       <article class="offer-item" id="grok-bot-setup">
         <h2>Grok Bot assistant setup</h2>
-        <p class="offer-price">Price on request</p>
-        <p>One session to set up a personal AI assistant with accounts, routines, and approvals. A recent engagement was about five hours hands-on.</p>
-        <p class="offer-cta">Get in touch: <a href="mailto:dan@dangilles.dev">dan@dangilles.dev</a></p>
+        <p class="offer-price">~$300-600 (depending on how long it takes)</p>
+        <p>One session to set up a personal AI assistant with accounts, routines, and approvals. $150/hr.</p>
       </article>
     </section>
 
