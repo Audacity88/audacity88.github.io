@@ -128,6 +128,15 @@
         },
       },
       {
+        name: 'tested',
+        description: 'View tested page',
+        action: () => {
+          setLastCommand(':tested');
+          window.location.href = `${base}tested/`;
+          closePalette();
+        },
+      },
+      {
         name: 'github',
         description: 'Open GitHub profile',
         action: () => {
