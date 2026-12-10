@@ -11,7 +11,7 @@
         type="text"
         class="command-input"
         id="command-input"
-        placeholder="theme, projects, contact, or esc to close"
+        placeholder="theme, projects, work, contact, or esc to close"
         autocomplete="off"
         spellcheck="false"
       />
@@ -124,6 +124,15 @@
         action: () => {
           setLastCommand(':consulting');
           window.location.href = `${base}consulting/`;
+          closePalette();
+        },
+      },
+      {
+        name: 'work',
+        description: 'View the work with me page',
+        action: () => {
+          setLastCommand(':work');
+          window.location.href = `${base}work-with-me/`;
           closePalette();
         },
       },
