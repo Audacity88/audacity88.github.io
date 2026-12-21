@@ -795,3 +795,41 @@ Validation in `/agent/repos/audacity88.github.io`:
 
 The portfolio build does not verify the projects.
 
+## Pass: Add noindex /tested/ page, 2026-12-01
+
+`facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged, including approval flags and the published demo/pilot, not-production wording.
+
+Added `/tested/` from `src/data/tested.json`. The page reuses the shared layout, sets `noindex`, and stays out of the sitemap and the main nav. `:tested` opens it from the command palette. The sitemap page list in `tests/data.test.mjs` is the indexable URL list, so `/tested/` was not added there. Each review is one card with the date, commit, PASS verdict, and the four recorded counts. Single reviews link to their pull request. The combined review links to pull requests 23 and 24.
+
+- `npm ci` installed 274 packages.
+- `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. Astro check: 0 errors, 0 warnings, 0 hints. 16 pages. `check:links` checked 572 local references across 16 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- `npm test` passed all 21 tests, with no failures and no skips.
+- Headless Chrome: `scrollWidth` equaled `clientWidth` at 375px and 1280px in light and dark. Lighthouse was not run.
+
+The portfolio build does not verify the projects.
+
+## Pass: Move tested results into Workflow, 2026-12-21
+
+Rebased onto current `origin/main`. Dan's December edits to `src/pages/index.astro`, `src/pages/consulting.astro`, `src/pages/property.astro`, and `src/layouts/Layout.astro` are unchanged. `facts.md` is not on this machine. `src/data/experience.json` was left unchanged.
+
+Removed `/tested/`, the `:tested` command, and the layout robots override that existed only for that page. The same recorded reviews now sit in `#how-i-work`, directly under the existing workflow paragraph, in a collapsed `<details>` control. Pull-request links still go to GitHub. Nothing links to `/tested/`.
+
+- `npm ci` installed 274 packages.
+- `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. Astro check: 0 errors, 0 warnings, 0 hints. 16 pages. `check:links` checked 589 local references across 16 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- `npm test` passed all 21 tests, with no failures and no skips.
+- Headless Chrome: `scrollWidth` equaled `clientWidth` at 375px and 1280px with the disclosure collapsed and expanded. Lighthouse was not run.
+
+The portfolio build does not verify the projects.
+
+## Pass: Rebase tested results onto main, 2026-12-21
+
+Rebased onto `origin/main` at `2d62e14`. The Where I am line, the inline caching breakdown, and the Work with me page stay as merged. `src/layouts/Layout.astro` matches `main`, including the `robots` prop used by Work with me. The collapsed Last verified builds disclosure remains in `#how-i-work`.
+
+Dropped the unmerged Hire page review. The limits heading is now "What this section is not". The unused `pageTitle` field is gone. `facts.md` is not on this machine. `src/data/experience.json` was left unchanged.
+
+- `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. Astro check: 0 errors, 0 warnings, 0 hints. 17 pages. `check:links` checked 611 local references across 17 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- `npm test` passed all 43 tests, with no failures and no skips.
+- Headless Chrome: `scrollWidth` equaled `clientWidth` at 375px and 1280px with the disclosure collapsed and expanded. Lighthouse was not run.
+
+The portfolio build does not verify the projects.
+

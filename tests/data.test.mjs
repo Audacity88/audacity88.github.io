@@ -476,3 +476,77 @@ test('cache breakdown is inline on the home page and is not a separate route', (
     assert.equal(existsSync(new URL('../dist/caching/index.html', import.meta.url)), false);
   }
 });
+
+test('tested results render in the workflow disclosure and have no standalone page', () => {
+  const tested = read('tested');
+  assert.equal(tested.pageTitle, undefined);
+  assert.equal(tested.title, 'Last verified builds');
+  assert.equal(tested.oneLiner, 'Every change to this site is built and checked by an independent tester before it ships. Here is what was checked on the most recent reviews.');
+  assert.equal(tested.scope, 'Results are for the exact commit shown, from a clean local build and a headless Chrome run. They do not say the live site is passing right now.');
+  assert.equal(tested.pullRequestBase, 'https://github.com/Audacity88/audacity88.github.io/pull/');
+  assert.equal(tested.limitsHeading, 'What this section is not');
+  assert.deepEqual(tested.limits, [
+    'It is not a live monitor.',
+    "'Tested' means built, run through the automated tests, and clicked through in a headless browser at phone and desktop widths. It does not mean audited for security.",
+    'Wording and design are reviewed separately.',
+  ]);
+  assert.deepEqual(tested.reviews, [
+    {
+      pr: 25,
+      title: 'Section menu and consulting heading',
+      date: '2026-11-18',
+      commit: 'b3f1038',
+      verdict: 'PASS',
+      pagesBuilt: 14,
+      linksChecked: 552,
+      testsPassed: 19,
+      testsTotal: 19,
+      widthsChecked: [375, 1280],
+      note: 'The menu is a real button with correct expanded state and six working links. Known gaps reported at the time: Home and End keys are not supported in the menu, and Space does not activate an item.',
+    },
+    {
+      pr: '23+24',
+      title: 'Homepage rewrite and consulting offers',
+      date: '2026-11-18',
+      commit: '250df80 + 3908e9d',
+      verdict: 'PASS',
+      pagesBuilt: 14,
+      linksChecked: 552,
+      testsPassed: 14,
+      testsTotal: 14,
+      widthsChecked: [360, 375, 760, 1280],
+      note: 'Honest note: PR 23 on its own had 1 failing test after the build (12 of 13) because an old test counted each project twice. PR 24 fixes it, so the two went in together and the combined result is 14 of 14.',
+    },
+  ]);
+  assert.equal(existsSync(new URL('../src/pages/tested.astro', import.meta.url)), false);
+  const home = readFileSync(new URL('../src/pages/index.astro', import.meta.url), 'utf8');
+  const workflow = home.slice(home.indexOf('id="how-i-work"'), home.indexOf('id="about"'));
+  assert.match(workflow, /Coding agents write much of my code\./);
+  assert.ok(workflow.indexOf('Coding agents write much of my code.') < workflow.indexOf('<details class="tested-proof">'));
+  assert.match(workflow, /<summary>/);
+  const sitemap = readFileSync(new URL('../src/pages/sitemap.xml.ts', import.meta.url), 'utf8');
+  const layout = readFileSync(new URL('../src/layouts/Layout.astro', import.meta.url), 'utf8');
+  const nav = layout.slice(layout.indexOf('<nav'), layout.indexOf('</nav>'));
+  const palette = readFileSync(new URL('../src/components/CommandPalette.astro', import.meta.url), 'utf8');
+  assert.doesNotMatch(sitemap, /tested/);
+  assert.doesNotMatch(nav, /tested\//);
+  assert.doesNotMatch(palette, /tested\//);
+  assert.doesNotMatch(home, /\/tested\//);
+  const built = new URL('../dist/index.html', import.meta.url);
+  if (!existsSync(built)) return;
+  assert.equal(existsSync(new URL('../dist/tested/index.html', import.meta.url)), false);
+  const html = readFileSync(built, 'utf8');
+  const workflowStart = html.indexOf('id="how-i-work"');
+  const builtWorkflow = html.slice(workflowStart, html.indexOf('id="about"', workflowStart));
+  assert.match(builtWorkflow, /<details class="tested-proof"/);
+  assert.doesNotMatch(readFileSync(new URL('../dist/sitemap.xml', import.meta.url), 'utf8'), /tested/);
+  assert.doesNotMatch(html, /\/tested\//);
+  for (const review of tested.reviews) {
+    assert.ok(builtWorkflow.includes(review.title));
+    assert.ok(builtWorkflow.includes(review.commit));
+    assert.ok(builtWorkflow.includes(review.note));
+    for (const number of String(review.pr).split('+')) {
+      assert.ok(builtWorkflow.includes(`${tested.pullRequestBase}${number}`));
+    }
+  }
+});

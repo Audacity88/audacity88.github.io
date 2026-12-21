@@ -6,8 +6,16 @@ import TerminalFetch from '../components/TerminalFetch.astro';
 import RepoPulse from '../components/RepoPulse.astro';
 import CacheBreakdown from '../components/CacheBreakdown.astro';
 import { projects, openSource } from '../data/content';
+import tested from '../data/tested.json';
 
 const base = import.meta.env.BASE_URL;
+const testedReviews = tested.reviews.map((review) => ({
+  ...review,
+  pulls: String(review.pr).split('+').map((part) => ({
+    number: Number(part),
+    href: `${tested.pullRequestBase}${part}`,
+  })),
+}));
 ---
 
 <Layout>
@@ -118,6 +126,41 @@ const base = import.meta.env.BASE_URL;
       <div><p class="eyebrow">04 / Workflow</p><h2 id="workflow-title">How I work.</h2></div>
       <div class="section-copy">
         <p>Coding agents write much of my code. I specify the problem, review every change, test it live, and decide what ships.</p>
+        <details class="tested-proof">
+          <summary>{tested.title}</summary>
+          <div class="tested-body">
+            <p>{tested.oneLiner}</p>
+            <p class="tested-scope">{tested.scope}</p>
+            <ol>
+              {testedReviews.map((review) => (
+                <li>
+                  <p class="tested-meta">
+                    <time datetime={review.date}>{review.date}</time>
+                    <code>{review.commit}</code>
+                    <span class="tested-badge"><span class="sr-only">Verdict </span>{review.verdict}</span>
+                  </p>
+                  <p class="tested-name">{review.title}</p>
+                  <p class="tested-prs">
+                    {review.pulls.map((pull) => (
+                      <a href={pull.href}>#{pull.number}<span aria-hidden="true"> ↗</span></a>
+                    ))}
+                  </p>
+                  <dl class="tested-stats">
+                    <div><dt>Pages built</dt><dd>{review.pagesBuilt}</dd></div>
+                    <div><dt>Local links checked</dt><dd>{review.linksChecked}</dd></div>
+                    <div><dt>Tests passed out of total</dt><dd>{review.testsPassed} of {review.testsTotal}</dd></div>
+                    <div><dt>Widths checked</dt><dd>{review.widthsChecked.join(', ')}</dd></div>
+                  </dl>
+                  <p class="tested-note">{review.note}</p>
+                </li>
+              ))}
+            </ol>
+            <p class="tested-limits-title">{tested.limitsHeading}</p>
+            <ul>
+              {tested.limits.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -179,3 +222,205 @@ const base = import.meta.env.BASE_URL;
     init();
   }
 </script>
+
+<style>
+  .tested-proof {
+    min-width: 0;
+    margin-top: 0.25rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .tested-proof summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 44px;
+    padding-block: 0.65rem;
+    color: var(--text);
+    font-weight: 550;
+    letter-spacing: -0.02em;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .tested-proof summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .tested-proof summary::after {
+    content: '+';
+    flex: 0 0 auto;
+    color: var(--accent-text);
+    font-family: var(--mono);
+    font-weight: 500;
+  }
+
+  .tested-proof[open] summary::after {
+    content: '–';
+  }
+
+  .tested-proof summary:hover {
+    color: var(--accent-text);
+  }
+
+  .tested-body {
+    min-width: 0;
+    padding-bottom: 0.25rem;
+  }
+
+  .tested-body > p,
+  .tested-note,
+  .tested-scope,
+  .tested-name {
+    overflow-wrap: anywhere;
+  }
+
+  .tested-scope {
+    padding: 0.75rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--tint);
+    color: var(--text);
+  }
+
+  .tested-body ol,
+  .tested-body ul {
+    margin: 0.35rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tested-body ol > li {
+    min-width: 0;
+    padding: 0.9rem 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .tested-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.7rem;
+    margin-bottom: 0.35rem;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+  }
+
+  .tested-meta code {
+    font-family: inherit;
+    overflow-wrap: anywhere;
+  }
+
+  .tested-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.15rem 0.45rem;
+    border: 1px solid #178a42;
+    border-radius: 999px;
+    background: #e7f6ec;
+    color: #0b6b32;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  :root[data-palette='dark'] .tested-badge,
+  :root[data-palette='ocean'] .tested-badge {
+    border-color: #3dbe6e;
+    background: #143322;
+    color: #b6f0c8;
+  }
+
+  :root[data-palette='mono'] .tested-badge {
+    border-color: #7dcca0;
+    background: #12301c;
+    color: #d8ffe6;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-palette]) .tested-badge {
+      border-color: #3dbe6e;
+      background: #143322;
+      color: #b6f0c8;
+    }
+  }
+
+  .tested-name {
+    margin: 0;
+    color: var(--text);
+    font-weight: 550;
+  }
+
+  .tested-prs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 0.85rem;
+    margin: 0.15rem 0 0.45rem;
+  }
+
+  .tested-prs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+  }
+
+  .tested-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem;
+    margin: 0;
+  }
+
+  .tested-stats div {
+    min-width: 0;
+    padding: 0.45rem 0.55rem;
+    border-radius: 6px;
+    background: var(--subtle);
+  }
+
+  .tested-stats dt {
+    margin-bottom: 0.15rem;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.03em;
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+
+  .tested-stats dd {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 550;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+  }
+
+  .tested-note {
+    margin-top: 0.55rem;
+    font-size: 0.9rem;
+  }
+
+  .tested-limits-title {
+    margin: 0.85rem 0 0.35rem;
+    color: var(--text);
+    font-size: 0.95rem;
+    font-weight: 550;
+  }
+
+  .tested-body ul li {
+    margin: 0.4rem 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  @media (min-width: 761px) {
+    .tested-stats {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>
