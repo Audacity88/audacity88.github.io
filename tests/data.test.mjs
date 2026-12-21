@@ -295,6 +295,13 @@ test('built pages retain the locked project list, evidence, attribution, and app
     const html = readFileSync(new URL(`${path}index.html`, root), 'utf8');
     assert.match(html, /<meta name="robots" content="noindex"\s*\/?>/);
     assert.doesNotMatch(html, /<meta name="robots" content="noindex,/);
+    const ring = html.match(/<button\b[^>]*>Ring Eve<\/button>/);
+    assert.ok(ring, `${path} must keep the disabled Ring Eve button`);
+    assert.match(ring[0], /\bdisabled\b/);
+    assert.match(ring[0], /aria-disabled="true"/);
+    assert.doesNotMatch(ring[0], /href|tel:/i);
+    assert.match(html, /href="tel:\+18722594604"/);
+    assert.ok(html.includes('+1 (872) 259-4604'));
   }
   const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
   for (const project of projects) {
@@ -439,9 +446,21 @@ test('meet-eve demo is an unlisted noindex page opened by :eve', () => {
   assert.ok(page.includes('Demo only.'));
   assert.match(page, /<button\b[^>]*\bdisabled\b[^>]*\baria-disabled="true"/);
   assert.match(page, />Ring Eve</);
-  assert.doesNotMatch(page, /\bhref\s*=/);
-  assert.doesNotMatch(page, /tel:/i);
-  assert.doesNotMatch(page, /(?:\+?\d[\d\s().-]{6,}\d)/);
+  const ringButton = page.match(/<button\b[^>]*>Ring Eve<\/button>/)[0];
+  assert.doesNotMatch(ringButton, /\bhref\s*=|tel:/i);
+  assert.ok(page.includes('Ongoing work'));
+  assert.ok(page.includes('What Eve runs right now.'));
+  assert.ok(page.includes('The Ring Eve button above is a demo and does not place a call.'));
+  assert.ok(page.includes('+1 (872) 259-4604'));
+  assert.match(page, /href="tel:\+18722594604"/);
+  assert.ok(page.includes('consulting/#ai-phone-line'));
+  assert.ok(page.includes('screens unwanted calls, takes messages, and sends structured call summaries.'));
+  assert.ok(page.includes('Running a synthetic English/Mandarin voice test suite for live call-handling flows, ticket creation, and status checks.'));
+  assert.ok(page.includes('with strict human-in-the-loop approval gates before any public merge, send, payment, or delete.'));
+  assert.ok(page.includes('Summarizing incoming bills, renewals, and saved reading into short digests. She never replies or sends anything unasked.'));
+  assert.doesNotMatch(page, /passport|social security|diagnos|immigrat|home address/i);
+  assert.deepEqual([...page.matchAll(/tel:\+\d+/g)].map((match) => match[0]), ['tel:+18722594604']);
+  assert.equal([...page.matchAll(/\+1 \(\d{3}\) \d{3}-\d{4}/g)].length, 1);
   assert.doesNotMatch(nav, /meet-eve/);
   assert.doesNotMatch(footer, /meet-eve/);
   assert.doesNotMatch(sitemap, /meet-eve/);
