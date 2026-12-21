@@ -1,0 +1,750 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const base = import.meta.env.BASE_URL;
+
+const tracks = [
+  {
+    id: 'audit',
+    index: '01',
+    title: 'AI workflow audit',
+    price: 'Priced per project. Ask for a quote.',
+    length: 'One to two weeks.',
+    note: 'One working automation on a real task, using your own tools, before you decide anything larger.',
+    items: [
+      'A written map of the tasks, the top three candidates, the tools and access required, and a rough running cost.',
+      'That working automation, with a short note so your team can run it.',
+      'A recommendation on whether to go ahead with an agent team setup.',
+    ],
+  },
+  {
+    id: 'phone',
+    index: '02',
+    title: 'AI phone-line setup',
+    price: '$500 one-time',
+    length: 'Setup and handover.',
+    note: 'Not a SaaS subscription. Third-party phone, calling, hosting and AI usage costs are separate. Calendar booking and texting are subject to verified integration scope. Demo: +1 (872) 259-4604.',
+    items: [
+      'Answers calls on a dedicated number.',
+      'Screens unwanted calls and sends call summaries.',
+      'Instructions for changing its behavior.',
+    ],
+  },
+  {
+    id: 'agents',
+    index: '03',
+    title: 'Agent team setup',
+    price: 'Priced per project. Ask for a quote.',
+    length: 'Three to six weeks.',
+    note: 'Your team pays its own model and tool costs.',
+    items: [
+      'Two to five working agents, each with written instructions and limits.',
+      'Written steps for adding, changing, or turning an agent off.',
+      'Two weeks of tuning after the agents are in daily use.',
+    ],
+  },
+  {
+    id: 'fractional',
+    index: '04',
+    title: 'Fractional AI engineer',
+    price: 'Monthly rate on request.',
+    length: 'Monthly. A three-month minimum is suggested.',
+    note: 'Remote. One AI product or agent workstream, from requirements through what ships.',
+    items: [
+      'The work agreed for that month.',
+      'A weekly written update on what shipped and what is blocked.',
+    ],
+  },
+  {
+    id: 'grok',
+    index: '05',
+    title: 'Grok Bot assistant setup',
+    price: '~$300–600 · $150/hr',
+    length: 'One session.',
+    note: 'About $300–600 depending on how long it takes, at $150/hr. Remote is possible; in-person is probably ideal.',
+    items: [
+      'A personal AI assistant with your accounts, routines, and approvals.',
+      'Presets to start, then customized to you.',
+    ],
+  },
+];
+---
+
+<Layout
+  title="Work with me | Dan Gilles"
+  description="Pick a consulting track and build a project brief on this page. Nothing is stored or sent until you email it."
+  noindex
+  robots="noindex"
+>
+  <main id="main" class="container work-page" tabindex="-1">
+    <section class="brief-hero" aria-labelledby="work-title">
+      <div class="brief-hero-copy">
+        <p class="eyebrow">Engagement scope &amp; brief builder</p>
+        <h1 id="work-title">Work with me</h1>
+        <p class="lede">Pick a track from the live consulting list, answer three questions, and leave with a project brief. The full write-ups stay on <a href={`${base}consulting/`}>Consulting</a>.</p>
+      </div>
+      <aside class="method" aria-label="How this page works">
+        <p class="eyebrow">On this page</p>
+        <ol>
+          <li><span>01</span> Choose a track</li>
+          <li><span>02</span> Answer three questions</li>
+          <li><span>03</span> Copy the brief, or open it in your email</li>
+        </ol>
+        <p class="method-note" id="builder-note">Client-side brief builder. This page does not submit, store, or send what you enter.</p>
+      </aside>
+    </section>
+
+    <section class="track-section" aria-labelledby="tracks-title">
+      <div class="section-label">
+        <p class="eyebrow">01 / Tracks</p>
+        <h2 id="tracks-title">Choose an engagement</h2>
+      </div>
+      <div class="track-grid" role="radiogroup" aria-labelledby="tracks-title">
+        {tracks.map((track, index) => (
+          <article class:list={['track-card', { 'has-demo': track.id === 'phone' }]}>
+            <label class="track">
+              <input
+                type="radio"
+                name="track"
+                value={track.id}
+                checked={index === 0}
+                aria-labelledby={`track-${track.id}-title`}
+                aria-describedby={`track-${track.id}-meta`}
+                data-title={track.title}
+                data-price={track.price}
+                data-length={track.length}
+                data-note={track.note}
+                data-items={track.items.join(' | ')}
+              />
+              <span class="track-index" aria-hidden="true">{track.index}</span>
+              <span class="track-main" id={`track-${track.id}-meta`}>
+                <span class="track-head">
+                  <span class="track-title" id={`track-${track.id}-title`}>{track.title}</span>
+                  <span class="track-price">{track.price}</span>
+                </span>
+                <span class="track-length">{track.length}</span>
+                <ul>
+                  {track.items.map((item) => <li>{item}</li>)}
+                </ul>
+                <span class="track-selected" aria-hidden="true">Selected</span>
+              </span>
+            </label>
+            {track.id === 'phone' && (
+              <p class="track-demo">Live demo: <a href="tel:+18722594604">+1 (872) 259-4604</a></p>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="scope-section" aria-labelledby="scope-title">
+      <div class="section-label">
+        <p class="eyebrow">02 / Scope</p>
+        <h2 id="scope-title">Three questions</h2>
+      </div>
+      <div class="scope-layout">
+        <form id="brief-builder" aria-describedby="builder-note">
+          <div class="field">
+            <label for="scope-team">Team size and context</label>
+            <select id="scope-team" name="team">
+              <option>Solo founder or consultant</option>
+              <option>Small team, 2–5 people</option>
+              <option>Larger team</option>
+            </select>
+          </div>
+          <fieldset class="field">
+            <legend>Tools already in use</legend>
+            <div class="chips">
+              {['Email', 'Calendar', 'Slack', 'Docs', 'GitHub', 'Phone'].map((tool) => (
+                <label class="chip">
+                  <input type="checkbox" name="tool" value={tool} />
+                  <span>{tool}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="scope-timeline">Timeline</label>
+            <select id="scope-timeline" name="timeline">
+              <option selected>Just exploring</option>
+              <option>This month</option>
+              <option>Next 1–3 months</option>
+            </select>
+          </div>
+        </form>
+
+        <aside class="brief-sheet" aria-labelledby="brief-heading">
+          <div class="brief-toolbar">
+            <div>
+              <p class="eyebrow" id="brief-heading">Project brief</p>
+              <p class="brief-flag">Draft on this page. Nothing has been sent.</p>
+            </div>
+            <div class="brief-actions">
+              <button type="button" class="button primary" id="copy-brief">Copy brief</button>
+              <a class="button secondary" id="email-brief" href="mailto:dan@dangilles.dev">Email brief</a>
+            </div>
+          </div>
+          <p id="copy-status" class="copy-status" role="status"></p>
+          <h3 id="brief-title">AI workflow audit</h3>
+          <dl>
+            <div><dt>Price</dt><dd id="brief-price">Priced per project. Ask for a quote.</dd></div>
+            <div><dt>Length</dt><dd id="brief-length">One to two weeks.</dd></div>
+            <div><dt>Team</dt><dd id="brief-team">Solo founder or consultant</dd></div>
+            <div><dt>Tools</dt><dd id="brief-tools">Not specified</dd></div>
+            <div><dt>Timeline</dt><dd id="brief-when">Just exploring</dd></div>
+          </dl>
+          <h4>Deliverables</h4>
+          <ul id="brief-items">
+            {tracks[0].items.map((item) => <li>{item}</li>)}
+          </ul>
+          <p id="brief-extra" class="brief-extra">{tracks[0].note}</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <script is:inline>
+    (function () {
+      var form = document.getElementById('brief-builder');
+      var email = document.getElementById('email-brief');
+      var copy = document.getElementById('copy-brief');
+      var status = document.getElementById('copy-status');
+      if (!form || !email || !copy) return;
+
+      var titleEl = document.getElementById('brief-title');
+      var priceEl = document.getElementById('brief-price');
+      var lengthEl = document.getElementById('brief-length');
+      var teamEl = document.getElementById('brief-team');
+      var toolsEl = document.getElementById('brief-tools');
+      var whenEl = document.getElementById('brief-when');
+      var itemsEl = document.getElementById('brief-items');
+      var extraEl = document.getElementById('brief-extra');
+
+      function selectedTrack() {
+        return document.querySelector('.track-grid input[name="track"]:checked');
+      }
+
+      function fieldValue(id) {
+        var field = document.getElementById(id);
+        return field ? field.value : '';
+      }
+
+      function selectedTools() {
+        return Array.prototype.map.call(form.querySelectorAll('input[name="tool"]:checked'), function (input) {
+          return input.value;
+        });
+      }
+
+      function briefText() {
+        var track = selectedTrack();
+        var title = track ? track.getAttribute('data-title') : '';
+        var price = track ? track.getAttribute('data-price') : '';
+        var length = track ? track.getAttribute('data-length') : '';
+        var note = track ? track.getAttribute('data-note') : '';
+        var items = track && track.getAttribute('data-items') ? track.getAttribute('data-items').split(' | ') : [];
+        var team = fieldValue('scope-team');
+        var when = fieldValue('scope-timeline');
+        var tools = selectedTools();
+        var toolLine = tools.length ? tools.join(', ') : 'Not specified';
+        var lines = [
+          'Work with me — project brief',
+          'Client-side draft. Nothing has been sent.',
+          '',
+          'Track: ' + title,
+          'Price: ' + price,
+          'Length: ' + length,
+          '',
+          'Team: ' + team,
+          'Tools: ' + toolLine,
+          'Timeline: ' + when,
+          '',
+          'Deliverables',
+        ];
+        items.forEach(function (item) { lines.push('- ' + item); });
+        if (note) {
+          lines.push('');
+          lines.push(note);
+        }
+        return lines.join('\n');
+      }
+
+      function refresh() {
+        var track = selectedTrack();
+        if (!track || !titleEl || !itemsEl) return;
+        var items = (track.getAttribute('data-items') || '').split(' | ').filter(Boolean);
+        var tools = selectedTools();
+        titleEl.textContent = track.getAttribute('data-title') || '';
+        priceEl.textContent = track.getAttribute('data-price') || '';
+        lengthEl.textContent = track.getAttribute('data-length') || '';
+        teamEl.textContent = fieldValue('scope-team');
+        toolsEl.textContent = tools.length ? tools.join(', ') : 'Not specified';
+        whenEl.textContent = fieldValue('scope-timeline');
+        itemsEl.replaceChildren();
+        items.forEach(function (item) {
+          var li = document.createElement('li');
+          li.textContent = item;
+          itemsEl.appendChild(li);
+        });
+        var note = track.getAttribute('data-note') || '';
+        extraEl.hidden = !note;
+        extraEl.textContent = note;
+        var text = briefText();
+        var subject = 'Project brief: ' + (track.getAttribute('data-title') || 'Work with me');
+        email.href = 'mailto:dan@dangilles.dev?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
+      }
+
+      var trackGrid = document.querySelector('.track-grid');
+      if (trackGrid) trackGrid.addEventListener('change', refresh);
+      form.addEventListener('change', refresh);
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+      });
+      copy.addEventListener('click', function () {
+        var text = briefText();
+        var done = function () { if (status) status.textContent = 'Copied.'; };
+        var fail = function () { if (status) status.textContent = 'Select the brief and copy it manually.'; };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, fail);
+        } else {
+          fail();
+        }
+      });
+      refresh();
+    })();
+  </script>
+</Layout>
+
+<style>
+  .work-page {
+    padding-bottom: 4rem;
+  }
+
+  .brief-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(16rem, 0.8fr);
+    gap: 3rem;
+    align-items: start;
+    padding-block: 3.5rem 2.75rem;
+  }
+
+  .brief-hero h1 {
+    max-width: 10ch;
+  }
+
+  .lede {
+    max-width: 42rem;
+    margin-top: 1.25rem;
+    font-size: 1.08rem;
+    line-height: 1.6;
+  }
+
+  .method {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    padding: 1.15rem 1.25rem 1.25rem;
+  }
+
+  .method .eyebrow {
+    margin-bottom: 0.35rem;
+  }
+
+  .method ol {
+    list-style: none;
+    margin: 0.35rem 0 0;
+    padding: 0;
+  }
+
+  .method li {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: baseline;
+    padding: 0.8rem 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .method li span {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    color: var(--accent-text);
+  }
+
+  .method-note {
+    margin: 0.35rem 0 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+
+  .track-section,
+  .scope-section {
+    padding-top: 2.75rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .section-label {
+    margin-bottom: 1.5rem;
+  }
+
+  .section-label .eyebrow {
+    margin-bottom: 0.45rem;
+  }
+
+  .section-label h2 {
+    font-size: clamp(1.85rem, 3vw, 2.6rem);
+    letter-spacing: -0.045em;
+  }
+
+  .track-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .track-card {
+    min-width: 0;
+    padding: 1.15rem 1.15rem 1.2rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+  }
+
+  .track-card:has(:checked) {
+    border-color: var(--accent);
+    background: var(--tint);
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+
+  .track {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.4rem minmax(0, 1fr);
+    gap: 0.85rem;
+    min-width: 0;
+    cursor: pointer;
+  }
+
+  .track input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  .track:focus-within {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  .track-index {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    padding-top: 0.35rem;
+  }
+
+  .track-card:has(:checked) .track-index,
+  .track-card:has(:checked) .track-selected {
+    color: var(--accent-text);
+  }
+
+  .track-main {
+    min-width: 0;
+  }
+
+  .track-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem 1rem;
+  }
+
+  .track-title {
+    font-size: 1.2rem;
+    font-weight: 550;
+    letter-spacing: -0.03em;
+    line-height: 1.25;
+  }
+
+  .track-price {
+    color: var(--accent-text);
+    font-weight: 550;
+    font-size: 0.95rem;
+  }
+
+  .track-length {
+    display: block;
+    margin-top: 0.3rem;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .track ul {
+    margin: 0.75rem 0 0;
+    padding-left: 1.1rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .track li {
+    margin: 0.28rem 0;
+  }
+
+  .track-demo {
+    margin: 0.85rem 0 0 3.25rem;
+    font-size: 0.95rem;
+  }
+
+  .track-demo a {
+    overflow-wrap: anywhere;
+  }
+
+  .track-selected {
+    display: none;
+    margin-top: 0.75rem;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .track-card:has(:checked) .track-selected {
+    display: inline-block;
+  }
+
+  .scope-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .field {
+    margin: 0 0 1.25rem;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  .field legend,
+  .field > label {
+    display: block;
+    margin-bottom: 0.5rem;
+    padding: 0;
+    font-weight: 550;
+  }
+
+  .field select {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-height: 48px;
+    padding: 0.65rem 0.8rem;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .chip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+
+  .chip input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  .chip:focus-within {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  .chip:has(:checked) {
+    border-color: var(--accent);
+    background: var(--tint);
+    color: var(--accent-text);
+  }
+
+  .brief-sheet {
+    min-width: 0;
+    padding: 1.2rem 1.25rem 1.35rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+  }
+
+  .brief-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .brief-toolbar .eyebrow {
+    margin-bottom: 0.3rem;
+  }
+
+  .brief-flag {
+    margin: 0;
+    max-width: 28ch;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .brief-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .brief-actions .button {
+    justify-content: center;
+    min-height: 44px;
+    max-width: 100%;
+  }
+
+  .copy-status {
+    min-height: 1.25rem;
+    margin: 0.75rem 0 0;
+    color: var(--accent-text);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+  }
+
+  .brief-sheet h3 {
+    margin-top: 1rem;
+    font-size: 1.55rem;
+    letter-spacing: -0.03em;
+  }
+
+  .brief-sheet dl {
+    margin: 0.9rem 0 0;
+  }
+
+  .brief-sheet dl div {
+    display: grid;
+    grid-template-columns: 6.25rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.55rem 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .brief-sheet dt {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .brief-sheet dd {
+    margin: 0;
+    line-height: 1.45;
+  }
+
+  .brief-sheet h4 {
+    margin: 1.1rem 0 0.4rem;
+    font-size: 0.78rem;
+    font-weight: 550;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .brief-sheet ul {
+    margin: 0;
+    padding-left: 1.1rem;
+    line-height: 1.5;
+  }
+
+  .brief-sheet li {
+    margin: 0.3rem 0;
+  }
+
+  .brief-extra {
+    margin: 1rem 0 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+
+  @media (min-width: 980px) {
+    .track-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .brief-sheet {
+      position: sticky;
+      top: 1.25rem;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .brief-hero,
+    .scope-layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+
+    .brief-hero {
+      padding-top: 2rem;
+    }
+
+    .brief-hero h1 {
+      max-width: none;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .track-card,
+    .track {
+      padding: 1rem;
+    }
+
+    .track {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.35rem;
+      padding: 0;
+    }
+
+    .track-demo {
+      margin-left: 0;
+    }
+
+    .brief-sheet dl div {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.15rem;
+    }
+
+  }
+</style>

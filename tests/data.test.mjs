@@ -335,6 +335,63 @@ test('built pages retain the locked project list, evidence, attribution, and app
   inspect(root);
 });
 
+test('work with me demo stays out of the nav and sitemap and is a command', () => {
+  const page = readFileSync(new URL('../src/pages/work-with-me.astro', import.meta.url), 'utf8');
+  const consulting = readFileSync(new URL('../src/pages/consulting.astro', import.meta.url), 'utf8');
+  const sitemap = readFileSync(new URL('../src/pages/sitemap.xml.ts', import.meta.url), 'utf8');
+  const layout = readFileSync(new URL('../src/layouts/Layout.astro', import.meta.url), 'utf8');
+  const palette = readFileSync(new URL('../src/components/CommandPalette.astro', import.meta.url), 'utf8');
+  const nav = layout.slice(layout.indexOf('<nav'), layout.indexOf('</nav>'));
+  const hire = new URL('../src/pages/hire.astro', import.meta.url);
+
+  assert.match(page, /<h1 id="work-title">Work with me<\/h1>/);
+  assert.match(page, /robots="noindex"/);
+  assert.match(page, /noindex/);
+  assert.doesNotMatch(nav, /work-with-me/);
+  assert.doesNotMatch(sitemap, /work-with-me/);
+  assert.match(palette, /name: 'work'/);
+  assert.match(palette, /setLastCommand\(':work'\)/);
+  assert.match(palette, /work-with-me\//);
+  assert.match(consulting, /work-with-me\//);
+  assert.doesNotMatch(page, /\/hire\//);
+  assert.match(page, /Client-side brief builder\. This page does not submit, store, or send what you enter\./);
+  assert.match(page, /preventDefault/);
+  assert.match(page, /AI workflow audit/);
+  assert.match(page, /AI phone-line setup/);
+  assert.match(page, /Agent team setup/);
+  assert.match(page, /Fractional AI engineer/);
+  assert.match(page, /Grok Bot assistant setup/);
+  assert.match(page, /\$500 one-time/);
+  assert.match(page, /\$150\/hr/);
+  assert.match(page, /tel:\+18722594604/);
+  assert.match(page, /\+1 \(872\) 259-4604/);
+  assert.match(page, /Team size and context/);
+  assert.match(page, /Tools already in use/);
+  assert.match(page, /id="scope-timeline"/);
+  assert.match(page, /id="copy-brief"/);
+  assert.match(page, /mailto:dan@dangilles\.dev/);
+  assert.doesNotMatch(page, /\baction\s*=/);
+  assert.doesNotMatch(page, /fetch\s*\(|XMLHttpRequest|sendBeacon|new\s+WebSocket/);
+  assert.doesNotMatch(page, /I reply personally, usually within two business days/);
+  if (existsSync(hire)) {
+    const hirePage = readFileSync(hire, 'utf8');
+    assert.match(hirePage, /Need help with a project instead\?/);
+    assert.match(hirePage, /work-with-me\//);
+  }
+
+  const built = new URL('../dist/work-with-me/index.html', import.meta.url);
+  if (!existsSync(built)) return;
+  const html = readFileSync(built, 'utf8');
+  assert.match(html, /<meta name="robots" content="noindex"\s*\/?>/);
+  assert.doesNotMatch(html, /content="noindex,\s*follow"/);
+  assert.doesNotMatch(html, /<form\b[^>]*\baction\s*=/i);
+  assert.match(html, /mailto:dan@dangilles\.dev/);
+  const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map((match) => match[1]).join('\n');
+  assert.doesNotMatch(scripts, /fetch\s*\(|XMLHttpRequest|sendBeacon|new\s+WebSocket/);
+  const builtSitemap = readFileSync(new URL('../dist/sitemap.xml', import.meta.url), 'utf8');
+  assert.doesNotMatch(builtSitemap, /work-with-me/);
+});
+
 test('art page lists only sourced works with links back and stays out of the main nav', () => {
   const art = JSON.parse(readFileSync(new URL('../src/data/art.json', import.meta.url), 'utf8'));
   assert.ok(art.length > 0);
@@ -365,6 +422,7 @@ test('consulting page is /consulting/ and /offers/ only refreshes to it', () => 
   assert.match(offers, /<a href="\/consulting\/">/);
   assert.match(sitemap, /\$\{base\}consulting\//);
   assert.doesNotMatch(sitemap, /offers\//);
+  assert.doesNotMatch(sitemap, /work-with-me/);
   function walk(folder) {
     for (const entry of readdirSync(folder, { withFileTypes: true })) {
       const file = new URL(entry.name, folder);
