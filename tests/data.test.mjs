@@ -477,7 +477,7 @@ test('cache breakdown is inline on the home page and is not a separate route', (
   }
 });
 
-test('tested page renders recorded reviews, stays noindex, and stays off the sitemap and main nav', () => {
+test('tested results render in the workflow disclosure and have no standalone page', () => {
   const tested = read('tested');
   assert.equal(tested.pageTitle, 'Tested | Dan Gilles');
   assert.equal(tested.title, 'Last verified builds');
@@ -531,31 +531,35 @@ test('tested page renders recorded reviews, stays noindex, and stays off the sit
       note: 'Honest note: PR 23 on its own had 1 failing test after the build (12 of 13) because an old test counted each project twice. PR 24 fixes it, so the two went in together and the combined result is 14 of 14.',
     },
   ]);
-  const page = readFileSync(new URL('../src/pages/tested.astro', import.meta.url), 'utf8');
+  assert.equal(existsSync(new URL('../src/pages/tested.astro', import.meta.url)), false);
+  const home = readFileSync(new URL('../src/pages/index.astro', import.meta.url), 'utf8');
+  const workflow = home.slice(home.indexOf('id="how-i-work"'), home.indexOf('id="about"'));
+  assert.match(workflow, /Coding agents write much of my code\./);
+  assert.ok(workflow.indexOf('Coding agents write much of my code.') < workflow.indexOf('<details class="tested-proof">'));
+  assert.match(workflow, /<summary>/);
   const sitemap = readFileSync(new URL('../src/pages/sitemap.xml.ts', import.meta.url), 'utf8');
   const layout = readFileSync(new URL('../src/layouts/Layout.astro', import.meta.url), 'utf8');
   const nav = layout.slice(layout.indexOf('<nav'), layout.indexOf('</nav>'));
   const palette = readFileSync(new URL('../src/components/CommandPalette.astro', import.meta.url), 'utf8');
-  assert.match(page, /<Layout /);
-  assert.match(page, /robots="noindex"/);
-  assert.match(page, /tested\.json/);
   assert.doesNotMatch(sitemap, /tested/);
-  assert.doesNotMatch(nav, /tested/);
-  assert.match(palette, /name: 'tested'/);
-  assert.match(palette, /\$\{base\}tested\//);
-  // The sitemap page list is indexable URLs. /tested/ is noindex, so it does not belong there.
-  const built = new URL('../dist/tested/index.html', import.meta.url);
+  assert.doesNotMatch(nav, /tested\//);
+  assert.doesNotMatch(palette, /tested\//);
+  assert.doesNotMatch(home, /\/tested\//);
+  const built = new URL('../dist/index.html', import.meta.url);
   if (!existsSync(built)) return;
+  assert.equal(existsSync(new URL('../dist/tested/index.html', import.meta.url)), false);
   const html = readFileSync(built, 'utf8');
-  assert.match(html, /<meta name="robots" content="noindex">/);
-  assert.doesNotMatch(html, /noindex,\s*follow/);
+  const workflowStart = html.indexOf('id="how-i-work"');
+  const builtWorkflow = html.slice(workflowStart, html.indexOf('id="about"', workflowStart));
+  assert.match(builtWorkflow, /<details class="tested-proof"/);
   assert.doesNotMatch(readFileSync(new URL('../dist/sitemap.xml', import.meta.url), 'utf8'), /tested/);
+  assert.doesNotMatch(html, /\/tested\//);
   for (const review of tested.reviews) {
-    assert.ok(html.includes(review.title));
-    assert.ok(html.includes(review.commit));
-    assert.ok(html.includes(review.note));
+    assert.ok(builtWorkflow.includes(review.title));
+    assert.ok(builtWorkflow.includes(review.commit));
+    assert.ok(builtWorkflow.includes(review.note));
     for (const number of String(review.pr).split('+')) {
-      assert.ok(html.includes(`${tested.pullRequestBase}${number}`));
+      assert.ok(builtWorkflow.includes(`${tested.pullRequestBase}${number}`));
     }
   }
 });
