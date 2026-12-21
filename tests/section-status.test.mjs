@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { nextItemIndex, scrollBehavior, sectionLabel, sections } from '../src/lib/section-jump.ts';
 
 const component = readFileSync(new URL('../src/components/SectionStatus.astro', import.meta.url), 'utf8');
+const globalCss = readFileSync(new URL('../src/styles/global.css', import.meta.url), 'utf8');
 
 test('section jump menu uses the six tracked home sections', () => {
   assert.deepEqual(sections.map((section) => section.id), [
@@ -58,6 +59,11 @@ test('section status chip is a popup button without pointer-events none', () => 
   assert.match(component, /:hover/);
   assert.match(component, /:focus-visible/);
   assert.doesNotMatch(component, /pointer-events:\s*none/);
+});
+
+test('footer clears the fixed section chip when the chip is visible', () => {
+  assert.match(globalCss, /body:has\(\.section-status:not\(\[hidden\]\)\)\s*\.site-footer/);
+  assert.match(globalCss, /padding-bottom:\s*5\.5rem/);
 });
 
 test('built home page includes the section jump button', {

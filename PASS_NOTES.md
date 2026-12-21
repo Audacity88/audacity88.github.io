@@ -833,3 +833,16 @@ Dropped the unmerged Hire page review. The limits heading is now "What this sect
 
 The portfolio build does not verify the projects.
 
+
+## Pass: Footer clears fixed section chip, 2026-12-21
+
+`facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged, including approval flags and the published demo/pilot, not-production wording.
+
+At 375×812 scrolled to the bottom of `/`, the fixed section chip (`06 / contact`) overlapped the footer "Back to top" link and intercepted taps. The same overlap appeared at 1280×800. Added a CSS-only clearance: when `.section-status` is visible, `.site-footer` uses `padding-bottom: 5.5rem` via `body:has(.section-status:not([hidden]))`. Pages where the chip stays hidden keep the original `1.75rem` footer padding.
+
+- `npm test` passed all 46 tests, with no failures and no skips. Added a source assertion for the clearance rule.
+- `ASTRO_TELEMETRY_DISABLED=1 npx astro check` reported 0 errors, 0 warnings, and 0 hints.
+- `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. Astro check: 0 errors, 0 warnings, 0 hints. 18 pages. `check:links` checked 632 local references across 18 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- Headless Chrome on the built home page: at 375×812 and 1280×800 scrolled to the bottom, `document.elementFromPoint` at the center of "Back to top" hit the link (not the chip), bounding boxes did not overlap, and `scrollWidth` equaled `clientWidth`. On `/consulting/` the chip stayed hidden and footer padding stayed `28px`. Lighthouse was not run. A local static server served `dist/` only for this check.
+
+The portfolio build does not verify the projects.
