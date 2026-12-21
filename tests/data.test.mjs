@@ -285,8 +285,35 @@ test('built pages retain the locked project list, evidence, attribution, and app
   const expectedIds = projects.map((project) => project.id);
   assert.deepEqual([...home.matchAll(/<article[^>]*data-project="([^"]+)"/g)].map((match) => match[1]), expectedIds);
   assert.deepEqual(readdirSync(new URL('projects/', root)).sort(), [...expectedIds].sort());
-  assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]),
-    ['', 'consulting/', 'property/', 'now/', 'resume/', 'art/', ...expectedIds.map((id) => `projects/${id}/`)].map((path) => new URL(path, base).href));
+  const indexedPaths = ['', 'consulting/', 'property/', 'now/', 'resume/', 'art/', ...expectedIds.map((id) => `projects/${id}/`)];
+  const unindexedPaths = ['meet-eve/'];
+  const locations = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
+  assert.deepEqual(locations, indexedPaths.map((path) => new URL(path, base).href));
+  for (const path of unindexedPaths) {
+    assert.ok(existsSync(new URL(`${path}index.html`, root)), `${path} must be built`);
+    assert.ok(!locations.includes(new URL(path, base).href), `${path} must stay out of the sitemap`);
+    const html = readFileSync(new URL(`${path}index.html`, root), 'utf8');
+    assert.match(html, /<meta name="robots" content="noindex"\s*\/?>/);
+    assert.doesNotMatch(html, /<meta name="robots" content="noindex,/);
+    const ring = html.match(/<button\b[^>]*>Ring Eve<\/button>/);
+    assert.ok(ring, `${path} must keep the disabled Ring Eve button`);
+    assert.match(ring[0], /\bdisabled\b/);
+    assert.match(ring[0], /aria-disabled="true"/);
+    assert.doesNotMatch(ring[0], /href|tel:/i);
+    assert.match(html, /href="tel:\+18722594604"/);
+    assert.ok(html.includes('+1 (872) 259-4604'));
+    assert.ok(html.includes('How the workshop works'));
+    assert.ok(html.includes('Sample handoffs, simplified.'));
+    const roleRadios = [...html.matchAll(/<input\b[^>]*>/g)].map((match) => match[0]).filter((tag) => tag.includes('role-radio'));
+    assert.equal(roleRadios.length, 13);
+    for (const tag of roleRadios) {
+      const id = tag.match(/\bid="role-([^"]+)"/)[1];
+      assert.match(tag, new RegExp(`aria-controls="panel-${id}"`));
+      assert.equal(tag.match(/aria-expanded="(true|false)"/)[1], id === 'captain' ? 'true' : 'false');
+      assert.ok(html.includes(`id="panel-${id}"`), `missing panel-${id}`);
+    }
+    assert.equal(existsSync(new URL('workshop/index.html', root)), false);
+  }
   const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
   for (const project of projects) {
     const html = readFileSync(new URL(`projects/${project.id}/index.html`, root), 'utf8');
@@ -407,6 +434,88 @@ test('art page lists only sourced works with links back and stays out of the mai
   const nav = layout.slice(layout.indexOf('<nav'), layout.indexOf('</nav>'));
   assert.doesNotMatch(nav, /art\//);
   assert.match(layout.slice(layout.indexOf('<footer')), /art\//);
+});
+
+test('meet-eve demo is an unlisted noindex page opened by :eve', () => {
+  const page = readFileSync(new URL('../src/pages/meet-eve.astro', import.meta.url), 'utf8');
+  const layout = readFileSync(new URL('../src/layouts/Layout.astro', import.meta.url), 'utf8');
+  const sitemap = readFileSync(new URL('../src/pages/sitemap.xml.ts', import.meta.url), 'utf8');
+  const palette = readFileSync(new URL('../src/components/CommandPalette.astro', import.meta.url), 'utf8');
+  const nav = layout.slice(layout.indexOf('<nav'), layout.indexOf('</nav>'));
+  const footer = layout.slice(layout.indexOf('<footer'));
+  assert.match(page, /<Layout /);
+  assert.match(page, /robots="noindex"/);
+  assert.ok(page.includes('Meet Eve, the AI who answers my phone.'));
+  assert.ok(page.includes("Eve is my AI assistant. She answers my personal phone line so callers get a real response instead of voicemail. She tells every caller up front that she's an AI. She takes a name, a reason and a callback number, and can transfer a call to me when it's right. After every call I get an email with a summary and what I need to do."));
+  assert.ok(page.includes('Example call, fictional caller'));
+  assert.ok(page.includes("Hi, you've reached Dan's phone. I'm Eve, his AI assistant. How can I help?"));
+  assert.ok(page.includes("Sure, it's [number]. We want to automate our invoice processing."));
+  assert.ok(page.includes('What Eve will do'));
+  assert.ok(page.includes("What Eve won't do"));
+  assert.ok(page.includes('People Dan trusts get more help than strangers, and strangers get a polite message-taker.'));
+  assert.ok(page.includes('QR code from my LinkedIn banner'));
+  assert.ok(page.includes('Demo only.'));
+  assert.match(page, /<button\b[^>]*\bdisabled\b[^>]*\baria-disabled="true"/);
+  assert.match(page, />Ring Eve</);
+  const ringButton = page.match(/<button\b[^>]*>Ring Eve<\/button>/)[0];
+  assert.doesNotMatch(ringButton, /\bhref\s*=|tel:/i);
+  assert.ok(page.includes('Ongoing work'));
+  assert.ok(page.includes('What Eve runs right now.'));
+  assert.ok(page.includes('The Ring Eve button above is a demo and does not place a call.'));
+  assert.ok(page.includes('+1 (872) 259-4604'));
+  assert.match(page, /href="tel:\+18722594604"/);
+  assert.ok(page.includes('consulting/#ai-phone-line'));
+  assert.ok(page.includes('screens unwanted calls, takes messages, and sends structured call summaries.'));
+  assert.ok(page.includes('Running a synthetic voice test suite for live call-handling flows, ticket creation, and status checks.'));
+  assert.ok(page.includes('Eve in the browser'));
+  assert.ok(page.includes("I'm exploring a browser-based version of Eve for bilingual conversation and a structured intake task. It's a work in progress, testing is underway, and it isn't publicly available yet."));
+  assert.ok(page.includes('with strict human-in-the-loop approval gates before any public merge, send, payment, or delete.'));
+  assert.ok(page.includes('Summarizing incoming bills, renewals, and saved reading into short digests. She never replies or sends anything unasked.'));
+  assert.doesNotMatch(page, /passport|social security|diagnos|immigrat|home address/i);
+  assert.deepEqual([...page.matchAll(/tel:\+\d+/g)].map((match) => match[0]), ['tel:+18722594604']);
+  assert.equal([...page.matchAll(/\+1 \(\d{3}\) \d{3}-\d{4}/g)].length, 1);
+  assert.ok(page.includes('How the workshop works'));
+  assert.ok(page.includes('WorkshopDiagram'));
+  assert.doesNotMatch(nav, /meet-eve|workshop/i);
+  assert.doesNotMatch(footer, /meet-eve|workshop/i);
+  assert.doesNotMatch(sitemap, /meet-eve|workshop/);
+  assert.doesNotMatch(palette, /workshop\//);
+  assert.equal(existsSync(new URL('../src/pages/workshop.astro', import.meta.url)), false);
+  assert.match(palette, /name:\s*'eve'/);
+  assert.match(palette, /setLastCommand\(':eve'\)/);
+  assert.match(palette, /meet-eve\//);
+});
+
+test('workshop diagram is embedded on meet-eve and is not its own page', () => {
+  const diagram = readFileSync(new URL('../src/components/WorkshopDiagram.astro', import.meta.url), 'utf8');
+  const box = readFileSync(new URL('../src/components/WorkshopBox.astro', import.meta.url), 'utf8');
+  const home = readFileSync(new URL('../src/pages/index.astro', import.meta.url), 'utf8');
+  assert.equal(existsSync(new URL('../src/pages/workshop.astro', import.meta.url)), false);
+  assert.doesNotMatch(home, /workshop/i);
+  assert.ok(diagram.includes('Sample handoffs, simplified.'));
+  assert.ok(diagram.includes("The doer owns the work end to end. Reviewers send verdicts to the owner, never straight to Captain. One report per piece of work. Nothing is sent, paid or posted without Captain's own yes."));
+  for (const label of [
+    'Captain (the owner)',
+    'Chief of Staff',
+    'Connector (ops and routing)',
+    'Builder (Coding)',
+    'Tester',
+    'Integrations',
+    'Career',
+    'Work',
+    'Travel',
+    'Finances',
+    'Social',
+    'Websites',
+    'Health',
+  ]) {
+    assert.ok(diagram.includes(label), `missing role ${label}`);
+  }
+  assert.doesNotMatch(diagram, /immigration|\$\d|\/Users\/|passport|social security|home address/i);
+  assert.match(box, /aria-controls=\{`panel-\$\{id\}`\}/);
+  assert.match(box, /aria-expanded=\{checked \? 'true' : 'false'\}/);
+  assert.match(diagram, /id=\{`panel-\$\{role\.id\}`\}/);
+  assert.match(diagram, /setAttribute\('aria-expanded', radio === selected \? 'true' : 'false'\)/);
 });
 
 test('consulting page is /consulting/ and /offers/ only refreshes to it', () => {
