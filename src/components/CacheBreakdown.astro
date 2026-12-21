@@ -1,0 +1,221 @@
+---
+import { DEFAULT_ILLUSTRATIVE_HIT_RATE, illustrativeCacheCost } from '../lib/illustrative-cache-cost.mjs';
+
+const initialCost = illustrativeCacheCost(DEFAULT_ILLUSTRATIVE_HIT_RATE);
+---
+
+<details class="cache-breakdown">
+  <summary>How a cache hit works</summary>
+  <div class="cache-breakdown-body">
+    <p class="cache-breakdown-note">Numbers in this breakdown are illustrative.</p>
+    <p>A provider reuses the start of a prompt when that start is byte-identical.</p>
+    <p>Evicting or rewriting an earlier message or image changes the prefix. The provider then reads the whole prompt again.</p>
+    <p>Keep the early history stable. Append new turns. Keep unrelated bugs out of the cache fix.</p>
+    <figure class="cache-mini">
+      <div class="cache-bars" aria-hidden="true">
+        <p class="cache-kicker">Cache hit</p>
+        <div class="cache-bar">
+          <span class="cache-seg stable">Stable prefix</span>
+          <span class="cache-seg added">New turn</span>
+        </div>
+        <p class="cache-kicker">Cache miss</p>
+        <div class="cache-bar">
+          <span class="cache-seg changed">Prefix changed</span>
+          <span class="cache-seg added">New turn</span>
+        </div>
+      </div>
+      <figcaption>
+        Text version. Cache hit: a stable prefix block, then a new turn. The provider reuses the start. Cache miss when the prefix changes: the earlier block is different, then a new turn. The provider reads the whole prompt again.
+      </figcaption>
+    </figure>
+    <div class="cache-slider">
+      <label for="cache-hit-rate">Cache hit rate</label>
+      <p id="cache-hit-rate-help">Illustrative scale from 0% to 100%. Each step is 10 percentage points.</p>
+      <input
+        id="cache-hit-rate"
+        class="cache-hit-rate"
+        type="range"
+        min="0"
+        max="100"
+        step="10"
+        value={DEFAULT_ILLUSTRATIVE_HIT_RATE}
+        aria-valuetext={initialCost.ariaValueText}
+        aria-describedby="cache-hit-rate-help cache-cost-readout"
+      />
+      <div id="cache-cost-readout" class="cache-readout" aria-live="polite">
+        <p id="cache-hit-rate-readout">{initialCost.readout.hitRate}</p>
+        <p id="cache-cost-assumption">{initialCost.readout.assumption}</p>
+        <p id="cache-cost-cached">{initialCost.readout.cached}</p>
+        <p id="cache-cost-full">{initialCost.readout.fullPrice}</p>
+        <p id="cache-cost-relative">{initialCost.readout.relative}</p>
+      </div>
+      <noscript>
+        <p>The readout stays on the starting illustrative rate. Moving the slider needs JavaScript.</p>
+      </noscript>
+    </div>
+  </div>
+</details>
+
+<script>
+  import { illustrativeCacheCost } from '../lib/illustrative-cache-cost.mjs';
+
+  function renderCost() {
+    const input = document.getElementById('cache-hit-rate');
+    const hitRate = document.getElementById('cache-hit-rate-readout');
+    const cached = document.getElementById('cache-cost-cached');
+    const fullPrice = document.getElementById('cache-cost-full');
+    const relative = document.getElementById('cache-cost-relative');
+    if (!(input instanceof HTMLInputElement) || !hitRate || !cached || !fullPrice || !relative) return;
+
+    const cost = illustrativeCacheCost(input.value);
+    hitRate.textContent = cost.readout.hitRate;
+    cached.textContent = cost.readout.cached;
+    fullPrice.textContent = cost.readout.fullPrice;
+    relative.textContent = cost.readout.relative;
+    input.setAttribute('aria-valuetext', cost.ariaValueText);
+  }
+
+  const input = document.getElementById('cache-hit-rate');
+  if (input instanceof HTMLInputElement) {
+    input.addEventListener('input', renderCost);
+    if (input.value !== input.defaultValue) renderCost();
+  }
+</script>
+
+<style>
+  .cache-breakdown {
+    min-width: 0;
+    max-width: 100%;
+    margin-top: 0.85rem;
+  }
+
+  .cache-breakdown summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    cursor: pointer;
+    color: var(--accent-text);
+    font-size: 0.82rem;
+    font-weight: 550;
+  }
+
+  .cache-breakdown-body {
+    display: grid;
+    gap: 0.65rem;
+    min-width: 0;
+    max-width: 100%;
+    padding-bottom: 0.2rem;
+  }
+
+  .cache-breakdown-body p,
+  .cache-mini figcaption,
+  .cache-slider noscript p {
+    margin: 0;
+    max-width: 100%;
+    color: var(--text);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .cache-breakdown-note,
+  .cache-mini figcaption,
+  .cache-readout,
+  #cache-hit-rate-help,
+  .cache-slider noscript p {
+    color: var(--muted);
+  }
+
+  .cache-mini {
+    margin: 0;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .cache-bars {
+    display: grid;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+
+  .cache-kicker {
+    margin: 0.45rem 0 0.15rem;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .cache-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+
+  .cache-seg {
+    flex: 1 1 7.5rem;
+    min-width: 0;
+    padding: 0.45rem 0.55rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    line-height: 1.35;
+  }
+
+  .cache-seg.stable {
+    flex-grow: 2;
+    background: var(--tint);
+    border: 2px solid var(--accent-text);
+  }
+
+  .cache-seg.changed {
+    flex-grow: 2;
+    background: var(--subtle);
+    border: 2px dashed var(--text);
+  }
+
+  .cache-seg.added {
+    background: var(--bg);
+    border: 2px solid var(--line);
+  }
+
+  .cache-slider {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .cache-slider label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 550;
+  }
+
+  #cache-hit-rate-help {
+    margin-top: 0.2rem;
+  }
+
+  .cache-hit-rate {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 0.25rem 0 0;
+    min-height: 44px;
+    accent-color: var(--accent);
+  }
+
+  .cache-readout {
+    min-width: 0;
+    max-width: 100%;
+    margin-top: 0.35rem;
+    padding: 0.7rem 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+
+  .cache-readout p + p {
+    margin-top: 0.45rem;
+  }
+</style>

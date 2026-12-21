@@ -377,46 +377,44 @@ test('consulting page is /consulting/ and /offers/ only refreshes to it', () => 
   walk(new URL('../src/', import.meta.url));
 });
 
-test('caching explainer stays out of the main nav and sitemap, and uses illustrative numbers only', () => {
-  const page = readFileSync(new URL('../src/pages/caching.astro', import.meta.url), 'utf8');
+test('cache breakdown is inline on the home page and is not a separate route', () => {
+  assert.equal(existsSync(new URL('../src/pages/caching.astro', import.meta.url)), false);
+  const home = readFileSync(new URL('../src/pages/index.astro', import.meta.url), 'utf8');
+  const breakdown = readFileSync(new URL('../src/components/CacheBreakdown.astro', import.meta.url), 'utf8');
   const sitemap = readFileSync(new URL('../src/pages/sitemap.xml.ts', import.meta.url), 'utf8');
   const palette = readFileSync(new URL('../src/components/CommandPalette.astro', import.meta.url), 'utf8');
   const layout = readFileSync(new URL('../src/layouts/Layout.astro', import.meta.url), 'utf8');
   const nav = layout.slice(layout.indexOf('<nav'), layout.indexOf('</nav>'));
-  const shell = readFileSync(new URL('../src/components/DesktopShell.astro', import.meta.url), 'utf8');
-  const skip = shell.slice(shell.indexOf('function shouldSkipDesktop'), shell.indexOf('function isDesktopRequested'));
-  assert.match(skip, /pathname\.includes\('\/caching'\)/);
-  assert.match(page, /title="Why agent prompts miss the cache \| Dan Gilles"/);
-  assert.match(page, /robots="noindex"/);
-  assert.match(page, /\bnoindex\b/);
-  assert.match(page, /Numbers on this page are illustrative\./);
-  assert.match(page, /Illustrative example, not measured: 1,000 input tokens, 800 cached/);
-  assert.match(page, /byte-identical/);
-  assert.match(page, /<figcaption/);
-  assert.match(page, /<label for="cache-hit-rate">Cache hit rate<\/label>/);
-  assert.match(page, /type="range"/);
-  assert.match(page, /min="0"/);
-  assert.match(page, /max="100"/);
-  assert.match(page, /step="10"/);
-  assert.match(page, /value=\{DEFAULT_ILLUSTRATIVE_HIT_RATE\}/);
-  assert.match(page, /aria-live="polite"/);
-  assert.match(page, /<noscript>/);
-  assert.doesNotMatch(page, /81\.8|93\.1|\b51\b/);
-  const built = new URL('../dist/caching/index.html', import.meta.url);
-  if (existsSync(built)) {
-    const html = readFileSync(built, 'utf8');
-    const cost = illustrativeCacheCost(50);
-    assert.ok(html.includes('value="50"'), 'Slider starts at the illustrative default');
-    assert.ok(html.includes('aria-live="polite"'));
-    for (const line of [cost.readout.assumption, cost.readout.hitRate, cost.readout.cached, cost.readout.fullPrice, cost.readout.relative]) {
-      assert.ok(html.includes(line), `Built page keeps the static readout: ${line}`);
-    }
-    assert.doesNotMatch(html, /81\.8|93\.1|\b51\b/);
-    assert.match(html, /<meta name="robots" content="noindex">/);
-    assert.doesNotMatch(html, /noindex, follow/);
-    assert.doesNotMatch(html, /rel="canonical"/);
-  }
+  assert.match(home, /81\.8%/);
+  assert.match(home, /93\.1%/);
+  assert.match(home, /About 51% lower effective input cost/);
+  assert.match(home, /<CacheBreakdown/);
+  assert.doesNotMatch(home, /\/caching\//);
+  assert.match(breakdown, /<details/);
+  assert.match(breakdown, /Numbers in this breakdown are illustrative\./);
+  assert.match(breakdown, /byte-identical/);
+  assert.match(breakdown, /<figcaption/);
+  assert.match(breakdown, /<label for="cache-hit-rate">Cache hit rate<\/label>/);
+  assert.match(breakdown, /min="0"/);
+  assert.match(breakdown, /max="100"/);
+  assert.match(breakdown, /step="10"/);
+  assert.match(breakdown, /aria-live="polite"/);
+  assert.doesNotMatch(breakdown, /81\.8|93\.1|\b51\b/);
   assert.doesNotMatch(sitemap, /caching\//);
-  assert.match(palette, /\$\{base\}caching\//);
+  assert.match(sitemap, /\$\{base\}property\//);
+  assert.doesNotMatch(palette, /caching\//);
   assert.doesNotMatch(nav, /caching\//);
+  const builtHome = new URL('../dist/index.html', import.meta.url);
+  if (existsSync(builtHome)) {
+    const html = readFileSync(builtHome, 'utf8');
+    const cost = illustrativeCacheCost(50);
+    assert.ok(html.includes('Numbers in this breakdown are illustrative.'));
+    assert.ok(html.includes('<details'));
+    assert.ok(html.includes('step="10"'));
+    for (const line of [cost.readout.assumption, cost.readout.hitRate, cost.readout.cached, cost.readout.fullPrice, cost.readout.relative]) {
+      assert.ok(html.includes(line), `Home page keeps the static readout: ${line}`);
+    }
+    assert.equal(html.includes('/caching/'), false);
+    assert.equal(existsSync(new URL('../dist/caching/index.html', import.meta.url)), false);
+  }
 });
