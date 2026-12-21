@@ -302,6 +302,17 @@ test('built pages retain the locked project list, evidence, attribution, and app
     assert.doesNotMatch(ring[0], /href|tel:/i);
     assert.match(html, /href="tel:\+18722594604"/);
     assert.ok(html.includes('+1 (872) 259-4604'));
+    assert.ok(html.includes('How the workshop works'));
+    assert.ok(html.includes('Sample handoffs, simplified.'));
+    const roleRadios = [...html.matchAll(/<input\b[^>]*>/g)].map((match) => match[0]).filter((tag) => tag.includes('role-radio'));
+    assert.equal(roleRadios.length, 13);
+    for (const tag of roleRadios) {
+      const id = tag.match(/\bid="role-([^"]+)"/)[1];
+      assert.match(tag, new RegExp(`aria-controls="panel-${id}"`));
+      assert.equal(tag.match(/aria-expanded="(true|false)"/)[1], id === 'captain' ? 'true' : 'false');
+      assert.ok(html.includes(`id="panel-${id}"`), `missing panel-${id}`);
+    }
+    assert.equal(existsSync(new URL('workshop/index.html', root)), false);
   }
   const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
   for (const project of projects) {
@@ -461,12 +472,48 @@ test('meet-eve demo is an unlisted noindex page opened by :eve', () => {
   assert.doesNotMatch(page, /passport|social security|diagnos|immigrat|home address/i);
   assert.deepEqual([...page.matchAll(/tel:\+\d+/g)].map((match) => match[0]), ['tel:+18722594604']);
   assert.equal([...page.matchAll(/\+1 \(\d{3}\) \d{3}-\d{4}/g)].length, 1);
-  assert.doesNotMatch(nav, /meet-eve/);
-  assert.doesNotMatch(footer, /meet-eve/);
-  assert.doesNotMatch(sitemap, /meet-eve/);
+  assert.ok(page.includes('How the workshop works'));
+  assert.ok(page.includes('WorkshopDiagram'));
+  assert.doesNotMatch(nav, /meet-eve|workshop/i);
+  assert.doesNotMatch(footer, /meet-eve|workshop/i);
+  assert.doesNotMatch(sitemap, /meet-eve|workshop/);
+  assert.doesNotMatch(palette, /workshop\//);
+  assert.equal(existsSync(new URL('../src/pages/workshop.astro', import.meta.url)), false);
   assert.match(palette, /name:\s*'eve'/);
   assert.match(palette, /setLastCommand\(':eve'\)/);
   assert.match(palette, /meet-eve\//);
+});
+
+test('workshop diagram is embedded on meet-eve and is not its own page', () => {
+  const diagram = readFileSync(new URL('../src/components/WorkshopDiagram.astro', import.meta.url), 'utf8');
+  const box = readFileSync(new URL('../src/components/WorkshopBox.astro', import.meta.url), 'utf8');
+  const home = readFileSync(new URL('../src/pages/index.astro', import.meta.url), 'utf8');
+  assert.equal(existsSync(new URL('../src/pages/workshop.astro', import.meta.url)), false);
+  assert.doesNotMatch(home, /workshop/i);
+  assert.ok(diagram.includes('Sample handoffs, simplified.'));
+  assert.ok(diagram.includes("The doer owns the work end to end. Reviewers send verdicts to the owner, never straight to Captain. One report per piece of work. Nothing is sent, paid or posted without Captain's own yes."));
+  for (const label of [
+    'Captain (the owner)',
+    'Chief of Staff',
+    'Connector (ops and routing)',
+    'Builder (Coding)',
+    'Tester',
+    'Integrations',
+    'Career',
+    'Work',
+    'Travel',
+    'Finances',
+    'Social',
+    'Websites',
+    'Health',
+  ]) {
+    assert.ok(diagram.includes(label), `missing role ${label}`);
+  }
+  assert.doesNotMatch(diagram, /immigration|\$\d|\/Users\/|passport|social security|home address/i);
+  assert.match(box, /aria-controls=\{`panel-\$\{id\}`\}/);
+  assert.match(box, /aria-expanded=\{checked \? 'true' : 'false'\}/);
+  assert.match(diagram, /id=\{`panel-\$\{role\.id\}`\}/);
+  assert.match(diagram, /setAttribute\('aria-expanded', radio === selected \? 'true' : 'false'\)/);
 });
 
 test('consulting page is /consulting/ and /offers/ only refreshes to it', () => {

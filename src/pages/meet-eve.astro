@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import WorkshopDiagram from '../components/WorkshopDiagram.astro';
 
 const base = import.meta.env.BASE_URL;
 
@@ -89,6 +90,14 @@ const transcript = [
           <p>Summarizing incoming bills, renewals, and saved reading into short digests. She never replies or sends anything unasked.</p>
         </li>
       </ul>
+    </section>
+
+    <section class="section eve-workshop" aria-labelledby="workshop-title">
+      <p class="eyebrow">Workshop</p>
+      <h2 id="workshop-title">How the workshop works</h2>
+      <p class="workshop-lead">Boxes are roles. Arrows are the handoffs drawn on the diagram. Select a role to see its job, what it hands off and receives, a sample handoff, and what it may not do alone.</p>
+      <p class="workshop-hint">Select a role with a click, a tap, or the arrow keys.</p>
+      <WorkshopDiagram />
     </section>
   </main>
 </Layout>
@@ -286,6 +295,19 @@ const transcript = [
 
   .ongoing-list a {
     overflow-wrap: anywhere;
+  }
+
+  .workshop-lead,
+  .workshop-hint {
+    max-width: 62ch;
+    margin-top: 1rem;
+    line-height: 1.65;
+  }
+
+  .workshop-hint {
+    margin-bottom: 1.5rem;
+    color: var(--muted);
+    font-size: 0.95rem;
   }
 
   @media (max-width: 768px) {
