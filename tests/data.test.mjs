@@ -466,7 +466,9 @@ test('meet-eve demo is an unlisted noindex page opened by :eve', () => {
   assert.match(page, /href="tel:\+18722594604"/);
   assert.ok(page.includes('consulting/#ai-phone-line'));
   assert.ok(page.includes('screens unwanted calls, takes messages, and sends structured call summaries.'));
-  assert.ok(page.includes('Running a synthetic English/Mandarin voice test suite for live call-handling flows, ticket creation, and status checks.'));
+  assert.ok(page.includes('Running a synthetic voice test suite for live call-handling flows, ticket creation, and status checks.'));
+  assert.ok(page.includes('Eve in the browser'));
+  assert.ok(page.includes("I'm exploring a browser-based version of Eve for bilingual conversation and a structured intake task. It's a work in progress, testing is underway, and it isn't publicly available yet."));
   assert.ok(page.includes('with strict human-in-the-loop approval gates before any public merge, send, payment, or delete.'));
   assert.ok(page.includes('Summarizing incoming bills, renewals, and saved reading into short digests. She never replies or sends anything unasked.'));
   assert.doesNotMatch(page, /passport|social security|diagnos|immigrat|home address/i);

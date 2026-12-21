@@ -78,8 +78,8 @@ const transcript = [
           <p>Answers calls on <a href="tel:+18722594604">+1 (872) 259-4604</a>, screens unwanted calls, takes messages, and sends structured call summaries. Same public demo as the <a href={`${base}consulting/#ai-phone-line`}>consulting phone-line setup</a>.</p>
         </li>
         <li>
-          <h3>Bilingual voice-assistant testing</h3>
-          <p>Running a synthetic English/Mandarin voice test suite for live call-handling flows, ticket creation, and status checks.</p>
+          <h3>Live call-handling tests</h3>
+          <p>Running a synthetic voice test suite for live call-handling flows, ticket creation, and status checks.</p>
         </li>
         <li>
           <h3>Workshop coordination</h3>
@@ -90,6 +90,11 @@ const transcript = [
           <p>Summarizing incoming bills, renewals, and saved reading into short digests. She never replies or sends anything unasked.</p>
         </li>
       </ul>
+    </section>
+
+    <section class="section eve-browser" aria-labelledby="browser-title">
+      <h2 id="browser-title">Eve in the browser</h2>
+      <p>I'm exploring a browser-based version of Eve for bilingual conversation and a structured intake task. It's a work in progress, testing is underway, and it isn't publicly available yet.</p>
     </section>
 
     <section class="section eve-workshop" aria-labelledby="workshop-title">
@@ -117,7 +122,8 @@ const transcript = [
   .eve-wont,
   .eve-ring,
   .eve-sample,
-  .eve-ongoing {
+  .eve-ongoing,
+  .eve-browser {
     max-width: 48rem;
   }
 
@@ -297,6 +303,11 @@ const transcript = [
     overflow-wrap: anywhere;
   }
 
+  .eve-browser p {
+    max-width: 62ch;
+    line-height: 1.65;
+  }
+
   .workshop-lead,
   .workshop-hint {
     max-width: 62ch;
@@ -317,7 +328,8 @@ const transcript = [
     .eve-wont,
     .eve-ring,
     .eve-sample,
-    .eve-ongoing {
+    .eve-ongoing,
+    .eve-browser {
       max-width: 100%;
     }
 
