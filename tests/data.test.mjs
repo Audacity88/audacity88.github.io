@@ -479,31 +479,18 @@ test('cache breakdown is inline on the home page and is not a separate route', (
 
 test('tested results render in the workflow disclosure and have no standalone page', () => {
   const tested = read('tested');
-  assert.equal(tested.pageTitle, 'Tested | Dan Gilles');
+  assert.equal(tested.pageTitle, undefined);
   assert.equal(tested.title, 'Last verified builds');
   assert.equal(tested.oneLiner, 'Every change to this site is built and checked by an independent tester before it ships. Here is what was checked on the most recent reviews.');
   assert.equal(tested.scope, 'Results are for the exact commit shown, from a clean local build and a headless Chrome run. They do not say the live site is passing right now.');
   assert.equal(tested.pullRequestBase, 'https://github.com/Audacity88/audacity88.github.io/pull/');
-  assert.equal(tested.limitsHeading, 'What this page is not');
+  assert.equal(tested.limitsHeading, 'What this section is not');
   assert.deepEqual(tested.limits, [
     'It is not a live monitor.',
     "'Tested' means built, run through the automated tests, and clicked through in a headless browser at phone and desktop widths. It does not mean audited for security.",
     'Wording and design are reviewed separately.',
   ]);
   assert.deepEqual(tested.reviews, [
-    {
-      pr: 28,
-      title: 'Hire page',
-      date: '2026-11-28',
-      commit: '827daf3',
-      verdict: 'PASS',
-      pagesBuilt: 16,
-      linksChecked: 581,
-      testsPassed: 21,
-      testsTotal: 21,
-      widthsChecked: [375, 1280],
-      note: 'Résumé PDF link returns a real PDF. No sideways scrolling on the hire, home and Now pages. Not yet merged when this page was written.',
-    },
     {
       pr: 25,
       title: 'Section menu and consulting heading',

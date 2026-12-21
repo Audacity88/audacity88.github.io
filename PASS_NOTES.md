@@ -821,3 +821,15 @@ Removed `/tested/`, the `:tested` command, and the layout robots override that e
 
 The portfolio build does not verify the projects.
 
+## Pass: Rebase tested results onto main, 2026-12-21
+
+Rebased onto `origin/main` at `2d62e14`. The Where I am line, the inline caching breakdown, and the Work with me page stay as merged. `src/layouts/Layout.astro` matches `main`, including the `robots` prop used by Work with me. The collapsed Last verified builds disclosure remains in `#how-i-work`.
+
+Dropped the unmerged Hire page review. The limits heading is now "What this section is not". The unused `pageTitle` field is gone. `facts.md` is not on this machine. `src/data/experience.json` was left unchanged.
+
+- `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. Astro check: 0 errors, 0 warnings, 0 hints. 17 pages. `check:links` checked 611 local references across 17 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- `npm test` passed all 43 tests, with no failures and no skips.
+- Headless Chrome: `scrollWidth` equaled `clientWidth` at 375px and 1280px with the disclosure collapsed and expanded. Lighthouse was not run.
+
+The portfolio build does not verify the projects.
+
