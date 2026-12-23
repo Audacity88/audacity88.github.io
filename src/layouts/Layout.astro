@@ -4,7 +4,6 @@ import '../styles/print.css';
 import PaletteMenu from '../components/PaletteMenu.astro';
 import DesktopToggle from '../components/DesktopToggle.astro';
 import CommandPalette from '../components/CommandPalette.astro';
-import SectionStatus from '../components/SectionStatus.astro';
 import DesktopShell from '../components/DesktopShell.astro';
 import whereIAmData from '../data/where-i-am.json';
 import { whereIAmClientPayload } from '../lib/whereIAm';
@@ -82,8 +81,7 @@ const whereIAmJson = JSON.stringify(whereIAmPayload).replaceAll('<', '\\u003c');
       <a class="wordmark" href={base} aria-label="Dan Gilles, home">Dan Gilles<span aria-hidden="true">.</span></a>
       <nav aria-label="Main navigation">
         <a href={`${base}#projects`} aria-current={Astro.url.pathname.startsWith(`${base}projects/`) ? 'location' : undefined}>Projects</a>
-        <a href={`${base}#open-source`}>Open source</a>
-        <a href={`${base}#experience`}>Experience</a>
+        <a href={`${base}background/`} aria-current={Astro.url.pathname === `${base}background/` ? 'page' : undefined}>Background</a>
         <a href={`${base}resume/`} aria-current={Astro.url.pathname === `${base}resume/` ? 'page' : undefined}>Resume</a>
         <a href={`${base}consulting/`} aria-current={Astro.url.pathname === `${base}consulting/` ? 'page' : undefined}>Consulting</a>
         <a href={`${base}property/`} aria-current={Astro.url.pathname === `${base}property/` ? 'page' : undefined}>Property</a>
@@ -93,7 +91,6 @@ const whereIAmJson = JSON.stringify(whereIAmPayload).replaceAll('<', '\\u003c');
       <PaletteMenu />
     </header>
     <CommandPalette />
-    <SectionStatus />
     <DesktopShell />
     <slot />
     <footer class="site-footer container">
@@ -131,38 +128,12 @@ const whereIAmJson = JSON.stringify(whereIAmPayload).replaceAll('<', '\\u003c');
       
       function init() {
         const wordmark = document.querySelector('.wordmark');
-        const navLinks = document.querySelectorAll('.site-header nav a');
-        
-        const sectionToNav: Record<string, string> = {
-          'projects': 'projects',
-          'open-source': 'open-source',
-          'experience': 'experience',
-          'how-i-work': 'how-i-work',
-          'about': 'about',
-          'contact': 'contact',
-        };
-        
         onShellStateChange((changes) => {
           if (changes.palette !== undefined && wordmark) {
             wordmark.classList.add('accent-flash');
             setTimeout(() => {
               wordmark.classList.remove('accent-flash');
             }, 400);
-          }
-          
-          if (changes.activeSection !== undefined && changes.activeSection !== null) {
-            const targetId = sectionToNav[changes.activeSection];
-            navLinks.forEach((link) => {
-              const href = (link as HTMLAnchorElement).getAttribute('href') || '';
-              const hashMatch = href.match(/#([^?]+)/);
-              const linkSectionId = hashMatch ? hashMatch[1] : null;
-              
-              if (linkSectionId === targetId) {
-                link.setAttribute('aria-current', 'location');
-              } else if (href.includes('#')) {
-                link.removeAttribute('aria-current');
-              }
-            });
           }
         });
       }

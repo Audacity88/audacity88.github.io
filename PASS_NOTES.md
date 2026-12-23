@@ -846,3 +846,55 @@ At 375×812 scrolled to the bottom of `/`, the fixed section chip (`06 / contact
 - Headless Chrome on the built home page: at 375×812 and 1280×800 scrolled to the bottom, `document.elementFromPoint` at the center of "Back to top" hit the link (not the chip), bounding boxes did not overlap, and `scrollWidth` equaled `clientWidth`. On `/consulting/` the chip stayed hidden and footer padding stayed `28px`. Lighthouse was not run. A local static server served `dist/` only for this check.
 
 The portfolio build does not verify the projects.
+
+## Pass: Particle-field home page (local branch `local/universe`), 2026-12-22
+
+An independent version of the home page, started from `origin/main` at `d79a163`. Built and reviewed locally first. `facts.md` is not on this machine. `src/data/` is unchanged, and the service text condenses the published consulting page.
+
+The hero and atom drawing are replaced by a nine-stop WebGL tour with an original Web Audio score. The consulting strip and sections 01 to 06 follow unchanged. The terminal strip and "What I work on" links moved below the tour. No packages were added.
+
+- `npm run build` passed: 0 errors, 0 warnings, 0 hints, 18 pages. After the last edits, `astro check` and `astro build` were run again and passed. `check:links` checked 655 local references. `src/data/repo-pulse.json` was restored after the build.
+- `npm test` passed all 51 tests, 5 of them new. This machine has Node 23.5, so the run used `NODE_OPTIONS=--experimental-strip-types`. Node 24 does not need it.
+- Headless Chrome at 320, 390, 820, 1280, and 1920px: every tour stop drew, with no console errors. No audio context existed before a click. Mute suspended the audio. Reduced motion, no WebGL, and no JavaScript all kept the text and links.
+- The score was measured, not listened to: about -21 LUFS, peak 0.58.
+- Not checked: Safari, Firefox, a physical phone, and Lighthouse. The 41px overflow at 820px and the four-page print length match the live site and were left alone.
+
+The portfolio build does not verify the projects.
+
+## Pass: Simpler controls on `local/universe`, 2026-12-22
+
+Dan's feedback on the pass above.
+
+- The theme selector shows icons only. Each control has an accessible name and a matching tooltip on hover and keyboard focus. The five palettes and the saved preference are unchanged.
+- The bottom tour bar, its stop markers, "Next", "Portfolio", and the hero's "Tour with music" button are gone. Visitors scroll normally. This replaces the controls described in the pass above.
+- Two small controls remain at the bottom left: one "Play music" / "Mute music" button and an icon button that pauses motion. Music still starts only from a click. Past the tour, the music button shows only if music has been used. Under reduced motion the motion button is hidden, because nothing moves.
+- Service links on short phones no longer sit under the controls.
+- `astro check`, `astro build`, `check:links` (645 references), and all 52 tests passed. Headless Chrome covered mouse, keyboard, 320 to 1280px widths, and reduced motion, with no console errors.
+
+The portfolio build does not verify the projects.
+
+## Pass: The tour is the whole home page, on `local/universe`, 2026-12-22
+
+Dan's feedback on the passes above. `facts.md` is not on this machine, and `src/data/*.json` is unchanged.
+
+- The home page ends after the tour. The sections below it repeated the tour, `/consulting/`, `/resume/`, `/now/`, or the project pages, so they were removed, not moved.
+- `/background/` is new. It holds only what no other page covers in full: background and education, and the open-source notes with the cache breakdown. It is in the main navigation, command palette, and sitemap.
+- `#projects` and `#contact` now name tour scenes. A small script forwards `#consulting`, `#open-source`, `#experience`, `#how-i-work`, and `#about` from the home page. LinkedIn and X moved into the contact scene.
+- "Last verified builds" is no longer rendered. It says an independent tester checks every change, and no independent tester has checked this work. `src/data/tested.json` is kept.
+- The section chip, terminal strip, project cards, and in-card demos are kept in the source but not rendered.
+- Dan approved the demo phone number on the home page on 2026-12-22.
+- The cache figures (81.8%, 93.1%, 51%, 30 prompts) rest on `experience.json` alone. No public source was found.
+- `astro check`, `astro build`, `check:links`, and all 53 tests passed. Headless Chrome covered 320, 390, 820, and 1280px. Not checked: Safari, Firefox, a physical phone, screen readers, and Lighthouse.
+
+The portfolio build does not verify the projects.
+
+## Pass: Consulting wording and old links without JavaScript, on `local/universe`, 2026-12-22
+
+Dan approved the merge on 2026-12-23.
+
+- `/consulting/` now carries the sentence "Every setup comes with handover documentation you can run and modify yourself.", word for word from the published home page. For Dan to confirm: the Grok Bot offer does not itself list any documentation.
+- The agent reliability and cost review was not restored. Dan removed it from `/consulting/` in `cbb366a` (2026-12-10). The page's meta description still named it, so that phrase was removed.
+- Without JavaScript, the five old home page anchors now land on matching links at the end of the tour. With JavaScript they are forwarded as before.
+- `astro check`, `astro build`, `check:links`, and all 54 tests passed. Headless Chrome covered the old anchors with and without JavaScript. Safari, Firefox, and a physical phone were not checked.
+
+The portfolio build does not verify the projects.

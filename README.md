@@ -6,6 +6,19 @@ The site uses Astro, TypeScript, and plain CSS. Astro generates static HTML with
 
 Content approval and project verification are still in progress. GitHub Pages is not enabled as part of this work. See [pass notes](PASS_NOTES.md) for validation limits.
 
+## The field
+
+The home page opens with a tour drawn by one particle field in WebGL. A strange attractor stands for an ambiguous brief, and the same particles rearrange into a diagram for each service, the prompt-cache result, and the eight projects. The tour is the whole home page. `/background/` holds what no other page covers: background and education, and selected open-source work. Roles are on `/resume/`, services on `/consulting/`, and each project has its own page. A small script in `src/pages/index.astro` forwards the old home page anchors. Without JavaScript, they land on matching links at the end of the tour.
+
+`SectionStatus`, `TerminalFetch`, `ProjectCard`, `ProjectDemo`, and `src/data/tested.json` stay in the source but are not on any page in this version.
+
+- `src/components/Field.astro` holds the text, links, controls, and styles. The text is ordinary HTML and works without JavaScript or WebGL.
+- `src/lib/field/forms.ts` generates each shape. A new visible project needs a shape there, or the build fails.
+- `src/lib/field/renderer.ts` is the WebGL code, and `stage.ts` connects scrolling, controls, palettes, and sound.
+- `src/lib/field/score.ts` is an original generative soundtrack, synthesised with Web Audio. There are no audio files. It starts only when a visitor presses "Play music". The same button mutes it.
+
+The field uses no added packages. It stops drawing when it is off screen, holds still under reduced motion, and has a pause control.
+
 ## Run locally
 
 Use Node.js 24 and npm. CI uses Node 24 too. From the repository root, install the locked dependencies and start the development server:
@@ -29,7 +42,7 @@ npm run preview
 
 Run `npm run check:links` to recheck existing build output. The checker reads the built canonical URL and checks local page links, fragments, assets, sitemap entries, and manifest URLs, including links on the 404 page. It does not request external services or verify project demos. CI runs it as part of `npm run build`.
 
-The print stylesheet formats the home page as a two-page summary on A4 and Letter paper in Chrome at 100% scale, with browser headers and footers disabled. It retains project verification badges, experience, education, and contact details. Project detail pages also have compact print layouts. The site's manifest uses the configured base path and existing SVG favicon; it adds no service worker or offline behavior.
+The home page prints the tour's text on about three pages. Print `/resume/` for experience, education, and contact details. Project detail pages also have compact print layouts. The site's manifest uses the configured base path and existing SVG favicon; it adds no service worker or offline behavior.
 
 ## Edit content
 
@@ -85,7 +98,7 @@ Keep `count.display` as `true` and `count.label` exactly `750+ merged pull reque
 
 ### Experience and approval
 
-Every pass, re-read `facts.md` and reconcile [src/data/experience.json](src/data/experience.json) and all rendered experience copy. The home page and [resume](src/pages/resume.astro) share [ExperienceTimeline](src/components/ExperienceTimeline.astro), including its client approval fallbacks.
+Every pass, re-read `facts.md` and reconcile [src/data/experience.json](src/data/experience.json) and all rendered experience copy. The [resume](src/pages/resume.astro) renders [ExperienceTimeline](src/components/ExperienceTimeline.astro), including its client approval fallbacks.
 
 Employer and client details were approved by Dan on 2026-10-29. Name no other clients, people, or student data, and describe contract work as demoed or piloted, not shipped to production, and preserve Dan's team and solo roles.
 
@@ -105,7 +118,7 @@ For another repository subpath, set `PUBLIC_BASE_PATH` to its path with leading 
 
 Use the same environment variables for `dev`, `build`, and `preview`. For example, after the root build above, run `PUBLIC_BASE_PATH=/ npm run preview` and open the root URL printed by Astro. Internal assets and the resume link use Astro's base URL.
 
-Canonical URLs, Open Graph and Twitter image URLs, `sitemap.xml`, and `robots.txt` use these settings. The sitemap lists the home page, consulting, now, resume, art, and all visible project pages. `/offers/` is a noindex refresh page that points at `/consulting/` and is not listed in the sitemap. The custom `404.html` has `noindex` and links back to the portfolio.
+Canonical URLs, Open Graph and Twitter image URLs, `sitemap.xml`, and `robots.txt` use these settings. The sitemap lists the home page, consulting, background, property, now, resume, art, and all visible project pages. `/offers/` is a noindex refresh page that points at `/consulting/` and is not listed in the sitemap. The custom `404.html` has `noindex` and links back to the portfolio.
 
 Search engines read `robots.txt` at the origin root. A root build includes it there. A subpath build includes it under that path; before any approved publication, the host's root `robots.txt` must point to the subpath sitemap. The host must also serve `404.html` for missing pages with HTTP status 404.
 
