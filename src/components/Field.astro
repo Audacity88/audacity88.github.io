@@ -440,21 +440,27 @@ if (projects.map((project) => project.id).join() !== ISLANDS.join()) {
     text-decoration: underline;
   }
 
-  /* The staged layout applies only when the field is running. */
+  /* Native scrolling stays in charge. Smooth programmatic scrolling made the sticky tour feel late. */
+  :global(html:has(#field)) {
+    scroll-behavior: auto;
+  }
+
+  /* The staged layout applies only when the field is running.
+     Extra height past the pin is a short read, not a long freeze. */
   [data-field='live'] .scene {
-    min-height: 165vh;
-    min-height: 165svh;
+    min-height: 128vh;
+    min-height: 128svh;
   }
 
   [data-field='live'] .scene.hero {
-    min-height: calc(150vh - 100px);
-    min-height: calc(150svh - 100px);
+    min-height: calc(122vh - 100px);
+    min-height: calc(122svh - 100px);
   }
 
   /* Nothing follows the last scene but the footer. */
   [data-field='live'] .scene:last-of-type {
-    min-height: 115vh;
-    min-height: 115svh;
+    min-height: 110vh;
+    min-height: 110svh;
   }
 
   [data-field='live'] .scene-pin {
@@ -483,8 +489,8 @@ if (projects.map((project) => project.id).join() !== ISLANDS.join()) {
   }
 
   [data-field='live'] .scene-projects {
-    min-height: 175vh;
-    min-height: 175svh;
+    min-height: 136vh;
+    min-height: 136svh;
   }
 
   [data-field='live'] .scene-projects .scene-pin {

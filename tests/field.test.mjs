@@ -89,6 +89,19 @@ test('motion and theme controls are icons with names and matching tooltips', () 
   assert.match(source('styles/global.css'), /\[data-tip\]:is\(:hover, :focus-visible\)::after/);
 });
 
+test('the tour keeps native scrolling and does not freeze a scene for most of a screen', () => {
+  assert.match(field, /scroll-behavior: auto/);
+  assert.match(field, /min-height: 128vh/);
+  assert.match(field, /min-height: 128svh/);
+  assert.match(field, /min-height: calc\(122vh - 100px\)/);
+  assert.match(field, /min-height: 136vh/);
+  assert.doesNotMatch(field, /min-height: 165vh|min-height: 175vh|min-height: 150vh/);
+  assert.match(stage, /addEventListener\('scroll', wake, \{ passive: true \}\)/);
+  assert.doesNotMatch(stage, /scroll-snap|preventDefault\(|wheel/);
+  assert.match(stage, /span - hold/);
+  assert.match(stage, /index === PROJECTS \? clamp\(\(y - \(tops\[next\] - height\)\) \/ height\)/);
+});
+
 test('the home page is the tour, and every section that left it has a new address', () => {
   const home = source('pages/index.astro');
   assert.doesNotMatch(home, /<section/);
