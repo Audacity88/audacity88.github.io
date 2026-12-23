@@ -302,7 +302,9 @@ export function startField(root: HTMLElement) {
   });
 
   const pause = controls.querySelector<HTMLButtonElement>('[data-pause]');
-  if (reduce.matches && pause) pause.hidden = true;
+  // Nothing moves under reduced motion, so there is nothing to pause.
+  const syncPause = () => { if (pause) pause.hidden = reduce.matches; };
+  syncPause();
   pause?.addEventListener('click', () => {
     userPaused = !userPaused;
     const label = userPaused ? 'Resume motion' : 'Pause motion';
@@ -362,7 +364,7 @@ export function startField(root: HTMLElement) {
   window.addEventListener('resize', () => { measure(); placeLabels(); });
   new MutationObserver(readColours).observe(document.documentElement, { attributes: true, attributeFilter: ['data-palette'] });
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', readColours);
-  reduce.addEventListener('change', wake);
+  reduce.addEventListener('change', () => { syncPause(); wake(); });
   if (desktop) {
     new MutationObserver(() => {
       if (covered()) mute();

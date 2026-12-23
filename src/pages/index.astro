@@ -16,7 +16,11 @@ const forwards = Object.fromEntries(moved.map(({ id, href }) => [`#${id}`, href]
 
 <Layout>
   <script is:inline define:vars={{ forwards }}>
-    if (Object.hasOwn(forwards, location.hash)) location.replace(forwards[location.hash]);
+    const forward = () => {
+      if (Object.hasOwn(forwards, location.hash)) location.replace(forwards[location.hash]);
+    };
+    forward();
+    addEventListener('hashchange', forward);
   </script>
   <main id="main" tabindex="-1">
     <Field />
