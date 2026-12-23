@@ -196,11 +196,11 @@ test('experience retains its required fields and approval safeguards', () => {
   }
 });
 
-test('built home and resume preserve experience copy and client approval fallbacks', {
+test('built resume preserves experience copy and client approval fallbacks', {
   skip: !existsSync(new URL('../dist/', import.meta.url)) && 'No build yet',
 }, () => {
   const experience = read('experience');
-  for (const path of ['index.html', 'resume/index.html']) {
+  for (const path of ['resume/index.html']) {
     const html = readFileSync(new URL(`../dist/${path}`, import.meta.url), 'utf8');
     assert.doesNotMatch(html, /\[CLIENT:|needs Dan OK/i, 'Never render approval placeholders');
     for (const role of experience.roles) {
@@ -283,9 +283,9 @@ test('built pages retain the locked project list, evidence, attribution, and app
   const base = new URL(home.match(/<link rel="canonical" href="([^"]+)"/)[1]);
   const sitemap = readFileSync(new URL('sitemap.xml', root), 'utf8');
   const expectedIds = projects.map((project) => project.id);
-  assert.deepEqual([...home.matchAll(/<article[^>]*data-project="([^"]+)"/g)].map((match) => match[1]), expectedIds);
+  assert.deepEqual([...home.matchAll(/<li[^>]*data-island="([^"]+)"/g)].map((match) => match[1]), expectedIds);
   assert.deepEqual(readdirSync(new URL('projects/', root)).sort(), [...expectedIds].sort());
-  const indexedPaths = ['', 'consulting/', 'property/', 'now/', 'resume/', 'art/', ...expectedIds.map((id) => `projects/${id}/`)];
+  const indexedPaths = ['', 'consulting/', 'background/', 'property/', 'now/', 'resume/', 'art/', ...expectedIds.map((id) => `projects/${id}/`)];
   const unindexedPaths = ['meet-eve/'];
   const locations = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
   assert.deepEqual(locations, indexedPaths.map((path) => new URL(path, base).href));
@@ -317,7 +317,6 @@ test('built pages retain the locked project list, evidence, attribution, and app
   const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
   for (const project of projects) {
     const html = readFileSync(new URL(`projects/${project.id}/index.html`, root), 'utf8');
-    assert.ok(home.includes(escape(project.verification)), `${project.id} card must retain its evidence`);
     for (const claim of [project.verification, project.verificationNote, project.caseStudy.limitations]) {
       assert.ok(html.includes(escape(claim)), `${project.id} must retain its evidence and limits`);
     }
@@ -336,7 +335,6 @@ test('built pages retain the locked project list, evidence, attribution, and app
     }
   }
   const portLabel = 'credited port of an MIT-licensed project';
-  assert.ok(home.includes(portLabel));
   assert.ok(readFileSync(new URL('projects/codex-video-vision/index.html', root), 'utf8').includes(portLabel));
   function inspect(folder) {
     for (const entry of readdirSync(folder, { withFileTypes: true })) {
@@ -544,19 +542,20 @@ test('consulting page is /consulting/ and /offers/ only refreshes to it', () => 
   walk(new URL('../src/', import.meta.url));
 });
 
-test('cache breakdown is inline on the home page and is not a separate route', () => {
+test('cache breakdown is inline on the background page and is not a separate route', () => {
   assert.equal(existsSync(new URL('../src/pages/caching.astro', import.meta.url)), false);
-  const home = readFileSync(new URL('../src/pages/index.astro', import.meta.url), 'utf8');
+  const page = readFileSync(new URL('../src/pages/background.astro', import.meta.url), 'utf8');
   const breakdown = readFileSync(new URL('../src/components/CacheBreakdown.astro', import.meta.url), 'utf8');
   const sitemap = readFileSync(new URL('../src/pages/sitemap.xml.ts', import.meta.url), 'utf8');
   const palette = readFileSync(new URL('../src/components/CommandPalette.astro', import.meta.url), 'utf8');
   const layout = readFileSync(new URL('../src/layouts/Layout.astro', import.meta.url), 'utf8');
   const nav = layout.slice(layout.indexOf('<nav'), layout.indexOf('</nav>'));
-  assert.match(home, /81\.8%/);
-  assert.match(home, /93\.1%/);
-  assert.match(home, /About 51% lower effective input cost/);
-  assert.match(home, /<CacheBreakdown/);
-  assert.doesNotMatch(home, /\/caching\//);
+  const field = readFileSync(new URL('../src/components/Field.astro', import.meta.url), 'utf8');
+  assert.match(field, /81\.8%/);
+  assert.match(field, /93\.1%/);
+  assert.match(field, /About 51% lower effective input cost/);
+  assert.match(page, /<CacheBreakdown/);
+  assert.doesNotMatch(page, /\/caching\//);
   assert.match(breakdown, /<details/);
   assert.match(breakdown, /Numbers in this breakdown are illustrative\./);
   assert.match(breakdown, /byte-identical/);
@@ -571,22 +570,22 @@ test('cache breakdown is inline on the home page and is not a separate route', (
   assert.match(sitemap, /\$\{base\}property\//);
   assert.doesNotMatch(palette, /caching\//);
   assert.doesNotMatch(nav, /caching\//);
-  const builtHome = new URL('../dist/index.html', import.meta.url);
-  if (existsSync(builtHome)) {
-    const html = readFileSync(builtHome, 'utf8');
+  const built = new URL('../dist/background/index.html', import.meta.url);
+  if (existsSync(built)) {
+    const html = readFileSync(built, 'utf8');
     const cost = illustrativeCacheCost(50);
     assert.ok(html.includes('Numbers in this breakdown are illustrative.'));
     assert.ok(html.includes('<details'));
     assert.ok(html.includes('step="10"'));
     for (const line of [cost.readout.assumption, cost.readout.hitRate, cost.readout.cached, cost.readout.fullPrice, cost.readout.relative]) {
-      assert.ok(html.includes(line), `Home page keeps the static readout: ${line}`);
+      assert.ok(html.includes(line), `Background page keeps the static readout: ${line}`);
     }
     assert.equal(html.includes('/caching/'), false);
     assert.equal(existsSync(new URL('../dist/caching/index.html', import.meta.url)), false);
   }
 });
 
-test('tested results render in the workflow disclosure and have no standalone page', () => {
+test('tested results stay in the source and are not published', () => {
   const tested = read('tested');
   assert.equal(tested.pageTitle, undefined);
   assert.equal(tested.title, 'Last verified builds');
@@ -628,34 +627,12 @@ test('tested results render in the workflow disclosure and have no standalone pa
     },
   ]);
   assert.equal(existsSync(new URL('../src/pages/tested.astro', import.meta.url)), false);
-  const home = readFileSync(new URL('../src/pages/index.astro', import.meta.url), 'utf8');
-  const workflow = home.slice(home.indexOf('id="how-i-work"'), home.indexOf('id="about"'));
-  assert.match(workflow, /Coding agents write much of my code\./);
-  assert.ok(workflow.indexOf('Coding agents write much of my code.') < workflow.indexOf('<details class="tested-proof">'));
-  assert.match(workflow, /<summary>/);
-  const sitemap = readFileSync(new URL('../src/pages/sitemap.xml.ts', import.meta.url), 'utf8');
-  const layout = readFileSync(new URL('../src/layouts/Layout.astro', import.meta.url), 'utf8');
-  const nav = layout.slice(layout.indexOf('<nav'), layout.indexOf('</nav>'));
-  const palette = readFileSync(new URL('../src/components/CommandPalette.astro', import.meta.url), 'utf8');
-  assert.doesNotMatch(sitemap, /tested/);
-  assert.doesNotMatch(nav, /tested\//);
-  assert.doesNotMatch(palette, /tested\//);
-  assert.doesNotMatch(home, /\/tested\//);
-  const built = new URL('../dist/index.html', import.meta.url);
-  if (!existsSync(built)) return;
-  assert.equal(existsSync(new URL('../dist/tested/index.html', import.meta.url)), false);
-  const html = readFileSync(built, 'utf8');
-  const workflowStart = html.indexOf('id="how-i-work"');
-  const builtWorkflow = html.slice(workflowStart, html.indexOf('id="about"', workflowStart));
-  assert.match(builtWorkflow, /<details class="tested-proof"/);
-  assert.doesNotMatch(readFileSync(new URL('../dist/sitemap.xml', import.meta.url), 'utf8'), /tested/);
-  assert.doesNotMatch(html, /\/tested\//);
-  for (const review of tested.reviews) {
-    assert.ok(builtWorkflow.includes(review.title));
-    assert.ok(builtWorkflow.includes(review.commit));
-    assert.ok(builtWorkflow.includes(review.note));
-    for (const number of String(review.pr).split('+')) {
-      assert.ok(builtWorkflow.includes(`${tested.pullRequestBase}${number}`));
-    }
+  // Its "every change is independently tested" claim does not hold for current work, so no page renders it.
+  const root = new URL('../dist/', import.meta.url);
+  if (!existsSync(root)) return;
+  for (const entry of readdirSync(root, { recursive: true })) {
+    if (!String(entry).endsWith('.html')) continue;
+    const html = readFileSync(new URL(String(entry), root), 'utf8');
+    assert.doesNotMatch(html, /independent tester|Last verified builds/i, String(entry));
   }
 });

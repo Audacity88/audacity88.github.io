@@ -149,7 +149,8 @@
   .two-column-section { display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem; }
   .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem; padding-block: 1.75rem; border-top: 1px solid var(--line); font-size: .75rem; color: var(--muted); }
   /* Keep footer actions clear of the fixed section chip when it is visible. */
-  body:has(.section-status:not([hidden])) .site-footer { padding-bottom: 5.5rem; }
+  body:has(.section-status:not([hidden])) .site-footer,
+  body:has(.field-controls:not([hidden])) .site-footer { padding-bottom: 5.5rem; }
   .site-footer a { display: inline-flex; align-items: center; min-height: 44px; gap: .4rem; text-decoration: none; }
   .site-footer a:is(:hover, :focus-visible) { text-decoration: underline; }
   .site-footer .footer-name { gap: 0; }
@@ -164,13 +165,14 @@
   .wordmark:is(:hover, :focus-visible) { text-decoration: underline; }
   .wordmark span, .footer-name span { color: var(--accent-text); }
   /* Reserve space before the script reveals the control, including without JS. */
-  .theme-control,
-  .palette-control { flex: 0 0 86px; width: 86px; height: 44px; }
+  .theme-control { flex: 0 0 86px; width: 86px; height: 44px; }
+  .palette-control { flex: 0 0 44px; width: 44px; height: 44px; }
   .desktop-toggle-control { flex: 0 0 98px; width: 98px; height: 44px; }
-  .theme-toggle,
-  .palette-toggle { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; background: var(--surface); border: 1px solid var(--line); color: var(--muted); padding: .45rem .75rem; height: 44px; width: 86px; font-family: var(--mono); font-size: .68rem; white-space: nowrap; border-radius: 999px; }
-  .theme-toggle:is(:hover, :focus-visible),
-  .palette-toggle:is(:hover, :focus-visible) { color: var(--accent-text); border-color: var(--accent); }
+  .theme-toggle { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; background: var(--surface); border: 1px solid var(--line); color: var(--muted); padding: .45rem .75rem; height: 44px; width: 86px; font-family: var(--mono); font-size: .68rem; white-space: nowrap; border-radius: 999px; }
+  .theme-toggle:is(:hover, :focus-visible) { color: var(--accent-text); border-color: var(--accent); }
+  /* Tooltip for icon-only controls. The control's aria-label carries the same words. */
+  [data-tip] { position: relative; }
+  [data-tip]:is(:hover, :focus-visible)::after { content: attr(data-tip); content: attr(data-tip) / ''; position: absolute; z-index: 1; top: calc(100% + .5rem); left: 50%; translate: -50% 0; padding: .3rem .6rem; border-radius: 5px; background: var(--text); color: var(--bg); font-family: var(--sans); font-size: .75rem; font-weight: 500; line-height: 1.4; white-space: nowrap; pointer-events: none; }
   .eyebrow { font-family: var(--mono); font-size: .7rem; letter-spacing: .085em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.5rem; }
   .hero .eyebrow { display: flex; align-items: center; gap: .65rem; }
   .accent-mark { width: 7px; height: 7px; background: var(--accent); box-shadow: 0 0 0 4px var(--tint); border-radius: 50%; }

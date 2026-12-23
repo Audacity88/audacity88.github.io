@@ -66,15 +66,8 @@ test('footer clears the fixed section chip when the chip is visible', () => {
   assert.match(globalCss, /padding-bottom:\s*5\.5rem/);
 });
 
-test('built home page includes the section jump button', {
+test('built home page has no section chip, because the tour is the whole page', {
   skip: !existsSync(new URL('../dist/index.html', import.meta.url)) && 'No build yet',
 }, () => {
-  const home = readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8');
-  const chip = home.slice(home.indexOf('id="section-status"'), home.indexOf('id="projects"'));
-  assert.match(chip, /id="section-status-toggle"/);
-  assert.match(chip, /aria-haspopup="true"/);
-  assert.match(chip, /aria-expanded="false"/);
-  assert.match(chip, /aria-controls="section-status-menu"/);
-  assert.match(chip, /id="section-status-menu"/);
-  assert.match(chip, /Where I can help\./);
+  assert.doesNotMatch(readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8'), /id="section-status"/);
 });

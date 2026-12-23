@@ -93,10 +93,19 @@
       },
       {
         name: 'experience',
-        description: 'Jump to experience section',
+        description: 'View work experience',
         action: () => {
           setLastCommand(':experience');
-          window.location.href = `${base}#experience`;
+          window.location.href = `${base}resume/#resume-experience-title`;
+          closePalette();
+        },
+      },
+      {
+        name: 'background',
+        description: 'View background, education, and open source',
+        action: () => {
+          setLastCommand(':background');
+          window.location.href = `${base}background/`;
           closePalette();
         },
       },

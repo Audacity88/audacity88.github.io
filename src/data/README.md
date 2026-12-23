@@ -54,7 +54,7 @@ Use `--demo-label "Live sign-in page"` for a sign-in-only link. The existing lab
 
 ## Update experience
 
-Re-read `facts.md` every pass, then reconcile `experience.json` and all experience copy. `roles` controls the timeline order. `summary` and `highlights` are public copy. `notes` is internal. The home page and `/resume/` use the same `ExperienceTimeline` component, including its approval fallbacks. Reconcile the resume's summary, skills, education, and languages against `facts.md` too. Its print button uses the browser's print dialog; no separate PDF is published.
+Re-read `facts.md` every pass, then reconcile `experience.json` and all experience copy. `roles` controls the timeline order. `summary` and `highlights` are public copy. `notes` is internal. `/resume/` uses the `ExperienceTimeline` component, including its approval fallbacks. Reconcile the resume's summary, skills, education, and languages against `facts.md` too. Its print button uses the browser's print dialog; no separate PDF is published.
 
 Dan approved the Superbuilders employer name, the Bill of Rights Institute partner name, and the 39-student pilot figure on 2026-10-29 (`reviewStatus: "approved"`). Any new client name still needs `needsDanOk: true`, a `[CLIENT: ..., needs Dan OK]` placeholder, and a neutral `publicFallback` until he approves it.
 

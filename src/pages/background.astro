@@ -1,0 +1,66 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CacheBreakdown from '../components/CacheBreakdown.astro';
+import { openSource } from '../data/content';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<Layout title="Background | Dan Gilles" description="Dan Gilles's background and education, and selected open-source work on the ZeroClaw agent runtime.">
+  <main id="main" class="container background" tabindex="-1">
+    <section id="about" class="section two-column-section" aria-labelledby="about-title">
+      <div><p class="eyebrow">About</p><h1 id="about-title">Background <br />and education.</h1></div>
+      <div class="section-copy">
+        <p>I spent about a decade living and teaching in Beijing before studying computational social science at the University of Chicago. English is my native language, and I'm professionally fluent in Mandarin Chinese.</p>
+        <dl class="education-list">
+          <div><dt>University of Chicago</dt><dd>M.A., Computational Social Science, NLP/ML · 2024</dd></div>
+          <div><dt>St. John's College</dt><dd>M.A., Eastern Classics · 2022<br />B.A., Liberal Arts, Great Books · 2013</dd></div>
+        </dl>
+        <a class="text-link more" href={`${base}resume/`}>Work history and skills are on the resume <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section id="open-source" class="section" aria-labelledby="opensource-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Open source</p><h2 id="opensource-title">Making agents <br />more reliable.</h2></div>
+        <p class="section-intro">At ZeroClaw, I own code across runtime, tools, gateway, configuration, memory, and cost. These upstream pull requests are merged.</p>
+      </div>
+      <div class="contribution-layout">
+        <aside class="contribution-note">
+          <h3>Steering, recovery, and cost.</h3>
+          <p>My work includes delivering steering messages during a running turn, recovering sessions, and making agent costs visible.</p>
+          <CacheBreakdown />
+          {openSource.count.display && <a class="text-link more" href={openSource.mergedList}>{openSource.count.label} <span aria-hidden="true">↗</span></a>}
+          <p class="maintainer-note">Member of the GitHub Maintainers community.</p>
+        </aside>
+        <ul class="pr-list" aria-label="Selected merged ZeroClaw pull requests">
+          {openSource.pullRequests.map((pr) => (
+            <li>
+              <a class="pr-card" href={pr.url}>
+                <span class="pr-meta">{pr.area}<span>#{pr.number} · Merged</span></span>
+                <h3>{pr.title}<span aria-hidden="true"> ↗</span></h3>
+                {pr.summary && <p class="pr-summary">{pr.summary}</p>}
+                <time datetime={pr.mergedAt}>{new Date(`${pr.mergedAt}T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</time>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .background > .section:first-child {
+    border-top: 0;
+  }
+
+  .background h1 {
+    font-size: clamp(2.3rem, 4.2vw, 3.9rem);
+  }
+
+  .more {
+    margin-top: 1rem;
+    min-height: 44px;
+  }
+</style>
