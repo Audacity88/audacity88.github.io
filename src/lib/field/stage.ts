@@ -162,8 +162,12 @@ export function startField(root: HTMLElement) {
     let index = 0;
     while (index < tops.length - 1 && y >= tops[index + 1]) index += 1;
     const next = Math.min(index + 1, tops.length - 1);
-    // Each scene holds still, then changes over the last screen of scrolling before the next one.
-    const travel = next === index ? 0 : clamp((y - (tops[next] - height)) / height);
+    // Hold briefly so the copy can be read, then morph across the rest of this scene.
+    // The old track froze for most of a screen, then changed only after the pin released.
+    const start = tops[index] ?? 0;
+    const span = next === index ? height : Math.max(1, tops[next] - start);
+    const hold = next === index ? 0 : Math.min(height * 0.08, span * 0.12);
+    const travel = next === index ? 0 : clamp((y - start - hold) / Math.max(1, span - hold));
     const eased = travel * travel * (3 - 2 * travel);
     frame.index = index;
     frame.mix = reduce.matches ? Math.round(travel) : travel;

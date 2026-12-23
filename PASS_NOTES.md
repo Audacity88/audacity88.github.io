@@ -898,3 +898,16 @@ Dan approved the merge on 2026-12-23.
 - `astro check`, `astro build`, `check:links`, and all 54 tests passed. Headless Chrome covered the old anchors with and without JavaScript. Safari, Firefox, and a physical phone were not checked.
 
 The portfolio build does not verify the projects.
+
+## Pass: Shorter homepage tour scroll, 2026-12-23
+
+Dan reported that the merged particle-field home page felt stuck on each visual. `facts.md` is not on this machine, and `src/data/*.json` is unchanged. Computer mode and project demos were left in place.
+
+Each live scene used a sticky pin inside a 165vh track, so the copy and particles held still for about 65vh before the pin released. The morph then ran over the following screen. Scene tracks are now 128vh, the hero is `calc(122vh - 100px)`, projects are 136vh, and contact is 110vh. The field morphs after a short hold across the rest of the current scene, so the visual follows the scroll. The home page uses native `scroll-behavior: auto`. Scroll listening stays passive. All nine scenes, music, pause, reduced motion, and existing links remain.
+
+- `npm test` passed all 55 tests, including a new source check for the shorter tracks and native scroll.
+- `ASTRO_TELEMETRY_DISABLED=1 npx astro check` reported 0 errors, 0 warnings, and 2 pre-existing hints on the inline hash-forward script.
+- `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. 19 pages. `check:links` checked 600 local references. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- Headless Chrome on the built home page at 1280×800 and 375×812: WebGL field live, 0 console or page errors, 0 horizontal overflow, wheel scrolling moved `scrollY` by the wheel delta, all 9 scenes appeared, and reduced motion hid the pause button while keeping every heading. Lighthouse was not run. A local static server served `dist/` only for this check. Safari, Firefox, and a physical phone were not checked.
+
+The portfolio build does not verify the projects.
