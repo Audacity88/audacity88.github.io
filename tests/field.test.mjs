@@ -99,7 +99,7 @@ test('the tour keeps native scrolling and does not freeze a scene for most of a 
   assert.match(stage, /addEventListener\('scroll', wake, \{ passive: true \}\)/);
   assert.doesNotMatch(stage, /scroll-snap|preventDefault\(|wheel/);
   assert.match(stage, /span - hold/);
-  assert.doesNotMatch(stage, /tops\[next\] - height/);
+  assert.match(stage, /index === PROJECTS \? clamp\(\(y - \(tops\[next\] - height\)\) \/ height\)/);
 });
 
 test('the home page is the tour, and every section that left it has a new address', () => {

@@ -167,7 +167,10 @@ export function startField(root: HTMLElement) {
     const start = tops[index] ?? 0;
     const span = next === index ? height : Math.max(1, tops[next] - start);
     const hold = next === index ? 0 : Math.min(height * 0.08, span * 0.12);
-    const travel = next === index ? 0 : clamp((y - start - hold) / Math.max(1, span - hold));
+    // Project labels stay on the resting islands, so that scene waits until its pin releases.
+    const travel = next === index ? 0
+      : index === PROJECTS ? clamp((y - (tops[next] - height)) / height)
+      : clamp((y - start - hold) / Math.max(1, span - hold));
     const eased = travel * travel * (3 - 2 * travel);
     frame.index = index;
     frame.mix = reduce.matches ? Math.round(travel) : travel;

@@ -909,5 +909,6 @@ Each live scene used a sticky pin inside a 165vh track, so the copy and particle
 - `ASTRO_TELEMETRY_DISABLED=1 npx astro check` reported 0 errors, 0 warnings, and 2 pre-existing hints on the inline hash-forward script.
 - `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. 19 pages. `check:links` checked 600 local references. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
 - Headless Chrome on the built home page at 1280×800 and 375×812: WebGL field live, 0 console or page errors, 0 horizontal overflow, wheel scrolling moved `scrollY` by the wheel delta, all 9 scenes appeared, and reduced motion hid the pause button while keeping every heading. Lighthouse was not run. A local static server served `dist/` only for this check. Safari, Firefox, and a physical phone were not checked.
+- Follow-up: project labels stay on the resting island pose, so the projects scene keeps its particles still until that pin releases. Other scenes still morph after the short hold.
 
 The portfolio build does not verify the projects.
