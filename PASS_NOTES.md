@@ -955,3 +955,17 @@ Validation in `/agent/repos/audacity88.github.io`:
 - Lighthouse was not run. No preview or development server was started. Desktop-mode interaction was checked in generated HTML and the built script, not in a browser. Safari, Firefox, and a physical phone were not checked.
 
 The portfolio build does not verify the projects.
+
+## Pass: Scope homepage MIT-port check to the project entry, 2026-12-23
+
+Code review found that `home.includes('credited port of an MIT-licensed project')` could pass from the DesktopShell card even if the homepage `codex-video-vision` one-liner lost that label. The built homepage contains the label twice: once in the desktop card and once in the island entry. The test now reads the `data-island="codex-video-vision"` list item and checks that one-liner. Desktop source and built-script checks are unchanged. Project copy and verification claims were not changed.
+
+`facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged.
+
+Validation in `/agent/repos/audacity88.github.io`:
+
+- `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. `astro check` reported 0 errors, 0 warnings, and 2 hints on the inline hash-forward script. 20 pages. `check:links` checked 631 local references across 21 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- `npm test` passed all 56 tests after the build.
+- Lighthouse was not run. No preview or development server was started.
+
+The portfolio build does not verify the projects.
