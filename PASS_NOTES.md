@@ -941,3 +941,17 @@ Validation in `/agent/repos/audacity88.github.io`:
 - `npm test` passed all 56 tests after the build.
 - `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. `astro check` reported 0 errors, 0 warnings, and 2 pre-existing hints. 20 pages. `check:links` checked 631 local references across 21 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
 - Lighthouse was not run. No preview or development server was started. Browser play of the hosted game is unverified in this pass. The portfolio build does not verify the projects.
+
+## Pass: Restore credited MIT-port label on desktop work list, 2026-12-23
+
+The locked `codex-video-vision` card in `src/data/projects.json` already used `Video tools for Codex. A credited port of an MIT-licensed project.` The desktop-mode Work list in `src/components/DesktopShell.astro` shortened that line to `Video tools for Codex.` and dropped the credited-port label. This pass restored the approved one-liner on that list. Verification claims, the 108-test count, the public repository link, the null demo, and the existing test-run capture were left unchanged.
+
+`facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged, including approval flags and demo/pilot, not-production wording. Public README for `EyrieCommander/codex-video-vision` still describes a Codex-oriented port of Jordan Vasconcelos's MIT-licensed `claude-video-vision`. Local triage reports under `/Users/dan/portfolio-triage/` were not available here. This pass did not re-run the project's own tests.
+
+Validation in `/agent/repos/audacity88.github.io`:
+
+- `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. `astro check` reported 0 errors, 0 warnings, and 2 hints on the inline hash-forward script. 20 pages. `check:links` checked 631 local references across 21 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- `npm test` passed all 56 tests after the build, including a check that the homepage, project page, desktop source, and built desktop script keep the credited MIT-port label.
+- Lighthouse was not run. No preview or development server was started. Desktop-mode interaction was checked in generated HTML and the built script, not in a browser. Safari, Firefox, and a physical phone were not checked.
+
+The portfolio build does not verify the projects.
