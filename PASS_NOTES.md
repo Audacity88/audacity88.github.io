@@ -941,3 +941,15 @@ Validation in `/agent/repos/audacity88.github.io`:
 - `npm test` passed all 56 tests after the build.
 - `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. `astro check` reported 0 errors, 0 warnings, and 2 pre-existing hints. 20 pages. `check:links` checked 631 local references across 21 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
 - Lighthouse was not run. No preview or development server was started. Browser play of the hosted game is unverified in this pass. The portfolio build does not verify the projects.
+
+## Pass: Restore approved Witness Lexington card copy, 2026-12-24
+
+Live `https://dangilles.dev/projects/witness-lexington/` showed `Play the game` linking to `https://dangilles.dev/witness-lexington/`. The approved card keeps `demo: null`, hides demo links, and says no hosted demo is linked. This pass restored that approved copy on the detail page, desktop-shell window, and simulacrum note. Verification claims and the 352-check numbers are unchanged. Hosted game files under `public/witness-lexington/` were left in place. Nothing was published or deployed.
+
+`facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged.
+
+Validation in `/agent/repos/audacity88.github.io`:
+
+- `npm test` passed all 56 tests after the build.
+- `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. `astro check` reported 0 errors, 0 warnings, and 2 pre-existing hints. 20 pages. `check:links` checked 631 local references across 21 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- Built `/projects/witness-lexington/` has no `Play the game` link, keeps `No hosted demo is linked.`, and keeps the title-screen caption. Lighthouse was not run. No preview or development server was started. The portfolio build does not verify the projects.

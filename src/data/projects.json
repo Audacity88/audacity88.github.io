@@ -309,8 +309,7 @@
       "Web Audio"
     ],
     "github": "https://github.com/Audacity88/witness-lexington",
-    "demo": "https://dangilles.dev/witness-lexington/",
-    "demoLabel": "Play the game",
+    "demo": null,
     "inCardDemo": {
       "type": "simulacrum",
       "variant": "witness-lexington"
