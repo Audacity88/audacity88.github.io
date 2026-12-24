@@ -29,6 +29,7 @@ const forwards = Object.fromEntries(moved.map(({ id, href }) => [`#${id}`, href]
       <nav class="moved container" aria-label="More pages">
         <ul>
           {moved.map(({ id, label, href }) => <li id={id}><a href={href}>{label} <span aria-hidden="true">→</span></a></li>)}
+          <li><a href={`${base}hire/`}>Hire me <span aria-hidden="true">→</span></a></li>
         </ul>
       </nav>
     </noscript>

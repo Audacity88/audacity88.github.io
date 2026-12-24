@@ -26,6 +26,7 @@ if (projects.map((project) => project.id).join() !== ISLANDS.join()) {
         <p class="scene-links">
           <a href="https://github.com/Audacity88" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
           <a href={`${base}resume/`} target="_blank" rel="noreferrer">Resume <span aria-hidden="true">↗</span></a>
+          <a href={`${base}hire/`}>Hire me <span aria-hidden="true">→</span></a>
           <a href="mailto:dan@dangilles.dev">Email <span aria-hidden="true">↗</span></a>
         </p>
       </div>
@@ -138,6 +139,7 @@ if (projects.map((project) => project.id).join() !== ISLANDS.join()) {
         <h2 id="contact-title">Bring me the ambiguous version.</h2>
         <p>Tell me what your team keeps doing by hand. I can help you work out what an agent should take on.</p>
         <p class="scene-call"><a href="mailto:dan@dangilles.dev">dan@dangilles.dev</a></p>
+        <p>Hiring for a full-time AI engineer or forward-deployed role? <a href={`${base}hire/`}>See what I'm looking for.</a></p>
         <p class="scene-ctas">
           <a class="scene-cta" href={`${base}background/`}>My background <span aria-hidden="true">→</span></a>
           <a class="scene-cta" href="https://www.linkedin.com/in/dfgilles">LinkedIn <span aria-hidden="true">↗</span></a>
@@ -285,7 +287,8 @@ if (projects.map((project) => project.id).join() !== ISLANDS.join()) {
 
   .scene-links {
     display: flex;
-    gap: 1.5rem;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
     margin-top: 0.75rem;
     font-size: 0.85rem;
   }

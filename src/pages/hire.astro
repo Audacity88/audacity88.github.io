@@ -4,7 +4,7 @@ import { openSource } from '../data/content';
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 ---
 
-<Layout title="Hire me | Dan Gilles" description="Dan Gilles is looking for a full-time AI engineer or forward-deployed engineer role, remote or in Asia. Resume, two agent-system case studies, and contact details.">
+<Layout title="Hire me | Dan Gilles" description="Dan Gilles is looking for a full-time AI engineer or forward-deployed engineer role in the US: on-site, hybrid, or US-remote. Resume, two agent-system case studies, and contact details.">
   <main id="main" class="container hire" tabindex="-1">
     <section class="section hire-intro" aria-labelledby="hire-title">
       <p class="eyebrow">Hire me</p>
@@ -15,14 +15,14 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
         <a class="button primary" href={`${base}resume.pdf`} download="Dan_Gilles_Resume.pdf">Download résumé (PDF) <span aria-hidden="true">↓</span></a>
         <a class="button secondary" href="mailto:dan@dangilles.dev">Email me <span aria-hidden="true">↗</span></a>
       </div>
-      <p class="hire-aside">Looking for help on a project instead of a hire? See <a href={`${base}consulting/`}>consulting</a>.</p>
+      <p class="hire-aside">Need help with a project instead? See <a href={`${base}work-with-me/`}>work with me</a>.</p>
     </section>
 
     <section class="section hire-looking" aria-labelledby="looking-title">
       <h2 id="looking-title">What I'm looking for</h2>
       <dl class="hire-facts">
         <div><dt>Roles</dt><dd>AI engineer, forward-deployed engineer, agent platform and developer tools teams.</dd></div>
-        <div><dt>Where</dt><dd>Remote, or a team in Asia (Singapore time zones included).</dd></div>
+        <div><dt>Where</dt><dd>Based in San Francisco. Looking for US on-site, hybrid, or US-remote roles, especially in San Francisco, Austin, and New York City. US citizen, willing to relocate.</dd></div>
         <div><dt>Languages</dt><dd>English (native), Mandarin Chinese (professionally fluent).</dd></div>
         <div><dt>How I work</dt><dd>Coding agents write much of my code. I specify the problem, review every change, test it live, and decide what ships.</dd></div>
       </dl>
@@ -61,7 +61,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
 
     <section class="section hire-more" aria-labelledby="more-title">
       <h2 id="more-title">Related work in the open</h2>
-      <p>I'm a code owner and core contributor on ZeroClaw, an open-source Rust agent runtime, with <a href={openSource.mergedList} target="_blank" rel="noopener">{openSource.count.label}</a>. I fixed how mid-turn messages reach a running agent, closed a race that silently dropped late messages, and traced prompt-cache misses to three causes. In a controlled A/B on the same 30 prompts, the cache hit rate rose from 81.8% to 93.1% and effective input cost fell about 51%. More on the <a href={`${base}#open-source`}>home page</a>.</p>
+      <p>I'm a code owner and core contributor on ZeroClaw, an open-source Rust agent runtime, with <a href={openSource.mergedList} target="_blank" rel="noopener">{openSource.count.label}</a>. I fixed how mid-turn messages reach a running agent, closed a race that silently dropped late messages, and traced prompt-cache misses to three causes. In a controlled A/B on the same 30 prompts, the cache hit rate rose from 81.8% to 93.1% and effective input cost fell about 51%. More on the <a href={`${base}background/#open-source`}>background page</a>.</p>
     </section>
 
     <section class="section hire-contact" aria-labelledby="hire-contact-title">
