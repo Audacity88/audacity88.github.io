@@ -146,6 +146,15 @@
         },
       },
       {
+        name: 'hire',
+        description: 'View hire page',
+        action: () => {
+          setLastCommand(':hire');
+          window.location.href = `${base}hire/`;
+          closePalette();
+        },
+      },
+      {
         name: 'eve',
         description: 'Meet Eve demo',
         action: () => {

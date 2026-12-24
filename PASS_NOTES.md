@@ -912,3 +912,18 @@ Each live scene used a sticky pin inside a 165vh track, so the copy and particle
 - Follow-up: project labels stay on the resting island pose, so the projects scene keeps its particles still until that pin releases. Other scenes still morph after the short hold.
 
 The portfolio build does not verify the projects.
+
+## Pass: Rebase hire page onto current main, 2026-12-24
+
+Rebased `hire-page` onto `origin/main` at `7585f58`, keeping the particle-field homepage, Work with me page, and later main routes. `facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged, including approval flags and the published demo/pilot, not-production wording.
+
+`/hire/` now says Dan is based in San Francisco and looking for US on-site, hybrid, or US-remote roles, especially in San Francisco, Austin, and New York City, as a US citizen willing to relocate. The project aside reads "Need help with a project instead?" and links to `/work-with-me/`. The homepage hero and contact scene, the noscript homepage links, `/now/`, and the command palette all link to `/hire/`. The sitemap includes `/hire/` with the current main routes.
+
+Validation in `/agent/repos/audacity88.github.io`:
+
+- `npm test` passed all 56 tests, with no failures and no skips after the build.
+- `ASTRO_TELEMETRY_DISABLED=1 npx astro check` reported 0 errors, 0 warnings, and 2 pre-existing hints on the inline hash-forward script.
+- `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. 20 pages. `check:links` checked 630 local references. GitHub repo-pulse fetches hit a 403 rate limit; `src/data/repo-pulse.json` was restored and is not part of this change.
+- Headless Chrome on the built `/hire/` page at 1280×800 and 375×812: 0 console or page errors, 0 horizontal overflow. Full-page screenshots are `hire-desktop-1280.png` and `hire-mobile-375.png`. The built homepage also showed the `/hire/` links with 0 overflow at those widths. Lighthouse was not run. A local static server served `dist/` only for this check. Safari, Firefox, and a physical phone were not checked.
+
+The portfolio build does not verify the projects.
