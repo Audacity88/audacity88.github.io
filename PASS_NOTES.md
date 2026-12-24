@@ -927,3 +927,17 @@ Validation in `/agent/repos/audacity88.github.io`:
 - Headless Chrome on the built `/hire/` page at 1280×800 and 375×812: 0 console or page errors, 0 horizontal overflow. Full-page screenshots are `hire-desktop-1280.png` and `hire-mobile-375.png`. The built homepage also showed the `/hire/` links with 0 overflow at those widths. Lighthouse was not run. A local static server served `dist/` only for this check. Safari, Firefox, and a physical phone were not checked.
 
 The portfolio build does not verify the projects.
+
+## Pass: Publish Witness Lexington as a free playable game, 2026-12-24
+
+Dan asked to publish the current Witness Lexington build on dangilles.dev. Deployment was confirmed first: GitHub Pages for `Audacity88/audacity88.github.io` uses the Pages workflow on `main`, custom domain `dangilles.dev`, HTTPS enforced, and `https://audacity88.github.io/` redirects to `https://dangilles.dev/`. There is still no CNAME file in the repo; the custom domain is configured in Pages settings.
+
+Copied the current playable static game from `Audacity88/witness-lexington` at `63143ad` into `public/witness-lexington/`: `index.html`, `src/`, `vendor/`, `assets/`, `data/`, `SOURCES.md`, and `CREDITS.md`. The Witness Lexington project demo URL is `https://dangilles.dev/witness-lexington/` with the label `Play the game`. The desktop-shell card and simulacrum note now link to that hosted game. Other projects, verification claims, and the locked eight-project list are unchanged. `tsconfig.json` excludes the hosted game files so `astro check` stays on the site sources.
+
+`facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged.
+
+Validation in `/agent/repos/audacity88.github.io`:
+
+- `npm test` passed all 56 tests after the build.
+- `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. `astro check` reported 0 errors, 0 warnings, and 2 pre-existing hints. 20 pages. `check:links` checked 631 local references across 21 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- Lighthouse was not run. No preview or development server was started. Browser play of the hosted game is unverified in this pass. The portfolio build does not verify the projects.
