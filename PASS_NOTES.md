@@ -941,3 +941,18 @@ Validation in `/agent/repos/audacity88.github.io`:
 - `npm test` passed all 56 tests after the build.
 - `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. `astro check` reported 0 errors, 0 warnings, and 2 pre-existing hints. 20 pages. `check:links` checked 631 local references across 21 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
 - Lighthouse was not run. No preview or development server was started. Browser play of the hosted game is unverified in this pass. The portfolio build does not verify the projects.
+
+## Pass: Agent-readable discovery files, 2026-12-23
+
+Added a curated `llms.txt`, Markdown copies of the indexable public pages, HTML `rel="describedby"` and `rel="alternate" type="text/markdown"` links, Person/WebSite JSON-LD, and CreativeWork JSON-LD on project pages. Discovery files use the locked eight-project list and existing public copy. Model Picker still has no repository or demo links. noindex demo pages stay out of `llms.txt` and have no Markdown copies. Phone numbers stay out of the new discovery files. Unpublished candidate work stays off the site.
+
+These files can help an agent that already fetches the site find project pages. They cannot make Google Search use a special AI index, force ChatGPT or other assistants to cite the site, or add `Accept: text/markdown` negotiation on GitHub Pages. Live `https://dangilles.dev/llms.txt` still returns 404 until a later approved publish.
+
+`facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged, including approval flags and demo/pilot, not-production wording. Project verification claims and the locked list were not changed.
+
+Validation in `/agent/repos/audacity88.github.io`:
+
+- `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. `astro check` reported 0 errors, 0 warnings, and 2 pre-existing hints. 20 pages. `check:links` checked 755 local references across 21 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- `npm test` passed all 58 tests after the build, including discovery-file checks for the locked project list, Model Picker link limits, and omitted noindex pages.
+- A `/portfolio/` subpath build wrote `llms.txt` and project Markdown with the subpath URLs. `check:links` then failed on pre-existing root `/resume/` and `/resume.pdf` links in the shared shell, which this pass did not change.
+- Local validation used Node 22; CI uses Node 24. Lighthouse was not run. No preview or development server was started. Live agent fetches were not tested. The portfolio build does not verify the projects.
