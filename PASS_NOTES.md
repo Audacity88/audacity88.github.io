@@ -941,3 +941,15 @@ Validation in `/agent/repos/audacity88.github.io`:
 - `npm test` passed all 56 tests after the build.
 - `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. `astro check` reported 0 errors, 0 warnings, and 2 pre-existing hints. 20 pages. `check:links` checked 631 local references across 21 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
 - Lighthouse was not run. No preview or development server was started. Browser play of the hosted game is unverified in this pass. The portfolio build does not verify the projects.
+
+## Pass: Restore Tono4 in desktop mode, 2026-12-24
+
+Desktop mode listed seven of the locked eight projects and omitted Tono4. Added the Tono4 desktop window, work-list entry, and window ID using the existing approved Tono4 copy: title, one-liner, description, GitHub link, and the pending simulator note. No screenshots or demo were added. The desktop work-list one-liner for codex-video-vision now keeps the credited MIT-port label. The eight-project lock, Model Picker link rules, ChatGenius code-only presentation, and other approved copy are unchanged. No new project cards were added.
+
+`facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged.
+
+Validation in `/agent/repos/audacity88.github.io`:
+
+- `npm test` passed all 57 tests after the build, including a new desktop lock check.
+- `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. `astro check` reported 0 errors, 0 warnings, and 2 pre-existing hints. 20 pages. `check:links` checked 631 local references across 21 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- Lighthouse was not run. No preview or development server was started. Desktop-mode interaction was checked in source and built HTML only. The portfolio build does not verify the projects.
