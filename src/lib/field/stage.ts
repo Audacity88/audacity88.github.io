@@ -196,6 +196,18 @@ export function startField(root: HTMLElement) {
     const settled = index + (travel > 0.5 ? 1 : 0);
     if (settled !== current) enter(settled);
     canvas!.style.transform = `translate3d(0, ${Math.min(0, end - y - height)}px, 0)`;
+    syncIslandLabels();
+  }
+
+  function syncIslandLabels() {
+    const islands = root.querySelector<HTMLElement>('.islands');
+    if (!islands || reduce.matches || root.dataset.field !== 'live') {
+      root.classList.remove('islands-leaving');
+      return;
+    }
+    // Sticky labels are placed in viewport coordinates. Once that overlay releases,
+    // hide them so they cannot slide onto the still-pinned particle icons.
+    root.classList.toggle('islands-leaving', islands.getBoundingClientRect().top < -2);
   }
 
   function placeLabels() {
@@ -224,8 +236,9 @@ export function startField(root: HTMLElement) {
     const dt = Math.min(0.05, (now - last) / 1000 || 0);
     const real = now - last;
     last = now;
-    const visible = window.scrollY < end && !document.hidden && !covered();
+    const visible = window.scrollY < end && !document.hidden && !covered() && !reduce.matches;
     // Never leave a stale frame showing once the field stops drawing.
+    // Reduced motion keeps the stacked scenes readable, so the still canvas stays hidden.
     canvas!.style.visibility = visible ? 'visible' : 'hidden';
     if (!visible || !renderer) {
       looping = false;
@@ -371,7 +384,7 @@ export function startField(root: HTMLElement) {
   window.addEventListener('resize', () => { measure(); placeLabels(); });
   new MutationObserver(readColours).observe(document.documentElement, { attributes: true, attributeFilter: ['data-palette'] });
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', readColours);
-  reduce.addEventListener('change', () => { syncPause(); wake(); });
+  reduce.addEventListener('change', () => { syncPause(); syncIslandLabels(); wake(); });
   if (desktop) {
     new MutationObserver(() => {
       if (covered()) mute();
@@ -386,9 +399,11 @@ export function startField(root: HTMLElement) {
   canvas.addEventListener('webglcontextlost', () => { renderer = null; root.dataset.field = 'text'; });
 
   if (renderer) root.dataset.field = 'live';
+  if (reduce.matches) canvas.style.visibility = 'hidden';
   controls.hidden = false;
   measure();
   placeLabels();
+  syncIslandLabels();
   readColours();
   showSound();
 

@@ -959,3 +959,19 @@ Validation in `/agent/repos/audacity88.github.io`:
 - Headless Chrome on the built site: desktop 1280×800 and mobile 375×812 homepage, `:work` + Enter to `/work-with-me/`, theme menu at 375, 600, 680, 720, 760, and 1280 with no horizontal overflow, reduced-motion homepage height about 4350px with static pins, `/art/` with no `href="#"` and a working lightbox source link. Lighthouse was not run. A local static server served `dist/` for this check. Safari, Firefox, and a physical phone were not checked.
 
 The portfolio build does not verify the projects.
+
+## Pass: QA follow-up for mobile labels and reduced motion, 2026-12-25
+
+QA on PR #45 found that shortening the mobile projects scene to 112vh released the sticky project labels about 195px before the particle icons left their resting pose, so the labels slid onto the icons at widths up to 899px. The projects-to-contact blank gap also barely changed. Under `prefers-reduced-motion: reduce`, the still canvas still drew project icons and later "Let's talk." over the stacked project names.
+
+The mobile projects scene is 136vh again, matching the island morph window. Contact copy now enters from the top of its pin (`3.25rem` top padding, including the short-height overrides). Once the sticky label overlay releases, those labels hide so they cannot slide onto the still-pinned icons. Reduced motion hides the canvas, including the inline visibility the field script sets while drawing.
+
+`facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged, including approval flags and demo/pilot, not-production wording.
+
+Validation in `/agent/repos/audacity88.github.io`:
+
+- `npm test` passed all 63 tests after the build, with no failures and no skips.
+- `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. `astro check` reported 0 errors, 0 warnings, and 2 pre-existing hints. 20 pages. `check:links` checked 630 local references across 21 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- Headless Chrome on the built homepage scrolled projects through contact at 375×667, 375×812, 680×800, 820×900, and 1280×800. While the island overlay stayed pinned, labels remained under their icons. After the overlay released, labels hid instead of crossing the icons. Contact copy appeared about 128px after that release on the mobile widths. With `prefers-reduced-motion: reduce` at 375×812 and 1280×800, the canvas stayed hidden and the stacked project names had no particle overlap. Lighthouse was not run. A local static server served `dist/` for this check. Safari, Firefox, and a physical phone were not checked.
+
+The portfolio build does not verify the projects.

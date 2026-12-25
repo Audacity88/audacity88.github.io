@@ -19,13 +19,18 @@ test('reduced-motion homepage drops the pinned scroll runway', () => {
   assert.match(reduced, /position:\s*static/);
   assert.match(reduced, /min-height:\s*0/);
   assert.match(reduced, /\.islands/);
+  assert.match(reduced, /\.field-canvas[\s\S]*visibility:\s*hidden/);
+  assert.match(source('lib/field/stage.ts'), /!reduce\.matches/);
 });
 
-test('mobile projects to contact spacing stays tight', () => {
+test('mobile projects labels stay pinned for the island morph window', () => {
   const field = source('components/Field.astro');
-  const mobile = field.slice(field.indexOf('@media (max-width: 899px)'));
-  assert.match(mobile, /\.scene-projects[\s\S]*min-height:\s*11[0-8]vh/);
-  assert.match(mobile, /#contact[\s\S]*padding-block:\s*(1[0-9]|2[0-8])s?vh\s+7\.25rem/);
+  const mobile = field.slice(field.indexOf('@media (max-width: 899px)'), field.indexOf('@media (prefers-reduced-motion: reduce)'));
+  assert.match(field, /\[data-field='live'\] \.scene-projects \{\s*min-height: 136vh/);
+  assert.doesNotMatch(mobile, /\.scene-projects[\s\S]*min-height:\s*11[0-8]vh/);
+  assert.match(mobile, /#contact \.scene-pin \{[^}]*padding-block:\s*3\.25rem\s+7\.25rem/);
+  assert.match(field, /\.islands-leaving \.islands \{\s*visibility:\s*hidden/);
+  assert.match(source('lib/field/stage.ts'), /islands-leaving/);
 });
 
 test('art lightbox source link is never a placeholder hash', () => {

@@ -531,6 +531,10 @@ if (projects.map((project) => project.id).join() !== ISLANDS.join()) {
     text-align: center;
   }
 
+  [data-field='live'].islands-leaving .islands {
+    visibility: hidden;
+  }
+
   .field-controls {
     position: fixed;
     bottom: 1.25rem;
@@ -642,20 +646,21 @@ if (projects.map((project) => project.id).join() !== ISLANDS.join()) {
       font-size: 0.85rem;
     }
 
-    /* 136vh left about 36vh of island-only scroll before contact copy appeared. */
-    [data-field='live'] .scene-projects {
-      min-height: 112vh;
-      min-height: 112svh;
-    }
-
+    /* Keep the 136vh projects runway so sticky labels stay with the pinned islands
+       until the contact morph starts. Contact copy enters from the top of its pin. */
     [data-field='live'] #contact .scene-pin {
-      padding-block: 22svh 7.25rem;
+      align-items: start;
+      padding-block: 3.25rem 7.25rem;
     }
   }
 
   @media (max-width: 899px) and (max-height: 720px) {
     [data-field='live'] .scene:not(.hero, .scene-projects) .scene-pin {
       padding-top: 31svh;
+    }
+
+    [data-field='live'] #contact .scene-pin {
+      padding-top: 3.25rem;
     }
 
     [data-field='live'] .hero .scene-pin {
@@ -680,6 +685,10 @@ if (projects.map((project) => project.id).join() !== ISLANDS.join()) {
       padding-top: 22svh;
     }
 
+    [data-field='live'] #contact .scene-pin {
+      padding-top: 3.25rem;
+    }
+
     [data-field='live'] #cache-result.scene .scene-pin {
       padding-top: 12svh;
     }
@@ -688,6 +697,11 @@ if (projects.map((project) => project.id).join() !== ISLANDS.join()) {
 
   /* Reduced motion keeps a still field, but the page should read as ordinary stacked scenes. */
   @media (prefers-reduced-motion: reduce) {
+    .field-canvas,
+    [data-field='live'] .field-canvas {
+      visibility: hidden;
+    }
+
     [data-field='live'] .scene,
     [data-field='live'] .scene.hero,
     [data-field='live'] .scene:last-of-type,
