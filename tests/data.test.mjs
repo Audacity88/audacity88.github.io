@@ -337,6 +337,14 @@ test('built pages retain the locked project list, evidence, attribution, and app
   }
   const portLabel = 'credited port of an MIT-licensed project';
   assert.ok(readFileSync(new URL('projects/codex-video-vision/index.html', root), 'utf8').includes(portLabel));
+  const videoIsland = home.match(/<li[^>]*data-island="codex-video-vision"[^>]*>[\s\S]*?<\/li>/);
+  assert.ok(videoIsland, 'Homepage must include the codex-video-vision entry');
+  assert.ok(videoIsland[0].includes(portLabel), 'Homepage codex-video-vision one-liner must keep the credited MIT-port label');
+  const desktopShell = readFileSync(new URL('../src/components/DesktopShell.astro', import.meta.url), 'utf8');
+  assert.ok(desktopShell.includes(`oneliner: 'Video tools for Codex. A credited port of an MIT-licensed project.'`), 'Desktop work list must keep the credited MIT-port label');
+  const desktopScript = readdirSync(new URL('_astro/', root)).find((name) => name.startsWith('DesktopShell') && name.endsWith('.js'));
+  assert.ok(desktopScript, 'Built desktop shell script must exist');
+  assert.ok(readFileSync(new URL(`_astro/${desktopScript}`, root), 'utf8').includes(portLabel), 'Built desktop work list must keep the credited MIT-port label');
   function inspect(folder) {
     for (const entry of readdirSync(folder, { withFileTypes: true })) {
       const file = new URL(entry.name, folder);
@@ -636,6 +644,24 @@ test('tested results stay in the source and are not published', () => {
     const html = readFileSync(new URL(String(entry), root), 'utf8');
     assert.doesNotMatch(html, /independent tester|Last verified builds/i, String(entry));
   }
+});
+
+test('desktop mode keeps the locked eight projects, including Tono4', () => {
+  const shell = readFileSync(new URL('../src/components/DesktopShell.astro', import.meta.url), 'utf8');
+  const locked = ['eyrie', 'swift-ship', 'witness-lexington', 'model-picker', 'codex-video-vision', 'codex-skills', 'chatgenius', 'tono4'];
+  assert.deepEqual([...shell.matchAll(/<DesktopWindow id="project-([^"]+)"/g)].map((match) => match[1]), locked);
+  assert.match(shell, /const projectIds = \['project-eyrie', 'project-swift-ship', 'project-witness-lexington', 'project-model-picker', 'project-codex-video-vision', 'project-codex-skills', 'project-chatgenius', 'project-tono4'\]/);
+  const workList = shell.slice(shell.indexOf('const projects = ['), shell.indexOf('let html = \'\';'));
+  assert.deepEqual([...workList.matchAll(/id: 'project-([^']+)'/g)].map((match) => match[1]), locked);
+  assert.match(shell, /Learn Chinese vocabulary through the camera\./);
+  assert.match(shell, /Simulator build not verified\. No device screenshots available\./);
+  assert.match(shell, /https:\/\/github\.com\/Audacity88\/Tono4/);
+  assert.match(shell, /Video tools for Codex\. A credited port of an MIT-licensed project\./);
+  const pickerWindow = shell.slice(shell.indexOf('id="project-model-picker"'), shell.indexOf('id="project-codex-video-vision"'));
+  assert.doesNotMatch(pickerWindow, /https?:\/\//);
+  const tonoWindow = shell.slice(shell.indexOf('id="project-tono4"'), shell.indexOf('const shell = document.getElementById'));
+  assert.match(tonoWindow, /https:\/\/github\.com\/Audacity88\/Tono4/);
+  assert.doesNotMatch(tonoWindow, /<iframe|demo url|\.png|\.webp/i);
 });
 
 test('hire page is full-time focused, links the public résumé, and keeps private details out', () => {
