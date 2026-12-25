@@ -1,0 +1,50 @@
+---
+import JournalLayout from '../../layouts/JournalLayout.astro';
+import JournalArt from '../../components/JournalArt.astro';
+import { dailyBusinessEntries, dayLabel, entryPath } from '../../data/daily-business';
+
+const base = import.meta.env.BASE_URL;
+const title = 'A business a day | Dan Gilles';
+const description = 'Dan Gilles is building one business experiment a day. A software factory gets an 80% working prototype fast, so the remaining 20% can be tested in public.';
+---
+
+<JournalLayout title={title} description={description} ogType="website">
+  <main id="main" tabindex="-1">
+    <div class="hero">
+      <h1>A business <em>a day.</em></h1>
+      <p>I’m building one business each day and writing down what I learn.</p>
+      <svg aria-hidden="true" class="plane" viewBox="0 0 340 180" fill="none" stroke="#242822" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path stroke-dasharray="7 8" d="M8 126C71 188 178 121 141 84C110 53 70 145 164 144Q205 144 247 89"></path>
+        <path fill="#f77440" d="M181 50L324 12L270 118L245 80L224 97L225 70Z"></path>
+        <path fill="#fff6dd" d="M225 70L324 12L244 80L224 97Z"></path>
+        <path fill="#232620" d="M224 97L244 80L233 74Z"></path>
+        <path d="M233 74L324 12M158 47l-17 -7M165 33l-8 -14M288 114l13 -18"></path>
+      </svg>
+    </div>
+    <div class="intro">
+      <p>A real software factory isn’t “idea in → 100% autonomous business out.” It gets you to an 80% working prototype fast, so you can spend your time testing and playing through the hard final 20% — fast enough to start a new business experiment every day.</p>
+    </div>
+    <div class="bar">
+      <h2>All entries <span class="count">({dailyBusinessEntries.length})</span></h2>
+    </div>
+    {dailyBusinessEntries.map((entry) => (
+      <article class="card">
+        <div class="cover" aria-hidden="true">
+          <JournalArt day={entry.day} />
+        </div>
+        <div class="copy">
+          <div class="meta">
+            <span class="day">{dayLabel(entry.day).toUpperCase()}</span>
+            <span class:list={['status', { done: entry.status === 'Complete' }]}>{entry.status}</span>
+          </div>
+          <h3>{entry.title}</h3>
+          <p>{entry.description}</p>
+          <a class="read" href={entryPath(entry.day, base)} aria-label={`Read entry for day ${entry.day}, ${entry.title}`}>
+            Read entry
+            <svg width="22" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 9h18m-7 -7 7 7-7 7"></path></svg>
+          </a>
+        </div>
+      </article>
+    ))}
+  </main>
+</JournalLayout>

@@ -927,3 +927,33 @@ Validation in `/agent/repos/audacity88.github.io`:
 - Headless Chrome on the built `/hire/` page at 1280×800 and 375×812: 0 console or page errors, 0 horizontal overflow. Full-page screenshots are `hire-desktop-1280.png` and `hire-mobile-375.png`. The built homepage also showed the `/hire/` links with 0 overflow at those widths. Lighthouse was not run. A local static server served `dist/` only for this check. Safari, Firefox, and a physical phone were not checked.
 
 The portfolio build does not verify the projects.
+
+## Pass: Publish Witness Lexington as a free playable game, 2026-12-24
+
+Dan asked to publish the current Witness Lexington build on dangilles.dev. Deployment was confirmed first: GitHub Pages for `Audacity88/audacity88.github.io` uses the Pages workflow on `main`, custom domain `dangilles.dev`, HTTPS enforced, and `https://audacity88.github.io/` redirects to `https://dangilles.dev/`. There is still no CNAME file in the repo; the custom domain is configured in Pages settings.
+
+Copied the current playable static game from `Audacity88/witness-lexington` at `63143ad` into `public/witness-lexington/`: `index.html`, `src/`, `vendor/`, `assets/`, `data/`, `SOURCES.md`, and `CREDITS.md`. The Witness Lexington project demo URL is `https://dangilles.dev/witness-lexington/` with the label `Play the game`. The desktop-shell card and simulacrum note now link to that hosted game. Other projects, verification claims, and the locked eight-project list are unchanged. `tsconfig.json` excludes the hosted game files so `astro check` stays on the site sources.
+
+`facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged.
+
+Validation in `/agent/repos/audacity88.github.io`:
+
+- `npm test` passed all 56 tests after the build.
+- `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. `astro check` reported 0 errors, 0 warnings, and 2 pre-existing hints. 20 pages. `check:links` checked 631 local references across 21 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- Lighthouse was not run. No preview or development server was started. Browser play of the hosted game is unverified in this pass. The portfolio build does not verify the projects.
+
+## Pass: Publish the daily business journal, 2026-12-25
+
+Added a public read-only Daily Business Challenge journal at `/daily-business/`, with Day 1 at `/daily-business/day-1/`. Entries live in `src/data/daily-business.json` and are validated by `src/data/daily-business.ts`, so a later day is a new JSON object. The journal keeps the source paper background, Georgia headings, rust accents, asterisk mark, and Day 1 flower illustration. Local editing controls, hash routes, and empty demo or notes placeholders are gone. The index explains the 80/20 software-factory framing. Journal pages link back to `/`, `/work-with-me/`, and `/hire/`. The locked eight-project list, main nav, and project pages are unchanged. The sitemap includes the new routes.
+
+Day 1 keeps the supplied title, description, `Work in progress` status, and summary, except one excluded project name from the source snapshot. That name stays out of source files and generated output.
+
+`facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged.
+
+Validation in `/agent/repos/audacity88.github.io`:
+
+- `npm test` passed all 59 tests after the build, including journal source and built-page checks.
+- `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. `astro check` reported 0 errors, 0 warnings, and 2 pre-existing hints. 22 pages. `check:links` checked 667 local references across 23 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- Headless Chrome opened the built `/daily-business/` and `/daily-business/day-1/` files at 375×812 and 1280×800. The journal layout, nav, Day 1 card, and summary were visible, with no obvious horizontal overflow in those captures. Lighthouse was not run. No preview or development server was started. Safari, Firefox, and a physical phone were not checked.
+
+The portfolio build does not verify the projects. This pass does not merge or deploy.
