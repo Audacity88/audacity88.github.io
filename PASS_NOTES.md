@@ -1012,3 +1012,15 @@ Validation in `/agent/repos/audacity88.github.io`:
 - Lighthouse was not run. No preview or development server was started.
 
 The portfolio build does not verify the projects.
+
+## Pass: Merge MIT-port label onto staging, 2026-12-24
+
+Merged `origin/staging` at `dd358e79c4c96b9fb3eed3aba4c2fa924f419ec8` into `cursor/codex-video-vision-mit-label-0940` so PR #41 can land on staging. The only conflict was `PASS_NOTES.md`; staging's agent-discovery, daily-business journal, and staging-merge notes were kept, and PR #41's MIT-port notes were kept. The desktop work list still uses `Video tools for Codex. A credited port of an MIT-licensed project.` The homepage check still reads the `data-island="codex-video-vision"` entry.
+
+`facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged, including approval flags and demo/pilot, not-production wording. Project verification claims and the locked list were not changed.
+
+Validation in `/agent/repos/audacity88.github.io`:
+
+- `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. `astro check` reported 0 errors, 0 warnings, and 2 pre-existing hints. 22 pages. `check:links` checked 791 local references across 23 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- `npm test` passed all 61 tests after the build, including the scoped MIT-port checks, discovery-file checks, and journal checks.
+- Lighthouse was not run. No preview or development server was started. This pass does not merge into `main`, deploy, or enable GitHub Pages. The portfolio build does not verify the projects.
