@@ -31,8 +31,17 @@ test('mobile projects labels stay pinned for the island morph window', () => {
   assert.match(field, /\[data-field='live'\] \.scene-projects \{\s*min-height: 136vh/);
   assert.doesNotMatch(mobile, /\.scene-projects[\s\S]*min-height:\s*11[0-8]vh/);
   assert.match(mobile, /#contact \.scene-pin \{[^}]*padding-block:\s*3\.25rem\s+7\.25rem/);
-  assert.match(field, /\.islands-leaving \.islands \{\s*visibility:\s*hidden/);
+  assert.match(mobile, /\.islands-leaving \.islands \{\s*visibility:\s*hidden/);
   assert.match(source('lib/field/stage.ts'), /islands-leaving/);
+});
+
+test('desktop project labels stay visible when the island overlay releases', () => {
+  const field = source('components/Field.astro');
+  const desktop = field.slice(0, field.indexOf('@media (max-width: 899px)'));
+  const mobile = field.slice(field.indexOf('@media (max-width: 899px)'), field.indexOf('@media (prefers-reduced-motion: reduce)'));
+  assert.doesNotMatch(desktop, /\.islands-leaving/);
+  assert.match(mobile, /@media \(max-width: 899px\)[\s\S]*\.islands-leaving \.islands \{\s*visibility:\s*hidden/);
+  assert.match(source('lib/field/stage.ts'), /max-width:\s*899px/);
 });
 
 test('art lightbox source link is never a placeholder hash', () => {

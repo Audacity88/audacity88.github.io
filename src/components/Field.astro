@@ -531,10 +531,6 @@ if (projects.map((project) => project.id).join() !== ISLANDS.join()) {
     text-align: center;
   }
 
-  [data-field='live'].islands-leaving .islands {
-    visibility: hidden;
-  }
-
   .field-controls {
     position: fixed;
     bottom: 1.25rem;
@@ -651,6 +647,11 @@ if (projects.map((project) => project.id).join() !== ISLANDS.join()) {
     [data-field='live'] #contact .scene-pin {
       align-items: start;
       padding-block: 3.25rem 7.25rem;
+    }
+
+    /* After the sticky overlay releases, hide labels so they cannot slide onto the still-pinned icons. */
+    [data-field='live'].islands-leaving .islands {
+      visibility: hidden;
     }
   }
 

@@ -201,7 +201,8 @@ export function startField(root: HTMLElement) {
 
   function syncIslandLabels() {
     const islands = root.querySelector<HTMLElement>('.islands');
-    if (!islands || reduce.matches || root.dataset.field !== 'live') {
+    // Desktop keeps the labels with the icons after the overlay releases. Hiding them is only for the mobile overlap.
+    if (!islands || reduce.matches || root.dataset.field !== 'live' || !window.matchMedia('(max-width: 899px)').matches) {
       root.classList.remove('islands-leaving');
       return;
     }
@@ -381,7 +382,7 @@ export function startField(root: HTMLElement) {
 
   window.addEventListener('scroll', wake, { passive: true });
   new ResizeObserver(() => { measure(); placeLabels(); }).observe(root);
-  window.addEventListener('resize', () => { measure(); placeLabels(); });
+  window.addEventListener('resize', () => { measure(); placeLabels(); syncIslandLabels(); });
   new MutationObserver(readColours).observe(document.documentElement, { attributes: true, attributeFilter: ['data-palette'] });
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', readColours);
   reduce.addEventListener('change', () => { syncPause(); syncIslandLabels(); wake(); });

@@ -991,3 +991,20 @@ Validation in `/agent/repos/audacity88.github.io`:
 - Headless Chrome with reduced motion measured `48px` top padding on the audit, agent-team, phone-line, fractional, cache, and contact pins at 375×667, 375×812, 375×580, and 1280×800. At 375×667 without reduced motion, those ordinary pins stayed at `206.77px` (`31svh`) and contact stayed at `52px`. The earlier projects-to-contact label check still passed at 375×667, 375×812, 680×800, 820×900, and 1280×800. Lighthouse was not run. Safari, Firefox, and a physical phone were not checked.
 
 The portfolio build does not verify the projects.
+
+## Pass: Keep desktop project labels after the island overlay releases, 2026-12-25
+
+Round-2 QA found that `.islands-leaving` hid project labels on desktop after the sticky overlay released, while the particle icons were still on screen. On `main`, those labels stay visible and clickable.
+
+The hide rule now lives only inside `@media (max-width: 899px)`. `stage.ts` also refuses to set `islands-leaving` above that width, and it clears the class on resize. Mobile still hides the labels after release so they cannot slide onto the icons.
+
+`facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged, including approval flags and demo/pilot, not-production wording.
+
+Validation in `/agent/repos/audacity88.github.io`:
+
+- `npm test` passed all 64 tests, with no failures and no skips.
+- `npx astro check` reported 0 errors, 0 warnings, and 2 pre-existing hints.
+- `npm run build` passed. 20 pages. `check:links` checked 630 local references across 21 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- Headless Chrome at 1280×800 and 900×900 kept all eight project labels visible and clickable after the overlay released, including 360px and 520px into the projects scene. Clicking Eyrie opened `/projects/eyrie/`. At 375×812, labels still hid after release and did not overlap the icons. Lighthouse was not run. Safari, Firefox, and a physical phone were not checked.
+
+The portfolio build does not verify the projects.
