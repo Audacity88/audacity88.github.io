@@ -1024,3 +1024,27 @@ Validation in `/agent/repos/audacity88.github.io`:
 - `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. `astro check` reported 0 errors, 0 warnings, and 2 pre-existing hints. 22 pages. `check:links` checked 791 local references across 23 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
 - `npm test` passed all 61 tests after the build, including the scoped MIT-port checks, discovery-file checks, and journal checks.
 - Lighthouse was not run. No preview or development server was started. This pass does not merge into `main`, deploy, or enable GitHub Pages. The portfolio build does not verify the projects.
+
+## Pass: Restore Tono4 in desktop mode, 2026-12-24
+
+Desktop mode listed seven of the locked eight projects and omitted Tono4. Added the Tono4 desktop window, work-list entry, and window ID using the existing approved Tono4 copy: title, one-liner, description, GitHub link, and the pending simulator note. No screenshots or demo were added. The desktop work-list one-liner for codex-video-vision now keeps the credited MIT-port label. The eight-project lock, Model Picker link rules, ChatGenius code-only presentation, and other approved copy are unchanged. No new project cards were added.
+
+`facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged.
+
+Validation in `/agent/repos/audacity88.github.io`:
+
+- `npm test` passed all 57 tests after the build, including a new desktop lock check.
+- `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. `astro check` reported 0 errors, 0 warnings, and 2 pre-existing hints. 20 pages. `check:links` checked 631 local references across 21 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- Lighthouse was not run. No preview or development server was started. Desktop-mode interaction was checked in source and built HTML only. The portfolio build does not verify the projects.
+
+## Pass: Merge Tono4 desktop restore onto staging, 2026-12-24
+
+Merged `origin/staging` at `b0fba5ca3238b57eedb93218cf595b03006cd2f6` into `cursor/desktop-tono4-lock-c4d1` so PR #43 can land on staging after PR #41. The only conflict was `PASS_NOTES.md`. Staging's agent-discovery, daily-business journal, MIT-port, and staging-merge notes were kept, and the Tono4 desktop notes were kept. Desktop mode still lists the locked eight projects, including Tono4. The desktop work list still uses `Video tools for Codex. A credited port of an MIT-licensed project.`
+
+`facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged, including approval flags and demo/pilot, not-production wording. Project verification claims and the locked list were not changed.
+
+Validation in `/agent/repos/audacity88.github.io`:
+
+- `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. `astro check` reported 0 errors, 0 warnings, and 2 pre-existing hints. 22 pages. `check:links` checked 791 local references across 23 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- `npm test` passed all 62 tests after the build, including the desktop lock check, MIT-port checks, discovery-file checks, and journal checks.
+- Lighthouse was not run. No preview or development server was started. This pass does not merge into `main`, deploy, or enable GitHub Pages. The portfolio build does not verify the projects.

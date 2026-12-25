@@ -414,6 +414,21 @@ const base = import.meta.env.BASE_URL;
         </div>
       </div>
     </DesktopWindow>
+
+    <DesktopWindow id="project-tono4" title="Tono4">
+      <div class="window-project">
+        <div class="project-stub">
+          <div class="project-stub-icon">T</div>
+          <h3>Tono4</h3>
+          <p class="project-oneliner">Learn Chinese vocabulary through the camera.</p>
+          <p class="project-description">An iOS app for learning Chinese vocabulary from camera input, built with SwiftUI, ARKit, and Core ML YOLO.</p>
+          <div class="project-links">
+            <a href="https://github.com/Audacity88/Tono4" target="_blank" rel="noreferrer" class="button secondary">View on GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="project-note">Simulator build not verified. No device screenshots available.</p>
+        </div>
+      </div>
+    </DesktopWindow>
   </div>
 </div>
 
@@ -444,7 +459,7 @@ const base = import.meta.env.BASE_URL;
   
   const windows = new Map<string, WindowState>();
   const appIds = ['about', 'work', 'offers', 'resume', 'terminal', 'settings'];
-  const projectIds = ['project-eyrie', 'project-swift-ship', 'project-witness-lexington', 'project-model-picker', 'project-codex-video-vision', 'project-codex-skills', 'project-chatgenius'];
+  const projectIds = ['project-eyrie', 'project-swift-ship', 'project-witness-lexington', 'project-model-picker', 'project-codex-video-vision', 'project-codex-skills', 'project-chatgenius', 'project-tono4'];
   const allWindowIds = [...appIds, ...projectIds];
   
   const paletteDisplayNames: Record<string, string> = {
@@ -872,6 +887,7 @@ const base = import.meta.env.BASE_URL;
       { id: 'project-codex-video-vision', title: 'codex-video-vision', oneliner: 'Video tools for Codex. A credited port of an MIT-licensed project.' },
       { id: 'project-codex-skills', title: 'codex-skills', oneliner: 'Reusable workflows for Codex.' },
       { id: 'project-chatgenius', title: 'ChatGenius', oneliner: 'Slack-like chat with AI replies.' },
+      { id: 'project-tono4', title: 'Tono4', oneliner: 'Learn Chinese vocabulary through the camera.' },
     ];
     
     let html = '';
