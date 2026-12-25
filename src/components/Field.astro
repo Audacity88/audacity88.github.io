@@ -641,6 +641,16 @@ if (projects.map((project) => project.id).join() !== ISLANDS.join()) {
     [data-field='live'] .islands strong {
       font-size: 0.85rem;
     }
+
+    /* 136vh left about 36vh of island-only scroll before contact copy appeared. */
+    [data-field='live'] .scene-projects {
+      min-height: 112vh;
+      min-height: 112svh;
+    }
+
+    [data-field='live'] #contact .scene-pin {
+      padding-block: 22svh 7.25rem;
+    }
   }
 
   @media (max-width: 899px) and (max-height: 720px) {
@@ -675,6 +685,54 @@ if (projects.map((project) => project.id).join() !== ISLANDS.join()) {
     }
   }
 
+
+  /* Reduced motion keeps a still field, but the page should read as ordinary stacked scenes. */
+  @media (prefers-reduced-motion: reduce) {
+    [data-field='live'] .scene,
+    [data-field='live'] .scene.hero,
+    [data-field='live'] .scene:last-of-type,
+    [data-field='live'] .scene-projects {
+      min-height: 0;
+    }
+
+    [data-field='live'] .scene-pin,
+    [data-field='live'] .hero .scene-pin,
+    [data-field='live'] .scene-projects .scene-pin,
+    [data-field='live'] #contact .scene-pin {
+      position: static;
+      min-height: 0;
+      align-items: start;
+      padding-block: 3rem 2rem;
+    }
+
+    [data-field='live'] .islands {
+      position: static;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+      gap: 0.5rem 1.5rem;
+      width: min(1200px, calc(100% - 2.5rem));
+      height: auto;
+      margin: 0 auto;
+      padding: 0 0 2rem;
+      pointer-events: auto;
+    }
+
+    [data-field='live'] .islands li {
+      position: static;
+      width: auto !important;
+      transform: none;
+    }
+
+    [data-field='live'] .islands a {
+      justify-items: start;
+      padding-top: 0;
+      text-align: left;
+    }
+
+    [data-field='live'] .islands span {
+      display: inline;
+    }
+  }
 
   @media print {
     .field-canvas,

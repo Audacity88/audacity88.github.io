@@ -1,0 +1,39 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+
+const source = (path) => readFileSync(new URL(`../src/${path}`, import.meta.url), 'utf8');
+
+test('theme palette menu stays inside the viewport at tablet widths', () => {
+  const css = source('styles/global.css');
+  const menu = source('components/PaletteMenu.astro');
+  const tablet = css.slice(css.indexOf('@media (max-width: 760px)'), css.indexOf('@media (max-width: 420px)'));
+  assert.match(tablet, /\.desktop-toggle-control \{[^}]*margin-left:\s*auto/);
+  assert.match(menu, /max-width:\s*calc\(100vw/);
+});
+
+test('reduced-motion homepage drops the pinned scroll runway', () => {
+  const field = source('components/Field.astro');
+  const reduced = field.slice(field.indexOf('@media (prefers-reduced-motion: reduce)'));
+  assert.match(field, /@media \(prefers-reduced-motion: reduce\)/);
+  assert.match(reduced, /position:\s*static/);
+  assert.match(reduced, /min-height:\s*0/);
+  assert.match(reduced, /\.islands/);
+});
+
+test('mobile projects to contact spacing stays tight', () => {
+  const field = source('components/Field.astro');
+  const mobile = field.slice(field.indexOf('@media (max-width: 899px)'));
+  assert.match(mobile, /\.scene-projects[\s\S]*min-height:\s*11[0-8]vh/);
+  assert.match(mobile, /#contact[\s\S]*padding-block:\s*(1[0-9]|2[0-8])s?vh\s+7\.25rem/);
+});
+
+test('art lightbox source link is never a placeholder hash', () => {
+  const art = source('pages/art.astro');
+  assert.doesNotMatch(art, /href="#"/);
+  assert.match(art, /class="art-source"/);
+  const built = new URL('../dist/art/index.html', import.meta.url);
+  if (!existsSync(built)) return;
+  const html = readFileSync(built, 'utf8');
+  assert.doesNotMatch(html, /href="#"/);
+});

@@ -941,3 +941,21 @@ Validation in `/agent/repos/audacity88.github.io`:
 - `npm test` passed all 56 tests after the build.
 - `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. `astro check` reported 0 errors, 0 warnings, and 2 pre-existing hints. 20 pages. `check:links` checked 631 local references across 21 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
 - Lighthouse was not run. No preview or development server was started. Browser play of the hosted game is unverified in this pass. The portfolio build does not verify the projects.
+
+## Pass: Live-site polish from QA, 2026-12-25
+
+Fixed five live-site QA items on the particle-field homepage, command palette, theme menu, and art page. `facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged, including approval flags and demo/pilot, not-production wording.
+
+- Command palette ranking now prefers exact and prefix command-name matches over description matches. Typing `:work` and pressing Enter opens `/work-with-me/` instead of the experience heading, whose description is "View work experience".
+- At widths up to 760px the header now pushes the desktop and theme controls to the right, matching the existing 420px rule. The theme menu stays inside the viewport. The live site clipped about 4px off the left edge between 600px and 760px because those controls sat on the left and the 230px menu opened leftward.
+- With `prefers-reduced-motion: reduce`, homepage scenes drop the sticky pin and long `vh` runway. The still particle field can remain, but the page reads as stacked sections. Pause stays hidden.
+- On viewports up to 899px, the projects scene is 112vh instead of 136vh, and the contact pin uses less top padding and more bottom padding so the projects-to-contact handoff stays readable.
+- The `/art/` lightbox source link no longer uses `href="#"`. It starts with the first work's original URL and updates when a piece is opened.
+
+Validation in `/agent/repos/audacity88.github.io`:
+
+- `npm test` passed all 63 tests after the build, with no failures and no skips.
+- `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. `astro check` reported 0 errors, 0 warnings, and 2 pre-existing hints. 20 pages. `check:links` checked 630 local references across 21 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- Headless Chrome on the built site: desktop 1280×800 and mobile 375×812 homepage, `:work` + Enter to `/work-with-me/`, theme menu at 375, 600, 680, 720, 760, and 1280 with no horizontal overflow, reduced-motion homepage height about 4350px with static pins, `/art/` with no `href="#"` and a working lightbox source link. Lighthouse was not run. A local static server served `dist/` for this check. Safari, Firefox, and a physical phone were not checked.
+
+The portfolio build does not verify the projects.
