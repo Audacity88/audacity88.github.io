@@ -972,3 +972,15 @@ Validation in `/agent/repos/audacity88.github.io`:
 - Headless Chrome opened the built `/daily-business/` and `/daily-business/day-1/` files at 375×812 and 1280×800. The journal layout, nav, Day 1 card, and summary were visible, with no obvious horizontal overflow in those captures. Lighthouse was not run. No preview or development server was started. Safari, Firefox, and a physical phone were not checked.
 
 The portfolio build does not verify the projects. This pass does not merge or deploy.
+
+## Pass: Merge agent discovery onto staging, 2026-12-24
+
+Merged `origin/staging` at `403c6f3cda638be71c761ebe111668d1af6d8c51` into `cursor/agentic-seo-discovery-cb41` so PR #44 can land on staging. The only conflict was `PASS_NOTES.md`; both the agent-discovery pass and the daily-business journal pass were kept. The journal routes, sitemap entries, and discovery files are all present. `llms.txt` still lists the pre-journal indexable pages from PR #44 and does not yet include `/daily-business/`. Main nav is unchanged.
+
+`facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged.
+
+Validation in `/agent/repos/audacity88.github.io`:
+
+- `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. `astro check` reported 0 errors, 0 warnings, and 2 pre-existing hints. 22 pages. `check:links` checked 791 local references across 23 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- `npm test` passed all 61 tests after the build, including discovery-file checks and journal checks.
+- Lighthouse was not run. No preview or development server was started. This pass does not merge into `main`, deploy, or enable GitHub Pages. The portfolio build does not verify the projects.
