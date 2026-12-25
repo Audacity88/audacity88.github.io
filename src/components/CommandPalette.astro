@@ -26,6 +26,7 @@
     setCommandPaletteOpen,
     onShellStateChange,
   } from '../lib/portfolio-shell';
+  import { rankCommands } from '../lib/command-filter';
   
   interface Command {
     name: string;
@@ -197,13 +198,7 @@
     }
     
     function filterCommands(query: string): Command[] {
-      const q = query.toLowerCase().trim();
-      if (!q) return commands;
-      return commands.filter(
-        (cmd) =>
-          cmd.name.toLowerCase().includes(q) ||
-          cmd.description.toLowerCase().includes(q)
-      );
+      return rankCommands(commands, query);
     }
     
     function renderResults(filteredCommands: Command[]) {
