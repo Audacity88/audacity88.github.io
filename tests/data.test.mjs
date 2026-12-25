@@ -285,7 +285,8 @@ test('built pages retain the locked project list, evidence, attribution, and app
   const expectedIds = projects.map((project) => project.id);
   assert.deepEqual([...home.matchAll(/<li[^>]*data-island="([^"]+)"/g)].map((match) => match[1]), expectedIds);
   assert.deepEqual(readdirSync(new URL('projects/', root)).sort(), [...expectedIds].sort());
-  const indexedPaths = ['', 'consulting/', 'hire/', 'background/', 'property/', 'now/', 'resume/', 'art/', ...expectedIds.map((id) => `projects/${id}/`)];
+  const journal = JSON.parse(readFileSync(new URL('../src/data/daily-business.json', import.meta.url), 'utf8'));
+  const indexedPaths = ['', 'consulting/', 'hire/', 'background/', 'property/', 'now/', 'resume/', 'art/', 'daily-business/', ...journal.slice().sort((a, b) => b.day - a.day).map((entry) => `daily-business/day-${entry.day}/`), ...expectedIds.map((id) => `projects/${id}/`)];
   const unindexedPaths = ['meet-eve/'];
   const locations = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
   assert.deepEqual(locations, indexedPaths.map((path) => new URL(path, base).href));

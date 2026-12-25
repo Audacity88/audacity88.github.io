@@ -1,0 +1,61 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import JournalLayout from '../../layouts/JournalLayout.astro';
+import JournalArt from '../../components/JournalArt.astro';
+import { dailyBusinessEntries, dayLabel, entrySlug, filled } from '../../data/daily-business';
+
+export const getStaticPaths = (() => dailyBusinessEntries.map((entry) => ({
+  params: { slug: entrySlug(entry.day) },
+  props: { entry },
+}))) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { entry } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const title = `${dayLabel(entry.day)} · ${entry.title} | Dan Gilles`;
+const description = entry.description;
+const demoHref = filled(entry.demo)
+  ? (entry.demo.startsWith('https://') ? entry.demo : `${base.replace(/\/$/, '')}${entry.demo}`)
+  : '';
+---
+
+<JournalLayout title={title} description={description} ogType="article">
+  <main id="main" tabindex="-1">
+    <div class="tools">
+      <a class="back" href={`${base}daily-business/`}>← All entries</a>
+    </div>
+    <article class="card">
+      <div class="cover" aria-hidden="true">
+        <JournalArt day={entry.day} />
+      </div>
+      <div class="copy">
+        <div class="meta">
+          <span class="day">{dayLabel(entry.day).toUpperCase()}</span>
+          <span class:list={['status', { done: entry.status === 'Complete' }]}>{entry.status}</span>
+        </div>
+        <h1>{entry.title}</h1>
+        <p>{entry.description}</p>
+      </div>
+    </article>
+    <div class="notes">
+      {filled(entry.demo) && (
+        <section>
+          <h2>Demo</h2>
+          <a href={demoHref}>Open demo →</a>
+        </section>
+      )}
+      {filled(entry.summary) && (
+        <section>
+          <h2>Summary</h2>
+          <p>{entry.summary}</p>
+        </section>
+      )}
+      {filled(entry.learnings) && (
+        <section>
+          <h2>What I learned</h2>
+          <p>{entry.learnings}</p>
+        </section>
+      )}
+    </div>
+  </main>
+</JournalLayout>

@@ -1,0 +1,42 @@
+import { z } from 'astro/zod';
+import entryData from './daily-business.json';
+
+const demoValue = z.string().refine(
+  (value) => value === '' || value.startsWith('https://') || /^\/(?!\/)/.test(value),
+  'Use an empty demo, an HTTPS URL, or a site path that starts with /.',
+);
+
+const entrySchema = z.object({
+  day: z.number().int().positive(),
+  status: z.enum(['Work in progress', 'Complete']),
+  title: z.string().min(1),
+  description: z.string().min(1),
+  demo: demoValue,
+  summary: z.string(),
+  learnings: z.string(),
+});
+
+export type DailyBusinessEntry = z.infer<typeof entrySchema>;
+
+export const dailyBusinessEntries = z.array(entrySchema).parse(entryData).sort((a, b) => b.day - a.day);
+
+if (new Set(dailyBusinessEntries.map((entry) => entry.day)).size !== dailyBusinessEntries.length) {
+  throw new Error('Daily business day numbers must be unique.');
+}
+
+export function entrySlug(day: number) {
+  return `day-${day}`;
+}
+
+export function entryPath(day: number, base = '/') {
+  const prefix = base.endsWith('/') ? base : `${base}/`;
+  return `${prefix}daily-business/${entrySlug(day)}/`;
+}
+
+export function dayLabel(day: number) {
+  return `Day ${String(day).padStart(2, '0')}`;
+}
+
+export function filled(value: string) {
+  return value.trim().length > 0;
+}
