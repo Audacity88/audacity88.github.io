@@ -337,6 +337,14 @@ test('built pages retain the locked project list, evidence, attribution, and app
   }
   const portLabel = 'credited port of an MIT-licensed project';
   assert.ok(readFileSync(new URL('projects/codex-video-vision/index.html', root), 'utf8').includes(portLabel));
+  const videoIsland = home.match(/<li[^>]*data-island="codex-video-vision"[^>]*>[\s\S]*?<\/li>/);
+  assert.ok(videoIsland, 'Homepage must include the codex-video-vision entry');
+  assert.ok(videoIsland[0].includes(portLabel), 'Homepage codex-video-vision one-liner must keep the credited MIT-port label');
+  const desktopShell = readFileSync(new URL('../src/components/DesktopShell.astro', import.meta.url), 'utf8');
+  assert.ok(desktopShell.includes(`oneliner: 'Video tools for Codex. A credited port of an MIT-licensed project.'`), 'Desktop work list must keep the credited MIT-port label');
+  const desktopScript = readdirSync(new URL('_astro/', root)).find((name) => name.startsWith('DesktopShell') && name.endsWith('.js'));
+  assert.ok(desktopScript, 'Built desktop shell script must exist');
+  assert.ok(readFileSync(new URL(`_astro/${desktopScript}`, root), 'utf8').includes(portLabel), 'Built desktop work list must keep the credited MIT-port label');
   function inspect(folder) {
     for (const entry of readdirSync(folder, { withFileTypes: true })) {
       const file = new URL(entry.name, folder);
