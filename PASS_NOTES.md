@@ -975,3 +975,19 @@ Validation in `/agent/repos/audacity88.github.io`:
 - Headless Chrome on the built homepage scrolled projects through contact at 375×667, 375×812, 680×800, 820×900, and 1280×800. While the island overlay stayed pinned, labels remained under their icons. After the overlay released, labels hid instead of crossing the icons. Contact copy appeared about 128px after that release on the mobile widths. With `prefers-reduced-motion: reduce` at 375×812 and 1280×800, the canvas stayed hidden and the stacked project names had no particle overlap. Lighthouse was not run. A local static server served `dist/` for this check. Safari, Firefox, and a physical phone were not checked.
 
 The portfolio build does not verify the projects.
+
+## Pass: Reduced-motion short-screen padding, 2026-12-25
+
+A review of PR #45 found that the reduced-motion padding reset lost to the short-screen rules. At 375×667 with `prefers-reduced-motion: reduce`, ordinary homepage sections kept `padding-top: 31svh` instead of `3rem`. Below 600px height, the `22svh` and cache `12svh` rules did the same.
+
+The reduced-motion reset now includes those short-screen selectors, so stacked scenes keep `3rem` top padding. The pinned tour still uses the viewport padding when reduced motion is off.
+
+`facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged, including approval flags and demo/pilot, not-production wording.
+
+Validation in `/agent/repos/audacity88.github.io`:
+
+- `npm test` passed all 63 tests, with no failures and no skips.
+- `npm run build` passed. `astro check` reported 0 errors, 0 warnings, and 2 pre-existing hints. 20 pages. `check:links` checked 630 local references across 21 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- Headless Chrome with reduced motion measured `48px` top padding on the audit, agent-team, phone-line, fractional, cache, and contact pins at 375×667, 375×812, 375×580, and 1280×800. At 375×667 without reduced motion, those ordinary pins stayed at `206.77px` (`31svh`) and contact stayed at `52px`. The earlier projects-to-contact label check still passed at 375×667, 375×812, 680×800, 820×900, and 1280×800. Lighthouse was not run. Safari, Firefox, and a physical phone were not checked.
+
+The portfolio build does not verify the projects.

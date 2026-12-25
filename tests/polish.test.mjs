@@ -20,6 +20,8 @@ test('reduced-motion homepage drops the pinned scroll runway', () => {
   assert.match(reduced, /min-height:\s*0/);
   assert.match(reduced, /\.islands/);
   assert.match(reduced, /\.field-canvas[\s\S]*visibility:\s*hidden/);
+  assert.match(reduced, /\.scene:not\(\.hero, \.scene-projects\) \.scene-pin/);
+  assert.match(reduced, /#cache-result\.scene \.scene-pin/);
   assert.match(source('lib/field/stage.ts'), /!reduce\.matches/);
 });
 

@@ -712,7 +712,9 @@ if (projects.map((project) => project.id).join() !== ISLANDS.join()) {
     [data-field='live'] .scene-pin,
     [data-field='live'] .hero .scene-pin,
     [data-field='live'] .scene-projects .scene-pin,
-    [data-field='live'] #contact .scene-pin {
+    [data-field='live'] #contact .scene-pin,
+    [data-field='live'] .scene:not(.hero, .scene-projects) .scene-pin,
+    [data-field='live'] #cache-result.scene .scene-pin {
       position: static;
       min-height: 0;
       align-items: start;
