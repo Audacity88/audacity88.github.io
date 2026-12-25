@@ -1161,3 +1161,16 @@ Validation in `/agent/repos/audacity88.github.io`:
 
 The portfolio build does not verify the projects.
 
+## Pass: Document the staging branch and merge workflow, 2026-12-25
+
+Added a **Branch & merge workflow** section at the top of `AGENTS.md` for coding agents and Grok Build threads. Feature work branches off `staging` and opens PRs targeting `staging`. Agents may merge those PRs into `staging` after CI, `npm run build`, and `npm test` pass, including when CodeRabbit is rate-limited or only minor non-blocking nits remain. `main` still deploys live to `https://dangilles.dev/` through `.github/workflows/deploy.yml`. Merging into `main` or deploying to production still needs Dan's explicit approval; after `staging` is verified, agents open a promotion PR from `staging` to `main` and wait. The earlier keep-work-local bullet now follows that workflow so staging commits, pushes, and feature PRs are allowed.
+
+The content lock, exclusions, `facts.md` provenance, static/accessible/lightweight rules, and build/test checks are unchanged. `facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged, including approval flags and the published demo/pilot, not-production wording.
+
+Validation in `/agent/repos/audacity88.github.io`:
+
+- `npm test` passed all 70 tests after the build, with no failures and no skips.
+- `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. `astro check` reported 0 errors, 0 warnings, and 2 pre-existing hints. 22 pages. `check:links` checked 790 local references across 23 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- Lighthouse was not run. No preview or development server was started. Safari, Firefox, and a physical phone were not checked.
+
+The portfolio build does not verify the projects. This pass does not merge into `main` or deploy.
