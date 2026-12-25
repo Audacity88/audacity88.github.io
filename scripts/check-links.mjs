@@ -69,6 +69,25 @@ export function checkSite(directory = 'dist') {
   }
   const sitemap = join(root, 'sitemap.xml');
   for (const [, url] of readFileSync(sitemap, 'utf8').matchAll(/<loc>(.*?)<\/loc>/g)) check(decode(url), sitemap);
+  function checkMarkdown(file) {
+    const text = readFileSync(file, 'utf8');
+    for (const [, url] of text.matchAll(/\[[^\]]*]\(([^)\s]+)\)/g)) check(url, file);
+    for (const [url] of text.matchAll(/https?:\/\/[^\s)]+/g)) check(url, file);
+  }
+  const llms = join(root, 'llms.txt');
+  try { checkMarkdown(llms); } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+  const markdownFiles = [
+    'index.md', 'consulting.md', 'hire.md', 'background.md', 'property.md', 'now.md', 'resume.md', 'art.md',
+    ...projectData.filter((project) => project.hidden !== true).map((project) => `projects/${project.id}/index.md`),
+  ];
+  for (const name of markdownFiles) {
+    const file = join(root, name);
+    try { checkMarkdown(file); } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+    }
+  }
   const manifestFile = join(root, 'site.webmanifest');
   const manifest = JSON.parse(readFileSync(manifestFile, 'utf8'));
   for (const field of ['id', 'start_url', 'scope']) {

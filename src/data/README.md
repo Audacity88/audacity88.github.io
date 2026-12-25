@@ -66,6 +66,10 @@ Edit `opensource.json` to update the selected merged PR cards and verification d
 
 The `count` field has `display: true` and the approved label `750+ merged pull requests`, linked to the filtered upstream search. The build enforces that flag and label. Keep the exact `value` and notes internal. Do not render another total. This approval comes from the Oct 29 update in `facts.md`.
 
+## Update the daily business journal
+
+Edit `daily-business.json`. Each object is one public entry. `day` becomes the static route `/daily-business/day-<n>/`. Keep `status` as `Work in progress` or `Complete`. Leave `demo` or `learnings` empty to hide those sections. `daily-business.ts` validates the list at build time. Adding Day 2 is a new object in the JSON file; the index, entry page, and sitemap pick it up automatically.
+
 ## Check changes
 
 Run `npm test` and `npm run build` after edits. The dependency-free Node tests check JSON shapes, required fields, allowed statuses, demo and GitHub URLs, unique IDs and order values, approval flags, and prohibited contract/private links. CI runs these tests before building. `content.ts` also validates required fields, HTTPS links, statuses, unique project IDs, and the approved count flag and label during the build. Validation cannot establish whether a factual claim or demo is correct. Append the pass outcome and remaining verification work to `PASS_NOTES.md`.
