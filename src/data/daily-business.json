@@ -1,0 +1,11 @@
+[
+  {
+    "day": 1,
+    "status": "Work in progress",
+    "title": "Wedding florist quoting",
+    "description": "How much do extra tables add to a wedding flower quote? I’m building a tool to estimate the added cost and check whether a small change to the floral recipe avoids buying another bunch.",
+    "demo": "",
+    "summary": "Alongside the florist tool, I want to look at things I've already made and see whether they could be useful to people as businesses. Ideas include AI-agent reliability and cost optimization; a personal wiki for recordings, text and photographs; Eyrie; SwiftShip; video quality control; interactive history lessons; Codex maintenance; an AI receptionist; Tono; and ChatGenius. Other past projects to consider include Incept and OptiBurb. These are possibilities to test, not established demand or results.\n\nThe daily-business journal itself could also become a $5 downloadable template. Maybe wait until it has been perfected. Alongside price, an estimate of revenue per hour could be useful when comparing opportunities.",
+    "learnings": ""
+  }
+]
