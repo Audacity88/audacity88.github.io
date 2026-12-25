@@ -942,6 +942,22 @@ Validation in `/agent/repos/audacity88.github.io`:
 - `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. `astro check` reported 0 errors, 0 warnings, and 2 pre-existing hints. 20 pages. `check:links` checked 631 local references across 21 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
 - Lighthouse was not run. No preview or development server was started. Browser play of the hosted game is unverified in this pass. The portfolio build does not verify the projects.
 
+## Pass: Publish the daily business journal, 2026-12-25
+
+Added a public read-only Daily Business Challenge journal at `/daily-business/`, with Day 1 at `/daily-business/day-1/`. Entries live in `src/data/daily-business.json` and are validated by `src/data/daily-business.ts`, so a later day is a new JSON object. The journal keeps the source paper background, Georgia headings, rust accents, asterisk mark, and Day 1 flower illustration. Local editing controls, hash routes, and empty demo or notes placeholders are gone. The index explains the 80/20 software-factory framing. Journal pages link back to `/`, `/work-with-me/`, and `/hire/`. The locked eight-project list, main nav, and project pages are unchanged. The sitemap includes the new routes.
+
+Day 1 keeps the supplied title, description, `Work in progress` status, and summary, except one excluded project name from the source snapshot. That name stays out of source files and generated output.
+
+`facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged.
+
+Validation in `/agent/repos/audacity88.github.io`:
+
+- `npm test` passed all 59 tests after the build, including journal source and built-page checks.
+- `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. `astro check` reported 0 errors, 0 warnings, and 2 pre-existing hints. 22 pages. `check:links` checked 667 local references across 23 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- Headless Chrome opened the built `/daily-business/` and `/daily-business/day-1/` files at 375×812 and 1280×800. The journal layout, nav, Day 1 card, and summary were visible, with no obvious horizontal overflow in those captures. Lighthouse was not run. No preview or development server was started. Safari, Firefox, and a physical phone were not checked.
+
+The portfolio build does not verify the projects. This pass does not merge or deploy.
+
 ## Pass: Live-site polish from QA, 2026-12-25
 
 Fixed five live-site QA items on the particle-field homepage, command palette, theme menu, and art page. `facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged, including approval flags and demo/pilot, not-production wording.
@@ -1006,5 +1022,20 @@ Validation in `/agent/repos/audacity88.github.io`:
 - `npx astro check` reported 0 errors, 0 warnings, and 2 pre-existing hints.
 - `npm run build` passed. 20 pages. `check:links` checked 630 local references across 21 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
 - Headless Chrome at 1280×800 and 900×900 kept all eight project labels visible and clickable after the overlay released, including 360px and 520px into the projects scene. Clicking Eyrie opened `/projects/eyrie/`. At 375×812, labels still hid after release and did not overlap the icons. Lighthouse was not run. Safari, Firefox, and a physical phone were not checked.
+
+The portfolio build does not verify the projects.
+
+## Pass: Merge staging daily-business journal into live-site polish, 2026-12-25
+
+Merged `origin/staging` (`403c6f3`, including the `/daily-business/` journal from PR #46) into `cursor/live-site-polish-1261`. The only conflict was `PASS_NOTES.md`. Both the journal pass and the four live-site polish passes are kept. Polish files, including the mobile-only `.islands-leaving` hide, and the journal routes, data, sitemap entries, and tests are unchanged from their respective branches.
+
+`facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged, including approval flags and demo/pilot, not-production wording.
+
+Validation in `/agent/repos/audacity88.github.io`:
+
+- `npm test` passed all 67 tests after the build, with no failures and no skips.
+- `npx astro check` reported 0 errors, 0 warnings, and 2 pre-existing hints.
+- `npm run build` passed. 22 pages. `check:links` checked 666 local references across 23 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- Lighthouse was not run. No preview or development server was started. Safari, Firefox, and a physical phone were not checked.
 
 The portfolio build does not verify the projects.
