@@ -1,7 +1,15 @@
 # Portfolio instructions
 
+## Branch & merge workflow
+
+These rules apply to all coding agents and Grok Build threads.
+
+- Default / integration branch: `staging`. Always branch off `staging` and open PRs targeting `staging` by default. GitHub's repository default branch is `staging`.
+- Merging to `staging`: Agents may merge feature PRs into `staging` once CI, `npm run build`, and `npm test` pass, so changes can be integrated and tested together. CodeRabbit rate limits and minor non-blocking nits do not block a staging merge.
+- Promoting to production (`main`): `main` deploys live to `https://dangilles.dev/` via `.github/workflows/deploy.yml`. Never merge directly into `main` or deploy to production without Dan's explicit approval. Once changes are verified on `staging`, open a promotion PR from `staging` to `main` and wait for Dan's go-ahead.
+
 - Use `/Users/natalie/Development/portfolio-brief/facts.md` as the only source of biographical and experience facts. Preserve the project seeds explicitly supplied in the task. Treat triage as untested context.
-- Keep work local. Do not commit, push, mutate GitHub state, deploy, or enable GitHub Pages without explicit approval for that action.
+- Follow the Branch & merge workflow above for `staging` commits, pushes, and feature PRs. Do not merge into `main`, deploy, mutate production GitHub state, or enable GitHub Pages without Dan's explicit approval.
 - Do not publish phone numbers, addresses, family details, private repository links, or Superbuilders project cards, links, or screenshots.
 - Keep client and partner names as approval placeholders in `src/data/experience.json`. Render only neutral approved descriptions when `needsDanOk` is true. Never render the placeholder itself.
 - Keep projects in `src/data/projects.json`. Dan's 2:10 PM ET content lock supersedes the older project brief: exactly eight visible projects in this order: `eyrie`, `swift-ship`, `witness-lexington`, `model-picker`, `codex-video-vision`, `codex-skills`, `chatgenius`, `tono4`. Preserve all supplied verification claims and numbers. Witness Lexington and Model Picker keep their Eyrie-approved copy. Model Picker must have no repository or demo links, teammate names or quotes, employer name, or employer infrastructure details. Preserve the video tool's credited MIT-port label. ChatGenius is code only with no demo. New projects require approval and default to `pending-verification`. Hide demo links when `demo` is null. A portfolio build does not verify projects.

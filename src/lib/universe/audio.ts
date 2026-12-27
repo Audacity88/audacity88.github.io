@@ -154,6 +154,7 @@ const STORE = 'universe-sound';
 
 export class Sound {
   muted = false;
+  held = false;
   private ctx?: AudioContext;
   private master?: GainNode;
   private tone?: BiquadFilterNode;
@@ -166,10 +167,20 @@ export class Sound {
   constructor(private changed: (sound: Sound) => void) {
     try { this.muted = localStorage.getItem(STORE) === 'off'; } catch { /* Default to on after a gesture. */ }
     document.addEventListener('visibilitychange', () => {
+      if (this.held) return;
       if (document.hidden) void this.ctx?.suspend();
       else if (!this.muted) void this.ctx?.resume();
     });
   }
+
+  /** Keep this score running across a same-tab skip to the portfolio. */
+  hold() {
+    this.held = true;
+    if (!this.muted) void this.ctx?.resume();
+  }
+
+  get playing() { return Boolean(this.ctx) && !this.muted && this.ctx?.state === 'running'; }
+  get context() { return this.ctx; }
 
   refresh() { this.changed(this); }
 

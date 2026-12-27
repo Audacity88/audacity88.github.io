@@ -7,22 +7,47 @@ import CommandPalette from '../components/CommandPalette.astro';
 import DesktopShell from '../components/DesktopShell.astro';
 import whereIAmData from '../data/where-i-am.json';
 import { whereIAmClientPayload } from '../lib/whereIAm';
+import { markdownPathFor } from '../lib/agent-discovery.mjs';
 interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
   robots?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 const {
   title = 'Dan Gilles | I set up AI agents your team can trust',
   description = 'I set up AI agents your team can trust. Supporting proof includes ZeroClaw, an open-source Rust agent runtime, and Eyrie, a local control room for agents.',
   noindex = false,
   robots,
+  jsonLd,
 } = Astro.props;
 const robotsContent = robots ?? (noindex ? 'noindex, follow' : undefined);
 const base = import.meta.env.BASE_URL;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const socialImage = new URL(`${base}og-card.png`, Astro.site);
+const markdownPath = robotsContent ? null : markdownPathFor(Astro.url.pathname, base);
+const llmsUrl = new URL(`${base}llms.txt`, Astro.site);
+const defaultJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      name: 'Dan Gilles',
+      url: new URL(base, Astro.site).href,
+      email: 'dan@dangilles.dev',
+      jobTitle: 'AI engineer',
+      sameAs: ['https://github.com/Audacity88', 'https://www.linkedin.com/in/dfgilles'],
+    },
+    {
+      '@type': 'WebSite',
+      name: 'Dan Gilles',
+      url: new URL(base, Astro.site).href,
+    },
+  ],
+};
+const structuredData = jsonLd ?? defaultJsonLd;
+const structuredDataJson = JSON.stringify(structuredData).replaceAll('<', '\\u003c');
 // Inline only coarse fields. Null leaves the city out of the HTML.
 const whereIAmPayload = whereIAmClientPayload(whereIAmData, new Date());
 const whereIAmJson = JSON.stringify(whereIAmPayload).replaceAll('<', '\\u003c');
@@ -53,6 +78,9 @@ const whereIAmJson = JSON.stringify(whereIAmPayload).replaceAll('<', '\\u003c');
     <meta name="twitter:image" content={socialImage.toString()} />
     <meta name="twitter:image:alt" content="Dan Gilles. I set up AI agents your team can trust. ZeroClaw and Eyrie." />
     {!robotsContent && <link rel="canonical" href={canonical.toString()} />}
+    {!robotsContent && <link rel="describedby" href={llmsUrl.toString()} />}
+    {markdownPath && <link rel="alternate" type="text/markdown" href={new URL(markdownPath, Astro.site).toString()} />}
+    {!robotsContent && <script type="application/ld+json" is:inline set:html={structuredDataJson} />}
     <link rel="sitemap" type="application/xml" href={`${base}sitemap.xml`} />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <link rel="manifest" href={`${base}site.webmanifest`} />

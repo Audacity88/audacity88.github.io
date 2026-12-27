@@ -120,6 +120,8 @@ Use the same environment variables for `dev`, `build`, and `preview`. For exampl
 
 Canonical URLs, Open Graph and Twitter image URLs, `sitemap.xml`, and `robots.txt` use these settings. The sitemap lists the home page, consulting, background, property, now, resume, art, and all visible project pages. `/offers/` is a noindex refresh page that points at `/consulting/` and is not listed in the sitemap. The custom `404.html` has `noindex` and links back to the portfolio.
 
+Indexable pages also publish `llms.txt` and Markdown copies of the same public pages, including `/projects/<id>/index.md` for each locked project. HTML stays the canonical human version. These files help agents that already fetch the site; they do not make Google Search use a special AI index, and GitHub Pages cannot negotiate `Accept: text/markdown`.
+
 Search engines read `robots.txt` at the origin root. A root build includes it there. A subpath build includes it under that path; before any approved publication, the host's root `robots.txt` must point to the subpath sitemap. The host must also serve `404.html` for missing pages with HTTP status 404.
 
 Styles are inlined at build time to avoid a blocking stylesheet request. System fonts need no downloads. Browser JavaScript restores and cycles the theme and enables the resume's print button. Navigation works without JavaScript.

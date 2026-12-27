@@ -1,0 +1,132 @@
+---
+interface Props {
+  day: number;
+}
+const { day } = Astro.props;
+const label = String(day).padStart(2, '0');
+---
+
+{day === 1 ? (
+  <svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <filter id="journal-grain">
+        <feTurbulence baseFrequency=".67" numOctaves="3" stitchTiles="stitch"></feTurbulence>
+      </filter>
+    </defs>
+    <ellipse cx="258" cy="319" rx="115" ry="9" fill="#df9c83"></ellipse>
+    <g fill="none" stroke="#234432" stroke-width="4">
+      <path d="M237 243Q222 146 119 121M238 235L210 79M239 232Q248 143 335 106M235 235Q284 177 382 161M224 230Q170 167 109 188M248 228Q239 110 290 44"></path>
+    </g>
+    <g fill="#254936">
+      <path d="M212 200Q141 215 90 147Q169 149 212 200M174 153Q120 124 136 58Q182 107 174 153M251 164Q222 123 258 51Q269 108 251 164M266 195Q326 170 355 229Q301 228 266 195M292 137Q303 62 349 42Q345 101 292 137M319 174Q371 116 417 127Q390 168 319 174M206 186Q169 165 172 110Q209 127 206 186"></path>
+    </g>
+    <g fill="#6f7937">
+      <path d="M218 211Q162 174 133 242Q165 240 218 211M264 148Q263 86 316 75Q304 121 264 148M138 130Q90 84 55 108Q92 138 138 130M226 127Q184 98 174 39Q228 65 226 127"></path>
+    </g>
+    <g transform="translate(287 51) scale(0.52)">
+      <ellipse fill="#fff7dc" cy="-25" rx="12.2" ry="24"></ellipse>
+      <ellipse fill="#fff7dc" cy="-25" rx="12.2" ry="25" transform="rotate(40)"></ellipse>
+      <ellipse fill="#fff7dc" cy="-25" rx="12.2" ry="26" transform="rotate(80)"></ellipse>
+      <ellipse fill="#fff7dc" cy="-25" rx="12.2" ry="24" transform="rotate(120)"></ellipse>
+      <ellipse fill="#fff7dc" cy="-25" rx="12.2" ry="25" transform="rotate(160)"></ellipse>
+      <ellipse fill="#fff7dc" cy="-25" rx="12.2" ry="26" transform="rotate(200)"></ellipse>
+      <ellipse fill="#fff7dc" cy="-25" rx="12.2" ry="24" transform="rotate(240)"></ellipse>
+      <ellipse fill="#fff7dc" cy="-25" rx="12.2" ry="25" transform="rotate(280)"></ellipse>
+      <ellipse fill="#fff7dc" cy="-25" rx="12.2" ry="26" transform="rotate(320)"></ellipse>
+      <circle r="17" fill="#ee9723"></circle>
+    </g>
+    <g transform="translate(199 87) scale(1.18)">
+      <ellipse fill="#ed4925" cy="-25" rx="15.7" ry="24"></ellipse>
+      <ellipse fill="#ed4925" cy="-25" rx="15.7" ry="25" transform="rotate(51.4)"></ellipse>
+      <ellipse fill="#ed4925" cy="-25" rx="15.7" ry="26" transform="rotate(102.8)"></ellipse>
+      <ellipse fill="#ed4925" cy="-25" rx="15.7" ry="24" transform="rotate(154.2)"></ellipse>
+      <ellipse fill="#ed4925" cy="-25" rx="15.7" ry="25" transform="rotate(205.6)"></ellipse>
+      <ellipse fill="#ed4925" cy="-25" rx="15.7" ry="26" transform="rotate(257)"></ellipse>
+      <ellipse fill="#ed4925" cy="-25" rx="15.7" ry="24" transform="rotate(308.4)"></ellipse>
+      <circle r="17" fill="#342522"></circle>
+    </g>
+    <g transform="translate(120 126) scale(0.76)">
+      <ellipse fill="#fff8e4" cy="-25" rx="10" ry="24"></ellipse>
+      <ellipse fill="#fff8e4" cy="-25" rx="10" ry="25" transform="rotate(32.7)"></ellipse>
+      <ellipse fill="#fff8e4" cy="-25" rx="10" ry="26" transform="rotate(65.4)"></ellipse>
+      <ellipse fill="#fff8e4" cy="-25" rx="10" ry="24" transform="rotate(98.1)"></ellipse>
+      <ellipse fill="#fff8e4" cy="-25" rx="10" ry="25" transform="rotate(130.8)"></ellipse>
+      <ellipse fill="#fff8e4" cy="-25" rx="10" ry="26" transform="rotate(163.5)"></ellipse>
+      <ellipse fill="#fff8e4" cy="-25" rx="10" ry="24" transform="rotate(196.2)"></ellipse>
+      <ellipse fill="#fff8e4" cy="-25" rx="10" ry="25" transform="rotate(228.9)"></ellipse>
+      <ellipse fill="#fff8e4" cy="-25" rx="10" ry="26" transform="rotate(261.6)"></ellipse>
+      <ellipse fill="#fff8e4" cy="-25" rx="10" ry="24" transform="rotate(294.3)"></ellipse>
+      <ellipse fill="#fff8e4" cy="-25" rx="10" ry="25" transform="rotate(327)"></ellipse>
+      <circle r="17" fill="#f4ad24"></circle>
+    </g>
+    <g transform="translate(333 117) scale(0.94)">
+      <ellipse fill="#ff795c" cy="-25" rx="15.7" ry="24"></ellipse>
+      <ellipse fill="#ff795c" cy="-25" rx="15.7" ry="25" transform="rotate(51.4)"></ellipse>
+      <ellipse fill="#ff795c" cy="-25" rx="15.7" ry="26" transform="rotate(102.8)"></ellipse>
+      <ellipse fill="#ff795c" cy="-25" rx="15.7" ry="24" transform="rotate(154.2)"></ellipse>
+      <ellipse fill="#ff795c" cy="-25" rx="15.7" ry="25" transform="rotate(205.6)"></ellipse>
+      <ellipse fill="#ff795c" cy="-25" rx="15.7" ry="26" transform="rotate(257)"></ellipse>
+      <ellipse fill="#ff795c" cy="-25" rx="15.7" ry="24" transform="rotate(308.4)"></ellipse>
+      <circle r="17" fill="#492422"></circle>
+    </g>
+    <g transform="translate(263 134) scale(0.98)">
+      <ellipse fill="#fff9e5" cy="-25" rx="9.2" ry="24"></ellipse>
+      <ellipse fill="#fff9e5" cy="-25" rx="9.2" ry="25" transform="rotate(30)"></ellipse>
+      <ellipse fill="#fff9e5" cy="-25" rx="9.2" ry="26" transform="rotate(60)"></ellipse>
+      <ellipse fill="#fff9e5" cy="-25" rx="9.2" ry="24" transform="rotate(90)"></ellipse>
+      <ellipse fill="#fff9e5" cy="-25" rx="9.2" ry="25" transform="rotate(120)"></ellipse>
+      <ellipse fill="#fff9e5" cy="-25" rx="9.2" ry="26" transform="rotate(150)"></ellipse>
+      <ellipse fill="#fff9e5" cy="-25" rx="9.2" ry="24" transform="rotate(180)"></ellipse>
+      <ellipse fill="#fff9e5" cy="-25" rx="9.2" ry="25" transform="rotate(210)"></ellipse>
+      <ellipse fill="#fff9e5" cy="-25" rx="9.2" ry="26" transform="rotate(240)"></ellipse>
+      <ellipse fill="#fff9e5" cy="-25" rx="9.2" ry="24" transform="rotate(270)"></ellipse>
+      <ellipse fill="#fff9e5" cy="-25" rx="9.2" ry="25" transform="rotate(300)"></ellipse>
+      <ellipse fill="#fff9e5" cy="-25" rx="9.2" ry="26" transform="rotate(330)"></ellipse>
+      <circle r="17" fill="#f7b624"></circle>
+    </g>
+    <g transform="translate(177 167) scale(0.7)">
+      <ellipse fill="#efa814" cy="-25" rx="13.8" ry="24"></ellipse>
+      <ellipse fill="#efa814" cy="-25" rx="13.8" ry="25" transform="rotate(45)"></ellipse>
+      <ellipse fill="#efa814" cy="-25" rx="13.8" ry="26" transform="rotate(90)"></ellipse>
+      <ellipse fill="#efa814" cy="-25" rx="13.8" ry="24" transform="rotate(135)"></ellipse>
+      <ellipse fill="#efa814" cy="-25" rx="13.8" ry="25" transform="rotate(180)"></ellipse>
+      <ellipse fill="#efa814" cy="-25" rx="13.8" ry="26" transform="rotate(225)"></ellipse>
+      <ellipse fill="#efa814" cy="-25" rx="13.8" ry="24" transform="rotate(270)"></ellipse>
+      <ellipse fill="#efa814" cy="-25" rx="13.8" ry="25" transform="rotate(315)"></ellipse>
+      <circle r="17" fill="#46281b"></circle>
+    </g>
+    <g transform="translate(298 181) scale(0.68)">
+      <ellipse fill="#eb4527" cy="-25" rx="18.3" ry="24"></ellipse>
+      <ellipse fill="#eb4527" cy="-25" rx="18.3" ry="25" transform="rotate(60)"></ellipse>
+      <ellipse fill="#eb4527" cy="-25" rx="18.3" ry="26" transform="rotate(120)"></ellipse>
+      <ellipse fill="#eb4527" cy="-25" rx="18.3" ry="24" transform="rotate(180)"></ellipse>
+      <ellipse fill="#eb4527" cy="-25" rx="18.3" ry="25" transform="rotate(240)"></ellipse>
+      <ellipse fill="#eb4527" cy="-25" rx="18.3" ry="26" transform="rotate(300)"></ellipse>
+      <circle r="17" fill="#492217"></circle>
+    </g>
+    <g transform="translate(379 169) scale(0.46)">
+      <ellipse fill="#fff8df" cy="-25" rx="12.2" ry="24"></ellipse>
+      <ellipse fill="#fff8df" cy="-25" rx="12.2" ry="25" transform="rotate(40)"></ellipse>
+      <ellipse fill="#fff8df" cy="-25" rx="12.2" ry="26" transform="rotate(80)"></ellipse>
+      <ellipse fill="#fff8df" cy="-25" rx="12.2" ry="24" transform="rotate(120)"></ellipse>
+      <ellipse fill="#fff8df" cy="-25" rx="12.2" ry="25" transform="rotate(160)"></ellipse>
+      <ellipse fill="#fff8df" cy="-25" rx="12.2" ry="26" transform="rotate(200)"></ellipse>
+      <ellipse fill="#fff8df" cy="-25" rx="12.2" ry="24" transform="rotate(240)"></ellipse>
+      <ellipse fill="#fff8df" cy="-25" rx="12.2" ry="25" transform="rotate(280)"></ellipse>
+      <ellipse fill="#fff8df" cy="-25" rx="12.2" ry="26" transform="rotate(320)"></ellipse>
+      <circle r="17" fill="#f2a122"></circle>
+    </g>
+    <path fill="#263d95" d="M187 205Q187 197 198 197H279Q290 197 289 205L282 220Q328 282 275 319Q242 326 201 319Q152 276 195 220Z"></path>
+    <g stroke="#8094db" stroke-width="4" fill="none">
+      <path d="M197 207H280M195 218H282M209 224Q173 277 212 316M223 224Q206 275 226 318M238 224V318M253 224Q272 277 250 318M268 224Q304 280 265 316"></path>
+    </g>
+    <path fill="#ed4826" d="M108 307q22 -30 41 3q-26 13 -41 -3M334 297q9 -24 30 -17q-1 17 -30 17"></path>
+    <path fill="#fff8dc" d="M151 321q10 -17 26 -3q-11 11 -26 3"></path>
+    <rect width="100%" height="100%" opacity=".21" filter="url(#journal-grain)" style="mix-blend-mode:multiply"></rect>
+  </svg>
+) : (
+  <svg viewBox="0 0 480 360" aria-hidden="true">
+    <circle cx="240" cy="180" r="145" fill="#fff4db"></circle>
+    <text x="240" y="215" text-anchor="middle" font-size="100" font-family="Georgia, Times New Roman, serif" fill="#a03518">{label}</text>
+  </svg>
+)}

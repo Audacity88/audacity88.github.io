@@ -1,0 +1,75 @@
+---
+import '../styles/daily-business.css';
+
+interface Props {
+  title: string;
+  description: string;
+  ogType?: 'website' | 'article';
+}
+
+const { title, description, ogType = 'website' } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const socialImage = new URL(`${base}og-card.png`, Astro.site);
+const indexPath = `${base}daily-business/`;
+const onIndex = Astro.url.pathname === indexPath || Astro.url.pathname === `${base}daily-business`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content="Dan Gilles" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonical.toString()} />
+    <meta property="og:image" content={socialImage.toString()} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Dan Gilles. A business a day." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage.toString()} />
+    <meta name="twitter:image:alt" content="Dan Gilles. A business a day." />
+    <link rel="canonical" href={canonical.toString()} />
+    <link rel="sitemap" type="application/xml" href={`${base}sitemap.xml`} />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="manifest" href={`${base}site.webmanifest`} />
+    <title>{title}</title>
+  </head>
+  <body class="journal">
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="wrap">
+      <header>
+        <a class="brand" href={indexPath}>
+          <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+            <path stroke="#cc4821" stroke-width="5.5" d="M18 1v34M1 18h34M6 6l24 24M6 30L30 6"></path>
+          </svg>
+          Dan Gilles
+        </a>
+        <nav aria-label="Journal">
+          <a href={indexPath} aria-current={onIndex ? 'page' : undefined}>Entries</a>
+          <a href={base}>Home</a>
+          <a href={`${base}work-with-me/`}>Work with me</a>
+          <a href={`${base}hire/`}>Hire</a>
+        </nav>
+      </header>
+      <slot />
+      <footer>
+        <a href={base}>Dan Gilles</a>
+        <nav aria-label="Site">
+          <a href={base}>Home</a>
+          <a href={`${base}work-with-me/`}>Work with me</a>
+          <a href={`${base}hire/`}>Hire</a>
+        </nav>
+      </footer>
+    </div>
+  </body>
+</html>

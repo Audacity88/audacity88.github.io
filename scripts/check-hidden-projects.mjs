@@ -11,7 +11,7 @@ export function assertHiddenProjectsAbsent(directory, projects) {
       const path = relative(directory, file).toLowerCase();
       if (markers.some((marker) => path.includes(marker))) throw new Error(`Hidden project path in output: ${path}`);
       if (entry.isDirectory()) inspect(file);
-      else if (/\.(?:html|xml|json|webmanifest|svg|txt|js|css)$/i.test(entry.name)) {
+      else if (/\.(?:html|xml|json|webmanifest|svg|txt|js|css|md)$/i.test(entry.name)) {
         const text = readFileSync(file, 'utf8').toLowerCase();
         if (markers.some((marker) => text.includes(marker))) throw new Error(`Hidden project content in output: ${path}`);
       }

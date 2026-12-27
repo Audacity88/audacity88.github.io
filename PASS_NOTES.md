@@ -941,3 +941,242 @@ Validation in `/agent/repos/audacity88.github.io`:
 - `npm test` passed all 56 tests after the build.
 - `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. `astro check` reported 0 errors, 0 warnings, and 2 pre-existing hints. 20 pages. `check:links` checked 631 local references across 21 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
 - Lighthouse was not run. No preview or development server was started. Browser play of the hosted game is unverified in this pass. The portfolio build does not verify the projects.
+
+## Pass: Agent-readable discovery files, 2026-12-23
+
+Added a curated `llms.txt`, Markdown copies of the indexable public pages, HTML `rel="describedby"` and `rel="alternate" type="text/markdown"` links, Person/WebSite JSON-LD, and CreativeWork JSON-LD on project pages. Discovery files use the locked eight-project list and existing public copy. Model Picker still has no repository or demo links. noindex demo pages stay out of `llms.txt` and have no Markdown copies. Phone numbers stay out of the new discovery files. Unpublished candidate work stays off the site.
+
+These files can help an agent that already fetches the site find project pages. They cannot make Google Search use a special AI index, force ChatGPT or other assistants to cite the site, or add `Accept: text/markdown` negotiation on GitHub Pages. Live `https://dangilles.dev/llms.txt` still returns 404 until a later approved publish.
+
+`facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged, including approval flags and demo/pilot, not-production wording. Project verification claims and the locked list were not changed.
+
+Validation in `/agent/repos/audacity88.github.io`:
+
+- `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. `astro check` reported 0 errors, 0 warnings, and 2 pre-existing hints. 20 pages. `check:links` checked 755 local references across 21 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- `npm test` passed all 58 tests after the build, including discovery-file checks for the locked project list, Model Picker link limits, and omitted noindex pages.
+- A `/portfolio/` subpath build wrote `llms.txt` and project Markdown with the subpath URLs. `check:links` then failed on pre-existing root `/resume/` and `/resume.pdf` links in the shared shell, which this pass did not change.
+- Local validation used Node 22; CI uses Node 24. Lighthouse was not run. No preview or development server was started. Live agent fetches were not tested. The portfolio build does not verify the projects.
+
+## Pass: Publish the daily business journal, 2026-12-25
+
+Added a public read-only Daily Business Challenge journal at `/daily-business/`, with Day 1 at `/daily-business/day-1/`. Entries live in `src/data/daily-business.json` and are validated by `src/data/daily-business.ts`, so a later day is a new JSON object. The journal keeps the source paper background, Georgia headings, rust accents, asterisk mark, and Day 1 flower illustration. Local editing controls, hash routes, and empty demo or notes placeholders are gone. The index explains the 80/20 software-factory framing. Journal pages link back to `/`, `/work-with-me/`, and `/hire/`. The locked eight-project list, main nav, and project pages are unchanged. The sitemap includes the new routes.
+
+Day 1 keeps the supplied title, description, `Work in progress` status, and summary, except one excluded project name from the source snapshot. That name stays out of source files and generated output.
+
+`facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged.
+
+Validation in `/agent/repos/audacity88.github.io`:
+
+- `npm test` passed all 59 tests after the build, including journal source and built-page checks.
+- `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. `astro check` reported 0 errors, 0 warnings, and 2 pre-existing hints. 22 pages. `check:links` checked 667 local references across 23 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- Headless Chrome opened the built `/daily-business/` and `/daily-business/day-1/` files at 375×812 and 1280×800. The journal layout, nav, Day 1 card, and summary were visible, with no obvious horizontal overflow in those captures. Lighthouse was not run. No preview or development server was started. Safari, Firefox, and a physical phone were not checked.
+
+The portfolio build does not verify the projects. This pass does not merge or deploy.
+
+## Pass: Live-site polish from QA, 2026-12-25
+
+Fixed five live-site QA items on the particle-field homepage, command palette, theme menu, and art page. `facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged, including approval flags and demo/pilot, not-production wording.
+
+- Command palette ranking now prefers exact and prefix command-name matches over description matches. Typing `:work` and pressing Enter opens `/work-with-me/` instead of the experience heading, whose description is "View work experience".
+- At widths up to 760px the header now pushes the desktop and theme controls to the right, matching the existing 420px rule. The theme menu stays inside the viewport. The live site clipped about 4px off the left edge between 600px and 760px because those controls sat on the left and the 230px menu opened leftward.
+- With `prefers-reduced-motion: reduce`, homepage scenes drop the sticky pin and long `vh` runway. The still particle field can remain, but the page reads as stacked sections. Pause stays hidden.
+- On viewports up to 899px, the projects scene is 112vh instead of 136vh, and the contact pin uses less top padding and more bottom padding so the projects-to-contact handoff stays readable.
+- The `/art/` lightbox source link no longer uses `href="#"`. It starts with the first work's original URL and updates when a piece is opened.
+
+Validation in `/agent/repos/audacity88.github.io`:
+
+- `npm test` passed all 63 tests after the build, with no failures and no skips.
+- `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. `astro check` reported 0 errors, 0 warnings, and 2 pre-existing hints. 20 pages. `check:links` checked 630 local references across 21 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- Headless Chrome on the built site: desktop 1280×800 and mobile 375×812 homepage, `:work` + Enter to `/work-with-me/`, theme menu at 375, 600, 680, 720, 760, and 1280 with no horizontal overflow, reduced-motion homepage height about 4350px with static pins, `/art/` with no `href="#"` and a working lightbox source link. Lighthouse was not run. A local static server served `dist/` for this check. Safari, Firefox, and a physical phone were not checked.
+
+The portfolio build does not verify the projects.
+
+## Pass: QA follow-up for mobile labels and reduced motion, 2026-12-25
+
+QA on PR #45 found that shortening the mobile projects scene to 112vh released the sticky project labels about 195px before the particle icons left their resting pose, so the labels slid onto the icons at widths up to 899px. The projects-to-contact blank gap also barely changed. Under `prefers-reduced-motion: reduce`, the still canvas still drew project icons and later "Let's talk." over the stacked project names.
+
+The mobile projects scene is 136vh again, matching the island morph window. Contact copy now enters from the top of its pin (`3.25rem` top padding, including the short-height overrides). Once the sticky label overlay releases, those labels hide so they cannot slide onto the still-pinned icons. Reduced motion hides the canvas, including the inline visibility the field script sets while drawing.
+
+`facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged, including approval flags and demo/pilot, not-production wording.
+
+Validation in `/agent/repos/audacity88.github.io`:
+
+- `npm test` passed all 63 tests after the build, with no failures and no skips.
+- `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. `astro check` reported 0 errors, 0 warnings, and 2 pre-existing hints. 20 pages. `check:links` checked 630 local references across 21 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- Headless Chrome on the built homepage scrolled projects through contact at 375×667, 375×812, 680×800, 820×900, and 1280×800. While the island overlay stayed pinned, labels remained under their icons. After the overlay released, labels hid instead of crossing the icons. Contact copy appeared about 128px after that release on the mobile widths. With `prefers-reduced-motion: reduce` at 375×812 and 1280×800, the canvas stayed hidden and the stacked project names had no particle overlap. Lighthouse was not run. A local static server served `dist/` for this check. Safari, Firefox, and a physical phone were not checked.
+
+The portfolio build does not verify the projects.
+
+## Pass: Reduced-motion short-screen padding, 2026-12-25
+
+A review of PR #45 found that the reduced-motion padding reset lost to the short-screen rules. At 375×667 with `prefers-reduced-motion: reduce`, ordinary homepage sections kept `padding-top: 31svh` instead of `3rem`. Below 600px height, the `22svh` and cache `12svh` rules did the same.
+
+The reduced-motion reset now includes those short-screen selectors, so stacked scenes keep `3rem` top padding. The pinned tour still uses the viewport padding when reduced motion is off.
+
+`facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged, including approval flags and demo/pilot, not-production wording.
+
+Validation in `/agent/repos/audacity88.github.io`:
+
+- `npm test` passed all 63 tests, with no failures and no skips.
+- `npm run build` passed. `astro check` reported 0 errors, 0 warnings, and 2 pre-existing hints. 20 pages. `check:links` checked 630 local references across 21 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- Headless Chrome with reduced motion measured `48px` top padding on the audit, agent-team, phone-line, fractional, cache, and contact pins at 375×667, 375×812, 375×580, and 1280×800. At 375×667 without reduced motion, those ordinary pins stayed at `206.77px` (`31svh`) and contact stayed at `52px`. The earlier projects-to-contact label check still passed at 375×667, 375×812, 680×800, 820×900, and 1280×800. Lighthouse was not run. Safari, Firefox, and a physical phone were not checked.
+
+The portfolio build does not verify the projects.
+
+## Pass: Keep desktop project labels after the island overlay releases, 2026-12-25
+
+Round-2 QA found that `.islands-leaving` hid project labels on desktop after the sticky overlay released, while the particle icons were still on screen. On `main`, those labels stay visible and clickable.
+
+The hide rule now lives only inside `@media (max-width: 899px)`. `stage.ts` also refuses to set `islands-leaving` above that width, and it clears the class on resize. Mobile still hides the labels after release so they cannot slide onto the icons.
+
+`facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged, including approval flags and demo/pilot, not-production wording.
+
+Validation in `/agent/repos/audacity88.github.io`:
+
+- `npm test` passed all 64 tests, with no failures and no skips.
+- `npx astro check` reported 0 errors, 0 warnings, and 2 pre-existing hints.
+- `npm run build` passed. 20 pages. `check:links` checked 630 local references across 21 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- Headless Chrome at 1280×800 and 900×900 kept all eight project labels visible and clickable after the overlay released, including 360px and 520px into the projects scene. Clicking Eyrie opened `/projects/eyrie/`. At 375×812, labels still hid after release and did not overlap the icons. Lighthouse was not run. Safari, Firefox, and a physical phone were not checked.
+
+The portfolio build does not verify the projects.
+
+## Pass: Merge staging daily-business journal into live-site polish, 2026-12-25
+
+Merged `origin/staging` (`403c6f3`, including the `/daily-business/` journal from PR #46) into `cursor/live-site-polish-1261`. The only conflict was `PASS_NOTES.md`. Both the journal pass and the four live-site polish passes are kept. Polish files, including the mobile-only `.islands-leaving` hide, and the journal routes, data, sitemap entries, and tests are unchanged from their respective branches.
+
+`facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged, including approval flags and demo/pilot, not-production wording.
+
+Validation in `/agent/repos/audacity88.github.io`:
+
+- `npm test` passed all 67 tests after the build, with no failures and no skips.
+- `npx astro check` reported 0 errors, 0 warnings, and 2 pre-existing hints.
+- `npm run build` passed. 22 pages. `check:links` checked 666 local references across 23 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- Lighthouse was not run. No preview or development server was started. Safari, Firefox, and a physical phone were not checked.
+
+The portfolio build does not verify the projects.
+
+## Pass: Merge agent discovery onto staging, 2026-12-24
+
+Merged `origin/staging` at `403c6f3cda638be71c761ebe111668d1af6d8c51` into `cursor/agentic-seo-discovery-cb41` so PR #44 can land on staging. The only conflict was `PASS_NOTES.md`; both the agent-discovery pass and the daily-business journal pass were kept. The journal routes, sitemap entries, and discovery files are all present. `llms.txt` still lists the pre-journal indexable pages from PR #44 and does not yet include `/daily-business/`. Main nav is unchanged.
+
+`facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged.
+
+Validation in `/agent/repos/audacity88.github.io`:
+
+- `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. `astro check` reported 0 errors, 0 warnings, and 2 pre-existing hints. 22 pages. `check:links` checked 791 local references across 23 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- `npm test` passed all 61 tests after the build, including discovery-file checks and journal checks.
+- Lighthouse was not run. No preview or development server was started. This pass does not merge into `main`, deploy, or enable GitHub Pages. The portfolio build does not verify the projects.
+
+## Pass: Merge latest staging into live-site polish, 2026-12-25
+
+Merged `origin/staging` at `dd358e7`, which includes PR #46 (`/daily-business/`) and PR #44 (agent-readable discovery files), into `cursor/live-site-polish-1261`. The only conflict was `PASS_NOTES.md`. Journal, discovery, and all four live-site polish passes are kept. Polish files, including the mobile-only `.islands-leaving` hide, journal routes, and discovery files are unchanged from their respective branches.
+
+`facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged, including approval flags and demo/pilot, not-production wording.
+
+Validation in `/agent/repos/audacity88.github.io`:
+
+- `npm test` passed all 69 tests after the build, with no failures and no skips.
+- `npx astro check` reported 0 errors, 0 warnings, and 2 pre-existing hints.
+- `npm run build` passed. 22 pages. `check:links` checked 790 local references across 23 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- Lighthouse was not run. No preview or development server was started. Safari, Firefox, and a physical phone were not checked.
+
+The portfolio build does not verify the projects.
+
+## Pass: Restore credited MIT-port label on desktop work list, 2026-12-23
+
+The locked `codex-video-vision` card in `src/data/projects.json` already used `Video tools for Codex. A credited port of an MIT-licensed project.` The desktop-mode Work list in `src/components/DesktopShell.astro` shortened that line to `Video tools for Codex.` and dropped the credited-port label. This pass restored the approved one-liner on that list. Verification claims, the 108-test count, the public repository link, the null demo, and the existing test-run capture were left unchanged.
+
+`facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged, including approval flags and demo/pilot, not-production wording. Public README for `EyrieCommander/codex-video-vision` still describes a Codex-oriented port of Jordan Vasconcelos's MIT-licensed `claude-video-vision`. Local triage reports under `/Users/dan/portfolio-triage/` were not available here. This pass did not re-run the project's own tests.
+
+Validation in `/agent/repos/audacity88.github.io`:
+
+- `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. `astro check` reported 0 errors, 0 warnings, and 2 hints on the inline hash-forward script. 20 pages. `check:links` checked 631 local references across 21 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- `npm test` passed all 56 tests after the build, including a check that the homepage, project page, desktop source, and built desktop script keep the credited MIT-port label.
+- Lighthouse was not run. No preview or development server was started. Desktop-mode interaction was checked in generated HTML and the built script, not in a browser. Safari, Firefox, and a physical phone were not checked.
+
+The portfolio build does not verify the projects.
+
+## Pass: Scope homepage MIT-port check to the project entry, 2026-12-23
+
+Code review found that `home.includes('credited port of an MIT-licensed project')` could pass from the DesktopShell card even if the homepage `codex-video-vision` one-liner lost that label. The built homepage contains the label twice: once in the desktop card and once in the island entry. The test now reads the `data-island="codex-video-vision"` list item and checks that one-liner. Desktop source and built-script checks are unchanged. Project copy and verification claims were not changed.
+
+`facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged.
+
+Validation in `/agent/repos/audacity88.github.io`:
+
+- `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. `astro check` reported 0 errors, 0 warnings, and 2 hints on the inline hash-forward script. 20 pages. `check:links` checked 631 local references across 21 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- `npm test` passed all 56 tests after the build.
+- Lighthouse was not run. No preview or development server was started.
+
+The portfolio build does not verify the projects.
+
+## Pass: Merge MIT-port label onto staging, 2026-12-24
+
+Merged `origin/staging` at `dd358e79c4c96b9fb3eed3aba4c2fa924f419ec8` into `cursor/codex-video-vision-mit-label-0940` so PR #41 can land on staging. The only conflict was `PASS_NOTES.md`; staging's agent-discovery, daily-business journal, and staging-merge notes were kept, and PR #41's MIT-port notes were kept. The desktop work list still uses `Video tools for Codex. A credited port of an MIT-licensed project.` The homepage check still reads the `data-island="codex-video-vision"` entry.
+
+`facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged, including approval flags and demo/pilot, not-production wording. Project verification claims and the locked list were not changed.
+
+Validation in `/agent/repos/audacity88.github.io`:
+
+- `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. `astro check` reported 0 errors, 0 warnings, and 2 pre-existing hints. 22 pages. `check:links` checked 791 local references across 23 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- `npm test` passed all 61 tests after the build, including the scoped MIT-port checks, discovery-file checks, and journal checks.
+- Lighthouse was not run. No preview or development server was started. This pass does not merge into `main`, deploy, or enable GitHub Pages. The portfolio build does not verify the projects.
+
+## Pass: Restore Tono4 in desktop mode, 2026-12-24
+
+Desktop mode listed seven of the locked eight projects and omitted Tono4. Added the Tono4 desktop window, work-list entry, and window ID using the existing approved Tono4 copy: title, one-liner, description, GitHub link, and the pending simulator note. No screenshots or demo were added. The desktop work-list one-liner for codex-video-vision now keeps the credited MIT-port label. The eight-project lock, Model Picker link rules, ChatGenius code-only presentation, and other approved copy are unchanged. No new project cards were added.
+
+`facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged.
+
+Validation in `/agent/repos/audacity88.github.io`:
+
+- `npm test` passed all 57 tests after the build, including a new desktop lock check.
+- `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. `astro check` reported 0 errors, 0 warnings, and 2 pre-existing hints. 20 pages. `check:links` checked 631 local references across 21 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- Lighthouse was not run. No preview or development server was started. Desktop-mode interaction was checked in source and built HTML only. The portfolio build does not verify the projects.
+
+## Pass: Merge Tono4 desktop restore onto staging, 2026-12-24
+
+Merged `origin/staging` at `b0fba5ca3238b57eedb93218cf595b03006cd2f6` into `cursor/desktop-tono4-lock-c4d1` so PR #43 can land on staging after PR #41. The only conflict was `PASS_NOTES.md`. Staging's agent-discovery, daily-business journal, MIT-port, and staging-merge notes were kept, and the Tono4 desktop notes were kept. Desktop mode still lists the locked eight projects, including Tono4. The desktop work list still uses `Video tools for Codex. A credited port of an MIT-licensed project.`
+
+`facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged, including approval flags and demo/pilot, not-production wording. Project verification claims and the locked list were not changed.
+
+Validation in `/agent/repos/audacity88.github.io`:
+
+- `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. `astro check` reported 0 errors, 0 warnings, and 2 pre-existing hints. 22 pages. `check:links` checked 791 local references across 23 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- `npm test` passed all 62 tests after the build, including the desktop lock check, MIT-port checks, discovery-file checks, and journal checks.
+- Lighthouse was not run. No preview or development server was started. This pass does not merge into `main`, deploy, or enable GitHub Pages. The portfolio build does not verify the projects.
+
+## Pass: Merge MIT-port and Tono4 desktop restore into live-site polish, 2026-12-25
+
+Merged `origin/staging` at `0ead1af`, which includes PR #41 (credited MIT-port label) and PR #43 (Tono4 in desktop mode), into `cursor/live-site-polish-1261`. The only conflict was `PASS_NOTES.md`. Polish, journal, discovery, MIT-port, and Tono4 desktop notes are all kept. Desktop mode still lists the locked eight projects, including Tono4. The desktop work list still uses `Video tools for Codex. A credited port of an MIT-licensed project.` Polish files, including the mobile-only `.islands-leaving` hide, and the `/daily-business/` routes are unchanged.
+
+`facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged, including approval flags and demo/pilot, not-production wording.
+
+Validation in `/agent/repos/audacity88.github.io`:
+
+- `npm test` passed all 70 tests after the build, with no failures and no skips.
+- `npx astro check` reported 0 errors, 0 warnings, and 2 pre-existing hints.
+- `npm run build` passed. 22 pages. `check:links` checked 790 local references across 23 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- Lighthouse was not run. No preview or development server was started. Safari, Firefox, and a physical phone were not checked.
+
+The portfolio build does not verify the projects.
+
+## Pass: Document the staging branch and merge workflow, 2026-12-25
+
+Added a **Branch & merge workflow** section at the top of `AGENTS.md` for coding agents and Grok Build threads. Feature work branches off `staging` and opens PRs targeting `staging`. Agents may merge those PRs into `staging` after CI, `npm run build`, and `npm test` pass, including when CodeRabbit is rate-limited or only minor non-blocking nits remain. `main` still deploys live to `https://dangilles.dev/` through `.github/workflows/deploy.yml`. Merging into `main` or deploying to production still needs Dan's explicit approval; after `staging` is verified, agents open a promotion PR from `staging` to `main` and wait. The earlier keep-work-local bullet now follows that workflow so staging commits, pushes, and feature PRs are allowed.
+
+The content lock, exclusions, `facts.md` provenance, static/accessible/lightweight rules, and build/test checks are unchanged. `facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged, including approval flags and the published demo/pilot, not-production wording.
+
+Validation in `/agent/repos/audacity88.github.io`:
+
+- `npm test` passed all 70 tests after the build, with no failures and no skips.
+- `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. `astro check` reported 0 errors, 0 warnings, and 2 pre-existing hints. 22 pages. `check:links` checked 790 local references across 23 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- Lighthouse was not run. No preview or development server was started. Safari, Firefox, and a physical phone were not checked.
+
+The portfolio build does not verify the projects. This pass does not merge into `main` or deploy.
+
+## 2026-12-27: Reconcile Universe for promotion #50
+
+Kept the staging tour and tests in all six add/add conflicts with main. The resolved site matches staging at 128b940. Experience copy retains the October 29 publication approvals recorded in the data, which supersede the earlier brief, and the explicit demo/pilot, not-production limitation.
+
+Validation scope: clean Mac mini archive, Node 24.24.0, portfolio tests before and after the static build. No browser or Lighthouse checks. The install reported seven existing advisories (four moderate, two high, one critical). No dependency changes.

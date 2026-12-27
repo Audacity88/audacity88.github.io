@@ -26,6 +26,9 @@ const IDLE_AFTER = 40;
 const MAX_PIXELS = 2_600_000;
 /** The picture tube only needs to look alive; the zoom itself runs at full rate. */
 const TUBE_FPS: Record<Phase, number> = { idle: 5, boot: 20, title: 12 };
+const AUTO_BEAT = 1.6;
+const AUTO_HOLD = 7.4;
+const AUTO_RESUME = 9;
 
 type Stage = 'desk' | 'dive' | 'tour';
 
@@ -46,6 +49,7 @@ export function startTour(config: Config, room: PlayRoom) {
   const prevButton = $<HTMLButtonElement>('#prev');
   const startButton = $<HTMLButtonElement>('#start');
   const soundButton = $<HTMLButtonElement>('#sound');
+  const cardsJump = $<HTMLButtonElement>('#cards-jump');
   const dots = [...document.querySelectorAll<HTMLButtonElement>('#dots button')];
   const sections = new Map(config.chapters.map((c) => [c.id, $(`#${c.id}`)]));
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -76,6 +80,9 @@ export function startTour(config: Config, room: PlayRoom) {
   let shot = desk.shot('idle');
   let zoom: { from: Shot; start: number; length: number } | undefined;
   const orbit = { yaw: 0, pitch: 0 }, goal = { yaw: 0, pitch: 0 };
+  let autoplay = false;
+  let autoAt = 0;
+  let heldUntil = 0;
   const now = () => performance.now() / 1000;
   const current = () => config.chapters[chapter];
 
@@ -131,7 +138,50 @@ export function startTour(config: Config, room: PlayRoom) {
     nextButton.hidden = cardsHere && pack.open;
     $('.next-text', nextButton).textContent = cardsHere ? 'Open the pack' : chapter === 0 ? 'Start the tour' : 'Next';
     root.classList.toggle('pack-open', cardsHere && pack.open);
+    cardsJump.hidden = stage !== 'tour' || cardsHere;
     invalidate();
+  }
+  function pauseAuto(seconds = AUTO_RESUME) {
+    heldUntil = Math.max(heldUntil, now() + seconds);
+    autoAt = Math.max(autoAt, heldUntil);
+  }
+  function beginAuto() {
+    if (still) return;
+    autoplay = true;
+    autoAt = now() + AUTO_BEAT;
+    heldUntil = 0;
+    invalidate(AUTO_BEAT + 0.4);
+  }
+  function tickAuto() {
+    if (!autoplay || still || stage !== 'tour' || room.isOpen || flight || pack.open) return;
+    if (now() < autoAt || now() < heldUntil) return;
+    if (current().id === 'cards') {
+      pack.tear();
+      autoplay = false;
+      return;
+    }
+    go(chapter + 1, { quiet: false, auto: true });
+    autoAt = now() + AUTO_HOLD;
+  }
+  function openCards(open = true) {
+    pauseAuto();
+    const cards = config.chapters.findIndex((c) => c.id === 'cards');
+    if (chapter !== cards || stage !== 'tour') go(cards);
+    if (open) pack.tear();
+  }
+  function skipToPortfolio(href: string) {
+    sound.hold();
+    let frame = document.querySelector<HTMLIFrameElement>('#portfolio');
+    if (!frame) {
+      frame = document.createElement('iframe');
+      frame.id = 'portfolio';
+      frame.title = 'Dan Gilles';
+      document.body.append(frame);
+    }
+    frame.src = href;
+    root.classList.add('at-portfolio');
+    history.pushState({ tourScore: true }, '', href);
+    soundButton.hidden = false;
   }
   function showSelection() {
     const c = current();
@@ -148,6 +198,7 @@ export function startTour(config: Config, room: PlayRoom) {
   function pick(id: string, announce = true) {
     const c = current();
     relay.stop();
+    pauseAuto();
     if (selected[c.id] === id) return;
     selected[c.id] = id;
     goal.yaw = goal.pitch = 0;
@@ -160,14 +211,18 @@ export function startTour(config: Config, room: PlayRoom) {
     if (items.length) pick(items[(items.indexOf(selected[id]!) + by + items.length) % items.length]);
   }
 
-  function go(index: number, options: { quiet?: boolean; from?: Camera } = {}) {
+  function go(index: number, options: { quiet?: boolean; from?: Camera; auto?: boolean } = {}) {
     const target = clamp(index, 0, config.chapters.length - 1);
     if (target === chapter && stage === 'tour' && !options.from) return;
     const hadFocus = main.contains(document.activeElement) && !$('#nav').contains(document.activeElement);
     relay.stop();
+    if (!options.auto) pauseAuto();
     chapter = target;
     const c = current();
-    sections.forEach((el, id) => { el.hidden = id !== c.id; });
+    sections.forEach((el, id) => {
+      el.hidden = id !== c.id;
+      el.classList.toggle('arriving', id === c.id && !still);
+    });
     dots.forEach((dot, i) => { if (i === chapter) dot.setAttribute('aria-current', 'step'); else dot.removeAttribute('aria-current'); });
     root.dataset.chapter = c.id;
     goal.yaw = goal.pitch = 0;
@@ -176,16 +231,19 @@ export function startTour(config: Config, room: PlayRoom) {
     updateNav();
     history.replaceState(null, '', `#${c.id}`);
     const from = options.from ?? camera;
-    if (from && !still) flight = { from, start: now(), length: options.from ? 3 : 2.3, lift: options.from ? 0 : 7 };
+    if (from && !still) flight = { from, start: now(), length: options.from ? 3.2 : 2.5, lift: options.from ? 0 : 8 };
     else camera = undefined;
+    if (!still) fade = Math.max(fade, 0.28);
     sound.scene(c.id);
     if (!options.quiet) sound.whoosh();
     live.textContent = `${chapter + 1} of ${config.chapters.length}: ${$('h1, h2', sections.get(c.id)!).textContent}`;
     if (hadFocus) $('h1, h2', sections.get(c.id)!).focus({ preventScroll: true });
+    if (c.id === 'cards' && autoplay) autoAt = now() + AUTO_BEAT;
     invalidate();
   }
   function advance() {
-    if (current().id === 'cards') pack.tear();
+    if (current().id === 'cards') { pauseAuto(); pack.tear(); }
+    else if (chapter === 0 && !autoplay && !still) beginAuto();
     else go(chapter + 1);
   }
 
@@ -223,6 +281,7 @@ export function startTour(config: Config, room: PlayRoom) {
     desk.dispose();
     root.classList.remove('at-desk');
     startButton.hidden = true;
+    cardsJump.hidden = false;
     resize();
     main.inert = false;
     $('#dots').inert = false;
@@ -255,7 +314,8 @@ export function startTour(config: Config, room: PlayRoom) {
   }
   function wanted(aspect: number): Camera {
     const id = current().id;
-    return galaxy.view(id, aspect, galaxy.node(id, selected[id]), orbit, panelShare());
+    const drift = still || grab ? { yaw: 0, pitch: 0 } : { yaw: Math.sin(time * 0.11) * 0.07, pitch: Math.sin(time * 0.08) * 0.025 };
+    return galaxy.view(id, aspect, galaxy.node(id, selected[id]), { yaw: orbit.yaw + drift.yaw, pitch: orbit.pitch + drift.pitch }, panelShare());
   }
   function draw(dt: number) {
     if (stage !== 'tour') { drawDesk(); return; }
@@ -319,7 +379,7 @@ export function startTour(config: Config, room: PlayRoom) {
     // A demo covers the scene, so nothing behind it needs to move.
     if (document.hidden || room.isOpen) return 0;
     if (stage !== 'tour') return zoom ? 60 : still ? 0 : TUBE_FPS[phase];
-    if (flight || now() < livelyUntil) return 60;
+    if (flight || now() < livelyUntil || (autoplay && !still)) return 60;
     if (still) return 0;
     // Once the cards are out they cover the scene, so the backdrop holds its last frame.
     if (stage === 'tour' && current().id === 'cards' && pack.open) return 0;
@@ -340,6 +400,7 @@ export function startTour(config: Config, room: PlayRoom) {
       if (slowFrames > 45 && quality > 0.5) { quality *= 0.8; slowFrames = 0; resize(); }
     }
     draw(still ? 0.06 : dt);
+    tickAuto();
     const fps = still ? 0 : rate();
     if (!fps) return;
     if (fps >= 60) { interval = 0; request(); }
@@ -364,13 +425,15 @@ export function startTour(config: Config, room: PlayRoom) {
     if (['Tab', 'Shift', 'Escape', 'CapsLock'].includes(event.key) || /^F\d/.test(event.key)) return;
     const activates = event.key === 'Enter' || event.key === ' ';
     if (activates && interactive(event.target)) return;
+    if (root.classList.contains('at-portfolio')) return;
     if (stage !== 'tour') { event.preventDefault(); start(); return; }
+    pauseAuto();
     if (event.key === 'ArrowRight' || activates) advance();
     else if (event.key === 'ArrowLeft') go(chapter - 1);
     else if (event.key === 'ArrowDown') step(1);
     else if (event.key === 'ArrowUp') step(-1);
     else if (event.key === 'Home') go(0);
-    else if (event.key === 'End') go(config.chapters.length - 1);
+    else if (event.key === 'End') openCards(false);
     else if (event.key.toLowerCase() === 'm') sound.setMuted(!sound.muted);
     else return;
     event.preventDefault();
@@ -387,6 +450,18 @@ export function startTour(config: Config, room: PlayRoom) {
   nextButton.addEventListener('click', () => { sound.unlock(); advance(); });
   prevButton.addEventListener('click', () => { sound.unlock(); go(chapter - 1); });
   dots.forEach((dot, i) => dot.addEventListener('click', () => { sound.unlock(); go(i); }));
+  cardsJump.addEventListener('click', () => { sound.unlock(); openCards(true); });
+  document.addEventListener('click', (event) => {
+    const link = (event.target as Element).closest<HTMLAnchorElement>('a[data-keep-score]');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    skipToPortfolio(link.href);
+  });
+  window.addEventListener('popstate', () => {
+    if (!root.classList.contains('at-portfolio')) return;
+    root.classList.remove('at-portfolio');
+    document.querySelector('#portfolio')?.remove();
+  });
   main.addEventListener('click', (event) => {
     const button = (event.target as Element).closest<HTMLElement>('[data-pick]');
     if (button) pick(button.dataset.pick!, false);
@@ -399,14 +474,19 @@ export function startTour(config: Config, room: PlayRoom) {
     dragged = false;
     if (stage !== 'tour') return;
     sound.unlock();
+    pauseAuto();
     grab = { x: event.clientX, y: event.clientY, yaw: goal.yaw, pitch: goal.pitch };
     canvas.setPointerCapture(event.pointerId);
   });
   canvas.addEventListener('pointermove', (event) => {
+    if (stage === 'tour' && !grab) {
+      canvas.classList.toggle('over-stop', Boolean(galaxy.stopAt(event.clientX, event.clientY, window.innerWidth, window.innerHeight)) || current().id === 'cards');
+    }
     if (!grab) return;
     const dx = event.clientX - grab.x, dy = event.clientY - grab.y;
     if (Math.hypot(dx, dy) > 6) dragged = true;
     if (!dragged) return;
+    pauseAuto();
     goal.yaw = grab.yaw - dx * 0.006;
     goal.pitch = clamp(grab.pitch + dy * 0.005, -0.9, 0.9);
     invalidate();
@@ -422,6 +502,12 @@ export function startTour(config: Config, room: PlayRoom) {
         if (d < distance) { distance = d; best = n.id; }
       }
       if (best) pick(best);
+      else {
+        const stop = galaxy.stopAt(event.clientX, event.clientY, window.innerWidth, window.innerHeight);
+        if (stop === 'cards') openCards(true);
+        else if (stop && stop !== current().id) go(config.chapters.findIndex((c) => c.id === stop));
+        else if (current().id === 'cards') openCards(true);
+      }
     }
     grab = undefined;
     window.setTimeout(() => { dragged = false; });
@@ -438,7 +524,7 @@ export function startTour(config: Config, room: PlayRoom) {
       if (wasIdle) invalidate(0.1);
     }, { passive: true });
   }
-  motion.addEventListener('change', () => { still = motion.matches; flight = undefined; fade = 0; invalidate(); });
+  motion.addEventListener('change', () => { still = motion.matches; flight = undefined; fade = 0; if (still) autoplay = false; invalidate(); });
   /** Follow #chapter and #play-<demo> links. Returns false when the address names neither. */
   function follow() {
     const demo = config.homes[location.hash.replace('#play-', '')];
@@ -455,7 +541,7 @@ export function startTour(config: Config, room: PlayRoom) {
   window.addEventListener('hashchange', follow);
   room.connect({
     tick: () => sound.tick(), chime: () => sound.chime(), select: (i) => sound.select(i),
-    changed: () => invalidate(room.isOpen ? 0 : 0.3),
+    changed: () => { if (room.isOpen) pauseAuto(); invalidate(room.isOpen ? 0 : 0.3); },
   });
   canvas.addEventListener('webglcontextlost', (event) => {
     // Fall back to the readable page rather than a black screen.

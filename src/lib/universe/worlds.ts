@@ -89,6 +89,8 @@ export class Galaxy {
   private pylons: { dir: V3; lat: number }[] = [];
   private pylon: [Mesh, Mesh];
   private shuttle: Mesh;
+  private pack: Mesh;
+  packAt: V3 = [18, 8.4, 10];
   private rocks: Mesh;
   private stars: Points;
   private dust: Points;
@@ -115,6 +117,11 @@ export class Galaxy {
       g.box(0, 0, 0.05, 0.9, 0.05, 0.3, { color: '#ff6b6b' });
       g.box(0, 0.12, 0.05, 0.05, 0.26, 0.24, { color: '#ff6b6b' });
       g.ball(0, 0, -0.06, 0.15, { color: LIME, glow: 1 }, 1);
+    });
+    this.pack = build((g) => {
+      g.box(0, 0, 0, 1.55, 2.25, 0.2, { color: LIME, glow: 0.28 });
+      g.box(0, 0.82, 0.04, 1.68, 0.3, 0.22, { color: '#ffd84a', glow: 0.55 });
+      g.ball(0, -0.15, 0.14, 0.38, { color: '#f8ffe0', glow: 0.4 }, 1);
     });
     this.rocks = build((g) => {
       const next = random(77);
@@ -360,6 +367,25 @@ export class Galaxy {
     this.ringFill = instant ? 1 : clamp(this.ringFill + (wanted ? dt / 2.2 : -dt));
     const key = chapter === 'builds' ? `${selected}` : '';
     if (key !== this.pulseKey) { this.pulseKey = key; this.pulseStart = time; }
+    this.packAt = [Math.cos(time * 0.07) * 18, 8.2 + Math.sin(time * 0.13) * 1.1, Math.sin(time * 0.07) * 18];
+  }
+
+  /** Nearest tour stop under a screen point, including the floating card pack. */
+  stopAt(clientX: number, clientY: number, width: number, height: number): string | undefined {
+    const hits: { id: string; d: number }[] = [];
+    const consider = (id: string, at: V3, radius: number) => {
+      const p = this.screen(at);
+      if (!p.visible || (id !== 'cards' && this.hidden(at))) return;
+      const edge = this.screen([at[0] + radius, at[1], at[2]]);
+      const reach = Math.max(34, Math.hypot((edge.x - p.x) * width, (edge.y - p.y) * height) * 1.2);
+      const d = Math.hypot(p.x * width - clientX, p.y * height - clientY);
+      if (d < reach) hits.push({ id, d });
+    };
+    consider('consulting', PLACES.consulting.at, PLACES.consulting.radius);
+    for (const id of PLANETS) consider(id, PLACES[id].at, PLACES[id].radius);
+    consider('cards', this.packAt, 2.6);
+    hits.sort((a, b) => a.d - b.d);
+    return hits[0]?.id;
   }
 
   /** True when a planet or the sun hides the point from the camera. */
@@ -394,6 +420,10 @@ export class Galaxy {
 
     e.drawMesh(this.sun, mat(rotY(t * 0.03), size(PLACES.consulting.radius)));
     e.drawMesh(this.rocks, rotY(t * 0.004));
+    if (chapter !== 'cards') {
+      const yaw = Math.atan2(e.camera.eye[0] - this.packAt[0], e.camera.eye[2] - this.packAt[2]);
+      e.drawMesh(this.pack, mat(move(...this.packAt), rotY(yaw), rotZ(still ? 0 : Math.sin(t * 0.7) * 0.08)), { rim: [0.2, 0.28, 0.08], boost: 1.08 });
+    }
     const spin: Record<string, number> = { workshop: t * 0.035, 'open-source': t * 0.05, builds: t * 0.03, arcade: t * 0.04 };
     const tests = this.data.reviewTests[selected ?? ''] ?? this.pylons.length;
     const elapsed = t - this.pulseStart;

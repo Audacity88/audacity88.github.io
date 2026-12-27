@@ -130,6 +130,25 @@ test('the universe tour stays off the live homepage and project cards', () => {
   assert.doesNotMatch(read('src/pages/universe.astro'), /portfolioDesktop|DesktopShell|desktop-toggle|desktop mode/i);
 });
 
+test('the tour can advance, open cards, and keep its score when skipping out', () => {
+  const tour = read('src/lib/universe/tour.ts');
+  const page = read('src/pages/universe.astro');
+  const audio = read('src/lib/universe/audio.ts');
+  assert.match(tour, /beginAuto/);
+  assert.match(tour, /tickAuto/);
+  assert.match(tour, /prefers-reduced-motion|still/);
+  assert.match(tour, /stopAt/);
+  assert.match(tour, /openCards/);
+  assert.match(tour, /data-keep-score/);
+  assert.match(tour, /sound\.hold\(\)/);
+  assert.match(page, /id="cards-jump"/);
+  assert.match(page, /data-keep-score/);
+  assert.match(page, /Open the pack/);
+  assert.match(audio, /hold\(\)/);
+  assert.match(read('src/lib/universe/worlds.ts'), /stopAt/);
+  assert.match(read('src/styles/universe.css'), /prefers-reduced-motion: reduce/);
+});
+
 test('the opening uses the painted desk and only the tour loads it', () => {
   assert.ok(existsSync(new URL('../public/universe/retro-desk-backdrop.jpg', import.meta.url)));
   assert.match(read('src/pages/universe.astro'), /--art:url\(\$\{base\}universe\/retro-desk-backdrop\.jpg\)/);
