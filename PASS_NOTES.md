@@ -1174,3 +1174,9 @@ Validation in `/agent/repos/audacity88.github.io`:
 - Lighthouse was not run. No preview or development server was started. Safari, Firefox, and a physical phone were not checked.
 
 The portfolio build does not verify the projects. This pass does not merge into `main` or deploy.
+
+## 2026-12-27: Reconcile Universe for promotion #50
+
+Kept the staging tour and tests in all six add/add conflicts with main. The resolved site matches staging at 128b940. Experience copy retains the October 29 publication approvals recorded in the data, which supersede the earlier brief, and the explicit demo/pilot, not-production limitation.
+
+Validation scope: clean Mac mini archive, Node 24.24.0, portfolio tests before and after the static build. No browser or Lighthouse checks. The install reported seven existing advisories (four moderate, two high, one critical). No dependency changes.
