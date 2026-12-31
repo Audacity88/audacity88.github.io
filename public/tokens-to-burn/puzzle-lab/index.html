@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 36-square puzzle · Tokens to Burn</title>
+<meta name="description" content="Draw a pattern, change the grid and check all 256 possibilities.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../issue.css">
+</head>
+<body class="lab">
+<header><a href="../index.html#puzzle">← Tokens to Burn</a><span class="label">03 / Puzzle Lab</span></header>
+<main>
+  <h1>Can you break the grid?</h1>
+  <p>Tap the eight tiles to draw a pattern. The original grid can match any drawing with at most one square wrong. How many patterns will it miss if you flip a single square?</p>
+  <noscript>Turn on JavaScript to draw patterns and edit the grid.</noscript>
+  <section aria-labelledby="match-title">
+    <h2 id="match-title">Draw a pattern</h2>
+    <div class="puzzle">
+      <div><div class="piece" role="group" aria-label="Draw a two by four pattern"></div><output aria-live="polite"></output></div>
+      <div class="board" aria-hidden="true"></div>
+    </div>
+    <p class="note">The edges wrap. Faded tiles repeat the start of the grid. A dot marks a mismatch.</p>
+  </section>
+  <section aria-labelledby="edit-title">
+    <h2 id="edit-title">Change the grid</h2>
+    <p>Flip a square to update the match above and check all 256 drawings. An orange border marks each square you changed.</p>
+    <div id="grid-editor" role="group" aria-label="Editable copy of the four by nine grid"></div>
+    <p id="coverage" role="status"></p>
+    <div id="example" role="img" hidden></div>
+    <div class="actions"><button class="action" id="another" hidden>Next missed pattern</button><button class="action secondary" id="reset-grid">Restore original</button></div>
+  </section>
+</main>
+<footer><a href="../index.html#puzzle">← Back to the issue</a><a href="../index.html#submit">Submit an experiment</a></footer>
+<script src="../puzzle.js"></script>
+<script src="editor.js"></script>
+</body>
+</html>
