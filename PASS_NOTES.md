@@ -1180,3 +1180,9 @@ The portfolio build does not verify the projects. This pass does not merge into 
 Kept the staging tour and tests in all six add/add conflicts with main. The resolved site matches staging at 128b940. Experience copy retains the October 29 publication approvals recorded in the data, which supersede the earlier brief, and the explicit demo/pilot, not-production limitation.
 
 Validation scope: clean Mac mini archive, Node 24.24.0, portfolio tests before and after the static build. No browser or Lighthouse checks. The install reported seven existing advisories (four moderate, two high, one critical). No dependency changes.
+
+## 2026-12-31: Tokens to Burn, issue 01
+
+Added the unlisted, noindex issue at `/tokens-to-burn/`, with separate pages for the village replay and puzzle editor, a link to the worm simulation, and expandable usage totals. Readers review an email draft with a required project URL and an optional token estimate. No submissions are sent automatically.
+
+Built from staging at 58f53be with Node 24.24.0. All 83 post-build tests passed. The link check covered 840 references across 27 HTML pages. All eight built files matched the approved draft byte for byte. Verified the token sums, form requirements and absence from the homepage, sitemap and llms.txt. Reviewed the brief, experience flags and both resume formats; the later publication approvals and demo/pilot limits remain unchanged. No new browser, Lighthouse or live-site checks.
