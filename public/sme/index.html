@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Automation sprints: partner working page</title>
+  <script>
+    // Links to the old appendix still work.
+    (function () {
+      const moved = {
+        "#app-menu": "#market-offers",
+        "#app-offers": "#market-offers",
+        "#app-prices": "#published-prices",
+        "#app-cases": "#cases",
+        "#app-caveats": "#published-prices",
+        "#appendix": "#market-offers",
+      }[location.hash];
+      if (moved) location.replace(moved);
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffd04d'/%3E%3Crect x='7' y='8' width='4' height='16' fill='%2317264d'/%3E%3Crect x='21' y='8' width='4' height='16' fill='%2317264d'/%3E%3Crect x='7' y='14' width='18' height='4' fill='%2317264d'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/prototype.css">
+  <link rel="stylesheet" href="assets/stage.css">
+  <link rel="stylesheet" href="assets/inline-marks.css">
+  <style>
+/* Example-tool strips for #workflows. Scoped; no remote assets. */
+#workflows .job-tools-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+#workflows .job-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.28rem;
+  margin: 0.42rem 0 0;
+  padding: 0;
+  list-style: none;
+  max-width: 100%;
+}
+
+#workflows .job-tools > li {
+  margin: 0;
+  min-width: 0;
+}
+
+#workflows .job-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28rem;
+  max-width: 100%;
+  color: var(--muted);
+  line-height: 1;
+}
+
+#workflows .job-tool svg {
+  display: block;
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: 0 0 auto;
+  overflow: visible;
+  shape-rendering: geometricPrecision;
+}
+
+/* Wordmark needs more pixels than the other 18px marks. */
+#workflows .job-tool-xero svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+#workflows .job-tool-xero .job-tool-name {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+#workflows .job-tool-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+#workflows .job-tools-kicker {
+  display: block;
+  margin: 0.38rem 0 0;
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+#workflows .job-tools-note {
+  margin: 0.7rem 0 0;
+}
+
+/* Narrow table: keep the strip inside the Workflow cell. */
+#workflows .table-wrap,
+#workflows table,
+#workflows td.lead-col {
+  max-width: 100%;
+}
+
+#workflows td.lead-col {
+  min-width: 8.5rem;
+}
+
+@media (max-width: 720px) {
+  #workflows .job-tool {
+    padding: 0.16rem 0.42rem 0.16rem 0.2rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #fffdf8;
+    font-family: var(--sans);
+    font-size: 0.75rem;
+  }
+
+  #workflows .job-tool-name {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: nowrap;
+  }
+
+  #workflows td.lead-col {
+    min-width: 0;
+  }
+}
+
+@media print {
+  #workflows .job-tool-name {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+}
+  </style>
+  <style>
+    .supplement details { margin: 0.8rem 0 0; }
+    .supplement summary { cursor: pointer; font-weight: 600; }
+    .supplement details[open] summary { margin-bottom: 0.6rem; }
+  </style>
+  <link rel="stylesheet" href="assets/agent-carousel.css">
+  <link rel="stylesheet" href="assets/partner-theme.css">
+  <link rel="stylesheet" href="assets/published-range.css">
+  <link rel="stylesheet" href="assets/possible-clients.css">
+  <link rel="stylesheet" href="assets/hero-navy.css">
+  <style>
+    /* Original solid side jumps. Scoped so the partner theme cannot flatten them. */
+    @media (min-width: 1200px) {
+      body.partner-site .layout.with-stage > .sections {
+        position: sticky;
+        top: calc(var(--pages-h, 0rem) + 1.2rem);
+        align-self: start;
+        z-index: 2;
+        max-height: calc(100vh - var(--pages-h, 0rem) - 2.4rem);
+        margin-top: 1.2rem;
+        padding: 0.4rem;
+        overflow-x: hidden;
+        overflow-y: auto;
+        background: var(--card, #fff);
+        border: 1px solid var(--line, #b9c5dd);
+        border-radius: 16px;
+        box-shadow: 0 4px 16px rgb(23 38 77 / 14%);
+        font-family: var(--sans, var(--face));
+        font-size: 0.9rem;
+      }
+      body.partner-site .layout.with-stage > .sections ul {
+        display: grid;
+        gap: 0;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      body.partner-site .layout.with-stage > .sections a {
+        display: flex;
+        align-items: center;
+        min-height: 2.5rem;
+        padding: 0.35rem 0.75rem;
+        border: 0;
+        border-radius: 12px;
+        color: var(--ink);
+        line-height: 1.25;
+        text-decoration: none;
+        white-space: normal;
+      }
+      body.partner-site .layout.with-stage > .sections a:hover { background: var(--accent-soft, #fff7dc); }
+      body.partner-site .layout.with-stage > .sections a[aria-current] {
+        background: var(--accent, #17264d);
+        color: #fff;
+        font-weight: 600;
+      }
+      body.partner-site .layout.with-stage > .sections a[aria-current]::before { content: none; }
+      body.partner-site .layout.with-stage > .sections a:focus-visible,
+      body.partner-site .layout.with-stage > .sections a[aria-current]:focus-visible { outline-offset: -3px; }
+      body.partner-site .layout.with-stage > .sections a[aria-current]:focus-visible { outline-color: #fff; }
+    }
+    @media (max-width: 1199px) {
+      body.partner-site .layout.with-stage > .sections {
+        max-width: 100%;
+        overflow-x: auto;
+        background: var(--paper, var(--ground, #ffd04d));
+        border: 0;
+        border-bottom: 1px solid var(--line, #b9c5dd);
+        border-radius: 0;
+        box-shadow: none;
+      }
+      body.partner-site .layout.with-stage > .sections ul {
+        display: flex;
+        justify-content: flex-start;
+        gap: 0.35rem;
+        max-width: 100%;
+      }
+      body.partner-site .layout.with-stage > .sections a {
+        white-space: nowrap;
+        border-radius: 0;
+      }
+      body.partner-site .layout.with-stage > .sections a[aria-current] {
+        background: none;
+        color: var(--accent, #17264d);
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 0.35em;
+      }
+      body.partner-site .layout.with-stage > .sections a[aria-current]::before { content: none; }
+    }
+    body.partner-site .supplement > details {
+      margin: 0.8rem 0 0;
+      border: 1.5px solid var(--ink, #17264d);
+      border-radius: 4px;
+      background: var(--card, #fff);
+    }
+    body.partner-site .supplement > details > summary {
+      padding: 0.95rem 1.1rem;
+      font: 600 1.35rem/1.25 var(--face, var(--sans));
+      cursor: pointer;
+    }
+    body.partner-site .supplement > details[open] { padding: 0 1.1rem 1.2rem; }
+    body.partner-site .supplement > details[open] > summary {
+      margin: 0 -1.1rem 0.8rem;
+      border-bottom: 1.5px solid var(--ink, #17264d);
+    }
+    #offer > .overview-ready { font-weight: 600; }
+    /* Brief Overview reading beat: hold The first sprint a little lower. */
+    #sprint { margin-top: clamp(4.5rem, 10vh, 6.5rem); }
+    @media (max-width: 1199px) {
+      #sprint { margin-top: clamp(3rem, 7vh, 4.5rem); }
+    }
+    @media (max-width: 720px) {
+      #sprint { margin-top: clamp(2.25rem, 5vh, 3rem); }
+    }
+  </style>
+</head>
+<body class="partner-site">
+  <canvas id="marks" aria-hidden="true"></canvas>
+
+  <header class="bridge-hero">
+    <h1>London SME AI</h1>
+    <div class="hero-bridge" data-marks="bridge" aria-hidden="true"></div>
+  </header>
+
+  <div class="layout with-stage">
+    <nav class="sections" aria-label="On this page">
+      <ul>
+        <li><a href="#offer">Overview</a></li>
+        <li><a href="#sprint">The first sprint</a></li>
+        <li><a href="#workflows">Workflows</a></li>
+        <li><a href="#eve">Agents</a></li>
+        <li><a href="#proof">Proof</a></li>
+        <li><a href="#possible-clients">Possible clients</a></li>
+        <li><a href="#decisions">Decisions</a></li>
+      </ul>
+    </nav>
+
+  <main>
+    <section id="offer">
+      <span class="label">Working page for Ben Roith and Jasper Vardag-Hunter · Unpublished</span>
+      <h2>Overview</h2>
+      <p>Everyone in the office gets a personal agent, connected to their tools and daily work. A person approves any message that goes outside the office.</p>
+      <p>The first sprint starts with a small group. Later stages expand across the office.</p>
+      <p class="overview-ready">Scoped, priced, and ready to start.</p>
+    </section>
+
+    <section id="sprint">
+      <figure class="sprint-stage inline-stage" data-scenes="bridge cross audit"><canvas aria-hidden="true"></canvas><figcaption><span data-say></span></figcaption></figure>
+
+      <div class="offer-head" data-scene="cross">
+        <h2>The first sprint</h2>
+      </div>
+      <p>The first sprint is for SMEs in any sector with repetitive admin: trades, clinics, professional services, recruitment, property, manufacturing, tutoring, and edtech.</p>
+      <p>The client owns what we build, gets a short runbook, and pays running costs in its own accounts. Tool costs are scoped before work starts.</p>
+      <p class="principle"><strong>A person approves anything external.</strong> Routine steps run on their own. Messages to customers or clients wait for sign-off.</p>
+      <p class="small">Choose an offer to see how it runs.</p>
+
+      <div class="offer-grid" role="tablist" aria-label="Offers">
+        <button type="button" class="card offer pick" role="tab" id="plan-tab-starter" data-plan="starter" aria-controls="plan-panel-starter" aria-selected="false">
+          <span class="label">Smaller first step</span>
+          <h3>Starter sprint</h3>
+          <p class="price">£2,500–£3,500</p>
+          <p class="terms">Founding-client rate · about 2 weeks</p>
+        </button>
+        <button type="button" class="card offer pick" role="tab" id="plan-tab-month" data-plan="month" aria-controls="plan-panel-month" aria-selected="true">
+          <span class="label">Main offer</span>
+          <h3>One-month sprint</h3>
+          <p class="price">£4,500–£6,000</p>
+          <p class="terms">Founding-client rate · about 4 weeks, varies by client</p>
+        </button>
+        <button type="button" class="card offer pick" role="tab" id="plan-tab-care" data-plan="care" aria-controls="plan-panel-care" aria-selected="false">
+          <span class="label">Optional afterwards</span>
+          <h3>Care and improvement</h3>
+          <p class="price">£350–£750 a month</p>
+          <p class="terms">Month to month · never required</p>
+          <p class="terms">Recommended for: no in-house technical owner, live connections that need upkeep, or ongoing checks.</p>
+        </button>
+      </div>
+      <p class="small">Proposed founding-client rates for the first one or two clients. A six-week build, such as legal or WhatsApp, is £6,000–£8,000.</p>
+      <p class="small">Comparator, not a market average or quoted outcome: <a href="https://fulminous.co.uk/top-ai-agent-development-companies-uk">Fulminous’s UK planning guide</a> estimates £8,000–£15,000 ex VAT for a 3–6 week single-task pilot. <a href="https://www.augustova.co.uk/pricing">Augustova</a> publishes £4,000–£15,000 ex VAT for one production agent or workflow. Augustova’s £8,000–£15,000 figure is for a startup MVP, not an agent.</p>
+
+      <div class="panel plan" id="plan-panel-starter" data-scene="audit" data-plan-panel="starter" role="tabpanel" aria-labelledby="plan-tab-starter" tabindex="0">
+        <p class="label plan-kicker">Starter sprint</p>
+        <h3 class="panel-name">Starter sprint (about 2 weeks)</h3>
+        <p>A short audit, a first personal-agent setup on the client’s tools, and a short runbook.</p>
+        <p><strong>The clock starts once access is in place:</strong> accounts, a named approver, and agreement on what data can be used.</p>
+        <div class="week-grid two">
+          <article class="card">
+            <span class="label">Week 1</span>
+            <h3>Audit and build</h3>
+            <p>Run a short audit and take a baseline from existing records. Then set up a first personal agent on the client’s own tools, with human approval steps.</p>
+          </article>
+          <article class="card">
+            <span class="label">Week 2</span>
+            <h3>Test and handover</h3>
+            <p>Test on real past examples and fix errors. Go live only after testing and sign-off, then hand over with a short runbook.</p>
+          </article>
+        </div>
+        <div class="card after" data-scene="map">
+          <span class="label">A few weeks after handover</span>
+          <h3>Measurement check</h3>
+          <p>One short check against the baseline from the client’s existing records. Numbers from the sprint itself are a first reading.</p>
+        </div>
+        <p class="plan-diff"><strong>Compared with the one-month sprint:</strong> a smaller first test of the approach, and no separate pilot week.</p>
+        <p class="small costs">Prices exclude VAT if applicable. Tool costs are scoped before work starts and paid by the client in its own accounts. See <a href="#published-prices">published prices</a> for printed comparators.</p>
+        <div class="market">
+          <span class="label">Published market</span>
+          <ul>
+            <li>Intrao: setup from £750, then three required months of care from £190 a month, about 2 weeks</li>
+            <li>Vexo: from £1,450 per workflow including VAT, 1–3 weeks</li>
+            <li>AI Agency Plus: £1,500–£5,000, 1–3 weeks</li>
+          </ul>
+          <p>Above Intrao’s setup-plus-required-care floor and Vexo’s VAT-inclusive floor. Compare coverage and cost over the first months, not setup alone.</p>
+        </div>
+      </div>
+
+      <div class="panel plan" id="plan-panel-month" data-scene="audit" data-plan-panel="month" role="tabpanel" aria-labelledby="plan-tab-month" tabindex="0">
+        <p class="label plan-kicker">One-month sprint</p>
+        <h3 class="panel-name">One-month sprint (about 4 weeks)</h3>
+        <p>£4,500–£6,000 buys a first sprint in which each participant gets an agent connected to their accounts and daily work. The agent is tested alongside their current process, then tuned and handed over.</p>
+        <p>This is the four-week version. Some clients need more or less time.</p>
+        <p><strong>The clock starts once access is in place:</strong> accounts, a named approver, and agreement on what data can be used.</p>
+        <div class="week-grid">
+          <article class="card">
+            <span class="label">Week 1</span>
+            <h3>Discovery and audit</h3>
+            <p>Sit with the people who do the work. Map each person’s tools and jobs. Agree the first stage, measures, and approval rules. Take a baseline from existing records.</p>
+          </article>
+          <article class="card">
+            <span class="label">Week 2</span>
+            <h3>Build</h3>
+            <p>Build on the client’s own accounts, on the platform they chose. Connect the first tools. Add approval steps and test on real past examples.</p>
+          </article>
+          <article class="card">
+            <span class="label">Week 3</span>
+            <h3>Pilot</h3>
+            <p>Run alongside the current process with a small group. Fix errors, tune tone and rules, and compare with the baseline as a first reading.</p>
+          </article>
+          <article class="card">
+            <span class="label">Week 4</span>
+            <h3>Handover</h3>
+            <p>Move to daily use only after testing and sign-off. The runbook covers how it works, how to switch it off, and what it costs. Agree next priorities.</p>
+          </article>
+        </div>
+        <div class="card after">
+          <span class="label">A few weeks after handover</span>
+          <h3>Measurement check</h3>
+          <p>One short check against the baseline from the client’s existing records. Numbers from the pilot are a first reading.</p>
+        </div>
+        <div class="lengths" id="lengths" data-scene="map">
+          <h3>One-month sprint length, by client type</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Client</th><th>Planned length</th></tr></thead>
+              <tbody>
+                <tr><td class="lead-col" data-label="Client">Maths tutoring</td><td data-label="Planned length">4 weeks on email, 6 with WhatsApp</td></tr>
+                <tr><td class="lead-col" data-label="Client">Small legal firm</td><td data-label="Planned length">6 weeks, with a narrower first scope: enquiry intake and conflict-check prep</td></tr>
+                <tr><td class="lead-col" data-label="Client">Traditional accountancy</td><td data-label="Planned length">4 weeks, scheduled around filing deadlines. No live pilot before 7 February 2027</td></tr>
+                <tr><td class="lead-col" data-label="Client">Small consultancy</td><td data-label="Planned length">3–4 weeks</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small">Planning estimates from desk research, not delivered work.</p>
+        </div>
+        <p class="small costs">Prices exclude VAT if applicable. Tool costs are scoped before work starts and paid by the client in its own accounts. See <a href="#published-prices">published prices</a> for printed comparators.</p>
+        <div class="market">
+          <span class="label">Published market</span>
+          <ul>
+            <li>Delatrix: £1,950, 2–3 automations, 3–4 weeks</li>
+            <li>Pro AI: from £2,500, one system, one month</li>
+            <li>SyncBridge: from £4,950, one process, 4 weeks</li>
+          </ul>
+          <p>Delatrix’s £1,950 covers two or three automations. Our sprint covers individual agent setups, live tool integrations, a supervised parallel run, and handover.</p>
+        </div>
+      </div>
+
+      <div class="panel plan" id="plan-panel-care" data-scene="audit" data-plan-panel="care" role="tabpanel" aria-labelledby="plan-tab-care" tabindex="0">
+        <p class="label plan-kicker">Care and improvement</p>
+        <h3 class="panel-name">Care and improvement</h3>
+        <p>£350–£750 a month. Month to month, and never required.</p>
+        <p><strong>Recommended for</strong></p>
+        <ul>
+          <li>Offices without an in-house technical owner</li>
+          <li>Teams relying on live WhatsApp, CRM, or booking connections that need upkeep</li>
+          <li>Law and accountancy firms wanting ongoing prompt and permission checks</li>
+          <li>Firms onboarding new staff agents or extending workflows</li>
+        </ul>
+        <div class="care-grid">
+          <article class="card">
+            <h3>How it follows a sprint</h3>
+            <p>Care starts only after handover, and only if the client wants it. The sprint can end with no monthly plan.</p>
+          </article>
+          <article class="card">
+            <h3>What a month could cover</h3>
+            <ul>
+              <li>Monitoring, fixes, and small changes</li>
+              <li>A monthly check-in</li>
+              <li>Within the agreed hours: onboard another employee, connect a new tool, or extend a workflow</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>What it does not cover</h3>
+            <ul>
+              <li>It is not required to keep the sprint work</li>
+              <li>Software, licences, hosting, and usage stay on the client’s accounts</li>
+              <li>A larger build is quoted separately</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>To be agreed</h3>
+            <ul>
+              <li>Hours included</li>
+              <li>Response times</li>
+              <li>Notice period</li>
+            </ul>
+          </article>
+        </div>
+        <div class="market">
+          <span class="label">Published market</span>
+          <ul>
+            <li>BioCircuit: monitoring from £49 a month</li>
+            <li>CodeLeap: maintenance typically from £400 a month</li>
+            <li>Pro AI: partnership from £3,500 a month</li>
+          </ul>
+          <p>Close to CodeLeap. Above monitoring-only plans.</p>
+        </div>
+      </div>
+
+
+    <section id="market-offers" class="supplement">
+      <details>
+        <summary>Market offers</summary>
+      <p>Desk comparison of 58 firms, read on 1 January 2027, from London, the rest of the UK, and international packs. No firm was contacted. A near-month offer usually covers one workflow. Intrao publishes setup from £750, then three required months of care from £190 a month. Vexo publishes from £1,450 per workflow, including VAT.</p>
+      <h3>Five-item service menu</h3>
+      <div class="table-wrap">
+            <table>
+              <thead><tr><th>Shape</th><th>What firms publish</th><th>In our offer</th></tr></thead>
+              <tbody>
+                <tr><td class="lead-col" data-label="Shape">Paid discovery</td><td data-label="What firms publish">A call, workshop, or short review, then a written map of opportunities, risks, and a next step. Often credited against a later build, with a 30-, 60-, or 90-day window. Some firms also offer a free first call beside a paid audit.</td><td data-label="In our offer">The audit inside each sprint</td></tr>
+                <tr><td class="lead-col" data-label="Shape">One workflow</td><td data-label="What firms publish">One task or process, built in tools the client already uses, tested, and handed over. A common first paid delivery for small firms.</td><td data-label="In our offer">Starter sprint, as a first test of the personal-agent approach</td></tr>
+                <tr><td class="lead-col" data-label="Shape">Sprint or first build</td><td data-label="What firms publish">A named, time-boxed piece of work: a prototype, a first agent, a pilot, or one workflow taken further. Often includes training, documentation, and a short support window.</td><td data-label="In our offer">One-month sprint, starting with a small group</td></tr>
+                <tr><td class="lead-col" data-label="Shape">Larger build</td><td data-label="What firms publish">Production or multi-system work: several workflows, integration, governance, monitoring, staff onboarding, or an embedded team. Often runs past a month.</td><td data-label="In our offer">Later stages across the office, quoted separately</td></tr>
+                <tr><td class="lead-col" data-label="Shape">Monthly care</td><td data-label="What firms publish">Monitoring, fixes, small changes, hosting, or a fractional lead. Sometimes optional after handover. Sometimes required for the first months, or while a chatbot runs on the firm’s platform.</td><td data-label="In our offer">Care and improvement, optional</td></tr>
+              </tbody>
+            </table>
+          </div>
+      <details>
+        <summary>Published near-month offers by geography</summary>
+        <h3>London</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Firm</th>
+                <th>Offer</th>
+                <th>Duration</th>
+                <th>Published inclusions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="Firm">Kelriva AI</td><td data-label="Offer">Document Workflow Sprint, £1,950</td><td data-label="Duration">One week</td><td data-label="Included">Working prototype on the client’s documents. Credited in full to a pilot started within 60 days.</td></tr>
+              <tr><td data-label="Firm">Delatrix</td><td data-label="Offer">AI Quick-Start, £1,950 fixed</td><td data-label="Duration">3–4 weeks</td><td data-label="Included">Half-day discovery, 2–3 automations, data and privacy check, training and written guides.</td></tr>
+              <tr><td data-label="Firm">Delatrix</td><td data-label="Offer">AI Quick-Start Plus, £3,500 fixed</td><td data-label="Duration">5–6 weeks</td><td data-label="Included">Up to 5 automations, website assistant, CRM or booking integration, two training sessions.</td></tr>
+              <tr><td data-label="Firm">Digital Signet</td><td data-label="Offer">Small focused AI build, £3,000–£8,000</td><td data-label="Duration">2–4 weeks</td><td data-label="Included">One workflow, one system, one team.</td></tr>
+              <tr><td data-label="Firm">Digital Signet</td><td data-label="Offer">Scoping, £1,500–£4,000</td><td data-label="Duration">1–2 weeks</td><td data-label="Included">Written delivery plan, fixed scope, fixed quote for the build.</td></tr>
+              <tr><td data-label="Firm">Augustova</td><td data-label="Offer">AI agents and automation, £4,000–£15,000</td><td data-label="Duration">2–4 weeks</td><td data-label="Included">First-agent band as published. Starter packages are 5–10 working days.</td></tr>
+              <tr><td data-label="Firm">The AI Consultancy</td><td data-label="Offer">Readiness Sprint, from £3,500</td><td data-label="Duration">2 weeks</td><td data-label="Included">Walkthrough with up to three stakeholders, data audit, UK regulatory check, three to five use cases, 15–25 page report. No code.</td></tr>
+              <tr><td data-label="Firm">Tenhaw</td><td data-label="Offer">Use-Case Diagnostic, £9,500</td><td data-label="Duration">2 weeks</td><td data-label="Included">Map one workflow, costed build plan, risks and controls, written recommendation.</td></tr>
+              <tr><td data-label="Firm">Fifty One Degrees</td><td data-label="Offer">Proof of concept, typically under £15,000</td><td data-label="Duration">2 weeks on the SME page; 2–4 weeks on the homepage</td><td data-label="Included">Working proof of concept. The two pages differ on length.</td></tr>
+              <tr><td data-label="Firm">Logica HQ</td><td data-label="Offer">Simple agent, from £1,450</td><td data-label="Duration">1–3 weeks</td><td data-label="Included">One task, up to one connected system.</td></tr>
+              <tr><td data-label="Firm">Intrao</td><td data-label="Offer">Setup from £750, then three required months of care from £190 a month</td><td data-label="Duration">About two weeks</td><td data-label="Included">Built in existing tools, tested on real examples, live in about two weeks. Care is required for the first three months.</td></tr>
+              <tr><td data-label="Firm">CodeLeap</td><td data-label="Offer">AI readiness assessment, from £1,500</td><td data-label="Duration">One week</td><td data-label="Included">One department: three calls, data/workflows/skills mapped, proposal with estimated returns.</td></tr>
+              <tr><td data-label="Firm">SIMARA AI</td><td data-label="Offer">Rapid Prototype Sprint</td><td data-label="Duration">10–14 working days</td><td data-label="Included">One workflow, sample data, human approval flow, pilot metrics, demo. Price not published.</td></tr>
+              <tr><td data-label="Firm">Hartz AI</td><td data-label="Offer">AI Automation Sprint, from £3,000 + VAT</td><td data-label="Duration">Duration not published</td><td data-label="Included">Implementation page does not publish a duration for this rung.</td></tr>
+            </tbody>
+          </table>
+          </div>
+        <h3>UK outside London</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Firm</th>
+                <th>Offer</th>
+                <th>Duration</th>
+                <th>Published inclusions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="Firm">Pro AI</td><td data-label="Offer">Automation Sprint, from £2,500</td><td data-label="Duration">One month</td><td data-label="Included">One focused system, built, tested, and live, with time-saved data reported weekly.</td></tr>
+              <tr><td data-label="Firm">SyncBridge</td><td data-label="Offer">Production slice, from £4,950</td><td data-label="Duration">Four weeks</td><td data-label="Included">Diagnose in days 1–5, one operational decision or queue, one primary system integration, one human approval point, acceptance tests, logging, rollback path, runbook, scale-or-stop review at week four.</td></tr>
+              <tr><td data-label="Firm">Cogent Intelligence</td><td data-label="Offer">Standard setup, from £1,997, plus a monthly plan</td><td data-label="Duration">Live in 14 days after mapping</td><td data-label="Included">Business Map, inbox, calendar, accounts and CRM connected, one agent from tested templates, approvals set.</td></tr>
+              <tr><td data-label="Firm">Neura North</td><td data-label="Offer">Lead &amp; Ops Sprint, £1,950 setup plus £750 a month</td><td data-label="Duration">Typically about two weeks</td><td data-label="Included">Chat and email receptionist, booking where it integrates, follow-up, CRM logging, one ops automation, daily or weekly summary.</td></tr>
+              <tr><td data-label="Firm">BioCircuit</td><td data-label="Offer">Custom module from £199; workflow from £750</td><td data-label="Duration">Module 1–2 weeks; workflow 2–4 weeks</td><td data-label="Included">One scoped automation or a documented workflow, with 30–60 days support or optimisation.</td></tr>
+              <tr><td data-label="Firm">Quantaum</td><td data-label="Offer">Workflow from £650; custom agent from £2,950</td><td data-label="Duration">Workflow 1–2 weeks; custom agent 3–6 weeks</td><td data-label="Included">One end-to-end workflow, or a scoped agent with tests and 30-day support.</td></tr>
+              <tr><td data-label="Firm">AI Agency Plus</td><td data-label="Offer">First process or n8n build, £1,500–£5,000</td><td data-label="Duration">One to three weeks</td><td data-label="Included">First automation or n8n build.</td></tr>
+              <tr><td data-label="Firm">Vexo the Agency</td><td data-label="Offer">AI automation from £1,450 per workflow, including VAT</td><td data-label="Duration">1–3 weeks</td><td data-label="Included">Map the task, fixed price per workflow, build and test with real examples, then monitor. Pricing-page figures include VAT.</td></tr>
+              <tr><td data-label="Firm">Zeelee</td><td data-label="Offer">Pilots from £3,000</td><td data-label="Duration">Live in two to four weeks</td><td data-label="Included">One agent, one process, live in the client’s tools, first month live included.</td></tr>
+              <tr><td data-label="Firm">Cobalt</td><td data-label="Offer">First automations after a £2,750 audit</td><td data-label="Duration">Typically ship inside the following month</td><td data-label="Included">Implementation price not published.</td></tr>
+            </tbody>
+          </table>
+          </div>
+        <h3>International</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Firm</th>
+                <th>Offer</th>
+                <th>Duration</th>
+                <th>Published inclusions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="Firm">Seth Brand Tech</td><td data-label="Offer">AI Jumpstart, $1,250</td><td data-label="Duration">Usually one to two weeks</td><td data-label="Included">One AI workflow built and documented. Client owns prompts, documentation, and accounts.</td></tr>
+              <tr><td data-label="Firm">Seth Brand Tech</td><td data-label="Offer">AI Strategy Sprint, $2,500</td><td data-label="Duration">2 weeks</td><td data-label="Included">Roadmap, 3 build-ready workflow designs, implementation plan, vendor/tool cost model.</td></tr>
+              <tr><td data-label="Firm">Layer3Labs</td><td data-label="Offer">Architecture and ROI sprint, $2,500</td><td data-label="Duration">14 days</td><td data-label="Included">Workflow map, seat-spend audit, DPA/privacy review, ranked ROI matrix, architecture diagram, fixed build quote.</td></tr>
+              <tr><td data-label="Firm">Layer3Labs</td><td data-label="Offer">Custom AI agent build, from $5,000</td><td data-label="Duration">30 days to live</td><td data-label="Included">Production CRM, intake, document, or support agent.</td></tr>
+              <tr><td data-label="Firm">Wargo &amp; Wolford</td><td data-label="Offer">AI Pilot, founding $5,600–$10,500; list $8,000–$15,000</td><td data-label="Duration">30 days</td><td data-label="Included">One workflow. Build, training, 30 days support, measured outcome by day 30.</td></tr>
+              <tr><td data-label="Firm">Gigabit</td><td data-label="Offer">Quick Win Sprint, $490</td><td data-label="Duration">3 weeks</td><td data-label="Included">One workflow, two tools, error handling, deployment, 30 days light support. AI steps extra.</td></tr>
+              <tr><td data-label="Firm">Gigabit</td><td data-label="Offer">Transformation Sprint, $1,790</td><td data-label="Duration">2 weeks</td><td data-label="Included">Pilot on the client’s data, ROI model, build-vs-buy, costed build plan.</td></tr>
+              <tr><td data-label="Firm">Justin McKelvey</td><td data-label="Offer">AI Team Rollout, from $4,500</td><td data-label="Duration">About 2 weeks</td><td data-label="Included">One or two workflow packs, tools, training, 30 days of support.</td></tr>
+              <tr><td data-label="Firm">Nexus Security Advisors</td><td data-label="Offer">Readiness sprint, from $2,500</td><td data-label="Duration">2–3 weeks</td><td data-label="Included">Ranked use cases and a 90-day plan.</td></tr>
+              <tr><td data-label="Firm">Aethon Automation</td><td data-label="Offer">Agent Setup Sprint, from $1,500</td><td data-label="Duration">Weeks, not quarters</td><td data-label="Included">One workflow built end to end, supervised handover, documentation, training.</td></tr>
+              <tr><td data-label="Firm">Free Me Up AI</td><td data-label="Offer">First Workflow, from $2,500 + GST</td><td data-label="Duration">2–3 weeks</td><td data-label="Included">One workflow, two to three tools, risk note, handover.</td></tr>
+              <tr><td data-label="Firm">Sandlabs</td><td data-label="Offer">MVP / Agent Build, from A$5K</td><td data-label="Duration">2–6 weeks</td><td data-label="Included">Fixed price. Client owns code. 30 days post-launch bug fixes.</td></tr>
+              <tr><td data-label="Firm">AI 4 Business</td><td data-label="Offer">QuickStart, from $1,500 CAD</td><td data-label="Duration">2 weeks</td><td data-label="Included">Assessment, 1 to 2 simple AI agents, workflow mapping, usage guide, 60-minute training, 14 days email support.</td></tr>
+              <tr><td data-label="Firm">AI 4 Business</td><td data-label="Offer">Business Accelerator, $4,500 CAD</td><td data-label="Duration">30 days</td><td data-label="Included">Assessment, CRM and lead setup, follow-up, 3 to 5 workflows or agents, chatbot, KPI dashboard, two calls, 30 days support.</td></tr>
+              <tr><td data-label="Firm">FluxHuman</td><td data-label="Offer">Time Drain Fix, from €3,900</td><td data-label="Duration">1–2 weeks</td><td data-label="Included">One-task automation. With an AI step or personal data: €4,900.</td></tr>
+              <tr><td data-label="Firm">FluxHuman</td><td data-label="Offer">Process Architecture, €9,800</td><td data-label="Duration">2–4 weeks</td><td data-label="Included">One process, up to three systems.</td></tr>
+              <tr><td data-label="Firm">Ben Glyn</td><td data-label="Offer">Workflow Sprint, from $1,900 + GST</td><td data-label="Duration">About six hours of advisor time</td><td data-label="Included">One job mapped, built, and tested. Calendar length not published.</td></tr>
+            </tbody>
+          </table>
+          </div>
+      </details>
+      <details id="cases">
+        <summary>Case-study record</summary>
+        <p>Many firms that publish prices do not publish a named result with a measured number. The results that do appear are the firms’ own claims and were not checked, so the numbers are not repeated here.</p>
+        <div class="case-grid">
+        <article class="card">
+          <span class="label">London · 20 firms</span>
+          <h3>Uncommon, and still more common here</h3>
+          <p>Named numeric claims appear for Tenhaw (PPL), Kelriva (bettercoach), CodeLeap (SBU), HoursBack (Inside Out; Watson Textiles), SIMARA (The Menu Partners), Fifty One Degrees (several named clients), AI Consultants London (Cad Facilities; Wycombe Wanderers FC), and Faculty (Cera). Softomate publishes anonymised numeric claims. AferStudio publishes sector examples with before-and-after times. Augustova’s figures are for its own products. Digital Signet labels its London workflow shapes illustrative. Several firms show named work or testimonials with no numeric result. Intrao, Delatrix, XCONS, Ronins, and Logica had no named client case with measured savings on the pages read.</p>
+        </article>
+        <article class="card">
+          <span class="label">UK outside London · 18 firms</span>
+          <h3>Rare</h3>
+          <p>Norloch names Órsona with view and click figures, and describes one Edinburgh accountancy practice with hours and draft-quality figures. Pro AI publishes unnamed numeric results. Most of the 18 had no named client result with a number on the pages read. Several show sector descriptions, testimonials, representative examples, or the firm’s own systems.</p>
+        </article>
+        <article class="card">
+          <span class="label">International · 20 firms</span>
+          <h3>Scarce</h3>
+          <p>The international pack states that case studies with numbers are scarce. Most pages offer process claims, testimonials, capability examples, or the firm’s own systems. Chromex’s named case is qualitative. Mahnoor’s clinic case claims a drop in routine phone volume, with no percentage. Aethon says no client work is published yet. FluxHuman says it has no client reference yet. Gigabit shows clients on camera, with no quantified automation result on the pages read.</p>
+        </article>
+      </div>
+      </details>
+      </details>
+    </section>
+
+    <section id="published-prices" class="supplement">
+      <details>
+        <summary>Published prices</summary>
+      <p>Figures stay in the source currency. 58 firms are in the packs, 57 publish at least one figure, and Faculty publishes no price. From-prices are floors. Many pages do not say whether tax is included.</p>
+      <p>These printed figures are comparators, not a market average or a quoted outcome. Dan’s proposed founding-client rates stay on the offer cards above. The chart copies the London table only.</p>
+<figure class="published-range" id="published-range-chart">
+  <figcaption>
+    <strong>London published ranges</strong>
+    Figures below are copied from the London · GBP table in this section. Each panel keeps one shape and one unit. A from-price is a floor, not a range. Other geographies and currencies stay in the tables.
+  </figcaption>
+  <ul class="pr-legend">
+    <li><span class="pr-key pr-key-range" aria-hidden="true"></span> Closed range: both ends printed</li>
+    <li><span class="pr-key pr-key-note" aria-hidden="true"></span> Hatched bar: printed band that is not a quote</li>
+    <li><span class="pr-key pr-key-open" aria-hidden="true"></span> Bar with +: high end left open in the source</li>
+    <li><span class="pr-key pr-key-point" aria-hidden="true"></span> Diamond: one published figure</li>
+    <li><span class="pr-key pr-key-floor" aria-hidden="true"></span> Tick and arrow: from-price floor</li>
+  </ul>
+
+  <section class="pr-panel" aria-labelledby="pr-discovery-low">
+  <h4 id="pr-discovery-low">Discovery or audit · lower published figures</h4>
+  <p class="pr-unit">GBP, one-off. Scale £0 to £999.</p>
+  <p class="pr-lead">No closed discovery range is printed in the London table. These three figures are not drawn as one spread.</p>
+  <div class="pr-axis" aria-hidden="true"><span class="pr-tick start" style="left:0%">£0</span><span class="pr-tick end" style="left:100%">£999</span></div>
+  <ul class="pr-rows"><li class="pr-row"><p class="pr-label"><span class="pr-who">Logica HQ discovery sprint</span> <span class="pr-fig">£495</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /></svg><span class="pr-mark pr-mark-point" style="left:49.55%"></span></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">HoursBack owner assessment</span> <span class="pr-fig">£799</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /></svg><span class="pr-mark pr-mark-point" style="left:79.98%"></span></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">AI Consultants London audits</span> <span class="pr-fig">from £999</span> <span class="pr-note">Floor. Sales and marketing audit, and compliance audit.</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /></svg><span class="pr-mark pr-mark-floor" style="left:100%"></span></div></li></ul>
+</section>
+
+  <section class="pr-panel" aria-labelledby="pr-discovery-high">
+  <h4 id="pr-discovery-high">Discovery or audit · higher published figure</h4>
+  <p class="pr-unit">GBP, one-off. Scale £0 to £44,000.</p>
+  <p class="pr-lead">Shown on its own scale so £495 to £999 are not crushed against £44,000, and so the two ends are not treated as one firm’s range.</p>
+  <div class="pr-axis" aria-hidden="true"><span class="pr-tick start" style="left:0%">£0</span><span class="pr-tick end" style="left:100%">£44,000</span></div>
+  <ul class="pr-rows"><li class="pr-row"><p class="pr-label"><span class="pr-who">Tenhaw AI Readiness Audit</span> <span class="pr-fig">£44,000</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /></svg><span class="pr-mark pr-mark-point" style="left:100%"></span></div></li></ul>
+</section>
+
+  <section class="pr-panel" aria-labelledby="pr-workflow-low">
+  <h4 id="pr-workflow-low">Single workflow or module · floors and single figure</h4>
+  <p class="pr-unit">GBP, one-off. Scale £0 to £750.</p>
+  <p class="pr-lead">These are not closed ranges. The monthly extras are kept off this one-off scale.</p>
+  <div class="pr-axis" aria-hidden="true"><span class="pr-tick start" style="left:0%">£0</span><span class="pr-tick end" style="left:100%">£750</span></div>
+  <ul class="pr-rows"><li class="pr-row"><p class="pr-label"><span class="pr-who">Logica HQ review engine</span> <span class="pr-fig">from £195</span> <span class="pr-note">Floor.</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /></svg><span class="pr-mark pr-mark-floor" style="left:26%"></span></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">Augustova Single Automation</span> <span class="pr-fig">£595</span> <span class="pr-note">Then £39 a month, shown under monthly care.</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /></svg><span class="pr-mark pr-mark-point" style="left:79.33%"></span></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">Intrao one automation</span> <span class="pr-fig">from £750</span> <span class="pr-note">Floor. Then from £190 a month. Care required for the first three months.</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /></svg><span class="pr-mark pr-mark-floor" style="left:100%"></span></div></li></ul>
+</section>
+
+  <section class="pr-panel" aria-labelledby="pr-workflow-range">
+  <h4 id="pr-workflow-range">Single workflow or module · closed ranges</h4>
+  <p class="pr-unit">GBP, one-off. Scale £0 to £10,000.</p>
+  
+  <div class="pr-axis" aria-hidden="true"><span class="pr-tick start" style="left:0%">£0</span><span class="pr-tick" style="left:50%">£5,000</span><span class="pr-tick end" style="left:100%">£10,000</span></div>
+  <ul class="pr-rows"><li class="pr-row"><p class="pr-label"><span class="pr-who">CodeLeap single-process build</span> <span class="pr-fig">£2,000–£10,000</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /><rect class="pr-bar" x="200" y="7" width="800" height="10" /><line class="pr-cap" x1="200" y1="4" x2="200" y2="20" /><line class="pr-cap" x1="1000" y1="4" x2="1000" y2="20" /></svg></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">Digital Signet small focused AI build</span> <span class="pr-fig">£3,000–£8,000</span> <span class="pr-note">Illustrative London workflow shape, not a quote.</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /><line class="pr-cap" x1="300" y1="4" x2="300" y2="20" /><line class="pr-cap" x1="800" y1="4" x2="800" y2="20" /></svg><span class="pr-bar-html" style="left:30%;width:50%"></span></div></li></ul>
+</section>
+
+  <section class="pr-panel" aria-labelledby="pr-sprint-low">
+  <h4 id="pr-sprint-low">Sprint or first build · floors and single figures</h4>
+  <p class="pr-unit">GBP, one-off. Scale £0 to £1,950.</p>
+  
+  <div class="pr-axis" aria-hidden="true"><span class="pr-tick start" style="left:0%">£0</span><span class="pr-tick end" style="left:100%">£1,950</span></div>
+  <ul class="pr-rows"><li class="pr-row"><p class="pr-label"><span class="pr-who">XCONS chatbots and workflow automation</span> <span class="pr-fig">from £1,200</span> <span class="pr-note">Floor.</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /></svg><span class="pr-mark pr-mark-floor" style="left:61.54%"></span></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">Kelriva Document Workflow Sprint</span> <span class="pr-fig">£1,950</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /></svg><span class="pr-mark pr-mark-point" style="left:100%"></span></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">Delatrix AI Quick-Start</span> <span class="pr-fig">£1,950</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /></svg><span class="pr-mark pr-mark-point" style="left:100%"></span></div></li></ul>
+</section>
+
+  <section class="pr-panel" aria-labelledby="pr-sprint-range">
+  <h4 id="pr-sprint-range">Sprint or first build · closed ranges and higher floors</h4>
+  <p class="pr-unit">GBP, one-off. Scale £0 to £35,000.</p>
+  
+  <div class="pr-axis" aria-hidden="true"><span class="pr-tick start" style="left:0%">£0</span><span class="pr-tick" style="left:42.86%">£15,000</span><span class="pr-tick end" style="left:100%">£35,000</span></div>
+  <ul class="pr-rows"><li class="pr-row"><p class="pr-label"><span class="pr-who">Augustova AI agents and automation</span> <span class="pr-fig">£4,000–£15,000</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /><rect class="pr-bar" x="114.29" y="7" width="314.28" height="10" /><line class="pr-cap" x1="114.29" y1="4" x2="114.29" y2="20" /><line class="pr-cap" x1="428.57" y1="4" x2="428.57" y2="20" /></svg></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">Softomate proof of concept</span> <span class="pr-fig">from £5,000</span> <span class="pr-note">Floor.</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /></svg><span class="pr-mark pr-mark-floor" style="left:14.29%"></span></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">The AI Consultancy Discovery and Pilot</span> <span class="pr-fig">from £15,000</span> <span class="pr-note">Floor.</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /></svg><span class="pr-mark pr-mark-floor" style="left:42.86%"></span></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">The AI Consultancy typical UK SME range</span> <span class="pr-fig">£15,000–£35,000</span> <span class="pr-note">Stated typical range, not a second floor.</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /><rect class="pr-bar" x="428.57" y="7" width="571.4300000000001" height="10" /><line class="pr-cap" x1="428.57" y1="4" x2="428.57" y2="20" /><line class="pr-cap" x1="1000" y1="4" x2="1000" y2="20" /></svg></div></li></ul>
+</section>
+
+  <section class="pr-panel" aria-labelledby="pr-larger">
+  <h4 id="pr-larger">Larger build</h4>
+  <p class="pr-unit">GBP, one-off. Scale £0 to £200,000.</p>
+  
+  <div class="pr-axis" aria-hidden="true"><span class="pr-tick start" style="left:0%">£0</span><span class="pr-tick" style="left:25%">£50,000</span><span class="pr-tick" style="left:50%">£100,000</span><span class="pr-tick" style="left:75%">£150,000</span><span class="pr-tick end" style="left:100%">£200,000</span></div>
+  <ul class="pr-rows"><li class="pr-row"><p class="pr-label"><span class="pr-who">Augustova custom AI systems</span> <span class="pr-fig">£8,000–£25,000</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /><rect class="pr-bar" x="40" y="7" width="85" height="10" /><line class="pr-cap" x1="40" y1="4" x2="40" y2="20" /><line class="pr-cap" x1="125" y1="4" x2="125" y2="20" /></svg></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">SIMARA production planning band</span> <span class="pr-fig">£8,000–£25,000</span> <span class="pr-note">The firm says this is not a quote.</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /><line class="pr-cap" x1="40" y1="4" x2="40" y2="20" /><line class="pr-cap" x1="125" y1="4" x2="125" y2="20" /></svg><span class="pr-bar-html" style="left:4%;width:8.5%"></span></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">AferStudio build</span> <span class="pr-fig">£10,000–£30,000+</span> <span class="pr-note">High end left open.</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /><rect class="pr-bar" x="50" y="7" width="100" height="10" /><line class="pr-cap" x1="50" y1="4" x2="50" y2="20" /><line class="pr-cap" x1="150" y1="4" x2="150" y2="20" /></svg><span class="pr-mark pr-mark-open" style="left:15%">+</span></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">Digital Signet multi-system band</span> <span class="pr-fig">£12,000–£40,000</span> <span class="pr-note">Illustrative, not a quote.</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /><line class="pr-cap" x1="60" y1="4" x2="60" y2="20" /><line class="pr-cap" x1="200" y1="4" x2="200" y2="20" /></svg><span class="pr-bar-html" style="left:6%;width:14%"></span></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">Brainpool PoC</span> <span class="pr-fig">£15,000–£35,000</span> <span class="pr-note">Printed on llms.txt.</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /><rect class="pr-bar" x="75" y="7" width="100" height="10" /><line class="pr-cap" x1="75" y1="4" x2="75" y2="20" /><line class="pr-cap" x1="175" y1="4" x2="175" y2="20" /></svg></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">Softomate full implementation</span> <span class="pr-fig">£15,000–£80,000</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /><rect class="pr-bar" x="75" y="7" width="325" height="10" /><line class="pr-cap" x1="75" y1="4" x2="75" y2="20" /><line class="pr-cap" x1="400" y1="4" x2="400" y2="20" /></svg></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">Fifty One Degrees Claude packages</span> <span class="pr-fig">£25,000; £38,000; £50,000–£70,000</span> <span class="pr-note">Two single figures and one closed range.</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /><rect class="pr-bar" x="250" y="7" width="100" height="10" /><line class="pr-cap" x1="250" y1="4" x2="250" y2="20" /><line class="pr-cap" x1="350" y1="4" x2="350" y2="20" /></svg><span class="pr-mark pr-mark-point" style="left:12.5%"></span><span class="pr-mark pr-mark-point" style="left:19%"></span></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">Kelriva custom build</span> <span class="pr-fig">from £40,000</span> <span class="pr-note">Floor.</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /></svg><span class="pr-mark pr-mark-floor" style="left:20%"></span></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">Brainpool MVP</span> <span class="pr-fig">£50,000–£200,000</span> <span class="pr-note">Printed on llms.txt.</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /><rect class="pr-bar" x="250" y="7" width="750" height="10" /><line class="pr-cap" x1="250" y1="4" x2="250" y2="20" /><line class="pr-cap" x1="1000" y1="4" x2="1000" y2="20" /></svg></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">Tenhaw 90-day embedded builds</span> <span class="pr-fig">£120,000; £180,000</span> <span class="pr-note">£120,000 for two practitioners; £180,000 for three.</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /></svg><span class="pr-mark pr-mark-point" style="left:60%"></span><span class="pr-mark pr-mark-point" style="left:90%"></span></div></li></ul>
+</section>
+
+  <section class="pr-panel" aria-labelledby="pr-month-low">
+  <h4 id="pr-month-low">Monthly care · lower published figures</h4>
+  <p class="pr-unit">GBP a month. Scale £0 to £190.</p>
+  <p class="pr-lead">Monthly fees are not mixed with one-off project prices. No London monthly closed range is printed.</p>
+  <div class="pr-axis" aria-hidden="true"><span class="pr-tick start" style="left:0%">£0</span><span class="pr-tick end" style="left:100%">£190</span></div>
+  <ul class="pr-rows"><li class="pr-row"><p class="pr-label"><span class="pr-who">Augustova</span> <span class="pr-fig">£39 a month</span> <span class="pr-note">Care Essentials, and the monthly figure after Single Automation.</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /></svg><span class="pr-mark pr-mark-point" style="left:20.53%"></span></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">Softomate optional care</span> <span class="pr-fig">from £99 a month</span> <span class="pr-note">Floor.</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /></svg><span class="pr-mark pr-mark-floor" style="left:52.11%"></span></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">Intrao care</span> <span class="pr-fig">from £190 a month</span> <span class="pr-note">Floor. Required for the first three months.</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /></svg><span class="pr-mark pr-mark-floor" style="left:100%"></span></div></li></ul>
+</section>
+
+  <section class="pr-panel" aria-labelledby="pr-month-high">
+  <h4 id="pr-month-high">Monthly care · higher published figures</h4>
+  <p class="pr-unit">GBP a month. Scale £0 to £6,000.</p>
+  
+  <div class="pr-axis" aria-hidden="true"><span class="pr-tick start" style="left:0%">£0</span><span class="pr-tick" style="left:44.17%">£2,650</span><span class="pr-tick end" style="left:100%">£6,000</span></div>
+  <ul class="pr-rows"><li class="pr-row"><p class="pr-label"><span class="pr-who">XCONS Autonomous package</span> <span class="pr-fig">£2,650 a month</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /></svg><span class="pr-mark pr-mark-point" style="left:44.17%"></span></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">CodeLeap rolling sprint</span> <span class="pr-fig">from £4,000 a month</span> <span class="pr-note">Floor.</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /></svg><span class="pr-mark pr-mark-floor" style="left:66.67%"></span></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">Hartz embedded support</span> <span class="pr-fig">£6,000 a month + VAT</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /></svg><span class="pr-mark pr-mark-point" style="left:100%"></span></div></li></ul>
+</section>
+
+  <p class="pr-foot">The London table, other geographies, and the caveats below remain the evidence. Running-cost guidance in the caveats is not a firm fee and is not charted. Proposed sprint fees are not printed in this section, so they are not marked.</p>
+</figure>
+      <h3>London · GBP</h3>
+      <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Shape</th><th>Low published figure</th><th>High published figure</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="Shape">Discovery or audit</td><td data-label="Low">Logica HQ discovery sprint, £495. HoursBack owner assessment, £799. AI Consultants London sales and marketing audit, and compliance audit, from £999.</td><td data-label="High">Tenhaw AI Readiness Audit, £44,000.</td></tr>
+              <tr><td data-label="Shape">Single workflow or module</td><td data-label="Low">Logica HQ review engine, from £195. Augustova Single Automation, £595 then £39 a month. Intrao, from £750 for one automation, then from £190 a month. Intrao requires care for the first three months.</td><td data-label="High">CodeLeap single-process build, £2,000–£10,000. Digital Signet small focused AI build, £3,000–£8,000.</td></tr>
+              <tr><td data-label="Shape">Sprint or first build</td><td data-label="Low">XCONS chatbots and workflow automation, from £1,200. Kelriva Document Workflow Sprint, £1,950. Delatrix AI Quick-Start, £1,950.</td><td data-label="High">Augustova AI agents and automation, £4,000–£15,000. Softomate proof of concept, from £5,000. The AI Consultancy Discovery and Pilot, from £15,000; typical UK SME range stated as £15,000–£35,000.</td></tr>
+              <tr><td data-label="Shape">Larger build</td><td data-label="Low">Augustova custom AI systems, £8,000–£25,000. SIMARA production planning band, £8,000–£25,000, which the firm says is not a quote.</td><td data-label="High">Kelriva custom build, from £40,000. Digital Signet multi-system band, £12,000–£40,000. AferStudio build, £10,000–£30,000+. Softomate full implementation, £15,000–£80,000. Fifty One Degrees Claude packages, £25,000, £38,000, and £50,000–£70,000. Tenhaw 90-day embedded builds, £120,000 for two practitioners and £180,000 for three. Brainpool llms.txt: PoC £15,000–£35,000; MVP £50,000–£200,000.</td></tr>
+              <tr><td data-label="Shape">Monthly care</td><td data-label="Low">Augustova Care Essentials, £39 a month. Softomate optional care, from £99 a month.</td><td data-label="High">Hartz embedded support, £6,000 a month + VAT. CodeLeap rolling sprint, from £4,000 a month. XCONS Autonomous package, £2,650 a month.</td></tr>
+            </tbody>
+          </table>
+          </div>
+      <details>
+        <summary>Other geographies and currencies</summary>
+        <h3>UK outside London · GBP</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Shape</th><th>Low published figure</th><th>High published figure</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="Shape">Discovery or audit</td><td data-label="Low">Make Automations discovery session, £150, 45 minutes. Quantaum strategy session, £295. Manchester AI Agency workflow audit, £350–£750.</td><td data-label="High">Make Automations AI readiness audit, from £3,200. AI Business Systems Opportunity Plan, from £2,950 for 21–50 staff. Cobalt AI audit, £2,750. AI Agency Plus readiness assessment, £2,500.</td></tr>
+              <tr><td data-label="Shape">Single workflow or module</td><td data-label="Low">BioCircuit custom AI modules, from £199 one-off. Amica workflow automation, build from £495 plus from £199 a month. Quantaum workflow, from £650.</td><td data-label="High">Norloch first automation build, £1,500–£5,000. AI Agency Plus first process or n8n build, £1,500–£5,000. Manchester AI Agency MVP automation build, £2k–£5k. Butler Automate back-office builds, typically £2,000–£5,000.</td></tr>
+              <tr><td data-label="Shape">Sprint or first build</td><td data-label="Low">Neura North Lite, £995 setup plus £395 a month. Cogent standard setup, from £1,997. Neura North Lead &amp; Ops Sprint, £1,950 setup plus £750 a month. Pro AI Automation Sprint, from £2,500.</td><td data-label="High">Norloch AI agent build, £5,000–£15,000. AI Agency Plus homepage: AI agents £5,000–£20,000. Pro AI insight page: AI agent £5,000–£20,000. SyncBridge four-week production slice, from £4,950.</td></tr>
+              <tr><td data-label="Shape">Larger build</td><td data-label="Low">FlowNest Premium, from £7,000. FlowNest Enterprise, from £15,000.</td><td data-label="High">FlowNest Full Handover, from £25,000. Pro AI insight page: document processing or custom platform £10,000–£40,000. Norloch: custom application or data platform typically up to £15,000 for a first phase; £50,000–£100,000 for a full platform with agents.</td></tr>
+              <tr><td data-label="Shape">Monthly care</td><td data-label="Low">BioCircuit monitoring, from £49 a month. Quantaum chatbot hosting and AI usage, from £49 a month. WiseRobot monitoring, £75 a month.</td><td data-label="High">AI Business Systems Embedded, from £7,500 a month. Norloch fractional CTO, about £6,500 a month at one day a week. Pro AI Automation Partnership, from £3,500 a month.</td></tr>
+            </tbody>
+          </table>
+          </div>
+        <h3>International · USD</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Shape</th><th>Low published figure</th><th>High published figure</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="Shape">Discovery or audit</td><td data-label="Low">Seth Brand Tech AI Readiness Audit, $299. Aethon Automation Blueprint, $299.</td><td data-label="High">Tzvi Boxer AI Readiness Assessment, $4,500. Gigabit AI Security Assessment, from $4,900. KyperX AI Opportunity Assessment, from US$3,000.</td></tr>
+              <tr><td data-label="Shape">Strategy sprint</td><td data-label="Low">Gigabit AI Transformation Sprint, $1,790, 2 weeks. Seth Brand, Czemeres AI, Layer3Labs, and Nexus, $2,500 or from $2,500. Wargo &amp; Wolford Discovery Sprint founding price, $1,750–$3,500; list $2,500–$5,000.</td><td data-label="High">Same set. Wargo list high is $5,000.</td></tr>
+              <tr><td data-label="Shape">One workflow or first build</td><td data-label="Low">Gigabit AI Quick Win Sprint, $490, AI step extra. Seth Brand AI Jumpstart, $1,250. Aethon AI Agent Setup Sprint, from $1,500.</td><td data-label="High">Tzvi Boxer Implementation Sprint, from $18,000; typical sprints stated as $18,000–$34,000. MKAIN Automation Build, $9,950. Layer3Labs custom agent build, from $5,000. KyperX AI Automation, from US$8,000.</td></tr>
+              <tr><td data-label="Shape">Larger build</td><td data-label="Low">MKAIN Custom App / Internal Tool, from $12,500. KyperX custom AI systems, initial development from US$10,000.</td><td data-label="High">Gigabit advanced agents, up to about $150,000 for the most complex. Justin McKelvey Vibe Code Rescue, $25K–$50K typical; light rescues from $15K. Wargo Full Implementation list, $20,000–$45,000; founding $14,000–$31,500. MKAIN Custom App + AI, $19,500.</td></tr>
+              <tr><td data-label="Shape">Hourly</td><td data-label="Low">Czemeres first coaching hour, $150. MKAIN consulting, $150 an hour.</td><td data-label="High">Nexus short consulting, $350 an hour. Tzvi advisory hours, $285 an hour. Czemeres advisory and build, $175–$250 an hour.</td></tr>
+              <tr><td data-label="Shape">Monthly care or retainer</td><td data-label="Low">Aethon facilities offers, from $297 a month, pointed to facilities pages and not itemised on the services page. Gigabit Managed AI Operations Light, $490 a month. Seth Brand retainer, $599 a month.</td><td data-label="High">Tzvi fractional advisor, from $6,500 a month. Justin McKelvey fractional CTO, $5,000–$15,000 a month, only after a first engagement. Czemeres fractional AI lead, from $4,000 a month. Layer3Labs fractional CAIO, from $3,500 a month.</td></tr>
+            </tbody>
+          </table>
+          </div>
+        <h3>International · AUD</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Firm</th><th>Published figures</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="Firm">Ben Glyn</td><td data-label="Figures">Strategy Hour $395 + GST. Workflow Sprint from $1,900 + GST. Hour packs from $300/hr + GST. Retainer from $1,000/mo + GST.</td></tr>
+              <tr><td data-label="Firm">Free Me Up AI</td><td data-label="Figures">Readiness Check $500 + GST. First Workflow from $2,500 + GST. 90-day pilot from $5,500 + GST, or from $8,500 + GST for 20–50 staff. Fixed-scope project from $5,500 + GST. Advisory retainer from $1,500 per month + GST. Hourly $200 plus GST.</td></tr>
+              <tr><td data-label="Firm">Sandlabs</td><td data-label="Figures">Audit A$2,999 ex GST. MVP/agent build from A$5K. Claude setup A$1,499 + GST. Managed monthly fee not published.</td></tr>
+              <tr><td data-label="Firm">KyperX</td><td data-label="Figures">Assessment from US$3,000. Automation from US$8,000. Custom systems from US$10,000. Taxes, travel, infrastructure, and third-party costs not included unless the written scope says so.</td></tr>
+            </tbody>
+          </table>
+          </div>
+        <h3>International · CAD</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Firm</th><th>Published figures</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="Firm">Chromex</td><td data-label="Figures">Starter setup from $1,500, management from $300/month, before tax. Growth management from $750/month. Operations partnership from $1,500/month. Growth and operations setup prices not published.</td></tr>
+              <tr><td data-label="Firm">AI 4 Business</td><td data-label="Figures">QuickStart from $1,500 CAD, 2 weeks. Accelerator $4,500 CAD, 30 days. Scale &amp; Profit $9,000 CAD, 90 days. Monthly plans $297–$1,497.</td></tr>
+            </tbody>
+          </table>
+          </div>
+        <h3>International · EUR</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Firm</th><th>Published figures</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="Firm">iReclam</td><td data-label="Figures">Quick Scan €349. Workflow from €395. Chatbot Starter €595 + €69/month. Quickstart &amp; Roadmap €1,499. Chatbot Business from €1,495 + from €129/month. Tax not stated.</td></tr>
+              <tr><td data-label="Firm">TSMONDO KI</td><td data-label="Figures">One n8n workflow with AI, €1,980 net. Operation €129 net/month. Server at IONOS paid by the client, about €15 per month including VAT.</td></tr>
+              <tr><td data-label="Firm">Mahnoor Ltd</td><td data-label="Figures">Chatbot from €2,950 ex VAT. Workflow automation from €5,500 ex VAT. Operations platform custom, price not published.</td></tr>
+              <tr><td data-label="Firm">FluxHuman</td><td data-label="Figures">Audit €1,490. One task from €3,900; with an AI step or personal data, €4,900. Process €9,800. Assistant €11,900. Operations €290/month per system; private model €490/month. Vienna page: end prices, no VAT charged.</td></tr>
+            </tbody>
+          </table>
+          </div>
+      </details>
+      <details>
+        <summary>Extras, gaps, and caveats</summary>
+        
+      <h2>Extras, gaps, and caveats</h2>
+      <p class="small">What firms charge on top, and limits of the data</p>
+          <h3>What firms usually charge extra for</h3>
+      <p>The packs record extras only where a page named them. Silence is not treated as inclusion.</p>
+      <ul>
+        <li><strong>VAT, GST, or sales tax.</strong> Some UK firms say prices exclude VAT. Some say no VAT is added because they are not VAT registered. Vexo says its pricing-page figures include VAT. Intrao says VAT, if it applies, is shown on the quote. Many London and US pages do not say. Australian pages that mention GST usually add it. Chromex prices are before tax. TSMONDO service prices are marked netto. FluxHuman says no VAT is charged. iReclam and AI 4 Business do not state tax on the pages used.</li>
+        <li><strong>Software, licences, and seats.</strong> Claude, Microsoft, CRM, chatbot platforms, and other subscriptions are often the client’s cost, bought in the client’s name. Tenhaw says it does not resell or mark up models, platforms, or licences.</li>
+        <li><strong>Hosting and infrastructure.</strong> Hosting, phone lines, domains, and servers are often separate. TSMONDO’s IONOS server is paid by the client. Logica’s receptionist monthly fee includes hosting, the phone line, and 500 minutes.</li>
+        <li><strong>Usage.</strong> Model or AI usage, call minutes, SMS, WhatsApp, and extra messages are often at cost, sometimes with a bundle then overage. Augustova receptionist care includes 300 AI minutes, then 20p a minute. iReclam bills usage above the bundle at cost + 20%.</li>
+        <li><strong>Scope beyond the written offer.</strong> Extra workflows, extra systems, extra integrations, custom connectors, change requests, and work outside the published package are quoted separately.</li>
+        <li><strong>Travel, hardware, and on-site work.</strong> Named where a page said so. The AI Consultancy does not bill UK travel unless sustained on-site delivery is required. FluxHuman charges extra for own hardware. KyperX excludes travel unless the written scope says so.</li>
+        <li><strong>Care after handover.</strong> Often optional, sometimes required for a minimum term. Intrao requires care for the first three months. iReclam chatbot maintenance is required while the bot runs on iReclam’s platform. Zeelee includes the first month live; later monthly plans are in the proposal.</li>
+      </ul>
+      <p>Running-cost guidance that firms published as typical, not as their own fee: BioCircuit tool costs typically £25–£90 a month; Pro AI first-system running cost typically £30–£400 a month; Sandlabs Claude API A$200–A$600 a month and hosting A$50–A$300 a month; SIMARA ongoing running costs £50–£500 a month, inside planning bands that are not quotes.</p>
+
+      <h3 id="gaps">Other gaps partners should keep in view</h3>
+      <ul>
+        <li>Faculty publishes no price. Brainpool’s homepage asks for a quote. Several other packages stay quote-on-request after a published floor.</li>
+        <li>SIMARA’s planning bands, Manchester AI Agency’s qualification guide, Czemeres’s indicative prices, SyncBridge’s illustrative ranges, and Digital Signet’s illustrative London workflow shapes are not quotes.</li>
+        <li>Brainpool’s PoC and MVP bands are on llms.txt, not the homepage. Pro AI’s build bands are on a 14 September 2026 insight page. Make Automations figures came from the homepage, a cost guide, and the Claude training page after a pricing URL returned 404.</li>
+        <li>Wargo &amp; Wolford shows founding prices with list prices struck through. FluxHuman offers 30% off the first 5 engagements. Quantaum says introductory prices end after the first 10 projects or on 30 June 2027.</li>
+        <li>Fifty One Degrees proof-of-concept length is 2 weeks on the SME page and 2–4 weeks on the homepage.</li>
+        <li>Several London firms publish a registered-office address, including 71–75 Shelton Street, without a separate staffed-studio address.</li>
+        <li>The UK pack left OmniABI, flowio, and Expedient AI out of the 18. The international pack left Orkany AI and others out. Those figures are not used as bands here.</li>
+      </ul>
+    
+      </details>
+      </details>
+    </section>
+
+    </section>
+
+    <section id="workflows" data-scene="build">
+      <h2>Jobs that illustrate the approach</h2>
+      <p>A tutoring coordinator’s agent handles parent enquiries, tutor availability, draft confirmations, and progress reports across email, WhatsApp, and calendar. The coordinator approves anything outgoing.</p>
+      <figure class="sprint-stage inline-stage" data-scenes="build gate"><canvas aria-hidden="true"></canvas><figcaption><span data-say></span></figcaption></figure>
+      <svg class="job-tools-sprite" aria-hidden="true" focusable="false">
+  <symbol id="job-tool-whatsapp" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="12" fill="#25D366"/>
+    <path fill="#fff" d="M12.05 4.55c-4.1 0-7.43 3.27-7.43 7.3 0 1.29.34 2.54 1 3.64L4.5 19.45l4.08-1.06a7.5 7.5 0 0 0 3.47.86c4.1 0 7.43-3.27 7.43-7.3s-3.33-7.4-7.43-7.4zm4.32 10.4c-.18.5-1.04.95-1.46 1.01-.37.05-.85.07-1.37-.09-.32-.1-.72-.24-1.24-.47-2.19-.95-3.61-3.17-3.72-3.32-.11-.15-.89-1.19-.89-2.27s.56-1.61.76-1.83c.2-.21.43-.27.58-.27h.42c.13 0 .31-.02.49.38.18.41.61 1.5.66 1.61s.09.24.02.38-.1.23-.21.36-.22.28-.31.37c-.11.11-.22.22-.09.43.12.21.56.93 1.21 1.51.84.74 1.54.97 1.76 1.08.21.11.34.09.47-.05.13-.14.55-.63.69-.85.15-.22.29-.18.49-.11.21.07 1.27.6 1.49.71.22.1.36.16.42.25.05.09.05.51-.13 1.01z"/>
+  </symbol>
+  <symbol id="job-tool-gmail" viewBox="0 0 24 24">
+    <path fill="#4285F4" d="M3.2 18.6h2.7V9.35L2 6.7v10.4c0 .83.67 1.5 1.2 1.5z"/>
+    <path fill="#34A853" d="M18.1 18.6h2.7c.83 0 1.2-.67 1.2-1.5V6.7l-3.9 2.65z"/>
+    <path fill="#FBBC04" d="M18.1 5.55v3.8L22 6.7V5.7c0-1.55-1.77-2.43-3.01-1.5z"/>
+    <path fill="#EA4335" d="M5.9 9.35V5.55L12 10.1l6.1-4.55v3.8L12 13.9z"/>
+    <path fill="#C5221F" d="M2 5.7v1L5.9 9.35v-3.8L4.99 4.2C3.75 3.27 2 4.15 2 5.7z"/>
+  </symbol>
+  <symbol id="job-tool-outlook" viewBox="0 0 24 24">
+    <rect width="24" height="24" rx="4.2" fill="#0F6CBD"/>
+    <path fill="#fff" d="M11.1 6.1h8.1c.7 0 1.25.55 1.25 1.25v9.3c0 .7-.55 1.25-1.25 1.25h-8.1z"/>
+    <path fill="#0F6CBD" d="M12.35 8.05h6.55v1.35h-6.55zm0 2.55h6.55v1.2h-6.55zm0 2.4h4.7v1.2h-4.7z"/>
+    <path fill="#fff" d="M3.55 7.15h7.7v9.7H3.55c-.7 0-1.25-.55-1.25-1.25V8.4c0-.7.55-1.25 1.25-1.25z"/>
+    <path fill="#0F6CBD" d="M7.4 9.15c-1.72 0-2.95 1.22-2.95 2.85s1.23 2.85 2.95 2.85 2.95-1.22 2.95-2.85-1.23-2.85-2.95-2.85zm0 4.45c-.9 0-1.5-.68-1.5-1.6s.6-1.6 1.5-1.6 1.5.68 1.5 1.6-.6 1.6-1.5 1.6z"/>
+  </symbol>
+  <symbol id="job-tool-calendar" viewBox="0 0 24 24">
+    <rect x="2.2" y="3.4" width="19.6" height="18.2" rx="2.4" fill="#fff" stroke="#DADCE0" stroke-width="1.1"/>
+    <path fill="#1A73E8" d="M2.2 5.8c0-1.33 1.07-2.4 2.4-2.4h14.8c1.33 0 2.4 1.07 2.4 2.4v3.15H2.2z"/>
+    <rect x="6.1" y="2.1" width="1.7" height="3.5" rx="0.85" fill="#1A73E8"/>
+    <rect x="16.2" y="2.1" width="1.7" height="3.5" rx="0.85" fill="#1A73E8"/>
+    <path fill="#1A73E8" d="M7.15 12.15h3.05c.95 0 1.62.58 1.62 1.42 0 .55-.3 1-.78 1.22.58.22.92.7.92 1.32 0 .92-.74 1.54-1.82 1.54H7.15v-1.28h2.78c.38 0 .64-.22.64-.56s-.26-.56-.64-.56H8.55v-1.2h1.28c.34 0 .58-.2.58-.52s-.24-.5-.58-.5H7.15zm5.05.18 1.55-.28v5.6h-1.4v-4.28l-1.05.22v-1.12z"/>
+    <circle cx="17.7" cy="16.7" r="0.95" fill="#EA4335"/>
+    <circle cx="19.55" cy="16.7" r="0.95" fill="#FBBC04"/>
+    <circle cx="17.7" cy="18.55" r="0.95" fill="#34A853"/>
+    <circle cx="19.55" cy="18.55" r="0.95" fill="#4285F4"/>
+  </symbol>
+  <symbol id="job-tool-hubspot" viewBox="0 0 24 24">
+    <circle cx="16.55" cy="12.15" r="4.55" fill="#FF7A59"/>
+    <circle cx="6.35" cy="7.15" r="2.35" fill="#FF7A59"/>
+    <circle cx="6.35" cy="17.05" r="2.35" fill="#FF7A59"/>
+    <path fill="none" stroke="#FF7A59" stroke-width="2.15" stroke-linecap="round" d="M8.45 8.15 13.1 10.7M8.45 16.05 13.1 13.55"/>
+    <circle cx="16.55" cy="12.15" r="1.85" fill="#fff"/>
+  </symbol>
+  <symbol id="job-tool-xero" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="12" fill="#13B5EA"/>
+    <path fill="#fff" d="M3.55 9.15h1.55l1.05 1.85 1.05-1.85h1.55L7.05 12l1.75 2.85H7.2L6.15 13.05 5.1 14.85H3.55L5.3 12z"/>
+    <path fill="#fff" d="M10.95 9.05c1.55 0 2.55 1.05 2.55 2.55v.55h-3.35c.08.78.58 1.25 1.32 1.25.52 0 .95-.22 1.22-.62l1.05.62c-.5.82-1.32 1.28-2.32 1.28-1.62 0-2.7-1.12-2.7-2.82 0-1.68 1.05-2.81 2.23-2.81zm1.18 2.42c-.08-.7-.52-1.15-1.18-1.15-.68 0-1.15.48-1.25 1.15z"/>
+    <path fill="#fff" d="M14.15 9.15h1.28v.95c.32-.7.88-1.08 1.62-1.08v1.38c-.95 0-1.55.55-1.55 1.55v2.9h-1.35z"/>
+    <path fill="#fff" d="M19.05 9.05c1.58 0 2.62 1.12 2.62 2.95s-1.04 2.95-2.62 2.95-2.62-1.12-2.62-2.95 1.04-2.95 2.62-2.95zm0 1.28c-.78 0-1.28.62-1.28 1.67s.5 1.67 1.28 1.67 1.28-.62 1.28-1.67-.5-1.67-1.28-1.67z"/>
+  </symbol>
+  <symbol id="job-tool-drive" viewBox="0 0 24 24">
+    <path fill="#0066DA" d="M8.05 3.15h7.9L22.55 14.7h-7.9z"/>
+    <path fill="#00AC47" d="M1.45 14.7 8.05 3.15l3.95 6.95L5.4 21.55z"/>
+    <path fill="#FFBA00" d="M5.4 21.55h13.2l3.95-6.85H9.35z"/>
+    <path fill="#E8F0FE" d="M12 10.1 8.95 15.45h6.1z"/>
+  </symbol>
+  <symbol id="job-tool-slack" viewBox="0 0 24 24">
+    <g transform="scale(0.188976)">
+      <path fill="#36C5F0" d="M27.2 80c0 4.4-3.6 8-8 8s-8-3.6-8-8 3.6-8 8-8h8v8zm4 0c0-4.4 3.6-8 8-8s8 3.6 8 8v20c0 4.4-3.6 8-8 8s-8-3.6-8-8V80z"/>
+      <path fill="#2EB67D" d="M39.2 27.2c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8v8h-8zm0 4c4.4 0 8 3.6 8 8s-3.6 8-8 8H19.2c-4.4 0-8-3.6-8-8s3.6-8 8-8h20z"/>
+      <path fill="#ECB22E" d="M99.8 39.2c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8-8 8h-8v-8zm-4 0c0 4.4-3.6 8-8 8s-8-3.6-8-8v-20c0-4.4 3.6-8 8-8s8 3.6 8 8v20z"/>
+      <path fill="#E01E5A" d="M87.8 99.8c4.4 0 8 3.6 8 8s-3.6 8-8 8-8-3.6-8-8v-8h8zm0-4c-4.4 0-8-3.6-8-8s3.6-8 8-8h20c4.4 0 8 3.6 8 8s-3.6 8-8 8h-20z"/>
+    </g>
+  </symbol>
+</svg>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Workflow</th><th>Runs on its own</th><th>Waits for a person</th><th>What improves</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="lead-col" data-label="Workflow">Lead intake and replies
+                <span class="job-tools-kicker">Example tools</span>
+                <ul class="job-tools" aria-label="Example tools for lead intake and replies. Not delivered integrations.">
+                  <li><span class="job-tool" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-whatsapp"/></svg><span class="job-tool-name">WhatsApp</span></span></li>
+                  <li><span class="job-tool" title="Gmail"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-gmail"/></svg><span class="job-tool-name">Gmail</span></span></li>
+                  <li><span class="job-tool" title="Outlook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-outlook"/></svg><span class="job-tool-name">Outlook</span></span></li>
+                  <li><span class="job-tool" title="HubSpot"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-hubspot"/></svg><span class="job-tool-name">HubSpot</span></span></li>
+                </ul>
+              </td>
+              <td data-label="Runs on its own">Reads enquiries from web, email, and WhatsApp. Logs the key details and drafts a reply.</td>
+              <td data-label="Waits for a person">Sending the reply</td>
+              <td data-label="What improves">Quicker replies and fewer dropped enquiries</td>
+            </tr>
+            <tr>
+              <td class="lead-col" data-label="Workflow">Scheduling or matching
+                <span class="job-tools-kicker">Example tools</span>
+                <ul class="job-tools" aria-label="Example tools for scheduling or matching. Not delivered integrations.">
+                  <li><span class="job-tool" title="Google Calendar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-calendar"/></svg><span class="job-tool-name">Google Calendar</span></span></li>
+                  <li><span class="job-tool" title="Outlook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-outlook"/></svg><span class="job-tool-name">Outlook</span></span></li>
+                  <li><span class="job-tool" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-whatsapp"/></svg><span class="job-tool-name">WhatsApp</span></span></li>
+                </ul>
+              </td>
+              <td data-label="Runs on its own">Suggests people and time slots. Drafts confirmations and changes. For a tutoring agency, this is matching tutors to lessons.</td>
+              <td data-label="Waits for a person">Sending confirmations and changes</td>
+              <td data-label="What improves">Fewer back-and-forth messages</td>
+            </tr>
+            <tr>
+              <td class="lead-col" data-label="Workflow">Client updates and reports
+                <span class="job-tools-kicker">Example tools</span>
+                <ul class="job-tools" aria-label="Example tools for client updates and reports. Not delivered integrations.">
+                  <li><span class="job-tool" title="Gmail"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-gmail"/></svg><span class="job-tool-name">Gmail</span></span></li>
+                  <li><span class="job-tool" title="Outlook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-outlook"/></svg><span class="job-tool-name">Outlook</span></span></li>
+                  <li><span class="job-tool" title="Google Drive"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-drive"/></svg><span class="job-tool-name">Drive</span></span></li>
+                  <li><span class="job-tool" title="Slack"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-slack"/></svg><span class="job-tool-name">Slack</span></span></li>
+                </ul>
+              </td>
+              <td data-label="Runs on its own">Turns notes into draft updates in the firm’s own tone. For a tutoring agency, these are parent progress reports.</td>
+              <td data-label="Waits for a person">Checking and sending</td>
+              <td data-label="What improves">Reports ready sooner</td>
+            </tr>
+            <tr data-scene="gate">
+              <td class="lead-col" data-label="Workflow">Back-office admin and invoicing
+                <span class="job-tools-kicker">Example tools</span>
+                <ul class="job-tools" aria-label="Example tools for back-office admin and invoicing. Not delivered integrations.">
+                  <li><span class="job-tool job-tool-xero" title="Xero"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-xero"/></svg><span class="job-tool-name">Xero</span></span></li>
+                  <li><span class="job-tool" title="HubSpot"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-hubspot"/></svg><span class="job-tool-name">HubSpot</span></span></li>
+                  <li><span class="job-tool" title="Gmail"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-gmail"/></svg><span class="job-tool-name">Gmail</span></span></li>
+                  <li><span class="job-tool" title="Outlook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-outlook"/></svg><span class="job-tool-name">Outlook</span></span></li>
+                </ul>
+              </td>
+              <td data-label="Runs on its own">Drafts invoices and payment reminders. Flags duplicate or stale CRM records.</td>
+              <td data-label="Waits for a person">Sending invoices and reminders</td>
+              <td data-label="What improves">Less manual chasing</td>
+            </tr>
+            <tr>
+              <td class="lead-col" data-label="Workflow">Internal knowledge assistant
+                <span class="job-tools-kicker">Example tools</span>
+                <ul class="job-tools" aria-label="Example tools for the internal knowledge assistant. Not delivered integrations.">
+                  <li><span class="job-tool" title="Google Drive"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-drive"/></svg><span class="job-tool-name">Drive</span></span></li>
+                  <li><span class="job-tool" title="Slack"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-slack"/></svg><span class="job-tool-name">Slack</span></span></li>
+                  <li><span class="job-tool" title="Outlook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-outlook"/></svg><span class="job-tool-name">Outlook</span></span></li>
+                </ul>
+              </td>
+              <td data-label="Runs on its own">Answers staff questions from handbooks and policies, and cites the source.</td>
+              <td data-label="Waits for a person">Staff check the cited source before relying on an answer.</td>
+              <td data-label="What improves">Answers found without searching by hand</td>
+            </tr>
+            <tr>
+              <td class="lead-col" data-label="Workflow">Weekly reporting dashboard
+                <span class="job-tools-kicker">Example tools</span>
+                <ul class="job-tools" aria-label="Example tools for the weekly reporting dashboard. Not delivered integrations.">
+                  <li><span class="job-tool" title="HubSpot"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-hubspot"/></svg><span class="job-tool-name">HubSpot</span></span></li>
+                  <li><span class="job-tool job-tool-xero" title="Xero"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-xero"/></svg><span class="job-tool-name">Xero</span></span></li>
+                  <li><span class="job-tool" title="Google Drive"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-drive"/></svg><span class="job-tool-name">Drive</span></span></li>
+                  <li><span class="job-tool" title="Slack"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-slack"/></svg><span class="job-tool-name">Slack</span></span></li>
+                </ul>
+              </td>
+              <td data-label="Runs on its own">Summarises enquiries, conversion, work delivered, and unpaid invoices.</td>
+              <td data-label="Waits for a person">Nothing. Internal use only</td>
+              <td data-label="What improves">The weekly picture ready sooner</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small costs">These are what each job is meant to improve, not measured results.</p>
+      <p class="small costs job-tools-note">Tool marks are examples of software UK firms already use. They are not delivered integrations, and no connection is implied.</p>
+    </section>
+
+    <section id="eve" data-scene="gate">
+      <h2>Agents</h2>
+      <p>The client chooses the platform and owns the accounts. We check integrations, approvals, and data rules before the build.</p>
+      <!-- Product carousel -->
+      <div id="agent-carousel" class="agent-carousel" data-agent-carousel data-scene="choose">
+        <ul class="ac-track" tabindex="0" role="list" aria-label="Agent platforms, scrolls sideways">
+          <li class="ac-slide ac-eve">
+            <div class="ac-name"><img class="ac-icon" src="assets/platforms/eve/icon.png" width="1024" height="1024" alt=""><h3>Eve</h3></div>
+            <div class="ac-stage"><img class="ac-shot" src="assets/platforms/eve/screenshot.png" width="1440" height="900" alt="Eve’s screen: a drafted message waits for the person to check it and press Send to Dan."></div>
+            <p class="ac-line">Dan’s own. The local demo shows an editable draft and a click to send.</p>
+          </li>
+          <li class="ac-slide ac-muse">
+            <div class="ac-name"><img class="ac-icon" src="assets/platforms/muse/icon.png" width="1024" height="1024" alt=""><h3>Muse</h3></div>
+            <div class="ac-stage"><img class="ac-shot" src="assets/platforms/muse/screenshot.webp" width="2731" height="2048" alt="Muse on a tablet: it has filled in a school trip form and asks before sending a confirmation email."></div>
+            <p class="ac-line">Meta’s personal agent. In the UK, 18+.</p>
+          </li>
+          <li class="ac-slide ac-grok">
+            <div class="ac-name"><img class="ac-icon" src="assets/platforms/grok/icon.png" width="1024" height="1024" alt=""><h3>Grok Bot</h3></div>
+            <div class="ac-stage"><img class="ac-shot is-tablet" src="assets/platforms/grok/screenshot.webp" width="1300" height="1716" alt="Grok Bot on a tablet: a list of Bots beside a chat where one asks for approval of a board deck."></div>
+            <p class="ac-line">A team of Bots. We configure the approvals.</p>
+          </li>
+          <li class="ac-slide ac-duet">
+            <div class="ac-name"><img class="ac-icon" src="assets/platforms/duet/icon.png" width="1024" height="1024" alt=""><h3>Claude Duet</h3></div>
+            <div class="ac-stage"><img class="ac-shot is-bare" src="assets/platforms/duet/screenshot.png" width="964" height="1808" alt="Claude Duet on a phone: a morning brief of four tasks, with a contract clause waiting for an OK."></div>
+            <p class="ac-line">Anthropic’s work agent. <strong>Not yet on UK-billed plans.</strong></p>
+          </li>
+        </ul>
+        <div class="ac-bar">
+          <span class="ac-pips" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <button type="button" aria-label="Previous platform"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button type="button" aria-label="Next platform"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+        <span class="ac-sr" role="status" data-ac-say></span>
+      </div>
+    </section>
+
+
+    <section id="proof" data-scene="pilot">
+      <h2>What we can point to</h2>
+      <div class="proof-grid">
+        <article class="card">
+          <span class="label">Paid client engagement</span>
+          <h3>Property operations at a large Chinese property group</h3>
+          <ul>
+            <li>The group wanted to know which AI uses to try first</li>
+            <li>A plain-language pack on the US landscape</li>
+            <li>A tool and cost comparison across 20 functions</li>
+            <li>A prototype assistant for maintenance triage, enquiries, FAQs, and daily summaries</li>
+            <li>The client shared the recommendations and prototype with his team.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="label">Open-source and contract work</span>
+          <h3>ZeroClaw and SuperBuilders</h3>
+          <ul>
+            <li>Code owner on ZeroClaw, with 750+ merged pull requests</li>
+            <li>In a controlled test on the same 30 prompts, the prompt-cache hit rate rose from 81.8% to 93.1%. Effective input cost fell by about 51%.</li>
+            <li>AI engineering pilots built alongside SuperBuilders teams, including a civics app piloted in classrooms with 39 students</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="label">Paid engagement</span>
+          <h3>AI assistant setup for a private individual in the US</h3>
+          <ul>
+            <li>A paid, hands-on setup session of about 5 hours</li>
+            <li>Configured on his own tools and accounts</li>
+            <li>He could ask his agent for current information across his connected accounts without opening each service separately.</li>
+          </ul>
+        </article>
+      </div>
+      <figure class="sprint-stage inline-stage" data-scenes="gate pilot"><canvas aria-hidden="true"></canvas><figcaption><span data-say></span></figcaption></figure>
+      <p>We measure time, errors, and delays before starting and again after handover.</p>
+    </section>
+
+
+    <section id="possible-clients" class="supplement" data-scene="pilot">
+      <details>
+        <summary>Possible clients</summary>
+  <p class="possible-clients-lead">Twelve London firms, grouped by sector, as illustrative targets to explore with Ben and Jasper’s warm networks. Each line is a discovery question for that conversation.</p>
+  <div class="possible-clients-groups">
+    <div class="possible-clients-group" aria-labelledby="possible-clients-tutoring">
+      <h3 id="possible-clients-tutoring">Tutoring</h3>
+      <ul>
+        <li>
+          <a href="https://clarendontutors.com/">Clarendon Tutors</a>
+          <span class="possible-clients-meta">Chelsea · five named on the team page</span>
+          <span class="possible-clients-note">When a parent enquires, including on WhatsApp, how does that first message become a tutor match?</span>
+        </li>
+        <li>
+          <a href="https://www.titaniumtutors.co.uk/">Titanium Tutors</a>
+          <span class="possible-clients-meta">Chalk Farm · six listed on the team page</span>
+          <span class="possible-clients-note">When a parent enquires, how many messages does it take to match a tutor and confirm the first lesson?</span>
+        </li>
+        <li>
+          <a href="https://www.kensingtontutors.co.uk/">Kensington Tutors</a>
+          <span class="possible-clients-meta">London · two co-founders plus consultants listed</span>
+          <span class="possible-clients-note">For a bespoke tuition enquiry, how do the co-founders and consultants take the parent’s brief before proposing a tutor?</span>
+        </li>
+      </ul>
+    </div>
+    <div class="possible-clients-group" aria-labelledby="possible-clients-legal">
+      <h3 id="possible-clients-legal">Small legal</h3>
+      <ul>
+        <li>
+          <a href="https://www.clarencefamilylaw.co.uk/">Clarence Family Law</a>
+          <span class="possible-clients-meta">Richmond · two partners listed</span>
+          <span class="possible-clients-note">At first intake, how are a high-net-worth client’s sensitive documents collected and kept with the right partner?</span>
+        </li>
+        <li>
+          <a href="https://jnssolicitors.com/">JNS Solicitors</a>
+          <span class="possible-clients-meta">City of London · five listed</span>
+          <span class="possible-clients-note">On a visa application, how does the team gather, check and file the client’s documents?</span>
+        </li>
+        <li>
+          <a href="https://garthcoates.com/">Garth Coates Solicitors</a>
+          <span class="possible-clients-meta">Bloomsbury · 13 listed</span>
+          <span class="possible-clients-note">When someone asks about a visa in the website chat, how does the caseworker pick up the enquiry?</span>
+        </li>
+      </ul>
+    </div>
+    <div class="possible-clients-group" aria-labelledby="possible-clients-accountancy">
+      <h3 id="possible-clients-accountancy">Accountancy</h3>
+      <ul>
+        <li>
+          <a href="https://www.haggards.co.uk/">Haggards Crowther</a>
+          <span class="possible-clients-meta">Parsons Green and Putney · 36 listed on the staff page</span>
+          <span class="possible-clients-note">Across a filing cycle, how does the team chase owner-managed clients for missing records?</span>
+        </li>
+        <li>
+          <a href="https://www.warrenerstewart.com/">Warrener Stewart</a>
+          <span class="possible-clients-meta">Fulham and Edinburgh · chartered accountants</span>
+          <span class="possible-clients-note">How does the practice keep recurring client compliance work on track against the deadlines?</span>
+        </li>
+        <li>
+          <a href="https://clarkwell.co.uk/">Clarkwell &amp; Co.</a>
+          <span class="possible-clients-meta">Islington and East London</span>
+          <span class="possible-clients-note">How does the team track each SME client’s bookkeeping, tax and filing deadlines?</span>
+        </li>
+      </ul>
+    </div>
+    <div class="possible-clients-group" aria-labelledby="possible-clients-consultancy">
+      <h3 id="possible-clients-consultancy">Consultancy</h3>
+      <ul>
+        <li>
+          <a href="https://www.cognosis.co.uk/">Cognosis</a>
+          <span class="possible-clients-meta">Waterloo · 21 listed</span>
+          <span class="possible-clients-note">From proposal to delivery, how are scheduling and client reporting handled on a strategy project?</span>
+        </li>
+        <li>
+          <a href="https://www.esbconsulting.co.uk/">ESB Consulting</a>
+          <span class="possible-clients-meta">Mayfair · two co-founders listed</span>
+          <span class="possible-clients-note">When a family is choosing a school, how do the two co-founders keep track of parent messages and next steps?</span>
+        </li>
+        <li>
+          <a href="https://twinlondon.com/">twin London</a>
+          <span class="possible-clients-meta">Covent Garden and New York · five named in the core team</span>
+          <span class="possible-clients-note">On a live brand project, how are client updates and reporting put together?</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+      </details>
+    </section>
+
+    <section id="decisions" data-scene="handover">
+      <h2>Decisions for Ben and Jasper</h2>
+      <ol class="decisions">
+        <li><strong>Ben and Jasper: choose the launch market.</strong><p>Do we start with London tutoring and EdTech, or include tiny law firms, accountancy, and consultancy from day one?</p></li>
+        <li><strong>Name warm contacts and settle the first introductions.</strong><p>Each partner names the warm contacts they will approach. Jasper: date the maths tutoring COO introduction. If that firm is loss-making, decide whether to offer a standard paid pilot. Does Jasper have Beauhurst access that allows shared lead lists? Ben: will you ask Ivan for EdTech introductions?</p></li>
+        <li><strong>Propose the commercial structure.</strong><p>Should this be a referral fee or commission into Dan’s consultancy, or a joint partnership? Bring a concrete ownership and revenue-split proposal.</p></li>
+        <li><strong>Confirm sales and delivery roles.</strong><p>Do Ben and Jasper own London sales and client contact, with Dan delivering remotely?</p></li>
+        <li><strong>Set the first-sprint price and retainer terms.</strong><p>What fixed first-sprint price and ongoing retainer terms should we set?</p></li>
+        <li><strong>Choose the platform path for confidential clients.</strong><p>Commercial platforms, or a self-hosted option such as ZeroClaw, for confidential or regulated clients such as small law practices?</p></li>
+        <li><strong>Ben: confirm start, hours, and contingency.</strong><p>Ben has applied for <a href="https://www.joinef.com/posts/introducing-the-bridge/">The Bridge</a>, Entrepreneur First’s eight-week San Francisco residency. If he is accepted, what is the start, what hours can he give, and what is the contingency?</p></li>
+      </ol>
+    </section>
+    <figure class="sprint-stage inline-stage" data-scenes="handover home"><canvas aria-hidden="true"></canvas><figcaption><span data-say></span></figcaption></figure>
+
+    <footer>
+    Offer and prices: Dan’s London Automation Sprint Primer, December 2026. Market figures: the 58-firm desk comparison.
+  </footer>
+  </main>
+
+    <figure class="sprint-stage side-stage" data-follow-page data-scenes="bridge cross audit map build gate pilot handover home">
+      <canvas aria-hidden="true"></canvas>
+      <figcaption><span data-say></span><button type="button" class="motion" data-pause-motion hidden>Pause motion</button></figcaption>
+    </figure>
+  </div>
+
+  <script>
+    document.documentElement.classList.add("js");
+    function bindTabs(name, initial) {
+      const tabs = Array.from(document.querySelectorAll("[data-" + name + "]"));
+      function select(tab, show) {
+        tabs.forEach(function (other) {
+          const on = other === tab;
+          other.setAttribute("aria-selected", String(on));
+          other.tabIndex = on ? 0 : -1;
+          document.getElementById(other.getAttribute("aria-controls")).hidden = !on;
+        });
+        if (show) {
+          const panel = document.getElementById(tab.getAttribute("aria-controls"));
+          const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          panel.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
+        }
+      }
+      tabs.forEach(function (tab, i) {
+        const key = tab.getAttribute("data-" + name);
+        const panel = document.querySelector("[data-" + name + "-panel='" + key + "']");
+        tab.id = name + "-tab-" + key;
+        panel.id = name + "-panel-" + key;
+        panel.setAttribute("role", "tabpanel");
+        panel.setAttribute("aria-labelledby", tab.id);
+        tab.setAttribute("aria-controls", panel.id);
+        tab.addEventListener("click", function () { select(tab, name === "plan"); });
+        panel.reveal = function () { select(tab); };
+        tab.addEventListener("keydown", function (event) {
+          const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 1, ArrowUp: -1 }[event.key];
+          if (!step) return;
+          event.preventDefault();
+          const next = tabs[(i + step + tabs.length) % tabs.length];
+          select(next, name === "plan");
+          next.focus();
+        });
+      });
+      const fromHash = { "#plan-panel-starter": "starter", "#plan-panel-month": "month", "#plan-panel-care": "care", "#sprint": "month", "#lengths": "month" }[location.hash];
+      select(tabs.find(function (tab) { return tab.getAttribute("data-" + name) === (fromHash || initial); }) || tabs[0]);
+    }
+    bindTabs("plan", "month");
+
+    // A link into a hidden tab must show it before the browser scrolls, or it lands in the wrong place.
+    function reveal(hash) {
+      const target = hash.length > 1 && document.getElementById(hash.slice(1));
+      const panel = target && target.closest(".panel");
+      if (panel && panel.reveal) panel.reveal();
+      return target;
+    }
+    function closeSupplements() {
+      document.querySelectorAll("#market-offers details, #published-prices details, #possible-clients details").forEach(function (box) {
+        box.open = false;
+      });
+    }
+    function openSupplementTarget(hash) {
+      const target = hash.length > 1 && document.getElementById(hash.slice(1));
+      if (!target) return null;
+      const section = target.matches("section.supplement") ? target : target.closest("section.supplement");
+      const box = section && section.querySelector(":scope > details");
+      if (box) box.open = true;
+      // Explicit click only: open the case-study details and any collapsed parent.
+      if (target.tagName === "DETAILS") target.open = true;
+      let parent = target.parentElement && target.parentElement.closest("details");
+      while (parent) {
+        parent.open = true;
+        parent = parent.parentElement && parent.parentElement.closest("details");
+      }
+      return target;
+    }
+    function visibleHashTarget(target) {
+      if (!target) return null;
+      let node = target;
+      while (node) {
+        if (node.tagName === "DETAILS" && !node.open) return node.closest("section.supplement") || node;
+        node = node.parentElement;
+      }
+      return target;
+    }
+    let openedByClick = "";
+    document.addEventListener("click", function (event) {
+      const link = event.target.closest("a[href^='#']");
+      if (!link) return;
+      const hash = link.getAttribute("href");
+      reveal(hash);
+      // A click on a link into a supplement may open it. Load and hash changes do not.
+      openSupplementTarget(hash);
+      openedByClick = hash;
+    });
+    function goToHash() {
+      const target = reveal(location.hash);
+      const keepOpen = openedByClick && openedByClick === location.hash;
+      openedByClick = "";
+      if (!keepOpen) closeSupplements();
+      const shown = visibleHashTarget(target);
+      if (shown) shown.scrollIntoView();
+    }
+    window.addEventListener("hashchange", goToHash);
+    window.addEventListener("load", function () {
+      if (!openedByClick) closeSupplements();
+    });
+    goToHash();
+
+    // Marks the current section in the side list.
+    (function () {
+      const links = Array.from(document.querySelectorAll(".sections a"));
+      const sections = links.map(function (link) { return document.querySelector(link.getAttribute("href")); });
+      // After a jump the chosen section stays marked until the reader scrolls,
+      // because sections near the end of the page cannot reach the top.
+      let chosen = -1;
+      function choose(hash) {
+        const target = hash.length > 1 && document.getElementById(hash.slice(1));
+        chosen = target ? sections.indexOf(target) : -1;
+        if (target && chosen < 0) chosen = sections.indexOf(target.closest("section"));
+      }
+      function mark() {
+        let current = chosen;
+        if (current < 0) {
+          // The reading line drops to the bottom of the screen over the last stretch,
+          // so short final sections get marked too.
+          const left = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
+          const line = Math.max(window.innerHeight * 0.3, window.innerHeight - left);
+          current = 0;
+          sections.forEach(function (section, i) {
+            if (section.getBoundingClientRect().top <= line) current = i;
+          });
+        }
+        links.forEach(function (link, i) {
+          if (i === current) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        });
+        // Keep the current jump in the sideways bar without moving the page.
+        const nav = document.querySelector(".sections");
+        const currentLink = links[current];
+        if (nav && currentLink && nav.scrollWidth > nav.clientWidth + 1) {
+          const left = currentLink.offsetLeft - (nav.clientWidth - currentLink.offsetWidth) / 2;
+          nav.scrollLeft = Math.max(0, left);
+        }
+      }
+      ["wheel", "touchmove", "keydown", "mousedown"].forEach(function (type) {
+        window.addEventListener(type, function () { chosen = -1; }, { passive: true });
+      });
+      document.addEventListener("click", function (event) {
+        const link = event.target.closest("a[href^='#']");
+        if (link) { choose(link.getAttribute("href")); mark(); }
+      });
+      window.addEventListener("hashchange", function () { choose(location.hash); mark(); });
+      window.addEventListener("scroll", mark, { passive: true });
+      window.addEventListener("resize", mark);
+      choose(location.hash);
+      mark();
+    })();
+  </script>
+  <script src="assets/marks.js"></script>
+  <script src="assets/sprint-marks.js"></script>
+  <script src="assets/inline-marks.js"></script>
+  <script src="assets/agent-carousel.js"></script>
+  <script src="assets/hero-navy.js"></script>
+</body>
+</html>

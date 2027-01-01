@@ -1,0 +1,127 @@
+/* Possible clients. All rules stay inside section#possible-clients.
+   Uses the tutoring-prototype yellow system already on the partner page. */
+section#possible-clients {
+  --pc-ink: var(--ink, #17264d);
+  --pc-soft: var(--soft, var(--muted, #46527a));
+  --pc-sheet: var(--sheet, var(--card, #fff));
+  --pc-cream: var(--cream, #fff7dc);
+  --pc-rule: var(--rule, #c9d3e6);
+  --pc-hair: var(--hair, rgb(23 38 77 / .25));
+  --pc-red: var(--red, #c8202f);
+  --pc-blue: var(--blue, #1f4fc4);
+  --pc-face: var(--face, "Gill Sans", "Gill Sans MT", "Trebuchet MS", sans-serif);
+  color: var(--pc-ink);
+  font-family: var(--pc-face);
+}
+
+section#possible-clients .possible-clients-lead {
+  max-width: 42rem;
+  margin: .7rem 0 0;
+  color: var(--pc-ink);
+}
+
+section#possible-clients .possible-clients-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.2rem;
+  margin: 1.3rem 0 0;
+}
+
+section#possible-clients .possible-clients-group {
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: .95rem 1.05rem 1.05rem;
+  background: var(--pc-sheet);
+  border: 1.5px solid var(--pc-ink);
+  border-radius: 4px;
+}
+
+section#possible-clients .possible-clients-group h3 {
+  margin: 0;
+  padding: 0 0 .45rem;
+  border-bottom: 1.5px solid var(--pc-ink);
+  font-size: 1.15rem;
+  line-height: 1.15;
+}
+
+section#possible-clients .possible-clients-group ul {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+section#possible-clients .possible-clients-group li::marker {
+  content: none;
+}
+
+section#possible-clients .possible-clients-group li {
+  margin: 0;
+  padding: .7rem 0 .15rem;
+}
+
+section#possible-clients .possible-clients-group li + li {
+  margin-top: .55rem;
+  padding-top: .7rem;
+  border-top: 1px solid var(--pc-rule);
+}
+
+section#possible-clients .possible-clients-group a {
+  display: inline;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+section#possible-clients .possible-clients-group a:hover {
+  text-decoration-thickness: 2px;
+}
+
+section#possible-clients .possible-clients-group a:focus-visible {
+  outline: 3px solid var(--pc-blue);
+  outline-offset: 3px;
+}
+
+section#possible-clients .possible-clients-meta,
+section#possible-clients .possible-clients-note {
+  display: block;
+  margin: .18rem 0 0;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+section#possible-clients .possible-clients-meta {
+  color: var(--pc-soft);
+}
+
+section#possible-clients .possible-clients-note {
+  color: var(--pc-ink);
+}
+
+/* Beside the live cutaway the main column is narrower, so keep two groups only when there is room. */
+@media (max-width: 1199px) {
+  body:has(.side-stage[data-live]) section#possible-clients .possible-clients-groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  section#possible-clients .possible-clients-groups {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .85rem;
+  }
+
+  section#possible-clients .possible-clients-group {
+    padding: .85rem .9rem .95rem;
+  }
+}
+
+@media print {
+  section#possible-clients .possible-clients-group {
+    break-inside: avoid;
+  }
+}

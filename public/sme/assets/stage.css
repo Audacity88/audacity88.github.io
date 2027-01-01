@@ -1,0 +1,138 @@
+/* The look of Dan's tutoring prototype: warm yellow squared paper, white sheets, navy ink and a red underline. */
+:root {
+  --ink: #17264d; --muted: #46527a; --paper: #ffd04d; --card: #fff; --line: #b9c5dd;
+  --accent: #17264d; --accent-soft: #fff7dc; --warn: #9c0f1d; --warn-soft: #fff7dc; --proposal: #9c0f1d;
+  --blue: #1f4fc4; --red: #c8202f; --rule: rgb(23 38 77 / 28%);
+  --sans: "Gill Sans", "Gill Sans MT", "Trebuchet MS", sans-serif;
+}
+body {
+  font-family: var(--sans); font-size: 1.0625rem; font-kerning: none;
+  background-color: var(--paper);
+  background-image: linear-gradient(rgb(23 38 77 / 7%) 1px, transparent 1px), linear-gradient(90deg, rgb(23 38 77 / 7%) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+h1, h2, h3, h4 { font-weight: 600; text-wrap: balance; }
+h1 { letter-spacing: -0.015em; }
+h2 { font-size: 1.7rem; letter-spacing: -0.01em; }
+h3 { font-size: 1.2rem; }
+p { text-wrap: pretty; }
+a { color: var(--blue); }
+a:focus-visible, button:focus-visible, .plan:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.label, thead th { font-size: 0.8rem; letter-spacing: 0.04em; }
+.small, .status, .terms, .market { font-size: 0.92rem; }
+.label { color: var(--muted); }
+
+/* One page, so no page bar and no space kept for one. */
+html:root { --pages-h: 0rem; }
+.pages { display: none; }
+.sections { background: var(--card); border: 1.5px solid var(--ink); border-radius: 4px; box-shadow: none; font-size: 1rem; }
+.sections a { border-radius: 2px; }
+
+section, .page-head { border-bottom-color: var(--rule); }
+.card, .note-box, .principle, .table-wrap, .count { border: 1.5px solid var(--ink); border-radius: 4px; background: var(--card); }
+.note-box { background: var(--accent-soft); }
+.principle { border-left: 5px solid var(--red); }
+.principle strong, .count b { color: var(--ink); }
+.after { border-style: dashed; background: rgb(255 255 255 / 55%); }
+.plan .card { border-color: var(--line); }
+.js .plan { border: 1.5px solid var(--ink); border-radius: 4px; }
+.offer.pick[aria-selected="true"] { border: 1.5px solid var(--ink); background: var(--accent-soft); box-shadow: inset 0 -5px 0 var(--red); }
+.offer.pick:hover { background: var(--accent-soft); }
+.tab { border: 1.5px solid var(--ink); border-radius: 4px; font-size: 0.98rem; }
+thead th { background: #eef3fc; }
+.decisions li, .claims > div { border-top-color: var(--rule); }
+.decisions li::before { color: var(--red); font-weight: 600; }
+.script blockquote { border-left-color: var(--red); }
+#workflows .job-tools-kicker { font-size: 0.78rem; }
+
+.layout { position: relative; z-index: 1; }
+.bridge-hero { position: relative; z-index: 2; }
+.offer-head { margin-top: 1.9rem; }
+#marks { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* ---------- The big bridge and its headline ---------- */
+.bridge-hero {
+  display: grid; grid-template-rows: auto minmax(0, 1fr); justify-items: center; gap: 0.5rem;
+  height: calc(100vh - var(--pages-h)); height: calc(100svh - var(--pages-h));
+  min-height: 34rem; max-height: 62rem; padding: clamp(1.6rem, 4.5vh, 3.2rem) 1.25rem 1.6rem; overflow: hidden;
+}
+.bridge-hero h1 { margin: 0; max-width: 21em; font-size: clamp(2.4rem, 4.6vw, 4.4rem); line-height: 1.05; text-align: center; }
+.hero-bridge { width: min(100%, 76rem); height: 100%; min-height: 0; }
+.bridge-hero .motion { position: fixed; right: 1.25rem; bottom: 0.5rem; background: var(--paper); border-radius: 4px; }
+.bridge-hero .motion.is-up { top: 0.5rem; bottom: auto; }
+.bridge-hero .motion.is-past, .motion.is-waiting { visibility: hidden; }
+
+/* ---------- The cutaway company ---------- */
+.sprint-stage { display: none; margin: 0; }
+.sprint-stage canvas { display: block; width: 100%; }
+.sprint-stage .road { position: absolute; z-index: -1; pointer-events: none; }
+.sprint-stage figcaption { margin-top: 0.4rem; font-family: var(--sans); font-size: 1rem; line-height: 1.35; color: var(--ink); text-align: center; }
+.sprint-stage figcaption span { display: block; min-height: 2.7em; text-wrap: balance; }
+.motion {
+  appearance: none; padding: 0.45rem 0.6rem; border: 0; background: none; color: var(--muted);
+  font: 400 0.92rem/1.3 var(--sans); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; cursor: pointer;
+}
+.motion:hover { color: var(--ink); }
+.motion[hidden] { display: none; }
+
+@media (min-width: 960px) {
+  .side-stage[data-live] { display: block; position: sticky; top: calc(var(--pages-h) + var(--jump-h) + 1rem); align-self: start; grid-column: 2; }
+  .side-stage canvas { height: min(25rem, calc(100vh - var(--pages-h) - var(--jump-h) - 8rem)); }
+  .with-stage { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: 0 1.6rem; width: calc(100% - 2.5rem); justify-content: center; }
+  .with-stage > .sections { grid-column: 1 / -1; margin: 0 -1.25rem; }
+  .with-stage > main { grid-column: 1; width: auto; margin: 0; }
+  .with-stage .week-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .with-stage .offer.pick { padding: 0.9rem; }
+  .with-stage .price { font-size: 1.3rem; }
+  .with-stage th, .with-stage td { padding: 0.6rem 0.65rem; }
+}
+@media (max-width: 1199px) {
+  .sections { background: var(--paper); border: 0; border-bottom: 1.5px solid var(--ink); border-radius: 0; }
+  .with-stage > .sections { transition: opacity 0.2s; }
+  .is-crossing .with-stage > .sections:not(:focus-within) { opacity: 0; pointer-events: none; }
+  .sections a[aria-current] { color: var(--ink); text-decoration-color: var(--red); }
+}
+@media (min-width: 1200px) {
+  .with-stage { grid-template-columns: 9.5rem minmax(0, 760px) minmax(22rem, 30rem); gap: 1.8rem; width: calc(100% - 3rem); }
+  .with-stage > .sections { grid-column: 1; margin: 1.2rem 0 0; }
+  .with-stage > main { grid-column: 2; }
+  .side-stage[data-live] { grid-column: 3; }
+  .side-stage canvas { height: min(38rem, calc(100vh - var(--pages-h) - 8rem)); }
+}
+@media (min-width: 1360px) { .with-stage { grid-template-columns: 10.5rem minmax(0, 760px) minmax(26rem, 31rem); gap: 2.2rem; } }
+
+@media (max-width: 959px) {
+  .inline-stage[data-live] { display: block; max-width: 30rem; margin: 1rem auto 1.6rem; }
+  #offer > .inline-stage[data-live] { margin-top: -1.5rem; }
+  .inline-stage.is-tall { position: relative; z-index: 0; }
+  .inline-stage canvas { height: min(17rem, 44vh); }
+  .inline-stage.is-tall canvas { height: min(29rem, 122vw); }
+  .inline-stage:not(.is-tall) canvas { -webkit-mask-image: linear-gradient(transparent, #000 1rem, #000 calc(100% - 1rem), transparent); mask-image: linear-gradient(transparent, #000 1rem, #000 calc(100% - 1rem), transparent); }
+  .inline-stage figcaption span { min-height: 1.35em; }
+  .inline-stage.offer-stage[data-live] { margin: 0 auto 1rem; }
+  /* Yellow behind it, so the lit rooms show against the white panel. */
+  .inline-stage.offer-stage canvas { background: var(--paper); border-radius: 4px; -webkit-mask-image: none; mask-image: none; }
+  .motion { min-height: 44px; }
+  /* Up in the navy, clear of the bridge and the office, until the office's own control is on screen. */
+  .bridge-hero .motion, .bridge-hero .motion.is-up { top: 0.4rem; right: 0.4rem; bottom: auto; }
+}
+@media (max-width: 720px) {
+  /* The bridge runs off both edges so the towers stay big. */
+  .bridge-hero { min-height: 30rem; gap: 0; padding: 1.8rem 1rem 3rem; grid-template-columns: minmax(0, 1fr); justify-items: stretch; }
+  .bridge-hero h1 { text-align: left; font-size: clamp(3rem, 17vw, 5.4rem); line-height: 0.98; letter-spacing: -0.025em; }
+  .hero-bridge { width: 130vw; margin-left: calc(-15vw - 1rem); }
+  #workflows .job-tool { background: #fff; }
+}
+
+/* ---------- Detail pages: the bridge stands beside the title ---------- */
+.page-head.with-bridge { display: grid; gap: 0 2rem; }
+.with-bridge h1 { font-size: clamp(2rem, 3.6vw, 2.9rem); }
+.with-bridge .bridge-slot { height: 15rem; }
+.bridge-tools { display: flex; flex-wrap: wrap; gap: 0.2rem 0.6rem; margin: 0.6rem 0 0 -0.6rem; }
+.bridge-tools[hidden] { display: none; }
+@media (min-width: 900px) {
+  .page-head.with-bridge { grid-template-columns: minmax(0, 1fr) 27rem; align-items: center; }
+  .with-bridge .bridge-slot { height: 18.5rem; margin: -0.8rem 0 -0.4rem; }
+}
+
+@media print { .sprint-stage[data-live], #marks, .bridge-slot, .hero-bridge, .motion, .bridge-tools { display: none; } .bridge-hero { height: auto; min-height: 0; } body { background: #fff; } }

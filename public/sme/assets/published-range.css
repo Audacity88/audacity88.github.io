@@ -1,0 +1,303 @@
+/* London published-range chart. Scope stays inside #published-prices. */
+#published-prices .published-range {
+  margin: 1rem 0 0.4rem;
+  padding: 0.95rem 1rem 1.05rem;
+  background: #fff;
+  border: 1.5px solid #17264d;
+  border-radius: 4px;
+  color: #17264d;
+  max-width: 100%;
+}
+
+#published-prices .published-range figcaption {
+  margin: 0;
+  font: 400 1rem/1.4 "Gill Sans", "Gill Sans MT", "Trebuchet MS", sans-serif;
+}
+
+#published-prices .published-range figcaption strong {
+  display: block;
+  margin: 0 0 0.25rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+#published-prices .published-range .pr-legend {
+  display: grid;
+  gap: 0.28rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  font: 400 0.95rem/1.3 "Gill Sans", "Gill Sans MT", "Trebuchet MS", sans-serif;
+}
+
+#published-prices .published-range .pr-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+}
+
+#published-prices .published-range .pr-key {
+  flex: 0 0 1.7rem;
+  width: 1.7rem;
+  height: 0.7rem;
+  border: 1.5px solid #17264d;
+  background: #17264d;
+}
+
+#published-prices .published-range .pr-key-note {
+  background: repeating-linear-gradient(
+    35deg,
+    #fff7dc,
+    #fff7dc 2px,
+    #17264d 2px,
+    #17264d 4px
+  );
+}
+
+#published-prices .published-range .pr-key-open {
+  background: #17264d;
+  position: relative;
+}
+
+#published-prices .published-range .pr-key-open::after {
+  content: "+";
+  position: absolute;
+  right: -0.7rem;
+  top: -0.28rem;
+  font: 600 0.85rem/1 "Gill Sans", "Gill Sans MT", "Trebuchet MS", sans-serif;
+}
+
+#published-prices .published-range .pr-legend li:has(.pr-key-open) {
+  padding-right: 0.7rem;
+}
+
+#published-prices .published-range .pr-key-point {
+  width: 0.7rem;
+  height: 0.7rem;
+  flex-basis: 0.7rem;
+  margin: 0 0.5rem;
+  background: #fff;
+  transform: rotate(45deg);
+}
+
+#published-prices .published-range .pr-key-floor {
+  width: 0;
+  flex-basis: 0.7rem;
+  height: 0.95rem;
+  border: 0;
+  border-left: 2.5px solid #17264d;
+  background: none;
+  position: relative;
+}
+
+#published-prices .published-range .pr-key-floor::after {
+  content: "";
+  position: absolute;
+  left: 0.18rem;
+  top: 0.28rem;
+  border: 0.28rem solid transparent;
+  border-left-color: #17264d;
+}
+
+#published-prices .published-range .pr-panel {
+  margin: 1rem 0 0;
+  padding: 0.75rem 0 0;
+  border-top: 1.5px solid rgb(23 38 77 / 0.25);
+}
+
+#published-prices .published-range .pr-panel h4 {
+  margin: 0;
+  font: 600 1.05rem/1.25 "Gill Sans", "Gill Sans MT", "Trebuchet MS", sans-serif;
+}
+
+#published-prices .published-range .pr-unit,
+#published-prices .published-range .pr-lead,
+#published-prices .published-range .pr-foot,
+#published-prices .published-range .pr-note {
+  margin: 0.28rem 0 0;
+  color: #46527a;
+  font: 400 0.95rem/1.35 "Gill Sans", "Gill Sans MT", "Trebuchet MS", sans-serif;
+}
+
+#published-prices .published-range .pr-axis {
+  position: relative;
+  height: 1.35rem;
+  margin: 0.55rem 0.7rem 0.15rem 0;
+  font: 400 0.82rem/1.2 "Gill Sans", "Gill Sans MT", "Trebuchet MS", sans-serif;
+  color: #17264d;
+}
+
+#published-prices .published-range .pr-tick {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+#published-prices .published-range .pr-tick.start {
+  transform: none;
+}
+
+#published-prices .published-range .pr-tick.end {
+  transform: translateX(-100%);
+}
+
+#published-prices .published-range .pr-rows {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+#published-prices .published-range .pr-row {
+  margin: 0;
+  min-width: 0;
+}
+
+#published-prices .published-range .pr-label {
+  margin: 0 0 0.18rem;
+  font: 400 0.98rem/1.3 "Gill Sans", "Gill Sans MT", "Trebuchet MS", sans-serif;
+}
+
+#published-prices .published-range .pr-who {
+  font-weight: 600;
+}
+
+#published-prices .published-range .pr-fig {
+  font-variant-numeric: tabular-nums;
+}
+
+#published-prices .published-range .pr-note {
+  display: inline;
+}
+
+#published-prices .published-range .pr-plot {
+  position: relative;
+  height: 1.35rem;
+  margin-right: 0.7rem;
+  overflow: visible;
+}
+
+#published-prices .published-range .pr-track {
+  display: block;
+  width: 100%;
+  height: 1.35rem;
+  overflow: visible;
+}
+
+#published-prices .published-range .pr-mark {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+#published-prices .published-range .pr-mark-point {
+  width: 0.62rem;
+  height: 0.62rem;
+  border: 2px solid #17264d;
+  background: #fff;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+#published-prices .published-range .pr-mark-floor {
+  width: 0;
+  height: 1.05rem;
+  border-left: 2.5px solid #17264d;
+}
+
+#published-prices .published-range .pr-mark-floor::after {
+  content: "";
+  position: absolute;
+  left: 0.16rem;
+  top: 0.32rem;
+  border: 0.28rem solid transparent;
+  border-left-color: #17264d;
+}
+
+#published-prices .published-range .pr-mark-open {
+  margin-left: 0.55rem;
+  transform: translate(0, -50%);
+  font: 600 0.95rem/1 "Gill Sans", "Gill Sans MT", "Trebuchet MS", sans-serif;
+  color: #17264d;
+}
+
+#published-prices .published-range .pr-base {
+  stroke: rgb(23 38 77 / 0.28);
+  stroke-width: 1.5;
+}
+
+#published-prices .published-range .pr-bar {
+  fill: #17264d;
+}
+
+#published-prices .published-range .pr-bar-html {
+  position: absolute;
+  top: 50%;
+  height: 0.58rem;
+  transform: translateY(-50%);
+  border: 1.5px solid #17264d;
+  background: repeating-linear-gradient(
+    35deg,
+    #fff7dc,
+    #fff7dc 3px,
+    #17264d 3px,
+    #17264d 5px
+  );
+  pointer-events: none;
+}
+
+#published-prices .published-range .pr-cap,
+#published-prices .published-range .pr-floor {
+  stroke: #17264d;
+  stroke-width: 2.5;
+}
+
+#published-prices .published-range .pr-point {
+  fill: #fff;
+  stroke: #17264d;
+  stroke-width: 2;
+}
+
+#published-prices .published-range .pr-floor-arrow,
+#published-prices .published-range .pr-open {
+  fill: #17264d;
+}
+
+#published-prices .published-range .pr-plus {
+  fill: #17264d;
+  font: 600 14px/1 "Gill Sans", "Gill Sans MT", "Trebuchet MS", sans-serif;
+}
+
+#published-prices .published-range .pr-foot {
+  margin-top: 0.9rem;
+}
+
+@media (max-width: 720px) {
+  #published-prices .published-range {
+    padding: 0.85rem 0.8rem 0.95rem;
+  }
+
+  #published-prices .published-range .pr-axis {
+    height: 1.5rem;
+    font-size: 0.78rem;
+  }
+
+  #published-prices .published-range .pr-label {
+    font-size: 0.95rem;
+  }
+
+  #published-prices .published-range .pr-plot,
+  #published-prices .published-range .pr-track {
+    height: 1.5rem;
+  }
+}
+
+@media (max-width: 420px) {
+  #published-prices .published-range .pr-tick:not(.start):not(.end) {
+    display: none;
+  }
+}
