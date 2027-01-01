@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rowan to now · Dan Gilles</title>
+<meta name="description" content="How Dan's agent setup grew from Rowan, his first Codex agent on a MacBook Air, to a Grok Bot swarm on a Mac mini. Apr 2026 to Jan 2027.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{
+  --bg:#0b0c10;--panel:#14171f;--line:#2c3140;--ink:#f1ece3;--mute:#8b909c;
+  --old:#d6a865;--new:#7fa8e0;--hi:#f0c27a;--era:0;
+  --accent:color-mix(in srgb,var(--old) calc((1 - var(--era)) * 100%),var(--new));
+  --glow:color-mix(in srgb,#3a2a14 calc((1 - var(--era)) * 100%),#152238);
+  --wash:color-mix(in srgb,#12100c calc((1 - var(--era)) * 100%),#0c1018);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:"Avenir Next",Avenir,"Segoe UI",ui-sans-serif,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;color:var(--ink);font:15px/1.45 var(--sans);-webkit-font-smoothing:antialiased}
+body{
+  background:
+    radial-gradient(ellipse 80% 50% at 12% -8%,color-mix(in srgb,var(--glow) 80%,transparent),transparent 58%),
+    radial-gradient(ellipse 70% 45% at 92% 108%,color-mix(in srgb,var(--new) calc(var(--era) * 18%),transparent),transparent 55%),
+    var(--wash);
+  transition:background .45s ease;
+}
+main{max-width:1040px;margin:0 auto;padding:22px 18px 28px}
+.home{display:inline-block;margin-bottom:10px;color:var(--mute);font-size:13px;text-decoration:none}.home:hover,.home:focus-visible{color:var(--ink)}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+h1{margin:0;font-family:var(--serif);font-size:34px;font-weight:500;letter-spacing:-.03em;line-height:1.05}
+h1 em{font-style:italic;color:var(--hi);font-weight:500}
+.sub{margin:6px 0 0;color:var(--mute);font-size:13px}
+.chip{
+  font-size:12px;color:var(--mute);border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));
+  border-radius:999px;padding:5px 12px;white-space:nowrap;background:color-mix(in srgb,var(--panel) 80%,transparent);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04)
+}
+.chip b{color:var(--ink);font-weight:600}
+nav{display:flex;gap:0;margin:16px 0 0;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+nav::-webkit-scrollbar{display:none}
+nav button{
+  flex:1 0 auto;background:transparent;color:var(--mute);border:0;border-bottom:2px solid transparent;
+  border-radius:0;padding:8px 10px 10px;font:inherit;font-size:12px;text-align:left;cursor:pointer;
+  transition:color .25s,border-color .25s,background .25s;margin-bottom:-1px
+}
+nav button span{display:block;font-size:11px;opacity:.7;letter-spacing:.01em}
+nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent);background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--accent) 10%,transparent))}
+nav button:hover{color:var(--ink)}
+nav button:focus-visible,.ctl button:focus-visible,.ticks button:focus-visible,#scrub:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.stage{margin:14px 0 0;min-height:58px}
+.stage h2{margin:0;font-family:var(--serif);font-size:22px;font-weight:500;letter-spacing:-.02em}
+.stage h2 small{font-family:var(--sans);font-size:12px;color:var(--mute);font-weight:500;margin-left:10px;letter-spacing:.04em}
+.stage p{margin:5px 0 0;color:#c9c4ba;font-size:14px;max-width:760px}
+.canvas{
+  position:relative;margin-top:10px;border:1px solid color-mix(in srgb,var(--accent) 22%,var(--line));
+  border-radius:16px;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 28% 18%,color-mix(in srgb,var(--old) calc((1 - var(--era)) * 16%),transparent),transparent 52%),
+    radial-gradient(ellipse at 78% 82%,color-mix(in srgb,var(--new) calc(var(--era) * 18%),transparent),transparent 50%),
+    linear-gradient(180deg,#12151c,#0b0d12 72%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 18px 40px rgba(0,0,0,.28);
+  transition:border-color .4s,background .45s
+}
+svg#topo{display:block;width:100%;height:auto}
+.node circle{transition:fill .4s,stroke .4s,opacity .35s}
+.node text{font-size:12.5px;font-weight:500;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:#0b0d12;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.node text.role{font-size:10.5px;font-weight:400;fill:var(--mute)}
+.node{cursor:pointer}
+.node:focus{outline:none}
+.node:focus-visible circle.ring{stroke:var(--new);stroke-width:2.4}
+#tip{
+  position:absolute;max-width:280px;background:rgba(18,21,29,.94);border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));
+  border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.45;pointer-events:none;opacity:0;
+  transform:translateY(4px);transition:opacity .15s,transform .15s;z-index:2;
+  box-shadow:0 12px 28px rgba(0,0,0,.45);backdrop-filter:blur(10px)
+}
+  .node.ghost circle.ring{stroke-dasharray:2.4 2.6;stroke-width:1.2}
+.node.ghost text{fill:#7a7f88}
+.node.ghost text.role{fill:#5c616a}
+#pulses circle{pointer-events:none}
+#tip.on{opacity:1;transform:none}
+#tip b{display:block;font-size:13px;margin-bottom:3px;color:var(--hi);font-family:var(--serif);font-weight:500}
+.ctl{display:flex;align-items:flex-start;gap:12px;margin-top:12px}
+.scrubwrap{flex:1;min-width:0;padding-top:18px}
+.ticks{position:relative;height:24px;margin-top:8px}
+.ctl .ticks button{width:auto;height:auto;border-radius:0;box-shadow:none;flex:none;position:absolute;top:0;transform:translateX(-50%);background:none;border:0;color:var(--mute);font:inherit;font-size:10.5px;line-height:1.2;padding:9px 2px 2px;cursor:pointer;white-space:nowrap}
+.ctl .ticks button::before{content:"";position:absolute;top:0;left:50%;width:1px;height:6px;background:#3a4150}
+.ticks button:first-child{transform:translateX(-8px)}.ticks button:first-child::before{left:8px}
+.ticks button:last-child{transform:translateX(calc(-100% + 8px))}.ticks button:last-child::before{left:auto;right:8px}
+.ticks button[aria-current=true]{color:var(--ink)}
+.ticks button[aria-current=true]::before{background:var(--hi);height:7px}
+#curve .bar{cursor:pointer}
+#curve .bar:focus{outline:none}
+#curve .bar:focus-visible{stroke:var(--ink);stroke-width:2}
+.ctl button{
+  flex:none;width:42px;height:42px;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));
+  background:radial-gradient(circle at 35% 30%,#242833,#14171f);color:var(--ink);font-size:14px;cursor:pointer;
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 10%,transparent),inset 0 1px 0 rgba(255,255,255,.08)
+}
+.ctl input{
+  display:block;width:100%;margin:0;appearance:none;-webkit-appearance:none;height:6px;border-radius:99px;outline:none;cursor:pointer;
+  background:linear-gradient(to right,var(--accent) 0%,var(--accent) var(--pct,0%),#2a303b var(--pct,0%),#2a303b 100%)
+}
+.ctl input::-webkit-slider-thumb{
+  -webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--hi);
+  border:2px solid #1a140c;box-shadow:0 0 0 4px color-mix(in srgb,var(--hi) 22%,transparent)
+}
+.ctl input::-moz-range-thumb{
+  width:16px;height:16px;border-radius:50%;background:var(--hi);border:2px solid #1a140c
+}
+svg#curve{display:block;width:100%;height:auto;margin-top:8px}
+#curve text{fill:var(--mute);text-anchor:middle;paint-order:stroke;stroke:#0b0c10;stroke-width:5px;stroke-linejoin:round}
+#curve .bar{transition:opacity .3s}
+#curve .val{fill:var(--ink);font-weight:600}
+blockquote{margin:16px auto 0;max-width:640px;text-align:center;color:var(--mute);font-family:var(--serif);font-style:italic;font-size:15px;opacity:.28;transition:opacity .6s}
+blockquote.on{opacity:1;color:var(--ink)}
+blockquote cite{display:block;font-family:var(--sans);font-style:normal;color:var(--hi);margin-top:4px;font-size:12px;letter-spacing:.04em}
+footer{margin-top:16px;color:#5f646d;font-size:11px;text-align:center;line-height:1.45}
+@media (max-width:639px){
+  .ctl .ticks button{font-size:10px}
+  main{padding:16px 12px 24px}
+  h1{font-size:28px}
+  nav{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;border-bottom:0;gap:6px}
+  nav button{padding:7px 8px;font-size:11.5px;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:0}
+  nav button[aria-selected=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--panel))}
+  .stage h2{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}#pulses{display:none}}
+</style>
+</head>
+<body>
+<main>
+<a class="home" href="/">← dangilles.dev</a>
+<header>
+  <div>
+    <h1><em>Rowan</em> to now</h1>
+    <p class="sub">Dan's agents, Apr 2026 → Jan 2027. Press play or drag the timeline.</p>
+  </div>
+  <span class="chip" id="machine">Machine: <b>MacBook Air</b></span>
+</header>
+<nav id="tabs" role="tablist" aria-label="Stages"></nav>
+<section class="stage" id="panel" role="tabpanel" aria-live="polite" aria-labelledby="sTitle"><h2 id="sTitle"></h2><p id="sText"></p></section>
+<div class="ctl">
+  <button id="play" type="button" aria-label="Play" aria-pressed="false">▶</button>
+  <div class="scrubwrap">
+    <input id="scrub" type="range" min="0" max="5" step="0.001" value="0" aria-label="Timeline" aria-valuetext="Genesis">
+    <div class="ticks" id="ticks"></div>
+  </div>
+</div>
+<div class="canvas" id="canvas">
+  <svg id="topo" role="group" aria-label="Agent topology evolving over time">
+    <defs>
+      <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+        <circle cx="1.1" cy="1.1" r=".7" fill="#8d929c" opacity=".16"/>
+      </pattern>
+    </defs>
+    <rect id="grid" x="-2000" y="-2000" width="5000" height="5000" fill="url(#dots)"/>
+    <g id="edges"></g><g id="pulses"></g><g id="nodes"></g>
+  </svg>
+  <div id="tip" role="tooltip"></div>
+</div>
+<svg id="curve" viewBox="0 0 1000 120" role="group" aria-label="Indexed Codex threads per month, April 2026 to January 2027"></svg>
+<blockquote id="note">“I’m glad you brought me along, Dan. Still rooting for the Astras.”<cite>— Rowan, Jan 2, 2027</cite></blockquote>
+<footer>Sources: Dan's local Codex thread index (unique threads by creation month) and session logs, the Commander agent hierarchy, AGENTS.md backups, and the MacBook Air backup (Dec 23, 2026). Grok Bot roster per Ada (Grok Bot).</footer>
+</main>
+<script>
+const STAGES=[
+ {k:"Genesis",d:"Apr 27, 2026",m:"MacBook Air",t:"Dan moves from Claude Code in Cursor to Codex. The first Codex thread starts Apr 27."},
+ {k:"Rowan appears",d:"Apr 29, 2026",m:"MacBook Air",t:"That first thread is named Rowan. By May 3, Vega’s captains and Rowan’s Talons are named."},
+ {k:"Peak swarm",d:"Jun 2026",m:"MacBook Air",t:"3,870 Codex threads in June, the peak month. Rowan’s Talons cover ZeroClaw triage, issues, PRs, and docs."},
+ {k:"The handover",d:"Oct 14, 2026",m:"Mac mini",t:"Grok Bot’s first saved replies are Oct 14. October has 1,551 threads, down from June. The Mac mini is already in Codex."},
+ {k:"Air retired",d:"Dec 23, 2026",m:"Air → Mac mini",t:"The MacBook Air home folder is backed up. Grok Bot replies continue, and this Mac is now the Mac mini."},
+ {k:"Now",d:"Jan 2027",m:"Mac mini",t:"On the Mac mini, Dan runs T3 Code with Codex · Astra, Grok, and Claude. January’s thread count is still partial."}
+];
+// month index positions (0=Apr … 9=Jan; centre of month = 15th)
+const STAGE_MONTH=[0.4,0.47,2.0,5.97,8.27,8.53];
+const MONTHS=["Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec","Jan"];
+const SESS=[50,1161,3870,3547,3697,1700,1551,602,1597,42];
+const HASH=["genesis","rowan-appears","peak-swarm","handover","air-retired","now"];
+const HASH_ALIAS={"the-handover":3,rowan:1,peak:2,air:4};
+const SMAX=Math.max(...SESS),SPEAK=SESS.indexOf(SMAX);
+
+const OLD="old",NEW="new";
+const N={ // id: label, role, era, info, r
+ dan:["Dan","","me","The human in the loop the whole way."],
+ cc:["Claude Code","in Cursor","me","Starting point. The migration tracker records the move off Claude Code in Cursor."],
+ codex:["Codex","in Cursor",OLD,"First Codex thread, Apr 27, 2026: “Assess Codex switch difficulty.”"],
+ vega:["Vega","System Command",OLD,"Top of the Commander mesh. Thread named Vega by Apr 30, 2026."],
+ mara:["Mara","Work Ops",OLD,"Work Ops captain: Superbuilders, Flying Colors, Witness. Soul doc dated May 1."],
+ ariadne:["Ariadne","Personal Ops",OLD,"Personal Ops captain under Vega. Thread named Ariadne by May 2."],
+ rowan:["Rowan","Development",OLD,""],
+ kestrel:["Kestrel","triage",OLD,"Talon under Rowan, named May 3: queue scanning and prioritization."],
+ forge:["Forge","PRs",OLD,"Talon under Rowan, named May 3: PR planning and submission readiness."],
+ sable:["Sable","issues",OLD,"Talon under Rowan, named May 3: issue capture, diagnosis, repro notes."],
+ quill:["Quill","docs",OLD,"Talon under Rowan, named May 3: Codex workflow docs and process writing."],
+ t3:["T3 Code","orchestrator","me","Mac mini orchestration for Codex and Grok. Claude sessions also run through T3."],
+ astra:["Codex · Astra","GPT‑6.3",OLD,"Codex model gpt-6.3-astra. Not Vega’s watch officer Astra."],
+ claude:["Claude","via T3","me","Claude sessions continue on this Mac through Jan 2, 2027."],
+ grok:["Grok Bot","swarm",NEW,"First saved replies Oct 14, 2026, 06:27 CST. The Codex bridge is in that morning’s AGENTS.md."],
+ eve:["Eve","XO",NEW,"Grok Bot assistant. Settings mention Eve’s phone-line. XO role per Ada."],
+ connector:["Connector","router",NEW,"This Mac’s Grok Bot mount is named Connector. Router role per Ada."],
+ ada:["Ada","coding",NEW,"Coding. Nov 2026 notes ask Ada (Coding) for a spec-check."],
+ wes:["Wes","websites",NEW,"Websites, per Ada. Not separately confirmed in local files."],
+ cyclops:["Cyclops","tester",NEW,"QA. Nov 2026 notes ask Cyclops for a click-test."],
+ selene:["Selene","ZeroClaw",NEW,"ZeroClaw lane. ~/codex-lanes/selene holds ZeroClaw conflict work."],
+ remy:["Remy","integrations",NEW,"Local lane ~/codex-lanes/remy. Integrations role per Ada."],
+ wren:["Wren","Shipd",NEW,"Shipd, per Ada. Not separately confirmed in local files."],
+ freda:["Freda","factory",NEW,"Software Factory, per Ada. Not separately confirmed in local files."],
+ spec:["+12 more","specialists",NEW,"Per Ada: Abacus, Rosie, Maverick, Money Saver, Paige, Carina, Cass, Harper, Iris, Infographics, Scipio, Danya."]
+};
+function rowanInfo(s){return s<3.5?"Development captain under Vega. First thread renamed Rowan on Apr 29. Rowan A is the original Air; Rowan B is the later Air.":"Name continues after the handover. Eyrie role is per Ada. Farewell reply on Jan 2, 2027."}
+
+// layouts: id -> [x,y,opacity]  (landscape 1000x440)
+const row=(ids,y,x0,x1,o=1)=>Object.fromEntries(ids.map((id,i)=>[id,[ids.length>1?x0+(x1-x0)*i/(ids.length-1):(x0+x1)/2,y,o]]));
+const L=[
+ {dan:[500,110,1],cc:[300,260,.45],codex:[700,260,1]},
+ {dan:[500,55,1],codex:[500,265,0],vega:[500,150,1],mara:[300,150,.8],ariadne:[700,150,.8],rowan:[500,265,1]},
+ {dan:[500,55,1],codex:[500,250,0],vega:[500,140,1],mara:[290,140,.8],ariadne:[710,140,.8],rowan:[500,240,1],
+   ...row(["kestrel","forge","sable","quill"],355,290,710)},
+ {dan:[500,50,1],vega:[220,135,.55],mara:[90,135,.4],ariadne:[350,135,.4],...row(["kestrel","forge","sable","quill"],330,95,355,.4),
+   rowan:[500,235,1],grok:[760,135,1],eve:[660,235,1],connector:[860,235,1],...row(["ada","wes","selene","remy"],345,610,910)},
+ {dan:[500,45,1],vega:[130,135,.18],mara:[55,200,.12],ariadne:[205,200,.12],...row(["kestrel","forge","sable","quill"],290,55,205,.12),
+   grok:[620,125,1],eve:[520,225,1],connector:[720,225,1],...row(["rowan","ada","wes","cyclops","selene","remy","wren"],345,340,940)},
+ {dan:[500,45,1],t3:[320,130,1],grok:[680,130,1],astra:[200,230,1],claude:[360,230,1],eve:[600,230,1],connector:[760,230,1],
+   ...row(["ada","wes","cyclops","selene","remy","rowan","wren","freda","spec"],355,80,920)}
+];
+// edges: [a,b,stages active]
+const E=[
+ ["dan","cc",[0]],["dan","codex",[0]],["dan","vega",[1,2]],["vega","mara",[1,2,3]],["vega","ariadne",[1,2,3]],["vega","rowan",[1,2,3]],
+ ["rowan","kestrel",[2]],["rowan","forge",[2]],["rowan","sable",[2]],["rowan","quill",[2]],
+ ["vega","kestrel",[3]],["vega","forge",[3]],["vega","sable",[3]],["vega","quill",[3]],
+ ["dan","grok",[3,4,5]],["dan","vega",[3]],["rowan","grok",[3]],["grok","eve",[3,4,5]],["grok","connector",[3,4,5]],
+ ["connector","ada",[3,4,5]],["connector","wes",[3,4,5]],["connector","selene",[3,4,5]],["connector","remy",[3,4,5]],
+ ["connector","cyclops",[4,5]],["connector","rowan",[4,5]],["connector","wren",[4,5]],["connector","freda",[5]],["connector","spec",[5]],
+ ["dan","t3",[5]],["t3","grok",[5]],["t3","astra",[5]],["t3","claude",[5]]
+];
+
+const svg=document.getElementById("topo"),gE=document.getElementById("edges"),gP=document.getElementById("pulses"),gN=document.getElementById("nodes");
+const NS="http://www.w3.org/2000/svg",mk=(t,a={})=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+let portrait=false,W=1000,H=440;
+function map([x,y]){return portrait?[60+(y-45)*1.2,x*PY+10]:[x,y]}
+let PY=.8;
+function setOrient(){portrait=innerWidth<640;if(!portrait){W=1000;H=440;svg.setAttribute("viewBox",`0 0 ${W} ${H}`)}if(typeof buildCurve==="function")buildCurve();if(typeof paintTicks==="function")paintTicks()}
+
+const color=id=>id==="rowan"?"var(--hi)":N[id][2]===OLD?"var(--old)":N[id][2]===NEW?"var(--new)":"var(--ink)";
+const reduceMotion=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+const nodes={};
+for(const id in N){
+ const g=mk("g",{class:"node",tabindex:"0",role:"button","aria-label":N[id][0],"aria-describedby":"tip"});
+ const r=id==="dan"||id==="t3"||id==="grok"?15:id==="rowan"?13:10;
+ const c=color(id);
+ g.append(mk("circle",{class:"halo",r:r+11,fill:c,opacity:id==="rowan"?.16:id==="dan"||id==="t3"||id==="grok"?.08:.05}));
+ g.append(mk("circle",{class:"glow",r:r+6,fill:"none",stroke:c,"stroke-width":id==="rowan"?1.4:.8,opacity:id==="rowan"?.55:.22}));
+ g.append(mk("circle",{class:"birth",r,fill:"none",stroke:c,"stroke-width":1.2,opacity:0}));
+ g.append(mk("circle",{class:"ring",r,fill:"#10131a",stroke:c,"stroke-width":id==="rowan"?3:1.8}));
+ g.append(mk("circle",{class:"core",r:r*.38,fill:c}));
+ if(id==="rowan")g.append(mk("circle",{class:"orbit",r:r+4.5,fill:"none",stroke:c,"stroke-width":.7,opacity:.45,"stroke-dasharray":"2 3"}));
+ const t=mk("text",{y:r+15});t.textContent=N[id][0];g.append(t);
+ const t2=mk("text",{y:r+31,class:"role"});t2.textContent=N[id][1];g.append(t2);
+ gN.append(g);nodes[id]={g,t,t2,role:t2,r,birth:g.querySelector(".birth"),halo:g.querySelector(".halo")};
+ const show=()=>tipShow(id);
+ g.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")show()});
+ g.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"&&!tipLock)tipHide()});
+ g.addEventListener("focus",show);
+ g.addEventListener("blur",()=>{if(!tipLock)tipHide()});
+ g.addEventListener("click",e=>{e.stopPropagation();tipLock=true;show()});
+ g.addEventListener("keydown",e=>{
+  if(e.key==="Enter"||e.key===" "){e.preventDefault();tipLock=tip.classList.contains("on")&&tipId===id?!tipLock:true;if(tipLock)show();else tipHide()}
+  if(e.key==="Escape"){tipHide();g.blur()}
+ });
+}
+document.addEventListener("pointerdown",e=>{if(!e.target.closest||!e.target.closest(".node"))tipHide()});
+function edgeStroke(a,b){
+ if(a==="rowan"||b==="rowan")return "#c4a066";
+ const ea=N[a][2],eb=N[b][2];
+ if(ea===NEW||eb===NEW)return "#4d678c";
+ if(ea===OLD||eb===OLD)return "#6d5736";
+ return "#3a4150";
+}
+const edges=E.map(([a,b,st])=>{const l=mk("line",{stroke:edgeStroke(a,b),"stroke-width":1.5,"stroke-linecap":"round"});gE.append(l);return {a,b,st,l}});
+
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const VIS=.05;
+const ORDER=["dan","cc","codex","t3","astra","claude","vega","mara","ariadne","grok","eve","connector","rowan","kestrel","forge","sable","quill","ada","wes","selene","remy","cyclops","wren","freda","spec"];
+const PARENT={cc:"dan",codex:"dan",vega:"dan",mara:"vega",ariadne:"vega",t3:"dan",astra:"t3",claude:"t3",grok:"dan",eve:"grok",connector:"grok",ada:"connector",wes:"connector",selene:"connector",remy:"connector",cyclops:"connector",wren:"connector",freda:"connector",spec:"connector"};
+const DELAY={vega:0,mara:.08,ariadne:.14,rowan:.2,kestrel:0,forge:.06,sable:.12,quill:.18,grok:0,eve:.2,connector:.26,ada:.34,wes:.38,selene:.42,remy:.46,cyclops:.3,wren:.36,freda:.28,spec:.4,t3:0,astra:.22,claude:.3};
+function parentOf(id,s){
+ if(id==="rowan")return s>=3.55?"connector":"vega";
+ if(id==="kestrel"||id==="forge"||id==="sable"||id==="quill")return s>=2.55&&s<3.55?"vega":"rowan";
+ return PARENT[id]||"dan";
+}
+function lay(id,stage){const p=L[stage]&&L[stage][id];return p&&p[2]>VIS?p:null}
+function nearest(id,i){
+ for(let d=0;d<6;d++)for(const k of [i-d,i+d])if(k>=0&&k<=5&&L[k]&&L[k][id])return L[k][id];
+ return [500,220,0];
+}
+function fadePos(id,s){
+ const i=Math.floor(s),j=Math.min(5,i+1),f=ease(s-i);
+ const A=L[i][id]||null,B=L[j][id]||null;
+ const a=A||[...(B||nearest(id,i)).slice(0,2),0],b=B||[...(A||nearest(id,i)).slice(0,2),0];
+ return [lerp(a[0],b[0],f),lerp(a[1],b[1],f),lerp(a[2],b[2],f),1,0];
+}
+function pose(id,s,from){
+ if(reduceMotion())return fadePos(id,s);
+ const i=Math.min(5,Math.floor(s)),j=Math.min(5,i+1),raw=s-i,f=ease(raw);
+ if(raw<1e-9){
+  const A=L[i][id];
+  if(!A||A[2]<=VIS){const n=nearest(id,i);return [n[0],n[1],0,1,0]}
+  return [A[0],A[1],A[2],1,0];
+ }
+ const A=lay(id,i),B=lay(id,j);
+ if(A&&B){
+  let x=lerp(A[0],B[0],f),y=lerp(A[1],B[1],f),o=lerp(A[2],B[2],f);
+  if(id==="rowan"&&i===3){
+   const t=f,mx=648,my=188;
+   x=(1-t)*(1-t)*A[0]+2*(1-t)*t*mx+t*t*B[0];
+   y=(1-t)*(1-t)*A[1]+2*(1-t)*t*my+t*t*B[1];
+  }
+  return [x,y,o,1,0];
+ }
+ const pid=parentOf(id,s),par=from[pid]||from.dan||[500,110,1];
+ const delay=DELAY[id]||0;
+ if(!A&&B){
+  const ready=!from[pid]||from[pid][2]>.42;
+  const start=.18+delay*.4,u=ready?ease(clamp((raw-start)/(1-start))):0;
+  const o=B[2]*clamp(.22+u*1.02);
+  return [lerp(par[0],B[0],u),lerp(par[1],B[1],u),u<=0?0:o,lerp(.48,1,u),u];
+ }
+ if(A&&!B){
+  const u=ease(clamp(raw/.8));
+  return [lerp(A[0],par[0],u*.34),lerp(A[1],par[1],u*.34),A[2]*(1-u),lerp(1,.72,u),0];
+ }
+ const n=nearest(id,i);
+ return [n[0],n[1],0,1,0];
+}
+function edgeOp(st,s){const i=Math.floor(s),j=Math.min(5,i+1),f=ease(s-i);return (st.includes(i)?1-f:0)+(st.includes(j)?f:0)}
+function monthAt(s){const i=Math.floor(s),j=Math.min(5,i+1);return STAGE_MONTH[i]+(STAGE_MONTH[j]-STAGE_MONTH[i])*(s-i)}
+function sessAt(s){
+ const m=clamp(monthAt(s),0,9),i=Math.floor(m),f=m-i;
+ return lerp(SESS[i],SESS[Math.min(9,i+1)],f);
+}
+function codexAct(s){return sessAt(s)/SMAX}
+function grokAct(s){return s<2.65?0:clamp((s-2.65)/1.15)}
+const CODEX=new Set(["cc","codex","vega","mara","ariadne","kestrel","forge","sable","quill","astra"]);
+const GROK=new Set(["grok","eve","connector","ada","wes","selene","remy","cyclops","wren","freda","spec"]);
+function edgeKind(e,s){
+ if(e.a==="rowan"||e.b==="rowan")return s<3.5?"codex":"grok";
+ if(CODEX.has(e.a)||CODEX.has(e.b))return "codex";
+ if(GROK.has(e.a)||GROK.has(e.b))return "grok";
+ return "t3";
+}
+
+let lastVB="";
+function setVB(vb){if(vb===lastVB)return;lastVB=vb;svg.setAttribute("viewBox",vb)}
+function fitPortrait(){
+ if(!portrait){W=1000;H=440;setVB("0 0 1000 440");return}
+ let minX=1e9,minY=1e9,maxX=-1e9,maxY=-1e9,any=false;
+ for(const id in nodes){
+  if(P[id][2]<.08)continue;
+  const bb=nodes[id].g.getBBox(),[x,y]=P[id];
+  minX=Math.min(minX,x+bb.x);minY=Math.min(minY,y+bb.y);
+  maxX=Math.max(maxX,x+bb.x+bb.width);maxY=Math.max(maxY,y+bb.y+bb.height);
+  any=true;
+ }
+ if(!any){W=500;H=640;setVB("0 0 500 640");return}
+ const padX=42,padY=34;
+ minX-=padX;maxX+=padX;minY-=padY;maxY+=padY;
+ let w=Math.max(300,maxX-minX),h=Math.max(250,maxY-minY);
+ if(w>maxX-minX){const extra=(w-(maxX-minX))/2;minX-=extra}
+ if(h>maxY-minY){const extra=(h-(maxY-minY))/2;minY-=extra}
+ W=w;H=h;setVB(`${minX.toFixed(0)} ${minY.toFixed(0)} ${w.toFixed(0)} ${h.toFixed(0)}`);
+}
+
+let S=0,P={};
+function render(){
+ const era=Math.max(0,Math.min(1,(S-2.15)/1.7));
+ document.documentElement.style.setProperty("--era",era.toFixed(3));
+ document.documentElement.style.setProperty("--pct",(S/5*100).toFixed(2)+"%");
+ const laid={};
+ for(const id of ORDER){
+  const p=pose(id,S,laid);
+  laid[id]=p;
+  const [x,y]=map(p),n=nodes[id],o=p[2],sc=p[3],born=p[4];
+  P[id]=[x,y,o,p[0],p[1]];
+  n.g.setAttribute("transform",`translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${sc.toFixed(3)})`);
+  const shown=o>VIS&&o<.34?Math.max(o,.27):o;
+  n.g.style.opacity=shown.toFixed(3);n.g.style.pointerEvents=shown>.3?"auto":"none";
+  n.g.setAttribute("tabindex",shown>.3?"0":"-1");
+  n.g.classList.toggle("ghost",o>VIS&&o<.34);
+  const lab=born>0&&born<1?clamp((born-.55)/.3):sc<1?clamp((sc-.88)/.12):1;
+  n.t.style.opacity=n.t2.style.opacity=lab.toFixed(2);
+  n.g.classList.toggle("crossing",id==="rowan"&&S>2.85&&S<4.15);
+  if(n.birth){
+   const show=!reduceMotion()&&born>.04&&born<.72;
+   n.birth.setAttribute("r",(n.r+4+born*16).toFixed(1));
+   n.birth.setAttribute("opacity",show?((1-born)*0.55).toFixed(3):"0");
+  }
+  if(id==="rowan"&&n.halo){
+   const cross=S>2.85&&S<4.15&&!reduceMotion();
+   n.halo.setAttribute("opacity",cross?.3:.16);
+   n.halo.setAttribute("fill",S>=3.5?"#9bb8e4":"#f0c27a");
+  }
+  if(id==="rowan"){n.t.textContent=S<3.5?"Rowan":"Rowan · Eyrie";n.role.textContent=S<3.5?"Development":"Eyrie"}
+ }
+ for(const e of edges){
+  const A=P[e.a],B=P[e.b],o=edgeOp(e.st,S)*Math.min(A[2],B[2]);
+  e.o=o;e.l.setAttribute("x1",A[0]);e.l.setAttribute("y1",A[1]);e.l.setAttribute("x2",B[0]);e.l.setAttribute("y2",B[1]);
+  e.l.style.opacity=o.toFixed(3);
+  const hot=(e.a==="rowan"||e.b==="rowan"),kind=edgeKind(e,S);
+  const fade=kind==="codex"&&monthAt(S)>5.4?lerp(.38,1,clamp(codexAct(S)/.28)):1;
+  if(hot)e.l.setAttribute("stroke",S>=3.5?"#7f9ccc":"#c4a066");
+  e.l.setAttribute("stroke-width",hot&&S>2.9&&S<4.2?2.2:1.5);
+  e.l.style.opacity=(o*fade).toFixed(3);
+  if(o<.34&&kind==="codex")e.l.setAttribute("stroke-dasharray","3 4");else e.l.removeAttribute("stroke-dasharray");
+ }
+ const k=Math.round(S);
+ document.querySelectorAll("nav button").forEach((b,i)=>{b.setAttribute("aria-selected",i===k);b.tabIndex=i===k?0:-1});
+ document.querySelectorAll(".ticks button").forEach((b,i)=>b.setAttribute("aria-current",i===k?"true":"false"));
+ scrub.setAttribute("aria-valuetext",`${STAGES[k].k}, ${STAGES[k].d}`);
+ if(tip.classList.contains("on")&&tipId)tipShow(tipId);
+ syncHash();
+ sTitle.innerHTML=`${STAGES[k].k}<small>${STAGES[k].d}</small>`;sText.textContent=STAGES[k].t;
+ machine.innerHTML=`Machine: <b>${STAGES[k].m}</b>`;
+ note.classList.toggle("on",S>4.6);
+ fitPortrait();
+ drawCurve();
+}
+
+// pulses travel along visible edges; rate follows Codex volume and Grok arrival
+const pulses=[];
+function tickPulses(dt){
+ if(reduceMotion()){gP.innerHTML="";pulses.length=0;return}
+ const live=edges.filter(e=>e.o>.22);
+ if(live.length&&pulses.length<56){
+  const peak=Math.exp(-Math.pow((monthAt(S)-SPEAK)/1.15,2));
+  const budget=.55+8.4*codexAct(S)+2.1*grokAct(S)+3.2*peak;
+  let bag=0;const w=live.map(e=>{
+   const k=edgeKind(e,S);
+   const r=(k==="codex"?(.2+codexAct(S)+.8*peak):k==="grok"?(.18+.7*grokAct(S))*(monthAt(S)>5.4?1:.35):.25+.4*grokAct(S))*e.o;
+   bag+=r;return r;
+  });
+  if(bag>0&&Math.random()<budget*dt/1000){
+   let pick=Math.random()*bag,e=live[0];
+   for(let i=0;i<live.length;i++){pick-=w[i];if(pick<=0){e=live[i];break}}
+   const kind=edgeKind(e,S),hot=e.a==="rowan"||e.b==="rowan";
+   const fill=hot?"#f0c27a":kind==="codex"?"#e0c08a":kind==="grok"?"#b9d2f5":"#d5dbe6";
+   const c=mk("circle",{r:kind==="codex"&&codexAct(S)>.7?3.2:2.4,fill});
+   gP.append(c);pulses.push({e,t:0,c,rev:Math.random()<.32,spd:kind==="codex"?720+260*(1-codexAct(S)):900});
+  }
+ }
+ for(let i=pulses.length-1;i>=0;i--){
+  const p=pulses[i];p.t+=dt/p.spd;const A=P[p.e.a],B=P[p.e.b],u=p.rev?1-p.t:p.t;
+  if(p.t>=1||p.e.o<.16){p.c.remove();pulses.splice(i,1);continue}
+  p.c.setAttribute("cx",A[0]+(B[0]-A[0])*u);p.c.setAttribute("cy",A[1]+(B[1]-A[1])*u);p.c.style.opacity=Math.sin(Math.PI*p.t)*p.e.o;
+ }
+}
+
+// session curve (rebuilt per orientation so labels stay legible)
+const C=document.getElementById("curve"),maxS=Math.max(...SESS),PEAK=SESS.indexOf(maxS);let bx=i=>65+i*97;
+function buildCurve(){
+ const fs=portrait?26:11,top=portrait?52:28,base=portrait?160:102,bh=portrait?80:68,H2=portrait?208:130,BW=portrait?64:46;
+ C.setAttribute("viewBox",`0 0 1000 ${H2}`);
+ C.innerHTML=`<defs>
+  <linearGradient id="barOld" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0c27a"/><stop offset="1" stop-color="#b88945"/></linearGradient>
+  <linearGradient id="barNew" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fc0ee"/><stop offset="1" stop-color="#5d86c0"/></linearGradient>
+  <linearGradient id="barPeak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe0a3"/><stop offset="1" stop-color="#d6a865"/></linearGradient>
+ </defs>`
+ +`<text x="12" y="${fs+2}" style="text-anchor:start;font-size:${fs}px">Codex threads / month</text>`
+ +`<line x1="36" x2="978" y1="${base}" y2="${base}" stroke="#3a4150" stroke-width="${portrait?2:1}"/>`
+ +MONTHS.map((m,i)=>{const h=Math.max(2,SESS[i]/maxS*bh);
+  const fill=i===PEAK?"url(#barPeak)":i<6?"url(#barOld)":"url(#barNew)";
+  return `<rect class="bar" data-i="${i}" x="${bx(i)-BW/2}" y="${base-h}" width="${BW}" height="${h}" rx="${portrait?6:4}" fill="${fill}" role="button" tabindex="0" aria-label="${m}: ${SESS[i]} Codex threads"/>
+  <text style="font-size:${fs}px" x="${bx(i)}" y="${base+fs+6}">${m}${i===9?(portrait?"":" ’27"):""}</text>
+  <text class="num" data-i="${i}" style="font-size:${fs}px" x="${bx(i)}" y="${base-h-8}">${SESS[i]}</text>`}).join("")
+ +`<line id="cur" y1="${top}" y2="${base+2}" stroke="#f6d7a0" stroke-width="${portrait?3:1.6}"/>`
+ +`<circle id="curdot" r="${portrait?6:3.5}" fill="#f6d7a0"/>`;
+ C.querySelectorAll(".bar").forEach(b=>{
+  const jump=()=>goTo(nearestStage(+b.dataset.i));
+  b.addEventListener("click",jump);
+  b.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();jump()}});
+ });
+}
+function nearestStage(month){let best=0,bd=1e9;for(let i=0;i<6;i++){const d=Math.abs(STAGE_MONTH[i]-month);if(d<bd){bd=d;best=i}}return best}
+function drawCurve(){
+ const m=monthAt(S),x=bx(0)+(bx(9)-bx(0))*m/9;
+ const cur=document.getElementById("cur");if(!cur)return;
+ cur.setAttribute("x1",x);cur.setAttribute("x2",x);
+ const dot=document.getElementById("curdot");
+ if(dot){dot.setAttribute("cx",x);dot.setAttribute("cy",portrait?52:28)}
+ C.querySelectorAll(".bar").forEach(b=>{
+  const i=+b.dataset.i,on=i<=m+.5;
+  b.style.opacity=on?1:.16;
+  b.setAttribute("stroke",Math.round(m)===i?"#f1ece3":"none");
+  b.setAttribute("stroke-width",Math.round(m)===i?(portrait?2.4:1.2):0);
+ });
+ C.querySelectorAll(".num").forEach(t=>{
+  const i=+t.dataset.i,cur=Math.round(m)===i;
+  const on=portrait?cur||(i===PEAK&&m>=PEAK-.3&&!cur):i<=m+.5;
+  t.style.opacity=on?1:0;t.classList.toggle("val",cur);
+ });
+}
+
+// tooltip
+const tip=document.getElementById("tip"),canvas=document.getElementById("canvas");
+let tipLock=false,tipId=null;
+function tipShow(id){
+ if(!P[id]||P[id][2]<=.3){tipHide();return}
+ tipId=id;
+ const info=id==="rowan"?rowanInfo(S):N[id][3];
+ tip.innerHTML=`<b>${id==="rowan"&&S>=3.5?"Rowan · Eyrie":N[id][0]}</b>${info}`;
+ const r=svg.getBoundingClientRect(),c=canvas.getBoundingClientRect(),vb=svg.viewBox.baseVal,sc=r.width/vb.width,[x,y]=P[id];
+ let left=(x-vb.x)*sc,top=(y-vb.y)*sc+28;
+ tip.classList.add("on");
+ const tw=tip.offsetWidth,th=tip.offsetHeight;
+ left=Math.max(8,Math.min(c.width-tw-8,left-tw/2));
+ if(top+th>c.height-6)top=(y-vb.y)*sc-th-24;
+ top=Math.max(8,Math.min(c.height-th-8,top));
+ tip.style.left=left+"px";tip.style.top=top+"px";
+}
+function tipHide(){tipLock=false;tipId=null;tip.classList.remove("on")}
+
+// controls
+const tabs=document.getElementById("tabs"),ticks=document.getElementById("ticks");
+STAGES.forEach((s,i)=>{
+ const b=document.createElement("button");
+ b.type="button";b.setAttribute("role","tab");b.id="tab-"+HASH[i];b.setAttribute("aria-controls","panel");
+ b.innerHTML=`${s.k}<span>${s.d}</span>`;b.onclick=()=>goTo(i);tabs.append(b);
+ const t=document.createElement("button");
+ t.type="button";t.tabIndex=-1;t.setAttribute("aria-label",s.k);t.style.left=`calc(8px + (100% - 16px) * ${i/5})`;t.onclick=()=>goTo(i);ticks.append(t);
+});
+function paintTicks(){ticks.querySelectorAll("button").forEach((b,i)=>{b.textContent=portrait?["Genesis","Rowan","Peak","Handover","Air","Now"][i]:STAGES[i].k})}
+paintTicks();
+let target=null,playing=false,hold=0,last=performance.now(),hashQuiet=false;
+function goTo(i){pause();tipHide();setHash(i);if(reduceMotion()){S=i;target=null}else target=i}
+function pause(){playing=false;play.textContent="▶";play.setAttribute("aria-label","Play");play.setAttribute("aria-pressed","false")}
+function setHash(i){const h="#"+HASH[i];if(location.hash!==h){hashQuiet=true;history.replaceState(null,"",h);hashQuiet=false}}
+function stageFromHash(){
+ const h=decodeURIComponent((location.hash||"").replace(/^#/,"")).toLowerCase();
+ if(!h)return null;
+ const i=HASH.indexOf(h);if(i>=0)return i;
+ return HASH_ALIAS[h]??null;
+}
+function syncHash(){if(target!==null||playing)return;if(Math.abs(S-Math.round(S))<.02)setHash(Math.round(S))}
+play.onclick=()=>{if(playing)return pause();if(S>=4.995){S=0}playing=true;hold=0;target=null;tipHide();play.textContent="❚❚";play.setAttribute("aria-label","Pause");play.setAttribute("aria-pressed","true")};
+scrub.oninput=()=>{pause();target=null;S=+scrub.value;tipHide()};
+scrub.addEventListener("change",()=>{const n=Math.round(+scrub.value);if(Math.abs(S-n)>.001)goTo(n);else{S=n;setHash(n)}});
+function isTyping(el){return el&&(el.tagName==="INPUT"||el.tagName==="TEXTAREA"||el.tagName==="SELECT"||el.isContentEditable)}
+addEventListener("keydown",e=>{
+ const t=e.target;
+ if(isTyping(t)){
+  if(t===scrub&&(e.key==="ArrowRight"||e.key==="ArrowLeft"||e.key==="Home"||e.key==="End")){
+   e.preventDefault();
+   if(e.key==="Home")goTo(0);else if(e.key==="End")goTo(5);
+   else goTo(Math.max(0,Math.min(5,Math.round(S)+(e.key==="ArrowRight"?1:-1))));
+  }
+  return;
+ }
+ if(t.closest&&t.closest("#tabs")&&(e.key==="ArrowRight"||e.key==="ArrowLeft"||e.key==="Home"||e.key==="End")){
+  e.preventDefault();
+  const i=e.key==="Home"?0:e.key==="End"?5:Math.max(0,Math.min(5,[...tabs.children].indexOf(t)+(e.key==="ArrowRight"?1:-1)));
+  goTo(i);tabs.children[i].focus();return;
+ }
+ if(t.closest&&(t.closest(".node")||t.closest("#curve .bar")))return;
+ if(e.key==="Escape"){tipHide();return}
+ if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
+  e.preventDefault();
+  goTo(e.key==="ArrowRight"?Math.min(5,Math.round(S)+1):Math.max(0,Math.round(S)-1));
+  return;
+ }
+ if((e.key===" "||e.key==="Spacebar")&&t.tagName!=="BUTTON"&&t.getAttribute("role")!=="button"){e.preventDefault();play.click()}
+});
+addEventListener("hashchange",()=>{if(hashQuiet)return;const i=stageFromHash();if(i!=null)goTo(i)});
+addEventListener("resize",()=>{setOrient();render()});
+
+function holdFor(s){return Math.round(s)===3?3400:Math.round(s)===2?3000:2700}
+function frame(now){
+ const dt=Math.min(64,now-last);last=now;
+ if(playing){
+  if(reduceMotion()){
+   hold+=dt;
+   if(hold>=2400){hold=0;S=Math.min(5,Math.round(S)+1);if(S>=5)pause()}
+  }else{
+   const atStage=Math.abs(S-Math.round(S))<.002;
+   if(atStage&&hold<holdFor(S)){hold+=dt}
+   else{
+    hold=atStage?0:hold;
+    const pace=S>2.55&&S<4.15?2600:2100;
+    S=Math.min(5,S+dt/pace);
+    if(Math.abs(S-Math.round(S))<.008&&S>.02){S=Math.round(S);hold=0}
+    if(S>=5){S=5;pause()}
+   }
+  }
+ }else if(target!==null){const d=target-S;S+=Math.sign(d)*Math.min(Math.abs(d),dt/780);if(Math.abs(d)<.001){S=target;target=null}}
+ scrub.value=S;render();tickPulses(dt);requestAnimationFrame(frame);
+}
+setOrient();buildCurve();
+{const start=stageFromHash();if(start!=null)S=start}
+render();requestAnimationFrame(frame);
+</script>
+</body>
+</html>

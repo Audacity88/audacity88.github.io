@@ -1324,3 +1324,9 @@ Folded the Day 1 token figures into the shared daily-business ledger strip. `/da
 `facts.md` was not on this machine. `src/data/experience.json` was re-read and left unchanged, including approval flags and demo/pilot wording.
 
 Node 24.24.0 `npm test` passed 88 tests. `npx astro check` reported 0 errors, 0 warnings, and 10 existing hints. `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed, and the link check covered 930 local references across 31 HTML pages with zero broken links. The repository activity refresh hit GitHub rate limits; the generated `repo-pulse.json` change was excluded. Headless Chrome checked `/daily-business/day-1/` and `/daily-business/` at 1280×800, 820×800, and 375×812: seven ledger columns in one row at 1280, a balanced wrap with Build day or Days shipped spanning the first row at 820 and 375, matching uppercase mono headers, the footnote intact, no leftover token bar, and no horizontal overflow. No Lighthouse run, physical device, call, or email.
+
+## Rowan to now at /rowan/
+
+Published the self-contained "Rowan to now" interactive timeline as a static page at `public/rowan/index.html`. It adds a home link, meta description and favicon, and uses public-friendly source wording with no local usernames. Added a Rowan link to the main nav after Eve. The sitemap was left unchanged, matching the `/irreducible/` convention.
+
+Node 24.24.0 `npm test`: 78 passed, 10 skipped. `astro check` reported 0 errors and 0 warnings. `astro build` passed, and the link check covered 949 references across 31 HTML pages with no broken links. Headless Chromium checked the homepage at 1280, 820, 768 and 375 px: 8 nav links, no overflow and no multi-line labels. `/rowan/` loaded from the nav with no page errors. No Lighthouse run and no physical device.
