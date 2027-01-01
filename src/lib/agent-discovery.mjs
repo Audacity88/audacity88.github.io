@@ -10,11 +10,10 @@ export const indexablePages = [
   { path: 'work-with-me/', markdown: 'work-with-me.md', title: 'Work with me', summary: 'Consulting tracks and a client-side project brief builder.' },
   { path: 'background/', markdown: 'background.md', title: 'Background', summary: 'Background, education, resume, and selected ZeroClaw open-source work.' },
   { path: 'working-on/', markdown: 'working-on.md', title: 'What I\'m working on', summary: 'Current work, including Eyrie, ZeroClaw, Eve, the Daily Business Challenge, and property-operations AI.' },
-  { path: 'now/', markdown: 'now.md', title: 'Now', summary: 'What Dan Gilles is working on now.' },
   { path: 'art/', markdown: 'art.md', title: 'Art', summary: 'Hobby fractal art and photography, with links to the original posts.' },
 ];
 
-const unindexedMarkdown = ['meet-eve.md', 'offers.md', 'tested.md', 'consulting.md', 'hire.md', 'resume.md', 'property.md'];
+const unindexedMarkdown = ['meet-eve.md', 'offers.md', 'tested.md', 'consulting.md', 'hire.md', 'resume.md', 'property.md', 'now.md'];
 
 export function publicProjects() {
   const projects = readJson('projects').filter((project) => project.hidden !== true).sort((a, b) => a.order - b.order);
@@ -206,6 +205,10 @@ function pageMarkdown(path, href) {
       '',
       `HTML page: ${href('working-on/')}`,
       '',
+      '## Helping teams put AI agents to work',
+      '',
+      'Dan Gilles sets up AI agents teams can trust, with people approving sends, payments, and deletes.',
+      '',
       '## Eyrie',
       '',
       `A local control room for AI agents. ${href('projects/eyrie/index.md')}`,
@@ -222,6 +225,10 @@ function pageMarkdown(path, href) {
       '',
       `Every day Dan takes one idea and builds something that you can try. ${href('daily-business/')}`,
       '',
+      '## Open to AI engineering roles',
+      '',
+      `Resume: ${href('background/')}#resume`,
+      '',
       '## Property operations AI',
       '',
       `HTML section: ${href('working-on/')}#property`,
@@ -230,31 +237,12 @@ function pageMarkdown(path, href) {
       '',
     ].join('\n');
   }
-  if (path === 'consulting/' || path === 'resume/' || path === 'property/') {
-    const target = path === 'consulting/' ? `${href('work-with-me/')}` : path === 'resume/' ? `${href('background/')}#resume` : `${href('working-on/')}#property`;
+  if (path === 'consulting/' || path === 'resume/' || path === 'property/' || path === 'now/' || path === 'meet-eve/') {
+    const target = path === 'consulting/' ? `${href('work-with-me/')}` : path === 'resume/' ? `${href('background/')}#resume` : path === 'property/' ? `${href('working-on/')}#property` : path === 'now/' ? `${href('working-on/')}` : `${href('eve/')}`;
     return [
       `# Moved`,
       '',
       `This page now lives at ${target}`,
-      '',
-    ].join('\n');
-  }
-  if (path === 'now/') {
-    return [
-      '# Now',
-      '',
-      '> What Dan Gilles is working on now.',
-      '',
-      `HTML page: ${href('now/')}`,
-      '',
-      'Last updated: November 4, 2026.',
-      '',
-      '- Helping teams put AI agents to work, with people approving sends, payments, and deletes.',
-      `- Eyrie: ${href('projects/eyrie/index.md')}`,
-      '- ZeroClaw: code owner on an open-source Rust agent runtime.',
-      `- Resume: ${href('background/')}#resume`,
-      '',
-      'Contact: dan@dangilles.dev',
       '',
     ].join('\n');
   }

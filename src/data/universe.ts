@@ -90,7 +90,7 @@ export const packages: TourItem[] = [
 interface Role { id: string; short: string; name: string; job: string; alone: string; to: string[] }
 const benches = ['builder', 'tester', 'integrations', 'career', 'work', 'travel', 'finances', 'social', 'websites', 'health'];
 
-/** `to` draws the handoffs listed under "hands" in the workshop diagram on /meet-eve/. */
+/** `to` draws the handoffs listed under "hands" in the workshop diagram on /eve/. */
 export const roles: Role[] = [
   { id: 'captain', short: 'Captain', name: 'Captain (the owner)', job: 'Sets goals, gives the only yes for money, sends and public posts.', alone: "Does not send, pay, or post from a bench's request alone.", to: ['cos'] },
   { id: 'cos', short: 'Chief of Staff', name: 'Chief of Staff', job: "Takes Captain's asks, routes them to the right bench, keeps the rules.", alone: 'Never approves money, a message, or a public post.', to: ['captain', 'connector', ...benches] },
@@ -115,7 +115,7 @@ const roleItems: TourItem[] = roles.map((role) => ({
   note: `Limit: ${role.alone.replace(/\.$/, '')}.`,
 }));
 
-/** A sample request, following the handoffs drawn on /meet-eve/. It ends at the visitor's own yes or no. */
+/** A sample request, following the handoffs drawn on /eve/. It ends at the visitor's own yes or no. */
 export const relay: { from: string; to: string; text: string }[] = [
   { from: 'captain', to: 'cos', text: 'Captain asks for a change to the site.' },
   { from: 'cos', to: 'builder', text: 'Chief of Staff routes it to the right bench.' },
@@ -143,7 +143,7 @@ export const eve: TourItem = {
   title: 'Eve, the AI who answers my phone',
   body: ["She tells every caller up front that she's an AI. She takes a name, a reason and a callback number, and can transfer a call to me when it's right."],
   note: 'After every call I get an email with a summary and what I need to do.',
-  links: [{ label: 'Meet Eve', path: 'meet-eve/' }],
+  links: [{ label: 'Meet Eve', path: 'eve/' }],
   play: { id: 'eve', label: 'Practice a call' },
 };
 
@@ -155,7 +155,7 @@ export const cacheItem: TourItem = {
   meta: 'Prompt-cache hit rate',
   body: ['Controlled A/B on the same 30 prompts. About 51% lower effective input cost.'],
   note: 'Each ring fills to its measured hit rate: before inside, after outside.',
-  links: [{ label: 'How caching works', path: '#open-source' }],
+  links: [{ label: 'How caching works', path: 'background/#open-source' }],
   play: { id: 'cache', label: 'Try to break the cache' },
 };
 const pullItems: TourItem[] = openSource.pullRequests.map((pr) => ({
@@ -215,7 +215,7 @@ export const chapters: Chapter[] = [
     title: 'Built, then checked.',
     lead: 'Coding agents write much of the code. I specify the problem, review every change, test it live, and decide what ships.',
     items: [
-      { id: 'how', short: 'How I work', title: 'How I work', body: ['Coding agents write much of my code. I specify the problem, review every change, test it live, and decide what ships.'], links: [{ label: 'Workflow and results', path: '#how-i-work' }] },
+      { id: 'how', short: 'How I work', title: 'How I work', body: ['Coding agents write much of my code. I specify the problem, review every change, test it live, and decide what ships.'], links: [{ label: 'Workflow and results', path: 'background/#resume' }] },
     ],
   },
   { id: 'arcade', name: 'Playable projects', kicker: 'Playable projects', title: 'Go on, press something.', lead: 'Eight projects, each with a small version to use here.', items: arcadeItems },
@@ -225,7 +225,7 @@ export const chapters: Chapter[] = [
 export interface Card { id: string; world: string; title: string; line: string; facts: string[]; link: TourLink; total?: boolean }
 export const cards: Card[] = [
   { id: 'consulting', world: 'consulting', title: 'Consulting', line: 'Where I can help.', facts: ['AI workflow audit', 'AI phone line, $500 one-time', 'Agent team setup', 'Fractional AI engineer', 'Grok Bot assistant setup'], link: { label: 'See packages', path: 'work-with-me/' } },
-  { id: 'agents', world: 'workshop', title: 'Agent systems', line: 'Written limits. A person says yes.', facts: ['Thirteen workshop roles', 'Independent testing', 'Eve on the phone line'], link: { label: 'Meet Eve', path: 'meet-eve/' } },
-  { id: 'open-source', world: 'open-source', title: 'Open source', line: 'ZeroClaw code owner.', facts: ['Prompt-cache hit rate 81.8% to 93.1%', 'About 51% lower effective input cost'], total: true, link: { label: 'See the work', path: '#open-source' } },
+  { id: 'agents', world: 'workshop', title: 'Agent systems', line: 'Written limits. A person says yes.', facts: ['Thirteen workshop roles', 'Independent testing', 'Eve on the phone line'], link: { label: 'Meet Eve', path: 'eve/' } },
+  { id: 'open-source', world: 'open-source', title: 'Open source', line: 'ZeroClaw code owner.', facts: ['Prompt-cache hit rate 81.8% to 93.1%', 'About 51% lower effective input cost'], total: true, link: { label: 'See the work', path: 'background/#open-source' } },
   { id: 'contact', world: 'launch', title: 'Contact', line: 'Have a problem worth working on?', facts: ['dan@dangilles.dev', 'dangilles.dev'], link: { label: 'Work with me', path: 'work-with-me/' } },
 ];

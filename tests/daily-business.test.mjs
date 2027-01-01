@@ -40,13 +40,20 @@ test('daily business entries stay typed, unique, and ready for later days', () =
   assert.doesNotMatch(JSON.stringify(day1), phoneNumber);
   assert.match(art, /aria-pressed/);
   assert.doesNotMatch(art, /journal-grain|#f7cbb6|#bc401d|#354ed7/);
+  assert.match(source, /challengeDateLabel/);
   assert.match(source, /entrySlug/);
   assert.match(source, /daily-business\/\$\{entrySlug\(day\)\}/);
   assert.match(entryPage, /filled\(entry\.demo\)/);
   assert.match(entryPage, /filled\(entry\.summary\)/);
   assert.match(entryPage, /filled\(entry\.learnings\)/);
+  assert.match(entryPage, /approval-card-before-cropped\.png/);
+  assert.match(entryPage, /approval-card-after-cropped\.png/);
+  assert.match(entryPage, /Before clicking Approve/);
+  assert.match(entryPage, /After clicking Approve/);
+  assert.ok(existsSync(new URL('../public/images/daily-business/approval-card-before-cropped.png', import.meta.url)));
+  assert.ok(existsSync(new URL('../public/images/daily-business/approval-card-after-cropped.png', import.meta.url)));
   assert.match(sitemap, /daily-business/);
-  assert.doesNotMatch(mainNav.slice(mainNav.indexOf('<nav'), mainNav.indexOf('</nav>')), /daily-business/);
+  assert.match(mainNav.slice(mainNav.indexOf('<nav'), mainNav.indexOf('</nav>')), /daily-business/);
 });
 
 test('journal source stays public and read-only', () => {
@@ -123,11 +130,24 @@ test('built journal pages publish Day 1 with SEO and no empty sections', {
   assert.match(day1, /Work in progress/);
   assert.match(day1, /A2A \(agent-to-agent\)/);
   assert.match(day1, /<h2>Demo<\/h2>/);
+  assert.match(day1, /<h2>Approval flow<\/h2>/);
+  assert.match(day1, /src="\/images\/daily-business\/approval-card-before-cropped\.png"/);
+  assert.match(day1, /src="\/images\/daily-business\/approval-card-after-cropped\.png"/);
+  assert.match(day1, /Before clicking Approve & send on Bob's test message/);
+  assert.match(day1, /After clicking Approve & send on Bob's test message/);
+  assert.ok(existsSync(new URL('../dist/images/daily-business/approval-card-before-cropped.png', import.meta.url)));
+  assert.ok(existsSync(new URL('../dist/images/daily-business/approval-card-after-cropped.png', import.meta.url)));
   assert.equal(day1.split('href="https://dangilles-eve.fly.dev"').length - 1, 2);
   assert.ok(index.includes('href="/eve/"'));
   for (const html of [index, day1]) {
     assert.ok(html.includes('2 (estimated)'));
-    assert.ok(html.includes('$2.38'));
+    assert.match(html, /Spend<\/dt>\s*<dd>\$0<\/dd>/);
+    assert.doesNotMatch(html, /\$2\.38/);
+    assert.doesNotMatch(html, /prorated share/);
+    assert.ok(html.includes('36.7M'));
+    assert.ok(html.includes('~$28.20'));
+    assert.ok(html.includes('1,796 GitHub Copilot AI credits'));
+    assert.ok(html.includes('6 measured T3 Code threads'));
     assert.match(html, /Net<\/dt>\s*<dd>\$0<\/dd>/);
   }
   assert.doesNotMatch(day1, /<h2>What I learned<\/h2>/);

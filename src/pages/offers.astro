@@ -1,14 +1,23 @@
+---
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const fallback = `${base}work-with-me/`;
+const canonical = new URL(fallback, Astro.site);
+---
+
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Work with me</title>
-    <meta http-equiv="refresh" content="0; url=/work-with-me/" />
-    <link rel="canonical" href="https://dangilles.dev/work-with-me/" />
+    <meta http-equiv="refresh" content={`0; url=${fallback}`} />
+    <link rel="canonical" href={canonical.href} />
     <meta name="robots" content="noindex" />
   </head>
   <body>
-    <p><a href="/work-with-me/">Work with me</a></p>
+    <p><a href={fallback}>Work with me</a></p>
+    <script is:inline define:vars={{ fallback }}>
+      location.replace(fallback + location.hash);
+    </script>
   </body>
 </html>

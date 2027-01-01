@@ -9,7 +9,10 @@
     "learnings": "",
     "hours": 2,
     "hoursEstimated": true,
-    "spendCents": 238,
+    "spendCents": 0,
+    "tokensUsed": "36.7M",
+    "apiPriceEquivalent": "~$28.20",
+    "copilotCredits": 1796,
     "revenueCents": 0,
     "netCents": 0
   }

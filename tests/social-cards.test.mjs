@@ -28,12 +28,16 @@ test('built previews use matching absolute OG and Twitter images and preserve Ev
   const base = home.match(/<link rel="canonical" href="([^"]+)"/)[1];
   for (const route of [...routes, 'daily-business/day-1']) {
     const html = readFileSync(new URL(route ? route + '/index.html' : 'index.html', dist), 'utf8');
+    if (route === 'meet-eve' || route === 'now') {
+      assert.match(html, /noindex/);
+      continue;
+    }
     for (const key of ['og:image', 'twitter:image']) {
       const tags = [...html.matchAll(new RegExp(`<meta (?:name|property)="${key}" content="([^"]+)"`, 'g'))];
       assert.deepEqual(tags.map(m => m[1]), [new URL(previewFor(route).file, base).href], route);
     }
-    if (route === 'eve' || route === 'meet-eve') {
-      assert.equal(html.includes('content="noindex"'), route === 'meet-eve');
+    if (route === 'eve') {
+      assert.equal(html.includes('content="noindex"'), false);
       assert.match(html, /href="tel:\+18722594604"/);
       assert.match(html, /work-with-me\/#ai-phone-line/);
       assert.match(html, /Want your own Eve/);

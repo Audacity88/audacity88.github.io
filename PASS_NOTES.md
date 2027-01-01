@@ -1267,8 +1267,34 @@ The homepage still says “Two to four weeks” for the first service step, as r
 
 Node 24.24.0 `npm test`, `npx astro check`, and `npm run build` passed again. The link check covered 916 local references across 30 HTML pages. Headless Chrome measured working-on headings at 1280 and 375, confirmed Eve page title sizing, moved stack focus with ArrowRight, kept button focus on Next, and confirmed print media shows the closed resume body while hiding About and Open-source. No Lighthouse run.
 
+## Site links, redirects, and Day 1 ledger
+
+Pointed the Desktop control and the `:desktop` command at `/universe/`. Updated the three old Universe homepage forwards so cache and open-source go to `/background/#open-source` and How I work goes to `/background/#resume`. Added Daily business and Eve to the header and homepage links. Merged the stale `/now/` copy into `/working-on/` and redirected `/now/` there. Redirected `/meet-eve/` to `/eve/`. Kept `/work-with-me/` indexable and in the sitemap, pointed `/offers/` at it, and preserved or mapped `/consulting/` hashes onto the matching Work with me sections.
+
+Day 1 extra cash spend is `$0`. The ledger now shows 36.7M tokens used in Eve coding threads on Jan 1, 2027, covered by existing subscriptions including 1,796 GitHub Copilot AI credits, and the same tokens at published API prices as `~$28.20`. The note covers the 6 measured T3 Code threads in the Eve project; one failed thread recorded no tokens, and staging voice tests and Grok Bot are separate. The original non-notebook portfolio layout is unchanged.
+
+`facts.md` was not on this machine. `src/data/experience.json` was re-read and left unchanged, including approval flags and demo/pilot wording.
+
+Node 24.24.0 `npm test` passed 86 tests. `npx astro check` reported 0 errors, 0 warnings, and 10 existing hints. `npm run build` passed, and the link check covered 924 local references across 30 HTML pages with zero broken links. The repository activity refresh succeeded and its generated `repo-pulse.json` change was excluded. Headless Chrome at 1280×800 and 375×812 confirmed the Desktop toggle and `:desktop` open `/universe/`, both daily-business ledgers show `$0` spend plus the token figures, `/now/` lands on `/working-on/`, `/meet-eve/` lands on `/eve/`, `/work-with-me/` has no `noindex`, `/consulting/#ai-phone-line` keeps that hash, `/consulting/#offers-title` maps to `#work-title`, and the top nav stays unclipped. At 1280 the nav is one row; at 375 it wraps to two rows with no horizontal overflow. No Lighthouse run, physical device, call, or email.
+
 ## 2027-01-02: Homepage style choices
 
 Restored Classic as the homepage default, kept the grid design as Grid, and added Press with serif headings and paper tones. The theme menu saves homepage style separately from the color palette. Other routes keep their previous styling. Reviewed experience flags and pilot wording against the brief and recorded approvals; no content changes.
 
 Mac mini: npm ci, npm run build, 916 link checks across 30 pages and all 85 tests passed. Offline Chrome confirmed the default, switching and persistence, menu bounds, Escape and Background isolation at 320, 390, 768 and 1440px with light and dark system preferences represented. No physical device or Lighthouse checks. Generated activity data excluded.
+
+## Day 1 approval-card screenshots
+
+Added Dan's cropped before-and-after captures of Eve's in-chat approval flow to `/daily-business/day-1/`. The files live in `public/images/daily-business/` at 1175px width: `approval-card-before-cropped.png` and `approval-card-after-cropped.png`. Each figure has alt text and a caption for Bob's test message. Merged `origin/main` (`018f8d3`) so the branch stays current with the homepage Classic, Grid, and Press styles.
+
+`facts.md` was not on this machine. `src/data/experience.json` was re-read and left unchanged, including approval flags and demo/pilot wording.
+
+Node 24.24.0 `npm test` passed 86 tests. `npx astro check` reported 0 errors, 0 warnings, and 10 existing hints. `npm run build` passed, and the link check covered 926 local references across 30 HTML pages with zero broken links. The repository activity refresh succeeded and its generated `repo-pulse.json` change was excluded. Headless Chrome at 1280×800 and 375×812 loaded both screenshots, showed the captions, and found no horizontal overflow. No Lighthouse run, physical device, call, or email.
+
+## Review follow-up: tablet header wrap and ledger nits
+
+Raised the `global.css` header wrap breakpoint to 1180px so Daily Business pages and Classic/Press homepages wrap the seven-link nav before tablet widths. Nav labels stay on one line. The consulting redirect now uses `Object.hasOwn` for hash lookup. The Desktop control’s accessible name includes “Desktop”. The Day 1 token date label is derived from the entry day.
+
+`facts.md` was not on this machine. `src/data/experience.json` was re-read and left unchanged, including approval flags and demo/pilot wording.
+
+Node 24.24.0 `npm test` passed 86 tests. `npx astro check` reported 0 errors, 0 warnings, and 10 existing hints. `npm run build` passed, and the link check covered 926 local references across 30 HTML pages with zero broken links. The repository activity refresh succeeded and its generated `repo-pulse.json` change was excluded. Headless Chrome checked the homepage and `/daily-business/` at 1280×800, 820×800, 768×800, and 375×812: no horizontal overflow, no multi-line nav labels, and the theme control stayed inside the header. `/consulting/#offers-title` still maps to `/work-with-me/#work-title`. No Lighthouse run, physical device, call, or email.

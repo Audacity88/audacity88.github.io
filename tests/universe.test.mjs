@@ -127,6 +127,7 @@ test('the universe tour stays off the live homepage and project cards', () => {
   assert.match(read('src/pages/index.astro'), /Field/);
   assert.doesNotMatch(read('src/pages/index.astro'), /universe/);
   assert.doesNotMatch(read('src/components/Field.astro'), /universe/);
+  assert.match(read('src/components/DesktopToggle.astro'), /universe\//);
   assert.doesNotMatch(read('src/pages/universe.astro'), /portfolioDesktop|DesktopShell|desktop-toggle|desktop mode/i);
 });
 

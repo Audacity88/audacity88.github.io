@@ -20,6 +20,9 @@ const entrySchema = z.object({
   netCents: z.number().int().optional(), // Cash net excludes allocated subscription costs.
   spendCents: z.number().int().nonnegative().optional(),
   revenueCents: z.number().int().nonnegative().optional(),
+  tokensUsed: z.string().trim().min(1).optional(),
+  apiPriceEquivalent: z.string().trim().min(1).optional(),
+  copilotCredits: z.number().int().nonnegative().optional(),
 });
 
 export type DailyBusinessEntry = z.infer<typeof entrySchema>;
@@ -41,6 +44,15 @@ export function entryPath(day: number, base = '/') {
 
 export function dayLabel(day: number) {
   return `Day ${String(day).padStart(2, '0')}`;
+}
+
+export function challengeDateLabel(day: number) {
+  return new Date(Date.UTC(2027, 0, day)).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
 }
 
 export function filled(value: string) {

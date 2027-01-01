@@ -143,6 +143,22 @@
 .journal-notes section { padding:clamp(1.25rem,3vw,3rem); margin-right:6px; }
 .journal-notes section:first-child:has(.journal-actions) { background:var(--mint); }
 .journal-notes p,.journal-actions { margin-top:1rem; }
+.approval-flow figure { margin:1.25rem 0 0; }
+.approval-flow img {
+  display:block;
+  width:100%;
+  max-width:1175px;
+  height:auto;
+  border:3px solid var(--ink);
+  border-radius:12px;
+  background:#111;
+}
+.approval-flow figcaption {
+  margin-top:.65rem;
+  font-size:.95rem;
+  line-height:1.45;
+  max-width:62ch;
+}
 .journal-links { display:flex; gap:1.5rem; flex-wrap:wrap; padding-block:2rem; font-size:.9rem; }
 .journal-links a { display:flex; align-items:center; min-height:44px; text-decoration-color:var(--accent); }
 @media(max-width:900px) {
@@ -189,6 +205,20 @@
 .score-strip div:first-child dd { font:900 2rem/1 var(--mono); }
 .journal-ledger { margin-bottom:2.5rem; }
 .journal-ledger p { max-width:86ch; font-size:.95rem; font-weight:550; line-height:1.5; }
+.token-strip {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  margin:0 6px 1.25rem 0;
+  overflow:hidden;
+  background:var(--cream);
+  border:3px solid var(--ink);
+  border-radius:12px;
+  box-shadow:5px 6px var(--ink);
+}
+.token-strip div { padding:1.1rem 1.25rem; }
+.token-strip div + div { border-left:2px dashed var(--ink); }
+.token-strip dt { font:700 .78rem var(--mono); letter-spacing:.04em; }
+.token-strip dd { font-weight:750; margin-top:.45rem; font-size:1.15rem; overflow-wrap:anywhere; }
 .about-eve { display:inline-flex; align-items:center; min-height:44px; font-weight:800; }
 .reader-actions { width:19rem; max-width:100%; }
 .reader-actions .ticket-link { width:100%; }
@@ -242,6 +272,8 @@
   .score-strip div { border:0; border-top:2px dashed; }
   .score-strip div:nth-child(odd):not(:first-child) { border-left:2px dashed; }
   .score-strip dd { font-size:.96rem; }
+  .token-strip { grid-template-columns:1fr; }
+  .token-strip div + div { border-left:0; border-top:2px dashed var(--ink); }
   .reader-actions { grid-column:1; }
   .challenge-rules { grid-template-columns:1fr; gap:.75rem; }
   .challenge-rules ol { padding-left:1.5rem; }

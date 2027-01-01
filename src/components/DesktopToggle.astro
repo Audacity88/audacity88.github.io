@@ -1,66 +1,17 @@
 ---
-// Desktop mode toggle control
+// Desktop mode opens the Universe tour.
+const base = import.meta.env.BASE_URL;
 ---
 
 <div class="desktop-toggle-control">
-  <button type="button" class="desktop-toggle" id="desktop-toggle" hidden>
+  <a class="desktop-toggle" id="desktop-toggle" href={`${base}universe/`} aria-label="Desktop, open Universe">
     <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false">
       <rect x="2" y="4" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4" />
       <path d="M6 15v2M14 15v2M4 17h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
     </svg>
     <span id="desktop-toggle-label">Desktop</span>
-  </button>
+  </a>
 </div>
-
-<script>
-  function init() {
-    const button = document.querySelector<HTMLButtonElement>('#desktop-toggle');
-    
-    if (!button) return;
-    
-    function toggleDesktop() {
-      const desktop = (window as any).portfolioDesktop;
-      if (!desktop) return;
-      
-      const shell = document.getElementById('desktop-shell');
-      const isActive = shell?.dataset.desktopActive === 'true';
-      
-      if (isActive) {
-        desktop.exit();
-        desktop.updateCommand('cv');
-      } else {
-        desktop.enter();
-        desktop.updateCommand('desktop');
-      }
-    }
-    
-    button.hidden = false;
-    button.setAttribute('aria-label', 'Toggle desktop mode');
-    
-    button.addEventListener('click', (e) => {
-      e.stopPropagation();
-      toggleDesktop();
-    });
-    
-    // Update button state when desktop mode changes
-    const observer = new MutationObserver(() => {
-      const shell = document.getElementById('desktop-shell');
-      const isActive = shell?.dataset.desktopActive === 'true';
-      button.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-    });
-    
-    const shell = document.getElementById('desktop-shell');
-    if (shell) {
-      observer.observe(shell, { attributes: true, attributeFilter: ['data-desktop-active'] });
-    }
-  }
-  
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
-</script>
 
 <style>
   .desktop-toggle-control {
@@ -86,16 +37,11 @@
     white-space: nowrap;
     border-radius: 999px;
     cursor: pointer;
+    text-decoration: none;
     transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
   }
   
   .desktop-toggle:is(:hover, :focus-visible) {
-    color: var(--accent-text);
-    border-color: var(--accent);
-  }
-  
-  .desktop-toggle[aria-pressed='true'] {
-    background: var(--tint);
     color: var(--accent-text);
     border-color: var(--accent);
   }

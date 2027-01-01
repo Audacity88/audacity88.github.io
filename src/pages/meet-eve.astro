@@ -1,8 +1,23 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import EvePage from '../components/EvePage.astro';
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const target = `${base}eve/`;
+const canonical = new URL(target, Astro.site);
 ---
 
-<Layout title="Meet Eve | Dan Gilles" description="Eve is Dan Gilles’s AI assistant. Call in English or Chinese to ask a question or leave a message. Eve routes inquiries and emails Dan a summary." robots="noindex">
-  <EvePage />
-</Layout>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meet Eve</title>
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={canonical.href} />
+    <meta name="robots" content="noindex" />
+  </head>
+  <body>
+    <p><a href={target}>Meet Eve</a></p>
+    <script is:inline define:vars={{ target }}>
+      location.replace(target + location.hash);
+    </script>
+  </body>
+</html>

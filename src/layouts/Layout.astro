@@ -34,6 +34,8 @@ const portfolio = !Astro.url.pathname.startsWith(`${base}daily-business/`);
 const home = Astro.url.pathname === base;
 const workSection = Astro.url.pathname === `${base}work-with-me/`;
 const workingOnSection = Astro.url.pathname === `${base}working-on/`;
+const dailyBusinessSection = Astro.url.pathname.startsWith(`${base}daily-business/`);
+const eveSection = Astro.url.pathname === `${base}eve/`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const preview = previewFor(Astro.url.pathname.slice(base.length).replace(/\/$/, ''));
 const socialImage = new URL(base + (preview?.file ?? 'og-card.png'), Astro.site);
@@ -130,6 +132,8 @@ const whereIAmJson = JSON.stringify(whereIAmPayload).replaceAll('<', '\\u003c');
         <a href={`${base}background/`} aria-current={Astro.url.pathname === `${base}background/` ? 'page' : undefined}>Background</a>
         <a href={`${base}work-with-me/`} aria-current={workSection ? 'page' : undefined}>Work with me</a>
         <a href={`${base}working-on/`} aria-current={workingOnSection ? 'page' : undefined}>Working on</a>
+        <a href={`${base}daily-business/`} aria-current={dailyBusinessSection ? 'page' : undefined}>Daily business</a>
+        <a href={`${base}eve/`} aria-current={eveSection ? 'page' : undefined}>Eve</a>
         <a href={`${base}#contact`}>Contact</a>
       </nav>
       <DesktopToggle />

@@ -50,6 +50,34 @@ const learningParagraphs = filled(entry.learnings) ? entry.learnings.split(/\n\n
           </div>
         </section>
       )}
+      {entry.day === 1 && (
+        <section class="approval-flow">
+          <h2>Approval flow</h2>
+          <p>Eve drafts a reply in chat and waits. I choose Approve & send, Decline, or Something else before anything goes out.</p>
+          <figure>
+            <img
+              src={`${base}images/daily-business/approval-card-before-cropped.png`}
+              width="1175"
+              height="724"
+              alt="Eve staging chat showing Bob's test message, a suggested reply, and the choices Approve & send, Decline, and Something else."
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>Before clicking Approve & send on Bob's test message.</figcaption>
+          </figure>
+          <figure>
+            <img
+              src={`${base}images/daily-business/approval-card-after-cropped.png`}
+              width="1175"
+              height="576"
+              alt="Eve staging chat after Approve & send was chosen for Bob's test message."
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>After clicking Approve & send on Bob's test message.</figcaption>
+          </figure>
+        </section>
+      )}
       {summaryParagraphs.length > 0 && (
         <section>
           <h2>Summary</h2>

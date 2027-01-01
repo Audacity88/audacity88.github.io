@@ -68,7 +68,7 @@ The `count` field has `display: true` and the approved label `750+ merged pull r
 
 ## Update the daily business journal
 
-Edit `daily-business.json`. Each object is one public entry. `day` becomes the static route `/daily-business/day-<n>/`. Keep `status` as `Work in progress` or `Complete`. Leave `demo` or `learnings` empty to hide those sections. `daily-business.ts` validates the list at build time. Adding Day 2 is a new object in the JSON file; the index, entry page, and sitemap pick it up automatically.
+Edit `daily-business.json`. Each object is one public entry. `day` becomes the static route `/daily-business/day-<n>/`. Keep `status` as `Work in progress` or `Complete`. Leave `demo` or `learnings` empty to hide those sections. `spendCents` is extra cash spend, not allocated subscription cost. Optional `tokensUsed`, `apiPriceEquivalent`, and `copilotCredits` record measured usage separately from cash totals. Day 1 approval-card captures live in `public/images/daily-business/`. `daily-business.ts` validates the list at build time. Adding Day 2 is a new object in the JSON file; the index, entry page, and sitemap pick it up automatically.
 
 ## Check changes
 
