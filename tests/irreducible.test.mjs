@@ -9,7 +9,7 @@ test('Irreducible Vite app is configured for the /irreducible/ public path', () 
   assert.match(config, /base:\s*'\/irreducible\/'/);
   assert.match(html, /data-theme="dark"/);
   assert.match(html, /href="\.\/favicon\.svg"/);
-  assert.match(html, /content="\.\/og\.jpg"/);
+  assert.match(html, /content="https:\/\/dangilles\.dev\/irreducible\/og\.jpg"/);
   assert.match(data, /"pyphi_version": "2\.0\.0rc5\.dev1415\+g00b5adaf4"/);
 });
 

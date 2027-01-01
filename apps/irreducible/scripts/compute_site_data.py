@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Compute exact IIT 4.0 (2026) data for every 3-unit network and binary state.
 
-Run: cd /workspace/pyphi-playground && .venv/bin/python compute_site_data.py
+Run: .venv/bin/python compute_site_data.py
 """
 import os
 
