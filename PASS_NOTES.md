@@ -1299,6 +1299,16 @@ Raised the `global.css` header wrap breakpoint to 1180px so Daily Business pages
 
 Node 24.24.0 `npm test` passed 86 tests. `npx astro check` reported 0 errors, 0 warnings, and 10 existing hints. `npm run build` passed, and the link check covered 926 local references across 30 HTML pages with zero broken links. The repository activity refresh succeeded and its generated `repo-pulse.json` change was excluded. Headless Chrome checked the homepage and `/daily-business/` at 1280×800, 820×800, 768×800, and 375×812: no horizontal overflow, no multi-line nav labels, and the theme control stayed inside the header. `/consulting/#offers-title` still maps to `/work-with-me/#work-title`. No Lighthouse run, physical device, call, or email.
 
+## Day 1 screenshot tap-to-zoom
+
+Made the Day 1 approval-card screenshots on `/daily-business/day-1/` tap-to-zoom. Each figure keeps its caption and alt text, and the image is wrapped in a link to the full PNG so the capture still opens without JavaScript. With JavaScript, a native `<dialog>` lightbox follows the `/art/` pattern: close button, backdrop click, Escape, and focus return to the thumbnail. The lightbox shows the 1175px capture at full size in a scrollable, pinch-friendly stage, plus an Open full size link. Reduced-motion preferences disable dialog animation. The original non-notebook portfolio design is unchanged.
+
+`facts.md` was not on this machine. `src/data/experience.json` was re-read and left unchanged, including approval flags and demo/pilot wording.
+
+Node 24.24.0 `npm test` passed 86 tests. `npx astro check` reported 0 errors, 0 warnings, and 10 existing hints. `npm run build` passed, and the link check covered 928 local references across 30 HTML pages with zero broken links. The later repository activity refresh hit GitHub rate limits; the generated `repo-pulse.json` change was excluded. Headless Chrome opened `/daily-business/day-1/` at 1280×800 and 375×812, opened both screenshots in the lightbox, closed with Escape, the close button, and the backdrop, restored focus, found no console errors, and found no horizontal page overflow. On mobile the full-size image stayed 1175px wide and the stage scrolled sideways so the chat text could be read. No Lighthouse run, physical device, call, or email.
+
+Follow-up: the lightbox now resets the stage scroll after `showModal()`, so reopening a screenshot at 375px starts at the top-left instead of the previous pan offset. Headless Chrome confirmed that reset for the same screenshot and the other screenshot. `npm test`, `npx astro check`, and `npm run build` still passed.
+
 ## Irreducible explainer at `/irreducible/`
 
 Added the standalone Vite/React Irreducible source under `apps/irreducible/`. The portfolio build installs that app, sets Vite `base` to `/irreducible/`, and copies the static output into `public/irreducible/` so Astro publishes it at `/irreducible/`. Hashed JS/CSS load from `/irreducible/assets/`. Favicon and Open Graph image use relative paths. The bundled PyPhi 2.0 `site_data.json`, dark-mode default, Light/Dark toggle, animations, and interactive scenes stay in the app. The locked eight-project list, sitemap, and `/daily-business/day-1/` are unchanged. Like `/witness-lexington/`, the standalone page is served from `public/` and stays out of the sitemap.

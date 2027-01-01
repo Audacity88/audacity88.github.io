@@ -3,6 +3,7 @@ import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import JournalLedger from '../../components/JournalLedger.astro';
 import JournalLayout from '../../layouts/JournalLayout.astro';
 import JournalArt from '../../components/JournalArt.astro';
+import ShotLightbox from '../../components/ShotLightbox.astro';
 import { dailyBusinessEntries, dayLabel, entrySlug, filled } from '../../data/daily-business';
 
 export const getStaticPaths = (() => dailyBusinessEntries.map((entry) => ({
@@ -55,25 +56,37 @@ const learningParagraphs = filled(entry.learnings) ? entry.learnings.split(/\n\n
           <h2>Approval flow</h2>
           <p>Eve drafts a reply in chat and waits. I choose Approve & send, Decline, or Something else before anything goes out.</p>
           <figure>
-            <img
-              src={`${base}images/daily-business/approval-card-before-cropped.png`}
-              width="1175"
-              height="724"
-              alt="Eve staging chat showing Bob's test message, a suggested reply, and the choices Approve & send, Decline, and Something else."
-              loading="lazy"
-              decoding="async"
-            />
+            <a
+              class="shot-open"
+              href={`${base}images/daily-business/approval-card-before-cropped.png`}
+              aria-label="View full-size screenshot: Before clicking Approve & send on Bob's test message."
+            >
+              <img
+                src={`${base}images/daily-business/approval-card-before-cropped.png`}
+                width="1175"
+                height="724"
+                alt="Eve staging chat showing Bob's test message, a suggested reply, and the choices Approve & send, Decline, and Something else."
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
             <figcaption>Before clicking Approve & send on Bob's test message.</figcaption>
           </figure>
           <figure>
-            <img
-              src={`${base}images/daily-business/approval-card-after-cropped.png`}
-              width="1175"
-              height="576"
-              alt="Eve staging chat after Approve & send was chosen for Bob's test message."
-              loading="lazy"
-              decoding="async"
-            />
+            <a
+              class="shot-open"
+              href={`${base}images/daily-business/approval-card-after-cropped.png`}
+              aria-label="View full-size screenshot: After clicking Approve & send on Bob's test message."
+            >
+              <img
+                src={`${base}images/daily-business/approval-card-after-cropped.png`}
+                width="1175"
+                height="576"
+                alt="Eve staging chat after Approve & send was chosen for Bob's test message."
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
             <figcaption>After clicking Approve & send on Bob's test message.</figcaption>
           </figure>
         </section>
@@ -96,5 +109,6 @@ const learningParagraphs = filled(entry.learnings) ? entry.learnings.split(/\n\n
       )}
     </div>
     </div>
+    {entry.day === 1 && <ShotLightbox />}
   </main>
 </JournalLayout>
