@@ -1276,3 +1276,9 @@ Day 1 extra cash spend is `$0`. The ledger now shows 36.7M tokens used in Eve co
 `facts.md` was not on this machine. `src/data/experience.json` was re-read and left unchanged, including approval flags and demo/pilot wording.
 
 Node 24.24.0 `npm test` passed 86 tests. `npx astro check` reported 0 errors, 0 warnings, and 10 existing hints. `npm run build` passed, and the link check covered 924 local references across 30 HTML pages with zero broken links. The repository activity refresh succeeded and its generated `repo-pulse.json` change was excluded. Headless Chrome at 1280×800 and 375×812 confirmed the Desktop toggle and `:desktop` open `/universe/`, both daily-business ledgers show `$0` spend plus the token figures, `/now/` lands on `/working-on/`, `/meet-eve/` lands on `/eve/`, `/work-with-me/` has no `noindex`, `/consulting/#ai-phone-line` keeps that hash, `/consulting/#offers-title` maps to `#work-title`, and the top nav stays unclipped. At 1280 the nav is one row; at 375 it wraps to two rows with no horizontal overflow. No Lighthouse run, physical device, call, or email.
+
+## 2027-01-02: Homepage style choices
+
+Restored Classic as the homepage default, kept the grid design as Grid, and added Press with serif headings and paper tones. The theme menu saves homepage style separately from the color palette. Other routes keep their previous styling. Reviewed experience flags and pilot wording against the brief and recorded approvals; no content changes.
+
+Mac mini: npm ci, npm run build, 916 link checks across 30 pages and all 85 tests passed. Offline Chrome confirmed the default, switching and persistence, menu bounds, Escape and Background isolation at 320, 390, 768 and 1440px with light and dark system preferences represented. No physical device or Lighthouse checks. Generated activity data excluded.

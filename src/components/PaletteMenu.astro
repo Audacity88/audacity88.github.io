@@ -1,4 +1,5 @@
 ---
+const { home = false } = Astro.props;
 // Icon-only palette picker with persisted preference. Names live in aria-label and the tooltip.
 const palettes = [
   { id: 'system', name: 'Auto', icon: '<circle cx="10" cy="10" r="7" /><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor" />' },
@@ -16,6 +17,11 @@ const palettes = [
     ))}
   </button>
   <div class="palette-menu" id="palette-menu" role="group" aria-label="Theme" hidden>
+    {home && <div class="home-styles" role="group" aria-label="Homepage style">
+      {['Classic', 'Grid', 'Press'].map(name => (
+        <button type="button" data-home-choice={name.toLowerCase()}>{name}</button>
+      ))}
+    </div>}
     {palettes.map(({ id, name, icon }) => (
       <button type="button" class="palette-option" data-palette={id} aria-label={name} data-tip={name}>
         <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false" set:html={icon} />
@@ -45,6 +51,23 @@ const palettes = [
     const options = document.querySelectorAll<HTMLButtonElement>('.palette-option');
     
     if (!button || !menu) return;
+
+    const grid = document.querySelector<HTMLLinkElement>('#home-grid');
+    const styles = menu.querySelectorAll<HTMLButtonElement>('[data-home-choice]');
+    function markStyle(style: string) {
+      styles.forEach(choice => choice.setAttribute('aria-pressed', String(choice.dataset.homeChoice === style)));
+    }
+    markStyle(document.documentElement.dataset.homeStyle ?? 'classic');
+    styles.forEach(choice => choice.addEventListener('click', () => {
+      const style = choice.dataset.homeChoice;
+      if (!grid || !style) return;
+      grid.media = style === 'grid' ? 'screen' : 'not all';
+      document.documentElement.dataset.homeStyle = style;
+      markStyle(style);
+      try {
+        localStorage.setItem('portfolio-home-style', style);
+      } catch {}
+    }));
     
     const initialPalette = document.documentElement.dataset.palette;
     let palette: Palette = (initialPalette && Object.keys(paletteNames).includes(initialPalette))
@@ -217,6 +240,34 @@ const palettes = [
     background: var(--surface);
     box-shadow: var(--shadow);
   }
+
+  .palette-menu:has(.home-styles) {
+    display: grid;
+    grid-template-columns: repeat(5, 44px);
+    border-radius: 1rem;
+    gap: .25rem 0;
+  }
+
+  .home-styles {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding-bottom: .25rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .home-styles button {
+    min-height: 44px;
+    border: none;
+    border-radius: .75rem;
+    color: var(--text);
+    background: transparent;
+    font-size: .85rem;
+    font-weight: 600;
+  }
+
+  .home-styles button:hover { background: var(--tint); }
+  .home-styles button[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); }
 
   .palette-option {
     display: grid;
