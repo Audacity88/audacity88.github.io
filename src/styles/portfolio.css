@@ -64,7 +64,7 @@ main.container h1, #field .hero h1 {
   letter-spacing: -.067em;
   overflow-wrap: anywhere;
 }
-main.container :is(#hire-title,#property-title,#eve-title) { font-size: clamp(2.1rem, 4.6vw, 4.5rem); }
+main.container :is(h1#working-title, h1#eve-title) { font-size: clamp(2.1rem, 4.6vw, 4.5rem); }
 main.container h1 em, #field .hero h1 span {
   color: var(--accent-text);
   font: italic bold 1.05em/1 Georgia,serif;

@@ -1248,3 +1248,21 @@ Node 24.24.0 build checked 1,072 references in 30 HTML pages. All 85 tests passe
 Recorded estimated time, allocated spend and cash net separately. Both journal routes share a 1200 × 630 card and distinguish Eve’s website launch from the existing assistant. Added the live app beside Eve’s setup link. Votes use the public Worker, remember only confirmed choices and keep the email request in a dialog.
 
 Node 24.24.0 build checked 1,072 local references across 30 pages. All 85 tests passed. The optional repository activity refresh hit public API rate limits and its generated changes were excluded. Reviewed experience flags and pilot wording against the brief. Headless Chrome at 320, 390, 768 and 1440 px verified fixed control positions, overlay, switching, reload and offline handling with simulated votes. Live GET and CORS preflight passed. No production votes or emails submitted. No physical device or Discord client check.
+
+## Background stack, folded resume, and route cleanup
+
+Stacked the selected ZeroClaw pull requests on `/background/` with click, tap, keyboard, and a counter. Folded the resume into `/background/#resume` and redirected `/resume/` there. Moved consulting onto `/work-with-me/`, redirected `/consulting/` and `/offers/`, and removed `/hire/`. Turned `/property/` into `/working-on/` with the existing property copy as one section. Kept Work with me in the top nav and removed Consulting and Hire from the footer. Replaced the homepage phone-line number with a Meet Eve link. Reworked the homepage service scenes into one progression: sort the work, two to four weeks, then an agent with limits. Kept the original portfolio layout.
+
+`facts.md` was not on this machine, so experience copy was checked against `src/data/experience.json` only. Approval flags and demo/pilot wording were left unchanged. `/work-with-me/` still lists the earlier track lengths of one to two weeks and three to six weeks.
+
+Node 24.24.0 `npm test`, `npx astro check`, and `npm run build` passed. The link check covered 913 local references across 30 HTML pages. `astro check` reported 0 errors, 0 warnings, and 10 existing hints. The repository activity refresh succeeded and its generated `repo-pulse.json` change was excluded. Headless Chrome checked the homepage, background, working-on, and work-with-me pages at 1280×800 and 375×812, including the PR stack, resume expand, Meet Eve link, nav, and footer. No Lighthouse run, physical device, call, or email.
+
+## Review follow-up: print, focus, headings, and redirect canonicals
+
+Keyboard navigation on the ZeroClaw stack now moves focus to the newly active pull-request link when the previous card link had focus. Previous and Next keep focus when those buttons change the card. Printing `/background/` hides the About and Open-source sections, keeps the name and resume, and shows the full resume even when the details element is closed. Working-on section headings for Eve and property keep their local sizes; the Meet Eve page title is unchanged. `/consulting/`, `/resume/`, and `/property/` canonicals now use the configured site origin and base path.
+
+The homepage still says “Two to four weeks” for the first service step, as requested. `/work-with-me/` still lists the earlier published track lengths of one to two weeks and three to six weeks.
+
+`facts.md` was still unavailable. `src/data/experience.json` was re-read and left unchanged, including approval flags and demo/pilot wording.
+
+Node 24.24.0 `npm test`, `npx astro check`, and `npm run build` passed again. The link check covered 916 local references across 30 HTML pages. Headless Chrome measured working-on headings at 1280 and 375, confirmed Eve page title sizing, moved stack focus with ArrowRight, kept button focus on Next, and confirmed print media shows the closed resume body while hiding About and Open-source. No Lighthouse run.

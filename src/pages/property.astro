@@ -1,112 +1,24 @@
 ---
-import Layout from '../layouts/Layout.astro';
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const target = `${base}working-on/#property`;
+const canonical = new URL(`${base}working-on/`, Astro.site);
+canonical.hash = 'property';
 ---
 
-<Layout title="Building an AI platform for property operations in China | Dan Gilles" description="Helping a property operator in China identify US advisers and implementation partners to build a platform for property teams based on US experience.">
-  <main id="main" class="container" tabindex="-1">
-    <section class="section property-intro" aria-labelledby="property-title">
-      <p class="eyebrow">Property / AI</p>
-      <h1 id="property-title">Building an AI platform for property operations in China</h1>
-      <p>I'm helping a Chinese property operator that manages about 200 residential communities in China to identify US advisers and implementation partners. The goal is to build a platform for property teams in the Chinese market, drawing on experience from people who have put these systems to work in the US.</p>
-      <p>The operator already has a significant amount of data and wants to make better use of it with AI. Meanwhile the state of adoption in the US real estate market is uneven: most US operators have tried it, but few have finished rolling it out (<a href="https://www.globenewswire.com/news-release/2026/07/29/3335276/0/en/eliseai-unveils-new-state-of-ai-in-multifamily-report-85-see-reduced-operating-expenses.html">1</a>)</p>
-    </section>
-
-    <section class="section property-contact" aria-labelledby="property-contact-title">
-      <h2 id="property-contact-title">Get in touch</h2>
-      <p>I would like to talk to experts in this field (operators, developers, proptech founders, software engineers, etc.) about their experiences and potential connection/consultancy/partnership opportunities. If you've done this kind of work and would like to explore working together, please email <a href="mailto:dan@dangilles.dev">dan@dangilles.dev</a>.</p>
-    </section>
-  </main>
-</Layout>
-
-<style>
-  .property-intro {
-    max-width: 48rem;
-    padding-bottom: 2.5rem;
-  }
-
-  .property-intro p {
-    max-width: 62ch;
-    margin-top: 1.15rem;
-    line-height: 1.65;
-  }
-
-  .property-research {
-    max-width: 48rem;
-  }
-
-  .property-research h2 {
-    font-size: 1.5rem;
-    margin-bottom: 0.75rem;
-    letter-spacing: -0.02em;
-    line-height: 1.2;
-  }
-
-  .property-research p {
-    margin: 0.75rem 0;
-    line-height: 1.6;
-  }
-
-  .property-research a {
-    overflow-wrap: anywhere;
-  }
-
-  .property-looking {
-    max-width: 48rem;
-  }
-
-  .property-looking h2 {
-    font-size: 1.5rem;
-    margin-bottom: 0.75rem;
-    letter-spacing: -0.02em;
-    line-height: 1.2;
-  }
-
-  .property-looking p {
-    margin: 0.75rem 0;
-    line-height: 1.6;
-  }
-
-  .property-contact {
-    max-width: 48rem;
-    margin-top: 2.5rem;
-  }
-
-  .property-contact h2 {
-    font-size: 1.5rem;
-    margin-bottom: 0.75rem;
-    letter-spacing: -0.02em;
-    line-height: 1.2;
-  }
-
-  .property-contact p {
-    margin: 0.75rem 0;
-    line-height: 1.6;
-  }
-
-  .property-contact a {
-    overflow-wrap: anywhere;
-  }
-
-  @media (max-width: 768px) {
-    .property-intro {
-      max-width: 100%;
-      padding-bottom: 1.5rem;
-    }
-
-    .property-intro h1 {
-      font-size: clamp(2.05rem, 8.5vw, 2.6rem);
-    }
-
-    .property-research,
-    .property-looking,
-    .property-contact {
-      max-width: 100%;
-    }
-
-    .property-research h2,
-    .property-looking h2,
-    .property-contact h2 {
-      font-size: 1.35rem;
-    }
-  }
-</style>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>What I'm working on</title>
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={canonical.href} />
+    <meta name="robots" content="noindex" />
+  </head>
+  <body>
+    <p><a href={target}>What I'm working on</a></p>
+    <script is:inline define:vars={{ target }}>
+      location.replace(target);
+    </script>
+  </body>
+</html>

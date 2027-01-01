@@ -15,6 +15,8 @@
   p { orphans: 3; widows: 3; }
   a { text-decoration: none; }
   .container { width: 100%; max-width: none; }
+  main.background > #about,
+  main.background > #open-source { display: none !important; }
   .skip-link, .site-header nav, .theme-control, .site-footer,
   .hero-note, .hero-actions, .hero-scroll, .accent-mark,
   .project-media, .project-card-media, #captures,

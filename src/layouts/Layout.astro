@@ -31,7 +31,8 @@ const {
 const robotsContent = robots ?? (noindex ? 'noindex, follow' : undefined);
 const base = import.meta.env.BASE_URL;
 const portfolio = !Astro.url.pathname.startsWith(`${base}daily-business/`);
-const consultingSection = [`${base}consulting/`, `${base}work-with-me/`].includes(Astro.url.pathname);
+const workSection = Astro.url.pathname === `${base}work-with-me/`;
+const workingOnSection = Astro.url.pathname === `${base}working-on/`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const preview = previewFor(Astro.url.pathname.slice(base.length).replace(/\/$/, ''));
 const socialImage = new URL(base + (preview?.file ?? 'og-card.png'), Astro.site);
@@ -120,10 +121,8 @@ const whereIAmJson = JSON.stringify(whereIAmPayload).replaceAll('<', '\\u003c');
       <nav aria-label="Main navigation">
         <a href={`${base}#projects`} aria-current={Astro.url.pathname.startsWith(`${base}projects/`) ? 'location' : undefined}>Projects</a>
         <a href={`${base}background/`} aria-current={Astro.url.pathname === `${base}background/` ? 'page' : undefined}>Background</a>
-        <a href={`${base}resume/`} aria-current={Astro.url.pathname === `${base}resume/` ? 'page' : undefined}>Resume</a>
-        <a href={`${base}consulting/`} aria-current={consultingSection ? (Astro.url.pathname.endsWith('/consulting/') ? 'page' : 'location') : undefined}>Consulting</a>
-        {portfolio && <a href={`${base}hire/`} aria-current={Astro.url.pathname === `${base}hire/` ? 'page' : undefined}>Hire</a>}
-        <a href={`${base}property/`} aria-current={Astro.url.pathname === `${base}property/` ? 'page' : undefined}>Property</a>
+        <a href={`${base}work-with-me/`} aria-current={workSection ? 'page' : undefined}>Work with me</a>
+        <a href={`${base}working-on/`} aria-current={workingOnSection ? 'page' : undefined}>Working on</a>
         <a href={`${base}#contact`}>Contact</a>
       </nav>
       <DesktopToggle />
@@ -135,10 +134,6 @@ const whereIAmJson = JSON.stringify(whereIAmPayload).replaceAll('<', '\\u003c');
     <footer class="site-footer container">
       <a class="footer-name" href={base}>Dan Gilles<span aria-hidden="true">.</span></a>
       <span>Built with Astro. No tracking.</span>
-      {portfolio && <nav aria-label="Work">
-        <a href={`${base}consulting/`}>Consulting</a>
-        <a href={`${base}hire/`}>Hire</a>
-      </nav>}
       <a href={`${base}art/`}>Art</a>
       <span class="command-hint" id="command-hint">Press <kbd>:</kbd> for commands</span>
       <a href="#main">Back to top <span aria-hidden="true">↑</span></a>

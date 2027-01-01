@@ -7,7 +7,7 @@ import { BAR_STEPS, MOODS, STEP } from '../src/lib/field/score.ts';
 const source = (path) => readFileSync(new URL(`../src/${path}`, import.meta.url), 'utf8');
 const field = source('components/Field.astro');
 const stage = source('lib/field/stage.ts');
-const consulting = source('pages/consulting.astro');
+const consulting = source('pages/work-with-me.astro');
 const box = () => [[-1, -0.5], [1, -0.5], [1, 0.5], [-1, 0.5]];
 const make = {
   brief: (n, r) => forms.brief(n, r),
@@ -51,15 +51,23 @@ test('islands match the visible projects in order', () => {
 });
 
 test('each service scene links to a real offer and repeats its published terms', () => {
-  const links = [...field.matchAll(/consulting\/#([a-z-]+)/g)].map((match) => match[1]);
-  assert.deepEqual(links, ['ai-workflow-audit', 'agent-team-setup', 'ai-phone-line', 'fractional-ai-engineer', 'grok-bot-setup']);
-  for (const id of links) assert.ok(consulting.includes(`id="${id}"`), id);
+  const links = [...field.matchAll(/work-with-me\/#([a-z-]+)/g)].map((match) => match[1]);
+  assert.deepEqual(links, ['ai-phone-line', 'fractional-ai-engineer', 'grok-bot-setup']);
+  for (const id of links) assert.ok(consulting.includes(`anchor: '${id}'`) || consulting.includes(`id="${id}"`), id);
+  assert.equal([...field.matchAll(/href=\{`\$\{base\}work-with-me\/`\}/g)].length, 3);
+  assert.ok(field.includes('AI workflow audit'));
+  assert.ok(field.includes('Agent team setup'));
+  assert.match(field, /First, sort the work/);
+  assert.match(field, /Two to four weeks/);
+  assert.match(field, /Then an agent with limits/);
+  assert.doesNotMatch(field, /Three to six weeks/);
   assert.match(field, /\$500 one-time/);
   assert.match(consulting, /\$500 one-time/);
   assert.match(field, /\$300 to \$600/);
-  assert.match(consulting, /\$300-600/);
-  const phone = /tel:\+\d+/;
-  assert.equal(field.match(phone)[0], consulting.match(phone)[0]);
+  assert.match(consulting, /\$300[–-]600/);
+  assert.match(field, /href=\{`\$\{base\}eve\/`\}/);
+  assert.doesNotMatch(field, /tel:\+18722594604|\+1 \(872\) 259-4604/);
+  assert.match(consulting, /tel:\+18722594604/);
 });
 
 test('music is synthesised, starts only from a press, and can be muted', () => {
@@ -112,9 +120,10 @@ test('the home page is the tour, and every section that left it has a new addres
   assert.match(home, /<noscript>[\s\S]*<li id=\{id\}><a href=\{href\}>[\s\S]*<\/noscript>/);
   const background = source('pages/background.astro');
   for (const id of ['about', 'open-source']) assert.ok(background.includes(`id="${id}"`), id);
-  assert.ok(source('pages/resume.astro').includes('id="resume-experience-title"'));
-  // Projects, roles, and services stay on their own pages instead of being repeated here.
-  assert.doesNotMatch(background, /ProjectCard|ExperienceTimeline|consulting-strip/);
+  assert.ok(source('components/ResumeSection.astro').includes('id="resume-experience-title"'));
+  assert.ok(background.includes('ResumeSection'));
+  // Projects and services stay on their own pages instead of being repeated here.
+  assert.doesNotMatch(background, /ProjectCard|consulting-strip/);
 });
 
 test('the consulting page keeps the handover sentence and leaves out the withdrawn review', () => {

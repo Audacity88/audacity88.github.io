@@ -8,7 +8,7 @@ Content approval and project verification are still in progress. GitHub Pages is
 
 ## The field
 
-The home page opens with a tour drawn by one particle field in WebGL. A strange attractor stands for an ambiguous brief, and the same particles rearrange into a diagram for each service, the prompt-cache result, and the eight projects. The tour is the whole home page. `/background/` holds what no other page covers: background and education, and selected open-source work. Roles are on `/resume/`, services on `/consulting/`, and each project has its own page. A small script in `src/pages/index.astro` forwards the old home page anchors. Without JavaScript, they land on matching links at the end of the tour.
+The home page opens with a tour drawn by one particle field in WebGL. A strange attractor stands for an ambiguous brief, and the same particles rearrange into a diagram for each service, the prompt-cache result, and the eight projects. The tour is the whole home page. `/background/` holds what no other page covers: background and education, the resume, and selected open-source work. Services are on `/work-with-me/`, current work is on `/working-on/`, and each project has its own page. A small script in `src/pages/index.astro` forwards the old home page anchors. Without JavaScript, they land on matching links at the end of the tour.
 
 `SectionStatus`, `TerminalFetch`, `ProjectCard`, `ProjectDemo`, and `src/data/tested.json` stay in the source but are not on any page in this version.
 
@@ -42,7 +42,7 @@ npm run preview
 
 Run `npm run check:links` to recheck existing build output. The checker reads the built canonical URL and checks local page links, fragments, assets, sitemap entries, and manifest URLs, including links on the 404 page. It does not request external services or verify project demos. CI runs it as part of `npm run build`.
 
-The home page prints the tour's text on about three pages. Print `/resume/` for experience, education, and contact details. Project detail pages also have compact print layouts. The site's manifest uses the configured base path and existing SVG favicon; it adds no service worker or offline behavior.
+The home page prints the tour's text on about three pages. Print the resume section on `/background/#resume` for experience, education, and contact details. Project detail pages also have compact print layouts. The site's manifest uses the configured base path and existing SVG favicon; it adds no service worker or offline behavior.
 
 ## Edit content
 
@@ -118,7 +118,7 @@ For another repository subpath, set `PUBLIC_BASE_PATH` to its path with leading 
 
 Use the same environment variables for `dev`, `build`, and `preview`. For example, after the root build above, run `PUBLIC_BASE_PATH=/ npm run preview` and open the root URL printed by Astro. Internal assets and the resume link use Astro's base URL.
 
-Canonical URLs, Open Graph and Twitter image URLs, `sitemap.xml`, and `robots.txt` use these settings. The sitemap lists the home page, consulting, background, property, now, resume, art, and all visible project pages. `/offers/` is a noindex refresh page that points at `/consulting/` and is not listed in the sitemap. The custom `404.html` has `noindex` and links back to the portfolio.
+Canonical URLs, Open Graph and Twitter image URLs, `sitemap.xml`, and `robots.txt` use these settings. The sitemap lists the home page, work with me, background, working on, now, art, and all visible project pages. `/offers/`, `/consulting/`, `/resume/`, and `/property/` are noindex refresh pages and are not listed in the sitemap. The custom `404.html` has `noindex` and links back to the portfolio.
 
 Indexable pages also publish `llms.txt` and Markdown copies of the same public pages, including `/projects/<id>/index.md` for each locked project. HTML stays the canonical human version. These files help agents that already fetch the site; they do not make Google Search use a special AI index, and GitHub Pages cannot negotiate `Accept: text/markdown`.
 
@@ -150,6 +150,6 @@ The workflow expects Pages to be enabled beforehand and fails if that prerequisi
 
 ## Update the resume
 
-The HTML resume lives at `/resume/` under the configured base path. The home-page hero and main navigation link to it, and the sitemap includes it. Edit experience through `src/data/experience.json`; the summary, skills, education, and languages in `src/pages/resume.astro` must also match `facts.md`.
+The HTML resume lives in the expandable section at `/background/#resume`. `/resume/` redirects there. Edit experience through `src/data/experience.json`; the summary, skills, education, and languages in `src/components/ResumeSection.astro` must also match `facts.md`.
 
 Use the resume's Print / save PDF button or the browser's print command. The print layout removes site navigation and controls, prints profile URLs, and retains all experience and client fallbacks. Verified as one page on A4 and Letter in Chrome at 100% scale with browser headers and footers disabled. Other print settings can change pagination. No separate PDF is published. The page stays readable without JavaScript; use the browser's print command in that case.

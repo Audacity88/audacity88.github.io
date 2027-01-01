@@ -200,7 +200,7 @@ test('built resume preserves experience copy and client approval fallbacks', {
   skip: !existsSync(new URL('../dist/', import.meta.url)) && 'No build yet',
 }, () => {
   const experience = read('experience');
-  for (const path of ['resume/index.html']) {
+  for (const path of ['background/index.html']) {
     const html = readFileSync(new URL(`../dist/${path}`, import.meta.url), 'utf8');
     assert.doesNotMatch(html, /\[CLIENT:|needs Dan OK/i, 'Never render approval placeholders');
     for (const role of experience.roles) {
@@ -286,7 +286,7 @@ test('built pages retain the locked project list, evidence, attribution, and app
   assert.deepEqual([...home.matchAll(/<li[^>]*data-island="([^"]+)"/g)].map((match) => match[1]), expectedIds);
   assert.deepEqual(readdirSync(new URL('projects/', root)).sort(), [...expectedIds].sort());
   const journal = JSON.parse(readFileSync(new URL('../src/data/daily-business.json', import.meta.url), 'utf8'));
-  const indexedPaths = ['', 'consulting/', 'hire/', 'background/', 'property/', 'now/', 'resume/', 'art/', 'eve/', 'daily-business/', ...journal.slice().sort((a, b) => b.day - a.day).map((entry) => `daily-business/day-${entry.day}/`), ...expectedIds.map((id) => `projects/${id}/`)];
+  const indexedPaths = ['', 'work-with-me/', 'background/', 'working-on/', 'now/', 'art/', 'eve/', 'daily-business/', ...journal.slice().sort((a, b) => b.day - a.day).map((entry) => `daily-business/day-${entry.day}/`), ...expectedIds.map((id) => `projects/${id}/`)];
   const unindexedPaths = ['meet-eve/'];
   const locations = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
   assert.deepEqual(locations, indexedPaths.map((path) => new URL(path, base).href));
@@ -366,20 +366,19 @@ test('built pages retain the locked project list, evidence, attribution, and app
   inspect(root);
 });
 
-test('work with me demo stays out of the nav and sitemap and is a command', () => {
+test('work with me is the consulting page, in the nav and sitemap, and a command', () => {
   const page = readFileSync(new URL('../src/pages/work-with-me.astro', import.meta.url), 'utf8');
   const consulting = readFileSync(new URL('../src/pages/consulting.astro', import.meta.url), 'utf8');
   const sitemap = readFileSync(new URL('../src/pages/sitemap.xml.ts', import.meta.url), 'utf8');
   const layout = readFileSync(new URL('../src/layouts/Layout.astro', import.meta.url), 'utf8');
   const palette = readFileSync(new URL('../src/components/CommandPalette.astro', import.meta.url), 'utf8');
   const nav = layout.slice(layout.indexOf('<nav'), layout.indexOf('</nav>'));
-  const hire = new URL('../src/pages/hire.astro', import.meta.url);
 
   assert.match(page, /<h1 id="work-title">Work with me<\/h1>/);
-  assert.match(page, /robots="noindex"/);
-  assert.match(page, /noindex/);
-  assert.doesNotMatch(nav, /work-with-me/);
-  assert.doesNotMatch(sitemap, /work-with-me/);
+  assert.doesNotMatch(page, /robots="noindex"/);
+  assert.match(nav, /work-with-me/);
+  assert.doesNotMatch(layout.slice(layout.indexOf('<footer')), /work-with-me|consulting\/|hire\/|>Consulting<|>Hire</);
+  assert.match(sitemap, /work-with-me/);
   assert.match(palette, /name: 'work'/);
   assert.match(palette, /setLastCommand\(':work'\)/);
   assert.match(palette, /work-with-me\//);
@@ -404,23 +403,18 @@ test('work with me demo stays out of the nav and sitemap and is a command', () =
   assert.doesNotMatch(page, /\baction\s*=/);
   assert.doesNotMatch(page, /fetch\s*\(|XMLHttpRequest|sendBeacon|new\s+WebSocket/);
   assert.doesNotMatch(page, /I reply personally, usually within two business days/);
-  if (existsSync(hire)) {
-    const hirePage = readFileSync(hire, 'utf8');
-    assert.match(hirePage, /Need help with a project instead\?/);
-    assert.match(hirePage, /work-with-me\//);
-  }
+  assert.equal(existsSync(new URL('../src/pages/hire.astro', import.meta.url)), false);
 
   const built = new URL('../dist/work-with-me/index.html', import.meta.url);
   if (!existsSync(built)) return;
   const html = readFileSync(built, 'utf8');
-  assert.match(html, /<meta name="robots" content="noindex"\s*\/?>/);
-  assert.doesNotMatch(html, /content="noindex,\s*follow"/);
+  assert.doesNotMatch(html, /<meta name="robots" content="noindex"/);
   assert.doesNotMatch(html, /<form\b[^>]*\baction\s*=/i);
   assert.match(html, /mailto:dan@dangilles\.dev/);
   const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map((match) => match[1]).join('\n');
   assert.doesNotMatch(scripts, /fetch\s*\(|XMLHttpRequest|sendBeacon|new\s+WebSocket/);
   const builtSitemap = readFileSync(new URL('../dist/sitemap.xml', import.meta.url), 'utf8');
-  assert.doesNotMatch(builtSitemap, /work-with-me/);
+  assert.match(builtSitemap, /work-with-me/);
 });
 
 test('art page lists only sourced works with links back and stays out of the main nav', () => {
@@ -464,7 +458,7 @@ test('meet-eve stays an unlisted alias for the public Eve page', () => {
   assert.ok(page.includes('What Eve runs right now.'));
   assert.ok(page.includes('+1 (872) 259-4604'));
   assert.match(page, /href="tel:\+18722594604"/);
-  assert.ok(page.includes('consulting/#ai-phone-line'));
+  assert.ok(page.includes('work-with-me/#ai-phone-line'));
   assert.ok(page.includes('screens unwanted calls, takes messages, and sends structured call summaries.'));
   assert.ok(page.includes('Running a synthetic voice test suite for live call-handling flows, ticket creation, and status checks.'));
   assert.ok(page.includes('Eve in the browser'));
@@ -518,20 +512,20 @@ test('workshop diagram is embedded on meet-eve and is not its own page', () => {
   assert.match(diagram, /setAttribute\('aria-expanded', radio === selected \? 'true' : 'false'\)/);
 });
 
-test('consulting page is /consulting/ and /offers/ only refreshes to it', () => {
+test('consulting and offers redirect to /work-with-me/', () => {
   const consulting = readFileSync(new URL('../src/pages/consulting.astro', import.meta.url), 'utf8');
   const offers = readFileSync(new URL('../src/pages/offers.astro', import.meta.url), 'utf8');
   const sitemap = readFileSync(new URL('../src/pages/sitemap.xml.ts', import.meta.url), 'utf8');
-  assert.match(consulting, /<Layout /);
-  assert.match(consulting, /title="Consulting \| Dan Gilles"/);
+  assert.match(consulting, /work-with-me/);
+  assert.match(consulting, /noindex/);
   assert.doesNotMatch(offers, /Layout/);
-  assert.match(offers, /<meta http-equiv="refresh" content="0; url=\/consulting\/"\s*\/?>/);
-  assert.match(offers, /<link rel="canonical" href="https:\/\/dangilles\.dev\/consulting\/"\s*\/?>/);
+  assert.match(offers, /<meta http-equiv="refresh" content="0; url=\/work-with-me\/"\s*\/?>/);
+  assert.match(offers, /<link rel="canonical" href="https:\/\/dangilles\.dev\/work-with-me\/"\s*\/?>/);
   assert.match(offers, /<meta name="robots" content="noindex"\s*\/?>/);
-  assert.match(offers, /<a href="\/consulting\/">/);
-  assert.match(sitemap, /\$\{base\}consulting\//);
+  assert.match(offers, /<a href="\/work-with-me\/">/);
+  assert.doesNotMatch(sitemap, /\$\{base\}consulting\//);
   assert.doesNotMatch(sitemap, /offers\//);
-  assert.doesNotMatch(sitemap, /work-with-me/);
+  assert.match(sitemap, /work-with-me/);
   function walk(folder) {
     for (const entry of readdirSync(folder, { withFileTypes: true })) {
       const file = new URL(entry.name, folder);
@@ -569,7 +563,7 @@ test('cache breakdown is inline on the background page and is not a separate rou
   assert.match(breakdown, /aria-live="polite"/);
   assert.doesNotMatch(breakdown, /81\.8|93\.1|\b51\b/);
   assert.doesNotMatch(sitemap, /caching\//);
-  assert.match(sitemap, /\$\{base\}property\//);
+  assert.match(sitemap, /\$\{base\}working-on\//);
   assert.doesNotMatch(palette, /caching\//);
   assert.doesNotMatch(nav, /caching\//);
   const built = new URL('../dist/background/index.html', import.meta.url);
@@ -657,30 +651,27 @@ test('desktop mode keeps the locked eight projects, including Tono4', () => {
   assert.doesNotMatch(tonoWindow, /<iframe|demo url|\.png|\.webp/i);
 });
 
-test('hire page is full-time focused, links the public résumé, and keeps private details out', () => {
-  const hire = readFileSync(new URL('../src/pages/hire.astro', import.meta.url), 'utf8');
+test('hire page is removed and resume lives on background', () => {
+  assert.equal(existsSync(new URL('../src/pages/hire.astro', import.meta.url)), false);
   const sitemap = readFileSync(new URL('../src/pages/sitemap.xml.ts', import.meta.url), 'utf8');
-  assert.match(hire, /<Layout /);
-  assert.match(hire, /title="Hire me \| Dan Gilles"/);
-  assert.match(hire, /full-time role/);
-  assert.match(hire, /resume\.pdf/);
-  assert.match(hire, /mailto:dan@dangilles\.dev/);
-  assert.match(hire, /id="eyrie"/);
-  assert.match(hire, /id="commander"/);
-  assert.match(hire, /Need help with a project instead\?/);
-  assert.match(hire, /work-with-me\//);
-  assert.match(hire, /Based in San Francisco/);
-  assert.match(hire, /US on-site, hybrid, or US-remote/);
-  assert.match(hire, /San Francisco, Austin, and New York City/);
-  assert.match(hire, /US citizen, willing to relocate/);
-  assert.doesNotMatch(hire, /Singapore|remote or in Asia|team in Asia/i);
-  assert.match(sitemap, /\$\{base\}hire\//);
-  const field = readFileSync(new URL('../src/components/Field.astro', import.meta.url), 'utf8');
-  const now = readFileSync(new URL('../src/pages/now.astro', import.meta.url), 'utf8');
+  const resume = readFileSync(new URL('../src/pages/resume.astro', import.meta.url), 'utf8');
+  const background = readFileSync(new URL('../src/pages/background.astro', import.meta.url), 'utf8');
+  const layout = readFileSync(new URL('../src/layouts/Layout.astro', import.meta.url), 'utf8');
   const palette = readFileSync(new URL('../src/components/CommandPalette.astro', import.meta.url), 'utf8');
-  assert.match(field, /\$\{base\}hire\//);
-  assert.match(now, /\$\{base\}hire\//);
-  assert.match(palette, /name: 'hire'/);
-  assert.match(palette, /\$\{base\}hire\//);
-  assert.doesNotMatch(hire, /superbuilders|gmail\.com|\+?1[ -(]*\d{3}[ -)]*\d{3}[ -]?\d{4}/i, 'No employer name, personal email or phone numbers');
+  const property = readFileSync(new URL('../src/pages/property.astro', import.meta.url), 'utf8');
+  const working = readFileSync(new URL('../src/pages/working-on.astro', import.meta.url), 'utf8');
+  assert.doesNotMatch(sitemap, /\$\{base\}hire\//);
+  assert.doesNotMatch(sitemap, /\$\{base\}resume\//);
+  assert.doesNotMatch(sitemap, /\$\{base\}property\//);
+  assert.match(resume, /background\/#resume/);
+  assert.match(background, /id="resume"|ResumeSection/);
+  assert.match(background, /PrStack/);
+  assert.doesNotMatch(layout, /href=\{`\$\{base\}resume\/`\}/);
+  assert.doesNotMatch(layout, /href=\{`\$\{base\}hire\/`\}/);
+  assert.doesNotMatch(palette, /name: 'hire'/);
+  assert.match(palette, /background\/#resume/);
+  assert.match(property, /working-on\/#property/);
+  assert.match(working, /id="property"/);
+  assert.match(working, /200 residential communities/);
+  assert.match(sitemap, /\$\{base\}working-on\//);
 });

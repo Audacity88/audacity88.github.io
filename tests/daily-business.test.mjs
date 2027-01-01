@@ -63,7 +63,7 @@ test('journal source stays public and read-only', () => {
   assert.match(layout, /from '\.\/Layout\.astro'/);
   assert.match(layout, /href=\{base\}/);
   assert.match(layout, /work-with-me\//);
-  assert.match(layout, /hire\//);
+  assert.match(layout, /working-on\//);
   assert.match(siteLayout, /og:type/);
   assert.match(siteLayout, /twitter:card/);
   assert.match(siteLayout, /rel="canonical"/);
@@ -95,7 +95,7 @@ test('built journal pages publish Day 1 with SEO and no empty sections', {
     assert.match(html, /favicon\.svg/);
     assert.match(html, /href="\/"/);
     assert.match(html, /work-with-me\//);
-    assert.match(html, /hire\//);
+    assert.match(html, /working-on\//);
     assert.match(html, /Dan Gilles<span/);
     assert.match(html, /Projects/);
     assert.doesNotMatch(html, localEditing);

@@ -10,7 +10,7 @@ const strings = (source) => [...source.matchAll(/'((?:[^'\\]|\\.)*)'|"((?:[^"\\]
 const built = new URL('../dist/universe/index.html', import.meta.url);
 
 test('tour packages repeat the published consulting copy', () => {
-  const source = plain(read('src/pages/consulting.astro')) + plain(read('src/pages/work-with-me.astro'));
+  const source = plain(read('src/pages/work-with-me.astro'));
   const packages = block('packages');
   const prose = strings(packages).filter((s) => s.includes(' ') && !['Full details', 'Scope this package'].includes(s));
   assert.ok(prose.length > 25);
@@ -21,8 +21,8 @@ test('tour packages repeat the published consulting copy', () => {
       assert.ok(source.includes(sentence), `Not on the consulting pages: ${sentence}`);
     }
   }
-  const page = read('src/pages/consulting.astro');
-  for (const [, id] of packages.matchAll(/consulting\/#([\w-]+)/g)) assert.ok(page.includes(`id="${id}"`), id);
+  const page = read('src/pages/work-with-me.astro');
+  for (const [, id] of packages.matchAll(/work-with-me\/#([\w-]+)/g)) assert.ok(page.includes(`anchor: '${id}'`) || page.includes(`id="${id}"`), id);
 });
 
 test('tour workshop roles match the published diagram', () => {

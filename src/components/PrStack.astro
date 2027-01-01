@@ -1,0 +1,235 @@
+---
+import { openSource } from '../data/content';
+
+const formatDate = (value: string) =>
+  new Date(`${value}T00:00:00Z`).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+---
+
+<div class="pr-stack" data-pr-stack>
+  <div class="pr-stack-stage">
+    <ol class="pr-list" aria-label="Selected merged ZeroClaw pull requests">
+      {openSource.pullRequests.map((pr, index) => (
+        <li data-pr-card data-index={index}>
+          <a class="pr-card" href={pr.url}>
+            <span class="pr-meta">{pr.area}<span>#{pr.number} · Merged</span></span>
+            <h3>{pr.title}<span aria-hidden="true"> ↗</span></h3>
+            {pr.summary && <p class="pr-summary">{pr.summary}</p>}
+            <time datetime={pr.mergedAt}>{formatDate(pr.mergedAt)}</time>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <div class="pr-stack-controls" hidden>
+    <button type="button" class="button secondary" data-pr-prev aria-label="Previous pull request">Previous</button>
+    <p class="pr-stack-count" data-pr-count aria-live="polite">1 / {openSource.pullRequests.length}</p>
+    <button type="button" class="button secondary" data-pr-next aria-label="Next pull request">Next</button>
+  </div>
+  <p class="pr-stack-hint" hidden>Use the buttons, click a card behind the front one, or press the left and right arrow keys.</p>
+</div>
+
+<script>
+  const stack = document.querySelector<HTMLElement>('[data-pr-stack]');
+  if (stack) {
+    const cards = [...stack.querySelectorAll<HTMLElement>('[data-pr-card]')];
+    const controls = stack.querySelector<HTMLElement>('.pr-stack-controls');
+    const hint = stack.querySelector<HTMLElement>('.pr-stack-hint');
+    const count = stack.querySelector<HTMLElement>('[data-pr-count]');
+    const prev = stack.querySelector<HTMLButtonElement>('[data-pr-prev]');
+    const next = stack.querySelector<HTMLButtonElement>('[data-pr-next]');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let index = 0;
+
+    const stage = stack.querySelector<HTMLElement>('.pr-stack-stage');
+    const fit = () => {
+      if (!stage) return;
+      const front = cards[index]?.querySelector<HTMLElement>('.pr-card');
+      const height = front?.offsetHeight ?? 0;
+      if (height) stage.style.minHeight = `${Math.ceil(height + 28)}px`;
+    };
+
+    const render = () => {
+      cards.forEach((card, cardIndex) => {
+        const offset = (cardIndex - index + cards.length) % cards.length;
+        card.dataset.offset = String(Math.min(offset, 3));
+        card.toggleAttribute('data-active', offset === 0);
+        card.setAttribute('aria-hidden', offset === 0 ? 'false' : 'true');
+        const link = card.querySelector('a');
+        if (link) link.tabIndex = offset === 0 ? 0 : -1;
+        card.style.top = '';
+        card.style.height = '';
+        card.style.bottom = '';
+      });
+      const front = cards[index]?.querySelector<HTMLElement>('.pr-card');
+      const frontHeight = front?.offsetHeight ?? 0;
+      cards.forEach((card, cardIndex) => {
+        const offset = (cardIndex - index + cards.length) % cards.length;
+        if (offset === 0 || offset > 2 || !frontHeight) return;
+        card.style.top = `${Math.max(frontHeight - 10, 0) + (offset - 1) * 8}px`;
+        card.style.height = '18px';
+        card.style.bottom = 'auto';
+      });
+      if (count) count.textContent = `${index + 1} / ${cards.length}`;
+      stack.classList.toggle('is-reduced', reduce.matches);
+      fit();
+    };
+
+    const go = (nextIndex: number) => {
+      const active = document.activeElement;
+      const fromCard = cards.some((card) => card.contains(active));
+      index = (nextIndex + cards.length) % cards.length;
+      render();
+      if (fromCard) cards[index]?.querySelector('a')?.focus();
+    };
+
+    stack.classList.add('is-ready');
+    if (controls) controls.hidden = false;
+    if (hint) hint.hidden = false;
+    stack.tabIndex = 0;
+    stack.setAttribute('role', 'region');
+    stack.setAttribute('aria-roledescription', 'card stack');
+    stack.setAttribute('aria-label', 'Selected merged ZeroClaw pull requests');
+    render();
+
+    prev?.addEventListener('click', () => go(index - 1));
+    next?.addEventListener('click', () => go(index + 1));
+    cards.forEach((card, cardIndex) => {
+      card.addEventListener('click', (event) => {
+        if (cardIndex === index) return;
+        event.preventDefault();
+        go(cardIndex);
+      });
+    });
+    stack.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+        event.preventDefault();
+        go(index + 1);
+      } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        go(index - 1);
+      } else if (event.key === 'Home') {
+        event.preventDefault();
+        go(0);
+      } else if (event.key === 'End') {
+        event.preventDefault();
+        go(cards.length - 1);
+      }
+    });
+    reduce.addEventListener('change', render);
+    addEventListener('resize', () => {
+      fit();
+      render();
+    });
+  }
+</script>
+
+<style>
+  .pr-stack-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    margin-top: 1.25rem;
+  }
+
+  .pr-stack-count {
+    margin: 0;
+    font: 800 0.85rem/1.4 var(--mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .pr-stack-hint {
+    margin: 0.65rem 0 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  .pr-stack.is-ready .pr-stack-stage {
+    position: relative;
+    padding: 0 0.85rem 1.4rem 0;
+    overflow: hidden;
+  }
+
+  .pr-stack.is-ready .pr-list {
+    display: block;
+    position: relative;
+    min-height: inherit;
+  }
+
+  .pr-stack.is-ready .pr-list > li {
+    position: absolute;
+    inset: 0 0.85rem 1.4rem 0;
+    transition: transform 180ms ease, opacity 180ms ease;
+  }
+
+  .pr-stack.is-ready .pr-list > li[data-offset="0"] {
+    position: relative;
+    inset: auto;
+    z-index: 4;
+    transform: none;
+  }
+
+  .pr-stack.is-ready .pr-list > li[data-offset="1"] {
+    z-index: 3;
+    transform: translate(0.55rem, 0.55rem) scale(0.985);
+  }
+
+  .pr-stack.is-ready .pr-list > li[data-offset="2"] {
+    z-index: 2;
+    transform: translate(1.05rem, 1.05rem) scale(0.97);
+  }
+
+  .pr-stack.is-ready .pr-list > li[data-offset="3"] {
+    z-index: 1;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(1.4rem, 1.4rem) scale(0.955);
+  }
+
+  .pr-stack.is-ready .pr-list > li:not([data-active]) {
+    overflow: hidden;
+  }
+
+  .pr-stack.is-ready .pr-list > li:not([data-active]) .pr-card {
+    pointer-events: none;
+    overflow: hidden;
+    height: 100%;
+  }
+
+  .pr-stack.is-ready .pr-list > li:not([data-active]) .pr-card > * {
+    visibility: hidden;
+  }
+
+  .pr-stack.is-ready .pr-list > li[data-offset="1"] .pr-card,
+  .pr-stack.is-ready .pr-list > li[data-offset="2"] .pr-card {
+    pointer-events: auto;
+    cursor: pointer;
+  }
+
+  .pr-stack.is-ready.is-reduced .pr-list > li {
+    transition: none;
+  }
+
+  @media (max-width: 760px) {
+    .pr-stack.is-ready .pr-stack-stage {
+      padding-right: 0.55rem;
+    }
+
+    .pr-stack-controls .button {
+      min-height: 44px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pr-stack.is-ready .pr-list > li {
+      transition: none;
+    }
+  }
+</style>
