@@ -268,6 +268,13 @@
       #sprint { margin-top: clamp(2.25rem, 5vh, 3rem); }
     }
   </style>
+  <style>
+    #sprint .founding-note { display: block; margin: .55rem 0 .5rem; padding: .5rem .65rem; border: 1.5px solid #17264d; border-left: 5px solid #c8202f; border-radius: 4px; background: #ffd04d; color: #17264d; font: 500 1rem/1.35 var(--face, sans-serif); }
+    #sprint .founding-note strong { display: block; font-weight: 700; }
+    #sprint .founding-note > span { display: block; margin-top: .1rem; }
+    #sprint .six-week-offer { margin: 0 0 1rem; padding: .9rem 1rem 1rem; background: var(--sheet); border: 1.5px solid #8b9abd; border-radius: 4px; }
+    #sprint .six-week-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 1rem; }
+  </style>
 </head>
 <body class="partner-site">
   <canvas id="marks" aria-hidden="true"></canvas>
@@ -316,13 +323,15 @@
           <span class="label">Smaller first step</span>
           <h3>Starter sprint</h3>
           <p class="price">£2,500–£3,500</p>
-          <p class="terms">Founding-client rate · about 2 weeks</p>
+          <span class="founding-note"><strong>Introductory founding-client rate</strong><span>We should plan to raise this after the first one or two clients.</span></span>
+          <p class="terms">About 2 weeks</p>
         </button>
         <button type="button" class="card offer pick" role="tab" id="plan-tab-month" data-plan="month" aria-controls="plan-panel-month" aria-selected="true">
           <span class="label">Main offer</span>
           <h3>One-month sprint</h3>
           <p class="price">£4,500–£6,000</p>
-          <p class="terms">Founding-client rate · about 4 weeks, varies by client</p>
+          <span class="founding-note"><strong>Introductory founding-client rate</strong><span>We should plan to raise this after the first one or two clients.</span></span>
+          <p class="terms">About 4 weeks, varies by client</p>
         </button>
         <button type="button" class="card offer pick" role="tab" id="plan-tab-care" data-plan="care" aria-controls="plan-panel-care" aria-selected="false">
           <span class="label">Optional afterwards</span>
@@ -332,7 +341,10 @@
           <p class="terms">Recommended for: no in-house technical owner, live connections that need upkeep, or ongoing checks.</p>
         </button>
       </div>
-      <p class="small">Proposed founding-client rates for the first one or two clients. A six-week build, such as legal or WhatsApp, is £6,000–£8,000.</p>
+      <div class="six-week-offer">
+        <div class="six-week-head"><h3>Six-week regulated or WhatsApp build</h3><span class="price">£6,000–£8,000</span></div>
+        <span class="founding-note"><strong>Introductory founding-client rate</strong><span>We should plan to raise this after the first one or two clients.</span></span>
+      </div>
       <p class="small">Comparator, not a market average or quoted outcome: <a href="https://fulminous.co.uk/top-ai-agent-development-companies-uk">Fulminous’s UK planning guide</a> estimates £8,000–£15,000 ex VAT for a 3–6 week single-task pilot. <a href="https://www.augustova.co.uk/pricing">Augustova</a> publishes £4,000–£15,000 ex VAT for one production agent or workflow. Augustova’s £8,000–£15,000 figure is for a startup MVP, not an agent.</p>
 
       <div class="panel plan" id="plan-panel-starter" data-scene="audit" data-plan-panel="starter" role="tabpanel" aria-labelledby="plan-tab-starter" tabindex="0">
