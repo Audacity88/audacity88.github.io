@@ -273,31 +273,19 @@
 }
 .score-strip {
   display:grid;
-  grid-template-columns:repeat(5, 1fr);
+  grid-template-columns:repeat(5, minmax(0, 1fr));
   margin:0 6px 1.25rem 0;
   overflow:hidden;
 }
-.score-strip div { padding:1.25rem; border-left:2px dashed var(--ink); }
+.score-strip:has(> div:nth-child(7)) { grid-template-columns:repeat(7, minmax(0, 1fr)); }
+.score-strip div { padding:1.25rem; border-left:2px dashed var(--ink); min-width:0; }
+.score-strip:has(> div:nth-child(7)) div { padding:1.15rem .7rem; }
 .score-strip div:first-child { border:0; background:var(--mint); }
 .score-strip dt { font:700 .8rem var(--mono); text-transform:uppercase; letter-spacing:.06em; }
 .score-strip dd { font-weight:750; margin-top:.5rem; font-size:1.1rem; overflow-wrap:anywhere; }
 .score-strip div:first-child dd { font:900 2rem/1 var(--mono); }
 .journal-ledger { margin-bottom:2.5rem; }
 .journal-ledger p { max-width:86ch; font-size:.95rem; font-weight:550; line-height:1.5; }
-.token-strip {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  margin:0 6px 1.25rem 0;
-  overflow:hidden;
-  background:var(--cream);
-  border:3px solid var(--ink);
-  border-radius:12px;
-  box-shadow:5px 6px var(--ink);
-}
-.token-strip div { padding:1.1rem 1.25rem; }
-.token-strip div + div { border-left:2px dashed var(--ink); }
-.token-strip dt { font:700 .78rem var(--mono); letter-spacing:.04em; }
-.token-strip dd { font-weight:750; margin-top:.45rem; font-size:1.15rem; overflow-wrap:anywhere; }
 .about-eve { display:inline-flex; align-items:center; min-height:44px; font-weight:800; }
 .reader-actions { width:19rem; max-width:100%; }
 .reader-actions .ticket-link { width:100%; }
@@ -340,6 +328,13 @@
 @media(max-width:1150px) {
   .score-strip div { padding:1rem .7rem; }
 }
+@media(max-width:1100px) {
+  .score-strip:has(> div:nth-child(7)) { grid-template-columns:1fr 1fr; }
+  .score-strip:has(> div:nth-child(7)) div:first-child { grid-column:1/-1; display:flex; align-items:center; justify-content:space-between; }
+  .score-strip:has(> div:nth-child(7)) div { border:0; border-top:2px dashed; }
+  .score-strip:has(> div:nth-child(7)) div:nth-child(odd):not(:first-child) { border-left:2px dashed; }
+  .score-strip:has(> div:nth-child(7)) dd { font-size:.96rem; }
+}
 @media(max-width:900px) {
   .reader-actions { grid-column:2; width:100%; }
 
@@ -351,8 +346,6 @@
   .score-strip div { border:0; border-top:2px dashed; }
   .score-strip div:nth-child(odd):not(:first-child) { border-left:2px dashed; }
   .score-strip dd { font-size:.96rem; }
-  .token-strip { grid-template-columns:1fr; }
-  .token-strip div + div { border-left:0; border-top:2px dashed var(--ink); }
   .reader-actions { grid-column:1; }
   .challenge-rules { grid-template-columns:1fr; gap:.75rem; }
   .challenge-rules ol { padding-left:1.5rem; }

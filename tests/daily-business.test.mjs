@@ -12,6 +12,7 @@ const css = readFileSync(new URL('../src/styles/daily-business.css', import.meta
 const sitemap = readFileSync(new URL('../src/pages/sitemap.xml.ts', import.meta.url), 'utf8');
 const mainNav = siteLayout;
 const art = readFileSync(new URL('../src/components/JournalArt.astro', import.meta.url), 'utf8');
+const ledger = readFileSync(new URL('../src/components/JournalLedger.astro', import.meta.url), 'utf8');
 const lightbox = readFileSync(new URL('../src/components/ShotLightbox.astro', import.meta.url), 'utf8');
 
 const localEditing = /New entry|Edit entry|Save a copy|Upgrade a saved copy|data-copy|This copy runs locally|file-picker|No demo attached yet|No notes yet/i;
@@ -88,6 +89,11 @@ test('journal source stays public and read-only', () => {
   assert.match(siteLayout, /rel="canonical"/);
   assert.match(siteLayout, /favicon\.svg/);
   assert.match(css, /@media\(max-width:680px\)/);
+  assert.match(css, /repeat\(7, minmax\(0, 1fr\)\)/);
+  assert.doesNotMatch(css, /token-strip/);
+  assert.match(ledger, /\['Tokens', tokenFigures\.tokensUsed\]/);
+  assert.match(ledger, /\['API equiv\.', tokenFigures\.apiPriceEquivalent\]/);
+  assert.doesNotMatch(ledger, /token-strip/);
   assert.match(css, /min-height:44px/);
   assert.match(css, /var\(--accent\)/);
   assert.doesNotMatch(css, /--rust|#bc401d|#faf9f4/);
@@ -168,6 +174,11 @@ test('built journal pages publish Day 1 with SEO and no empty sections', {
     assert.ok(html.includes('1,796 GitHub Copilot AI credits'));
     assert.ok(html.includes('6 measured T3 Code threads'));
     assert.match(html, /Net<\/dt>\s*<dd>\$0<\/dd>/);
+    assert.match(html, /Tokens<\/dt>\s*<dd>36\.7M<\/dd>/);
+    assert.match(html, /API equiv\.<\/dt>\s*<dd>~\$28\.20<\/dd>/);
+    assert.match(html, /Tokens used in Eve coding threads \(Jan 1, 2027\): 36\.7M/);
+    assert.doesNotMatch(html, /token-strip/);
+    assert.equal((html.match(/class="score-strip"/g) ?? []).length, 1);
   }
   assert.doesNotMatch(day1, /<h2>What I learned<\/h2>/);
   assert.match(day1, /<h2>Summary<\/h2>/);

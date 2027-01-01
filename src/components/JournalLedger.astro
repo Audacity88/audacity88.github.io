@@ -14,36 +14,23 @@ function total(field: 'hours' | 'spendCents' | 'revenueCents' | 'netCents') {
 const money = (value?: number) => value === undefined ? undefined :
   (value / 100).toLocaleString('en-US', {style:'currency', currency:'USD', minimumFractionDigits:value % 100 ? 2 : 0});
 const hours = total('hours');
+const tokenEntries = entries.filter((entry) => entry.tokensUsed || entry.apiPriceEquivalent);
+const tokenFigures = tokenEntries.length === 1 ? tokenEntries[0] : undefined;
 const rows = [
   single ? ['Build day', entries[0].day] : ['Days shipped · 2027', entries.length],
   ['Hours', hours === undefined ? undefined : hours + (entries.some(e => e.hoursEstimated) ? ' (estimated)' : '')],
   ['Spend', money(total('spendCents'))],
   ['Revenue', money(total('revenueCents'))],
   ['Net', money(total('netCents'))],
+  ...(tokenFigures?.tokensUsed ? [['Tokens', tokenFigures.tokensUsed]] : []),
+  ...(tokenFigures?.apiPriceEquivalent ? [['API equiv.', tokenFigures.apiPriceEquivalent]] : []),
 ];
-const tokenEntries = entries.filter((entry) => entry.tokensUsed || entry.apiPriceEquivalent);
 const day1 = entries.find((entry) => entry.day === 1);
 ---
 <div class="journal-ledger">
   <dl class="score-strip" aria-label={single ? 'Build figures' : 'Challenge totals'}>
     {rows.map(([label, value]) => <div><dt>{label}</dt><dd>{value ?? 'Not logged yet'}</dd></div>)}
   </dl>
-  {tokenEntries.map((entry) => (
-    <dl class="token-strip" aria-label={`Day ${entry.day} token figures`}>
-      {entry.tokensUsed && (
-        <div>
-          <dt>Tokens used in Eve coding threads ({challengeDateLabel(entry.day)})</dt>
-          <dd>{entry.tokensUsed}</dd>
-        </div>
-      )}
-      {entry.apiPriceEquivalent && (
-        <div>
-          <dt>Same tokens at published API prices</dt>
-          <dd>{entry.apiPriceEquivalent}</dd>
-        </div>
-      )}
-    </dl>
-  ))}
   {day1 && (
     <p>Day 1 · I rounded the evening’s work on the site to 2 hours. Extra cash spend is $0. Tokens used in Eve coding threads ({challengeDateLabel(day1.day)}): {day1.tokensUsed}, covered by existing subscriptions, including {day1.copilotCredits?.toLocaleString('en-US')} GitHub Copilot AI credits. Same tokens at published API prices: {day1.apiPriceEquivalent}. This covers the 6 measured T3 Code threads in the Eve project (one failed thread recorded no tokens; staging voice tests and Grok Bot are separate).</p>
   )}
