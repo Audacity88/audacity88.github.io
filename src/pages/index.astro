@@ -15,6 +15,41 @@ const forwards = Object.fromEntries(moved.map(({ id, href }) => [`#${id}`, href]
 ---
 
 <Layout>
+  <style is:global>
+    @media screen {
+      :root[data-home-style='press']:is(:not([data-palette]), [data-palette='light'], [data-palette='dark']) {
+        --bg: light-dark(#faf2df, #221d19);
+        --surface: light-dark(#fffaf0, #302820);
+        --text: light-dark(#292019, #fff1d8);
+        --muted: light-dark(#68594b, #d1bfa9);
+        --line: light-dark(#cfbfa7, #675745);
+        --accent: light-dark(#a33218, #ff9874);
+        --accent-text: var(--accent);
+        --focus: var(--accent);
+        --on-accent: light-dark(white, #30170e);
+        --tint: light-dark(#f7e0ca, #492d23);
+        --subtle: light-dark(#efe5d1, #382f26);
+      }
+      :root[data-home-style='press'] :is(.wordmark, #field h1, #field h2, #field h3) {
+        font-family: Georgia, 'Times New Roman', serif;
+        letter-spacing: -.035em;
+        font-weight: 500;
+      }
+      :root[data-home-style='press'] .site-header { border-bottom: 4px double var(--text); }
+      :root[data-home-style='press'] #field h1 span { font-style: italic; color: var(--accent-text); }
+      :root[data-home-style='press'] #field .eyebrow {
+        font: 700 .75rem/1.5 var(--sans);
+        letter-spacing: .14em;
+        text-transform: uppercase;
+      }
+      :root[data-home-style='press'] #field .button { border-radius: 2px; }
+      :root[data-home-style='press']:not([data-palette='mono'], [data-palette='ocean']) #field {
+        --p1: #b16a39;
+        --p2: #ce5430;
+        --p3: #b88e49;
+      }
+    }
+  </style>
   <script is:inline define:vars={{ forwards }}>
     const forward = () => {
       if (Object.hasOwn(forwards, location.hash)) location.replace(forwards[location.hash]);

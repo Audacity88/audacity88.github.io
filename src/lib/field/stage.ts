@@ -383,7 +383,8 @@ export function startField(root: HTMLElement) {
   window.addEventListener('scroll', wake, { passive: true });
   new ResizeObserver(() => { measure(); placeLabels(); }).observe(root);
   window.addEventListener('resize', () => { measure(); placeLabels(); syncIslandLabels(); });
-  new MutationObserver(readColours).observe(document.documentElement, { attributes: true, attributeFilter: ['data-palette'] });
+  new MutationObserver(readColours).observe(document.documentElement, { attributes: true, attributeFilter: ['data-palette', 'data-home-style'] });
+  document.getElementById('home-grid')?.addEventListener('load', readColours);
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', readColours);
   reduce.addEventListener('change', () => { syncPause(); syncIslandLabels(); wake(); });
   if (desktop) {

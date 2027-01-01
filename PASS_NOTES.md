@@ -1266,3 +1266,9 @@ The homepage still says “Two to four weeks” for the first service step, as r
 `facts.md` was still unavailable. `src/data/experience.json` was re-read and left unchanged, including approval flags and demo/pilot wording.
 
 Node 24.24.0 `npm test`, `npx astro check`, and `npm run build` passed again. The link check covered 916 local references across 30 HTML pages. Headless Chrome measured working-on headings at 1280 and 375, confirmed Eve page title sizing, moved stack focus with ArrowRight, kept button focus on Next, and confirmed print media shows the closed resume body while hiding About and Open-source. No Lighthouse run.
+
+## 2027-01-02: Homepage style choices
+
+Restored Classic as the homepage default, kept the grid design as Grid, and added Press with serif headings and paper tones. The theme menu saves homepage style separately from the color palette. Other routes keep their previous styling. Reviewed experience flags and pilot wording against the brief and recorded approvals; no content changes.
+
+Mac mini: npm ci, npm run build, 916 link checks across 30 pages and all 85 tests passed. Offline Chrome confirmed the default, switching and persistence, menu bounds, Escape and Background isolation at 320, 390, 768 and 1440px with light and dark system preferences represented. No physical device or Lighthouse checks. Generated activity data excluded.
