@@ -1,27 +1,80 @@
 ---
-interface Props {
-  day: number;
-}
-const { day } = Astro.props;
+interface Props { day: number; call?: boolean }
+const { day, call = false } = Astro.props;
 const label = String(day).padStart(2, '0');
+const scenes = call ? [
+  ['Ring', '“Hi, I’m Eve, Dan’s AI assistant. What can I help you with?”'],
+  ['Listen', '“Could Dan call me back about setting up an AI phone line?”'],
+  ['Recap', 'For Dan · A caller wants to talk about an AI phone line. Call back requested.'],
+] : [
+  ['Idea', 'What if a missed call could turn into a useful note?'],
+  ['Build', 'Give Eve a voice, a phone line and a way to send me a recap.'],
+  ['Test', 'Can I tell why someone called before I ring them back?'],
+];
 ---
-
-{day === 1 ? (
-  <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <rect width="160" height="160" rx="18" fill="var(--tint)"></rect>
-    <rect x="22" y="28" width="78" height="104" rx="12" fill="var(--surface)" stroke="var(--line)"></rect>
-    <circle cx="61" cy="62" r="16" fill="var(--accent)"></circle>
-    <path d="M43 96c6-14 30-14 36 0" fill="none" stroke="var(--accent)" stroke-width="6" stroke-linecap="round"></path>
-    <rect x="38" y="108" width="46" height="6" rx="3" fill="var(--line)"></rect>
-    <rect x="86" y="52" width="52" height="40" rx="12" fill="var(--surface)" stroke="var(--line)"></rect>
-    <circle cx="102" cy="72" r="3.5" fill="var(--accent)"></circle>
-    <circle cx="112" cy="72" r="3.5" fill="var(--accent)"></circle>
-    <circle cx="122" cy="72" r="3.5" fill="var(--accent)"></circle>
-    <path d="M96 92l-5 12 16-10" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"></path>
+<figure class="press" aria-label={call ? 'Illustrated sample call' : 'How I’m building Eve'}>
+  <svg viewBox="0 0 540 410" aria-hidden="true" fill="none" stroke="#101b38" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="271" cy="375" rx="226" ry="17" fill="#0d1834" stroke="none"/>
+    <g stroke="#ffe082" stroke-width="4" class="sparks">
+      <path d="M58 82v38m-19-19h38M452 34v32m-16-16h32M487 253v34m-17-17h34"/>
+      <path d="m108 58-14-22m35 14-2-27M48 222l-23 7m29 12-14 14"/>
+    </g>
+    <path d="M393 307q119 17 104 52t-58-9q-7-21 35-17t58-18" stroke="#7adaca" stroke-width="8"/>
+    <g fill="#0d1834"><rect x="109" y="339" width="65" height="38" rx="10"/><rect x="354" y="339" width="65" height="38" rx="10"/></g>
+    <rect x="110" y="96" width="336" height="246" rx="39" fill="#d97038"/>
+    <rect x="82" y="96" width="335" height="246" rx="39" fill="#ffca47"/>
+    <path d="M106 120q6-8 23-8h242" stroke="#fff3b8" stroke-width="7"/>
+    <rect x="150" y="83" width="209" height="17" rx="7" fill="#101b38"/>
+    <g class="ticket">
+      <path d="M173 91V12l11 7 11-7 11 7 11-7 11 7 11-7 11 7 11-7 11 7 11-7 11 7 11-7 11 7 11-7 11 7v72Z" fill="#fff6dc"/>
+      <path d="M185 78h142" stroke-dasharray="5 7" stroke-width="2"/>
+      <text x="256" y="62" font-size="34" text-anchor="middle" font-weight="900" font-family="monospace" fill="#101b38" stroke="none">DAY {label}</text>
+    </g>
+    <rect x="105" y="135" width="232" height="158" rx="34" fill="#f49644"/>
+    <rect x="113" y="143" width="216" height="140" rx="30" fill="#102845"/>
+    <path d="M129 182q0-23 25-23h45" stroke="#395575" stroke-width="7"/>
+    <g stroke="#80f1d0" class="face">
+      <g class="eyes" fill="#80f1d0"><rect x="172" y="184" width="13" height="37" rx="6"/><rect x="256" y="184" width="13" height="37" rx="6"/></g>
+      <path d="M198 233q22 26 45 0" stroke-width="8"/>
+      <path d="M148 225h15m115 0h15" stroke="#ff8f7b" stroke-width="7"/>
+    </g>
+    <g class="signal" stroke="#80f1d0" stroke-width="8">
+      {[18,42,65,31,83,54,24,68,40,16].map((h,i) => <path d={`M${141+i*18} ${214-h/2}v${h}`} style={`animation-delay:-${i*0.13}s`}/>)}
+    </g>
+    <g class="letter"><rect x="159" y="174" width="124" height="80" rx="8" fill="#fff7dc"/><path d="m163 180 58 43 58-43"/><circle cx="280" cy="247" r="22" fill="#80f1d0"/><path d="m270 247 7 7 13-16"/></g>
+    <circle cx="375" cy="169" r="25" fill="#fff7dc"/>
+    <path class="dial" d="M375 169v-16" stroke-width="7"/>
+    {[215,230,245,260,275].map(y => <path d={`M358 ${y}h33`}/>)}
+    <path d="M112 314h132" stroke-width="10"/>
+    {[306,337,368].map((x,i) => <circle class="lamp" cx={x} cy="314" r="9" fill={['#ff7666','#fff7dc','#80f1d0'][i]}/>)}
+    <path d="M91 324h321q25 0 34 19l8 15q4 9-9 9H75q-13 0-7-10l10-21q4-9 13-12Z" fill="#ff784e"/>
+    <path d="M99 346h89m19 0h14m18 0h14m19 0h14m19 0h14" stroke="#fff7dc" stroke-width="8"/>
+    <rect x="357" y="338" width="56" height="16" rx="7" fill="#80f1d0"/>
+    {call && <g>
+      <path d="M84 213C52 57 437 39 440 206" stroke="#101b38" stroke-width="24"/>
+      <path d="M84 213C52 57 437 39 440 206" stroke="#78dcca" stroke-width="13"/>
+      <rect x="50" y="182" width="53" height="95" rx="23" fill="#78dcca"/>
+      <rect x="415" y="182" width="53" height="95" rx="23" fill="#78dcca"/>
+      <path d="M441 261q1 37-79 36" stroke-width="8"/><rect x="318" y="286" width="55" height="22" rx="11" fill="#fff7dc"/>
+    </g>}
   </svg>
-) : (
-  <svg viewBox="0 0 160 160" aria-hidden="true">
-    <rect width="160" height="160" rx="18" fill="var(--tint)"></rect>
-    <text x="80" y="96" text-anchor="middle" font-size="42" font-family="ui-sans-serif, system-ui, sans-serif" fill="var(--accent)">{label}</text>
-  </svg>
-)}
+  <figcaption>
+    <div class="steps" hidden role="group" aria-label={call ? 'Sample call stages' : 'Build stages'}>
+      {scenes.map(([name],i) => <button type="button" aria-pressed={i===0}>{i+1}. {name}</button>)}
+    </div>
+    <p aria-live="polite">{scenes.map(([,copy],i) => <span hidden={i!==0}>{copy}</span>)}</p>
+  </figcaption>
+</figure>
+<script>
+  for (const press of document.querySelectorAll<HTMLElement>('.press')) {
+    const steps = press.querySelector<HTMLElement>('.steps')!;
+    const buttons = steps.querySelectorAll('button');
+    const captions = press.querySelectorAll<HTMLElement>('figcaption span');
+    steps.hidden = false;
+    buttons.forEach((button, index) => button.addEventListener('click', () => {
+      press.dataset.stage = String(index);
+      buttons.forEach((item, i) => item.setAttribute('aria-pressed', String(i === index)));
+      captions.forEach((caption, i) => caption.hidden = i !== index);
+    }));
+  }
+</script>

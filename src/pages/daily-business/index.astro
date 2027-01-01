@@ -5,36 +5,41 @@ import { dailyBusinessEntries, dayLabel, entryPath } from '../../data/daily-busi
 
 const base = import.meta.env.BASE_URL;
 const title = 'A business a day | Dan Gilles';
-const description = 'Dan Gilles is building one business experiment a day. A software factory gets an 80% working prototype fast, so the remaining 20% can be tested in public.';
+const description = 'Dan Gilles is building one business experiment a day. Follow the builds, starting with Eve, his AI assistant.';
 ---
 
 <JournalLayout title={title} description={description} ogType="website">
-  <main id="main" class="container journal-page" tabindex="-1">
-    <p class="eyebrow">Daily business</p>
-    <h1>A business <em>a day.</em></h1>
-    <p class="journal-lead">I’m building one business each day and writing down what I learn.</p>
-    <p class="journal-intro">A real software factory isn’t “idea in → 100% autonomous business out.” It gets you to an 80% working prototype fast, so you can spend your time testing and playing through the hard final 20% — fast enough to start a new business experiment every day.</p>
-    <div class="journal-bar">
-      <h2>All entries <span class="journal-count">({dailyBusinessEntries.length})</span></h2>
-    </div>
-    {dailyBusinessEntries.map((entry) => (
-      <article class="journal-card">
-        <div class="journal-mark" aria-hidden="true">
-          <JournalArt day={entry.day} />
-        </div>
+  <main id="main" class="journal-page" tabindex="-1">
+    <div class="blueprint">
+      <div class="container spread">
         <div>
-          <div class="journal-meta">
-            <span class="journal-day">{dayLabel(entry.day).toUpperCase()}</span>
-            <span class:list={['journal-status', { done: entry.status === 'Complete' }]}>{entry.status}</span>
-          </div>
-          <h2>{entry.title}</h2>
-          <p>{entry.description}</p>
-          <a class="journal-read" href={entryPath(entry.day, base)} aria-label={`Read entry for day ${entry.day}, ${entry.title}`}>
-            Read entry
-            <svg width="22" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 9h18m-7 -7 7 7-7 7"></path></svg>
-          </a>
+          <p class="stamp">Daily business challenge</p>
+          <h1>A business <em>a day.</em></h1>
+          <p class="pitch">I’m Dan. Every day I take one idea, build something you can try, and write down what still needs work.</p>
+          <a class="ticket-link" href={entryPath(1, base)}>Start with Eve <span>↗</span></a>
         </div>
-      </article>
-    ))}
+        <JournalArt day={1} />
+      </div>
+    </div>
+    <div class="paper">
+      <div class="container">
+        <h2 class="ledger">Build log <span>{String(dailyBusinessEntries.length).padStart(2,'0')}</span></h2>
+        {dailyBusinessEntries.map((entry) => (
+          <article class="journal-card">
+            <div class="date-tab">{dayLabel(entry.day)}</div>
+            <div>
+              <p class="journal-status">{entry.status}</p>
+              <h3>{entry.title}</h3>
+              <p>{entry.description}</p>
+            </div>
+            <a class="ticket-link" href={entryPath(entry.day, base)} aria-label={`Read about ${entry.title}`}>Read entry ↗</a>
+          </article>
+        ))}
+        <aside class="why">
+          <h2>Why a day?</h2>
+          <p>It’s easy to imagine “idea in → 100% autonomous business out.” I can get to an 80% working prototype quickly. The hard final 20% is finding someone who wants to use it twice. That’s what I’m testing here.</p>
+        </aside>
+      </div>
+    </div>
   </main>
 </JournalLayout>

@@ -35,12 +35,12 @@ test('daily business entries stay typed, unique, and ready for later days', () =
   assert.ok(day1.description.indexOf('AI assistant') < day1.description.indexOf('phone line'));
   assert.equal(day1.demo, '/meet-eve/');
   assert.match(day1.summary, /takes a name, a reason and a callback number/);
-  assert.match(day1.summary, /Ring Eve button does not place a call/);
-  assert.match(day1.summary, /isn't publicly available yet/);
+  assert.doesNotMatch(day1.summary, /browser-based version|structured intake|bilingual conversation/i);
   assert.equal(day1.learnings, '');
   assert.doesNotMatch(JSON.stringify(day1), floristPlaceholder);
   assert.doesNotMatch(JSON.stringify(day1), phoneNumber);
-  assert.match(art, /var\(--accent\)/);
+  assert.match(art, /aria-pressed/);
+  assert.match(entryPage, /entry\.demo === '\/meet-eve\/'/);
   assert.doesNotMatch(art, /journal-grain|#f7cbb6|#bc401d|#354ed7/);
   assert.match(source, /entrySlug/);
   assert.match(source, /daily-business\/\$\{entrySlug\(day\)\}/);
@@ -48,7 +48,6 @@ test('daily business entries stay typed, unique, and ready for later days', () =
   assert.match(indexPage, /80% working prototype/);
   assert.match(indexPage, /hard final 20%/);
   assert.match(entryPage, /filled\(entry\.demo\)/);
-  assert.match(entryPage, /entry\.demo === '\/meet-eve\/'/);
   assert.match(entryPage, /filled\(entry\.summary\)/);
   assert.match(entryPage, /filled\(entry\.learnings\)/);
   assert.match(sitemap, /daily-business/);
@@ -124,6 +123,7 @@ test('built journal pages publish Day 1 with SEO and no empty sections', {
   assert.match(day1, /journal-entry/);
   assert.match(day1, /Eve is my AI assistant/);
   assert.match(day1, /personal phone line/);
+  assert.equal(day1.match(/Ring Eve button does not place a call/g)?.length, 1);
   assert.match(day1, /Work in progress/);
   assert.match(day1, /takes a name, a reason and a callback number/);
   assert.match(day1, /<h2>Demo<\/h2>/);

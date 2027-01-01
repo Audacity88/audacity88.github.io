@@ -22,22 +22,21 @@ const learningParagraphs = filled(entry.learnings) ? entry.learnings.split(/\n\n
 ---
 
 <JournalLayout title={title} description={description} ogType="article">
-  <main id="main" class="container journal-page journal-entry-page" tabindex="-1">
-    <a class="journal-back" href={`${base}daily-business/`}>← All entries</a>
-    <article class="journal-entry">
-      <div class="journal-mark" aria-hidden="true">
-        <JournalArt day={entry.day} />
-      </div>
-      <div>
-        <div class="journal-meta">
-          <span class="journal-day">{dayLabel(entry.day).toUpperCase()}</span>
-          <span class:list={['journal-status', { done: entry.status === 'Complete' }]}>{entry.status}</span>
+  <main id="main" class="journal-page" tabindex="-1">
+    <article class="blueprint journal-entry">
+      <div class="container spread">
+        <div>
+          <a class="journal-back" href={`${base}daily-business/`}>← All entries</a>
+          <p class="stamp">{dayLabel(entry.day)} · {entry.status}</p>
+          <h1>{entry.title}</h1>
+          <p class="pitch">{entry.description}</p>
+          {demoHref && <a class="ticket-link" href={demoHref}>Open demo ↗</a>}
         </div>
-        <h1>{entry.title}</h1>
-        <p>{entry.description}</p>
+        {entry.day === 1 && <div><p class="sample">Sample call · no call placed</p><JournalArt day={entry.day} call /></div>}
       </div>
     </article>
-    <div class="journal-notes">
+    <div class="paper">
+    <div class="container journal-notes">
       {filled(entry.demo) && (
         <section>
           <h2>Demo</h2>
@@ -45,7 +44,7 @@ const learningParagraphs = filled(entry.learnings) ? entry.learnings.split(/\n\n
             <p>The Meet Eve page is a public demo. The Ring Eve button does not place a call.</p>
           )}
           <div class="journal-actions">
-            <a class="button primary" href={demoHref}>Open demo <span aria-hidden="true">→</span></a>
+            <a class="ticket-link" href={demoHref}>Try the demo <span aria-hidden="true">→</span></a>
           </div>
         </section>
       )}
@@ -61,6 +60,7 @@ const learningParagraphs = filled(entry.learnings) ? entry.learnings.split(/\n\n
           {learningParagraphs.map((paragraph) => <p>{paragraph}</p>)}
         </section>
       )}
+    </div>
     </div>
   </main>
 </JournalLayout>
