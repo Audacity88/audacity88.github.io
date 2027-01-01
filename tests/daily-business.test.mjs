@@ -57,6 +57,7 @@ test('daily business entries stay typed, unique, and ready for later days', () =
   assert.match(lightbox, /showModal/);
   assert.match(lightbox, /Open full size/);
   assert.match(lightbox, /opener\?\.focus\(\)/);
+  assert.match(lightbox, /dialog\.showModal\(\);\s*stage\.scrollTo\(0, 0\);/);
   assert.match(lightbox, /shot-lightbox-caption/);
   assert.match(css, /\.shot-lightbox/);
   assert.match(css, /prefers-reduced-motion: reduce/);

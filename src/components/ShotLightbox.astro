@@ -38,7 +38,6 @@
       title.textContent = figureCaption || 'Screenshot';
       caption.textContent = figureCaption;
       full.href = link.href;
-      stage.scrollTo(0, 0);
     };
 
     links.forEach((link) => link.addEventListener('click', (event) => {
@@ -46,6 +45,7 @@
       event.preventDefault();
       show(link);
       dialog.showModal();
+      stage.scrollTo(0, 0);
       dialog.querySelector<HTMLButtonElement>('.shot-close')?.focus();
     }));
 
