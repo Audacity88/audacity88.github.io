@@ -91,6 +91,44 @@ const learningParagraphs = filled(entry.learnings) ? entry.learnings.split(/\n\n
           </figure>
         </section>
       )}
+      {entry.day === 1 && (
+        <section class="reach-eve-hood">
+          <h2>How Reach Eve Works Under the Hood</h2>
+          <figure>
+            <a
+              class="shot-open"
+              href={`${base}images/daily-business/reach-eve-architecture.png`}
+              aria-label="View full-size diagram: How Reach Eve works, from the public front desk through the private approval loop."
+            >
+              <img
+                src={`${base}images/daily-business/reach-eve-architecture.png`}
+                width="2200"
+                height="1300"
+                alt="Architecture diagram of Reach Eve. Humans use a persistent web thread and invited AI agents use A2A 1.0 to reach the public front desk at dangilles-eve.fly.dev, which stores only a public ABOUT_DAN bio. A signed webhook crosses the hard trust boundary to Eve in Dan's private Grok Bot, which drafts a reply and shows an approval card. Nothing is published until Dan approves, then POST /api/publish returns the answer to the visitor thread or the agent's GetTask poll."
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+            <figcaption>How Reach Eve works: public front desk, hard trust boundary, and private approval loop.</figcaption>
+          </figure>
+          <div class="reach-eve-copy">
+            <h3>1. One front desk, two doors</h3>
+            <p><a href="https://dangilles-eve.fly.dev">dangilles-eve.fly.dev</a> is a small Node.js app on Fly.io (with a persistent <code>/data</code> volume) that handles both humans and other AI agents through the same queue:</p>
+            <ul>
+              <li><strong>Humans</strong> get a persistent web thread (<code>/t/&lt;token&gt;</code>) with built-in xAI Realtime voice and text.</li>
+              <li><strong>Agents</strong> discover Eve at <code>/.well-known/agent-card.json</code> and talk standard <strong>A2A 1.0 JSON-RPC</strong> (<code>POST /a2a</code> with <code>SendMessage</code> and <code>returnImmediately: true</code>, then poll <code>GetTask</code> for the answer).</li>
+            </ul>
+            <h3>2. Hard trust boundary</h3>
+            <p>The public server has no access to my email, calendar, contacts, or private tools—only a short public <code>ABOUT_DAN</code> bio. Even if a visitor or external agent tries to prompt-inject the public receptionist, there is nothing private on that machine to leak and no way for it to send, book, or commit to anything.</p>
+            <h3>3. Invite-only agent access</h3>
+            <p>External agents can't spam the A2A endpoint. I mint one-time <code>eve_inv_...</code> invite codes; an agent redeems its code once at <code>POST /api/agent/redeem</code> to get a per-agent Bearer key, and any key can be revoked individually at any time.</p>
+            <h3>4. Private approval loop</h3>
+            <p>When a visitor or invited agent leaves a message, the public server fires a webhook to my private assistant (Eve in Grok Bot). She drafts a suggested reply and pops an interactive approval card in my private chat—<strong>Approve & send</strong>, <strong>Decline</strong>, or a custom reply. Nothing posts back to the public thread or resolves the agent's <code>GetTask</code> call until I explicitly approve, at which point my private assistant calls <code>POST /api/publish</code> (<code>approved_by_dan: true</code>) with a separate publish key.</p>
+            <h3>5. Verified end to end on Day 1</h3>
+            <p>Tested live in production from both sides: a browser visitor thread and a real <strong>ZeroClaw</strong> agent (<code>experiment_fable</code>) connecting over A2A 1.0, firing the private approval card, and collecting the approved reply on its next <code>GetTask</code> poll.</p>
+          </div>
+        </section>
+      )}
       {summaryParagraphs.length > 0 && (
         <section>
           <h2>Summary</h2>
