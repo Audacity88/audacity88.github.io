@@ -7,11 +7,15 @@ const source = readFileSync(new URL('../src/data/daily-business.ts', import.meta
 const indexPage = readFileSync(new URL('../src/pages/daily-business/index.astro', import.meta.url), 'utf8');
 const entryPage = readFileSync(new URL('../src/pages/daily-business/[slug].astro', import.meta.url), 'utf8');
 const layout = readFileSync(new URL('../src/layouts/JournalLayout.astro', import.meta.url), 'utf8');
+const siteLayout = readFileSync(new URL('../src/layouts/Layout.astro', import.meta.url), 'utf8');
 const css = readFileSync(new URL('../src/styles/daily-business.css', import.meta.url), 'utf8');
 const sitemap = readFileSync(new URL('../src/pages/sitemap.xml.ts', import.meta.url), 'utf8');
-const mainNav = readFileSync(new URL('../src/layouts/Layout.astro', import.meta.url), 'utf8');
+const mainNav = siteLayout;
+const art = readFileSync(new URL('../src/components/JournalArt.astro', import.meta.url), 'utf8');
 
 const localEditing = /New entry|Edit entry|Save a copy|Upgrade a saved copy|data-copy|This copy runs locally|file-picker|No demo attached yet|No notes yet/i;
+const phoneNumber = /\+?1[ -(]*\d{3}[ -)]*\d{3}[ -]?\d{4}/;
+const floristPlaceholder = /Wedding florist quoting|wedding flower quote|floral recipe|\$5 downloadable template/;
 
 test('daily business entries stay typed, unique, and ready for later days', () => {
   assert.ok(Array.isArray(entries) && entries.length);
@@ -24,11 +28,20 @@ test('daily business entries stay typed, unique, and ready for later days', () =
   }
   const day1 = entries.find((entry) => entry.day === 1);
   assert.ok(day1);
-  assert.equal(day1.title, 'Wedding florist quoting');
+  assert.equal(day1.title, 'Eve');
   assert.equal(day1.status, 'Work in progress');
-  assert.equal(day1.description, 'How much do extra tables add to a wedding flower quote? I’m building a tool to estimate the added cost and check whether a small change to the floral recipe avoids buying another bunch.');
-  assert.match(day1.summary, /The daily-business journal itself could also become a \$5 downloadable template/);
-  assert.match(day1.summary, /estimate of revenue per hour/);
+  assert.equal(day1.description, "Eve is my AI assistant. She answers my personal phone line so callers get a real response instead of voicemail, tells every caller up front that she's an AI, and emails me a summary after every call.");
+  assert.match(day1.description, /^Eve is my AI assistant\./);
+  assert.ok(day1.description.indexOf('AI assistant') < day1.description.indexOf('phone line'));
+  assert.equal(day1.demo, '/meet-eve/');
+  assert.match(day1.summary, /takes a name, a reason and a callback number/);
+  assert.match(day1.summary, /Ring Eve button does not place a call/);
+  assert.match(day1.summary, /isn't publicly available yet/);
+  assert.equal(day1.learnings, '');
+  assert.doesNotMatch(JSON.stringify(day1), floristPlaceholder);
+  assert.doesNotMatch(JSON.stringify(day1), phoneNumber);
+  assert.match(art, /var\(--accent\)/);
+  assert.doesNotMatch(art, /journal-grain|#f7cbb6|#bc401d|#354ed7/);
   assert.match(source, /entrySlug/);
   assert.match(source, /daily-business\/\$\{entrySlug\(day\)\}/);
   assert.match(indexPage, /idea in → 100% autonomous business out/);
@@ -52,15 +65,19 @@ test('journal source stays public and read-only', () => {
     assert.doesNotMatch(content, localEditing, `${label} still has local editing copy`);
     assert.doesNotMatch(content, /#day-\d/, `${label} still uses hash routes`);
   }
+  assert.match(layout, /from '\.\/Layout\.astro'/);
   assert.match(layout, /href=\{base\}/);
   assert.match(layout, /work-with-me\//);
   assert.match(layout, /hire\//);
-  assert.match(layout, /og:type/);
-  assert.match(layout, /twitter:card/);
-  assert.match(layout, /rel="canonical"/);
-  assert.match(layout, /favicon\.svg/);
+  assert.match(siteLayout, /og:type/);
+  assert.match(siteLayout, /twitter:card/);
+  assert.match(siteLayout, /rel="canonical"/);
+  assert.match(siteLayout, /favicon\.svg/);
   assert.match(css, /@media\(max-width:680px\)/);
   assert.match(css, /min-height:44px/);
+  assert.match(css, /var\(--accent\)/);
+  assert.doesNotMatch(css, /--rust|#bc401d|#faf9f4/);
+  assert.doesNotMatch(indexPage, /class="plane"/);
 });
 
 test('built journal pages publish Day 1 with SEO and no empty sections', {
@@ -84,21 +101,32 @@ test('built journal pages publish Day 1 with SEO and no empty sections', {
     assert.match(html, /href="\/"/);
     assert.match(html, /work-with-me\//);
     assert.match(html, /hire\//);
+    assert.match(html, /Dan Gilles<span/);
+    assert.match(html, /Projects/);
     assert.doesNotMatch(html, localEditing);
     assert.doesNotMatch(html, /#day-1/);
+    assert.doesNotMatch(html, floristPlaceholder);
+    assert.doesNotMatch(html, phoneNumber);
   }
 
   assert.match(index, /A business <em>a day\.<\/em>/);
-  assert.match(index, /Wedding florist quoting/);
+  assert.match(index, /Daily business/);
+  assert.doesNotMatch(index, /class="plane"/);
+  assert.match(index, />Eve</);
+  assert.match(index, /journal-card/);
+  assert.match(index, /Eve is my AI assistant/);
   assert.match(index, /Work in progress/);
   assert.match(index, /href="\/daily-business\/day-1\/"/);
   assert.match(index, /property="og:type" content="website"/);
   assert.match(day1, /property="og:type" content="article"/);
-  assert.match(day1, /Wedding florist quoting/);
-  assert.match(day1, /How much do extra tables add to a wedding flower quote/);
+  assert.match(day1, />Eve</);
+  assert.match(day1, /journal-entry/);
+  assert.match(day1, /Eve is my AI assistant/);
+  assert.match(day1, /personal phone line/);
   assert.match(day1, /Work in progress/);
-  assert.match(day1, /The daily-business journal itself could also become a \$5 downloadable template/);
-  assert.doesNotMatch(day1, /<h2>Demo<\/h2>/);
+  assert.match(day1, /takes a name, a reason and a callback number/);
+  assert.match(day1, /<h2>Demo<\/h2>/);
+  assert.match(day1, /href="\/meet-eve\/"/);
   assert.doesNotMatch(day1, /<h2>What I learned<\/h2>/);
   assert.match(day1, /<h2>Summary<\/h2>/);
   assert.match(builtSitemap, /daily-business\//);

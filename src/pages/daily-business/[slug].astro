@@ -17,43 +17,46 @@ const description = entry.description;
 const demoHref = filled(entry.demo)
   ? (entry.demo.startsWith('https://') ? entry.demo : `${base.replace(/\/$/, '')}${entry.demo}`)
   : '';
+const summaryParagraphs = filled(entry.summary) ? entry.summary.split(/\n\n+/).map((part) => part.trim()).filter(Boolean) : [];
+const learningParagraphs = filled(entry.learnings) ? entry.learnings.split(/\n\n+/).map((part) => part.trim()).filter(Boolean) : [];
 ---
 
 <JournalLayout title={title} description={description} ogType="article">
-  <main id="main" tabindex="-1">
-    <div class="tools">
-      <a class="back" href={`${base}daily-business/`}>← All entries</a>
-    </div>
-    <article class="card">
-      <div class="cover" aria-hidden="true">
+  <main id="main" class="container journal-page journal-entry-page" tabindex="-1">
+    <a class="journal-back" href={`${base}daily-business/`}>← All entries</a>
+    <article class="journal-entry">
+      <div class="journal-mark" aria-hidden="true">
         <JournalArt day={entry.day} />
       </div>
-      <div class="copy">
-        <div class="meta">
-          <span class="day">{dayLabel(entry.day).toUpperCase()}</span>
-          <span class:list={['status', { done: entry.status === 'Complete' }]}>{entry.status}</span>
+      <div>
+        <div class="journal-meta">
+          <span class="journal-day">{dayLabel(entry.day).toUpperCase()}</span>
+          <span class:list={['journal-status', { done: entry.status === 'Complete' }]}>{entry.status}</span>
         </div>
         <h1>{entry.title}</h1>
         <p>{entry.description}</p>
       </div>
     </article>
-    <div class="notes">
+    <div class="journal-notes">
       {filled(entry.demo) && (
         <section>
           <h2>Demo</h2>
-          <a href={demoHref}>Open demo →</a>
+          <p>The Meet Eve page is a public demo. The Ring Eve button does not place a call.</p>
+          <div class="journal-actions">
+            <a class="button primary" href={demoHref}>Open demo <span aria-hidden="true">→</span></a>
+          </div>
         </section>
       )}
-      {filled(entry.summary) && (
+      {summaryParagraphs.length > 0 && (
         <section>
           <h2>Summary</h2>
-          <p>{entry.summary}</p>
+          {summaryParagraphs.map((paragraph) => <p>{paragraph}</p>)}
         </section>
       )}
-      {filled(entry.learnings) && (
+      {learningParagraphs.length > 0 && (
         <section>
           <h2>What I learned</h2>
-          <p>{entry.learnings}</p>
+          {learningParagraphs.map((paragraph) => <p>{paragraph}</p>)}
         </section>
       )}
     </div>

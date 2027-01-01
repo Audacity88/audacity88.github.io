@@ -2,10 +2,10 @@
   {
     "day": 1,
     "status": "Work in progress",
-    "title": "Wedding florist quoting",
-    "description": "How much do extra tables add to a wedding flower quote? I’m building a tool to estimate the added cost and check whether a small change to the floral recipe avoids buying another bunch.",
-    "demo": "",
-    "summary": "Alongside the florist tool, I want to look at things I've already made and see whether they could be useful to people as businesses. Ideas include AI-agent reliability and cost optimization; a personal wiki for recordings, text and photographs; Eyrie; SwiftShip; video quality control; interactive history lessons; Codex maintenance; an AI receptionist; Tono; and ChatGenius. Other past projects to consider include Incept and OptiBurb. These are possibilities to test, not established demand or results.\n\nThe daily-business journal itself could also become a $5 downloadable template. Maybe wait until it has been perfected. Alongside price, an estimate of revenue per hour could be useful when comparing opportunities.",
+    "title": "Eve",
+    "description": "Eve is my AI assistant. She answers my personal phone line so callers get a real response instead of voicemail, tells every caller up front that she's an AI, and emails me a summary after every call.",
+    "demo": "/meet-eve/",
+    "summary": "Eve takes a name, a reason and a callback number, and can transfer a call to me when it's right. She will say she's an AI, ask for an email or company if a caller won't give a number, and email me a summary after every call. She won't make promises, commitments or price quotes for me, share private details such as my location, schedule or cell number with callers she doesn't know, pretend to be human, or reveal how she recognizes trusted people. People I trust get more help than strangers, and strangers get a polite message-taker.\n\nThe Meet Eve page is a demo: the Ring Eve button does not place a call. Right now she is also running live call-handling tests, workshop coordination with human approval before any public merge, send, payment, or delete, and daily briefings that summarize incoming bills, renewals, and saved reading without sending anything unasked. A browser-based version for bilingual conversation and a structured intake task is a work in progress, testing is underway, and it isn't publicly available yet.\n\nThe consulting page offers an AI phone-line setup. I run this line myself.",
     "learnings": ""
   }
 ]
