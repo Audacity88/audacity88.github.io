@@ -131,7 +131,7 @@
 @layer layout {
   .container { width: min(1200px, calc(100% - 6rem)); margin-inline: auto; }
   .site-header { display: flex; align-items: center; gap: 2.25rem; min-height: 100px; border-bottom: 1px solid var(--line); }
-  .site-header nav { display: flex; gap: 1.75rem; margin-left: auto; font-size: .82rem; }
+  .site-header nav { display: flex; gap: 1.05rem; margin-left: auto; font-size: .8rem; }
   .site-header nav a { display: flex; align-items: center; position: relative; min-height: 44px; text-decoration: none; }
   .site-header nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 5px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; }
   .site-header nav a[aria-current] { color: var(--accent-text); }

@@ -46,7 +46,7 @@ test('daily business entries stay typed, unique, and ready for later days', () =
   assert.match(entryPage, /filled\(entry\.summary\)/);
   assert.match(entryPage, /filled\(entry\.learnings\)/);
   assert.match(sitemap, /daily-business/);
-  assert.doesNotMatch(mainNav.slice(mainNav.indexOf('<nav'), mainNav.indexOf('</nav>')), /daily-business/);
+  assert.match(mainNav.slice(mainNav.indexOf('<nav'), mainNav.indexOf('</nav>')), /daily-business/);
 });
 
 test('journal source stays public and read-only', () => {
@@ -127,7 +127,13 @@ test('built journal pages publish Day 1 with SEO and no empty sections', {
   assert.ok(index.includes('href="/eve/"'));
   for (const html of [index, day1]) {
     assert.ok(html.includes('2 (estimated)'));
-    assert.ok(html.includes('$2.38'));
+    assert.match(html, /Spend<\/dt>\s*<dd>\$0<\/dd>/);
+    assert.doesNotMatch(html, /\$2\.38/);
+    assert.doesNotMatch(html, /prorated share/);
+    assert.ok(html.includes('36.7M'));
+    assert.ok(html.includes('~$28.20'));
+    assert.ok(html.includes('1,796 GitHub Copilot AI credits'));
+    assert.ok(html.includes('6 measured T3 Code threads'));
     assert.match(html, /Net<\/dt>\s*<dd>\$0<\/dd>/);
   }
   assert.doesNotMatch(day1, /<h2>What I learned<\/h2>/);

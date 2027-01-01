@@ -20,6 +20,9 @@ const entrySchema = z.object({
   netCents: z.number().int().optional(), // Cash net excludes allocated subscription costs.
   spendCents: z.number().int().nonnegative().optional(),
   revenueCents: z.number().int().nonnegative().optional(),
+  tokensUsed: z.string().trim().min(1).optional(),
+  apiPriceEquivalent: z.string().trim().min(1).optional(),
+  copilotCredits: z.number().int().nonnegative().optional(),
 });
 
 export type DailyBusinessEntry = z.infer<typeof entrySchema>;

@@ -1266,3 +1266,13 @@ The homepage still says “Two to four weeks” for the first service step, as r
 `facts.md` was still unavailable. `src/data/experience.json` was re-read and left unchanged, including approval flags and demo/pilot wording.
 
 Node 24.24.0 `npm test`, `npx astro check`, and `npm run build` passed again. The link check covered 916 local references across 30 HTML pages. Headless Chrome measured working-on headings at 1280 and 375, confirmed Eve page title sizing, moved stack focus with ArrowRight, kept button focus on Next, and confirmed print media shows the closed resume body while hiding About and Open-source. No Lighthouse run.
+
+## Site links, redirects, and Day 1 ledger
+
+Pointed the Desktop control and the `:desktop` command at `/universe/`. Updated the three old Universe homepage forwards so cache and open-source go to `/background/#open-source` and How I work goes to `/background/#resume`. Added Daily business and Eve to the header and homepage links. Merged the stale `/now/` copy into `/working-on/` and redirected `/now/` there. Redirected `/meet-eve/` to `/eve/`. Kept `/work-with-me/` indexable and in the sitemap, pointed `/offers/` at it, and preserved or mapped `/consulting/` hashes onto the matching Work with me sections.
+
+Day 1 extra cash spend is `$0`. The ledger now shows 36.7M tokens used in Eve coding threads on Jan 1, 2027, covered by existing subscriptions including 1,796 GitHub Copilot AI credits, and the same tokens at published API prices as `~$28.20`. The note covers the 6 measured T3 Code threads in the Eve project; one failed thread recorded no tokens, and staging voice tests and Grok Bot are separate. The original non-notebook portfolio layout is unchanged.
+
+`facts.md` was not on this machine. `src/data/experience.json` was re-read and left unchanged, including approval flags and demo/pilot wording.
+
+Node 24.24.0 `npm test` passed 86 tests. `npx astro check` reported 0 errors, 0 warnings, and 10 existing hints. `npm run build` passed, and the link check covered 924 local references across 30 HTML pages with zero broken links. The repository activity refresh succeeded and its generated `repo-pulse.json` change was excluded. Headless Chrome at 1280×800 and 375×812 confirmed the Desktop toggle and `:desktop` open `/universe/`, both daily-business ledgers show `$0` spend plus the token figures, `/now/` lands on `/working-on/`, `/meet-eve/` lands on `/eve/`, `/work-with-me/` has no `noindex`, `/consulting/#ai-phone-line` keeps that hash, `/consulting/#offers-title` maps to `#work-title`, and the top nav stays unclipped. At 1280 the nav is one row; at 375 it wraps to two rows with no horizontal overflow. No Lighthouse run, physical device, call, or email.

@@ -2,6 +2,16 @@
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const fallback = `${base}work-with-me/`;
 const canonical = new URL(fallback, Astro.site);
+const hashMap = {
+  'offers-title': 'work-title',
+  'brief-builder': 'brief-builder',
+  'ai-workflow-audit': 'ai-workflow-audit',
+  'ai-phone-line': 'ai-phone-line',
+  'agent-team-setup': 'agent-team-setup',
+  'fractional-ai-engineer': 'fractional-ai-engineer',
+  'grok-bot-setup': 'grok-bot-setup',
+  'offers-contact-title': 'scope-title',
+};
 ---
 
 <!doctype html>
@@ -16,8 +26,10 @@ const canonical = new URL(fallback, Astro.site);
   </head>
   <body>
     <p><a href={fallback}>Work with me</a></p>
-    <script is:inline define:vars={{ fallback }}>
-      location.replace(fallback + location.hash);
+    <script is:inline define:vars={{ fallback, hashMap }}>
+      const raw = location.hash.replace(/^#/, '');
+      const mapped = raw ? (hashMap[raw] ?? raw) : '';
+      location.replace(fallback + location.search + (mapped ? `#${mapped}` : ''));
     </script>
   </body>
 </html>

@@ -286,8 +286,8 @@ test('built pages retain the locked project list, evidence, attribution, and app
   assert.deepEqual([...home.matchAll(/<li[^>]*data-island="([^"]+)"/g)].map((match) => match[1]), expectedIds);
   assert.deepEqual(readdirSync(new URL('projects/', root)).sort(), [...expectedIds].sort());
   const journal = JSON.parse(readFileSync(new URL('../src/data/daily-business.json', import.meta.url), 'utf8'));
-  const indexedPaths = ['', 'work-with-me/', 'background/', 'working-on/', 'now/', 'art/', 'eve/', 'daily-business/', ...journal.slice().sort((a, b) => b.day - a.day).map((entry) => `daily-business/day-${entry.day}/`), ...expectedIds.map((id) => `projects/${id}/`)];
-  const unindexedPaths = ['meet-eve/'];
+  const indexedPaths = ['', 'work-with-me/', 'background/', 'working-on/', 'art/', 'eve/', 'daily-business/', ...journal.slice().sort((a, b) => b.day - a.day).map((entry) => `daily-business/day-${entry.day}/`), ...expectedIds.map((id) => `projects/${id}/`)];
+  const unindexedPaths = ['meet-eve/', 'now/'];
   const locations = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
   assert.deepEqual(locations, indexedPaths.map((path) => new URL(path, base).href));
   for (const path of unindexedPaths) {
@@ -296,22 +296,23 @@ test('built pages retain the locked project list, evidence, attribution, and app
     const html = readFileSync(new URL(`${path}index.html`, root), 'utf8');
     assert.match(html, /<meta name="robots" content="noindex"\s*\/?>/);
     assert.doesNotMatch(html, /<meta name="robots" content="noindex,/);
-    assert.ok(html.includes('Want your own Eve?'));
-    assert.ok(html.includes('mailto:dan@dangilles.dev'));
-    assert.match(html, /href="tel:\+18722594604"/);
-    assert.ok(html.includes('+1 (872) 259-4604'));
-    assert.ok(html.includes('How the workshop works'));
-    assert.ok(html.includes('Sample handoffs, simplified.'));
-    const roleRadios = [...html.matchAll(/<input\b[^>]*>/g)].map((match) => match[0]).filter((tag) => tag.includes('role-radio'));
-    assert.equal(roleRadios.length, 13);
-    for (const tag of roleRadios) {
-      const id = tag.match(/\bid="role-([^"]+)"/)[1];
-      assert.match(tag, new RegExp(`aria-controls="panel-${id}"`));
-      assert.equal(tag.match(/aria-expanded="(true|false)"/)[1], id === 'captain' ? 'true' : 'false');
-      assert.ok(html.includes(`id="panel-${id}"`), `missing panel-${id}`);
-    }
-    assert.equal(existsSync(new URL('workshop/index.html', root)), false);
   }
+  const eveHtml = readFileSync(new URL('eve/index.html', root), 'utf8');
+  assert.ok(eveHtml.includes('Want your own Eve?'));
+  assert.ok(eveHtml.includes('mailto:dan@dangilles.dev'));
+  assert.match(eveHtml, /href="tel:\+18722594604"/);
+  assert.ok(eveHtml.includes('+1 (872) 259-4604'));
+  assert.ok(eveHtml.includes('How the workshop works'));
+  assert.ok(eveHtml.includes('Sample handoffs, simplified.'));
+  const roleRadios = [...eveHtml.matchAll(/<input\b[^>]*>/g)].map((match) => match[0]).filter((tag) => tag.includes('role-radio'));
+  assert.equal(roleRadios.length, 13);
+  for (const tag of roleRadios) {
+    const id = tag.match(/\bid="role-([^"]+)"/)[1];
+    assert.match(tag, new RegExp(`aria-controls="panel-${id}"`));
+    assert.equal(tag.match(/aria-expanded="(true|false)"/)[1], id === 'captain' ? 'true' : 'false');
+    assert.ok(eveHtml.includes(`id="panel-${id}"`), `missing panel-${id}`);
+  }
+  assert.equal(existsSync(new URL('workshop/index.html', root)), false);
   const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
   for (const project of projects) {
     const html = readFileSync(new URL(`projects/${project.id}/index.html`, root), 'utf8');
@@ -442,8 +443,9 @@ test('meet-eve stays an unlisted alias for the public Eve page', () => {
   const palette = readFileSync(new URL('../src/components/CommandPalette.astro', import.meta.url), 'utf8');
   const nav = layout.slice(layout.indexOf('<nav'), layout.indexOf('</nav>'));
   const footer = layout.slice(layout.indexOf('<footer'));
-  assert.match(alias, /<EvePage /);
-  assert.match(alias, /robots="noindex"/);
+  assert.match(alias, /eve\//);
+  assert.match(alias, /noindex/);
+  assert.match(alias, /location\.replace/);
   assert.ok(page.includes('English or Chinese'));
   assert.ok(page.includes("Eve is my AI assistant. She answers my personal phone line so callers get a real response instead of voicemail. She tells every caller up front that she's an AI. She takes a name, a reason and a callback number, and can transfer a call to me when it's right. After every call I get an email with a summary and what I need to do."));
   assert.ok(page.includes('Example call, fictional caller'));
@@ -470,6 +472,8 @@ test('meet-eve stays an unlisted alias for the public Eve page', () => {
   assert.equal([...page.matchAll(/\+1 \(\d{3}\) \d{3}-\d{4}/g)].length, 1);
   assert.ok(page.includes('How the workshop works'));
   assert.ok(page.includes('WorkshopDiagram'));
+  assert.match(nav, /eve\//);
+  assert.match(nav, /daily-business\//);
   assert.doesNotMatch(nav, /meet-eve|workshop/i);
   assert.doesNotMatch(footer, /meet-eve|workshop/i);
   assert.doesNotMatch(sitemap, /meet-eve|workshop/);
@@ -477,7 +481,8 @@ test('meet-eve stays an unlisted alias for the public Eve page', () => {
   assert.equal(existsSync(new URL('../src/pages/workshop.astro', import.meta.url)), false);
   assert.match(palette, /name:\s*'eve'/);
   assert.match(palette, /setLastCommand\(':eve'\)/);
-  assert.match(palette, /meet-eve\//);
+  assert.match(palette, /\$\{base\}eve\//);
+  assert.doesNotMatch(palette, /meet-eve\//);
 });
 
 test('workshop diagram is embedded on meet-eve and is not its own page', () => {
@@ -519,10 +524,13 @@ test('consulting and offers redirect to /work-with-me/', () => {
   assert.match(consulting, /work-with-me/);
   assert.match(consulting, /noindex/);
   assert.doesNotMatch(offers, /Layout/);
-  assert.match(offers, /<meta http-equiv="refresh" content="0; url=\/work-with-me\/"\s*\/?>/);
-  assert.match(offers, /<link rel="canonical" href="https:\/\/dangilles\.dev\/work-with-me\/"\s*\/?>/);
-  assert.match(offers, /<meta name="robots" content="noindex"\s*\/?>/);
-  assert.match(offers, /<a href="\/work-with-me\/">/);
+  assert.match(offers, /work-with-me\//);
+  assert.match(offers, /http-equiv="refresh"/);
+  assert.match(offers, /noindex/);
+  assert.match(offers, /location\.replace\(fallback \+ location\.hash\)/);
+  assert.match(consulting, /hashMap/);
+  assert.match(consulting, /ai-workflow-audit/);
+  assert.match(consulting, /location\.hash/);
   assert.doesNotMatch(sitemap, /\$\{base\}consulting\//);
   assert.doesNotMatch(sitemap, /offers\//);
   assert.match(sitemap, /work-with-me/);
@@ -673,5 +681,26 @@ test('hire page is removed and resume lives on background', () => {
   assert.match(property, /working-on\/#property/);
   assert.match(working, /id="property"/);
   assert.match(working, /200 residential communities/);
+  assert.match(working, /Helping teams put AI agents to work/);
+  assert.match(working, /Open to AI engineering roles/);
   assert.match(sitemap, /\$\{base\}working-on\//);
+  assert.doesNotMatch(sitemap, /\$\{base\}now\//);
+  const now = readFileSync(new URL('../src/pages/now.astro', import.meta.url), 'utf8');
+  assert.match(now, /working-on\//);
+  assert.match(now, /noindex/);
+});
+
+test('desktop toggle and :desktop open Universe', () => {
+  const toggle = readFileSync(new URL('../src/components/DesktopToggle.astro', import.meta.url), 'utf8');
+  const palette = readFileSync(new URL('../src/components/CommandPalette.astro', import.meta.url), 'utf8');
+  const universe = readFileSync(new URL('../src/data/universe.ts', import.meta.url), 'utf8');
+  assert.match(toggle, /universe\//);
+  assert.doesNotMatch(toggle, /portfolioDesktop/);
+  assert.match(palette, /name: 'desktop'/);
+  assert.match(palette, /\$\{base\}universe\//);
+  assert.doesNotMatch(universe, /path: '#open-source'/);
+  assert.doesNotMatch(universe, /path: '#how-i-work'/);
+  assert.match(universe, /background\/#open-source/);
+  assert.match(universe, /background\/#resume/);
+  assert.doesNotMatch(universe, /path: 'meet-eve\/'/);
 });

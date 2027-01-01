@@ -50,14 +50,10 @@
     const commands: Command[] = [
       {
         name: 'desktop',
-        description: 'Enter desktop mode',
+        description: 'Open Universe',
         action: () => {
           setLastCommand(':desktop');
-          const desktop = (window as any).portfolioDesktop;
-          if (desktop) {
-            desktop.enter();
-            desktop.updateCommand('desktop');
-          }
+          window.location.href = `${base}universe/`;
           closePalette();
         },
       },
@@ -160,7 +156,7 @@
         description: 'Meet Eve demo',
         action: () => {
           setLastCommand(':eve');
-          window.location.href = `${base}meet-eve/`;
+          window.location.href = `${base}eve/`;
           closePalette();
         },
       },

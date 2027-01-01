@@ -339,7 +339,7 @@ test('the footer gate stays hidden until the client check passes', () => {
 test('built pages keep where-i-am hidden until the client gate runs', {
   skip: !existsSync(new URL('../dist/index.html', import.meta.url)) && 'No build yet',
 }, () => {
-  for (const page of ['index.html', 'now/index.html', '404.html']) {
+  for (const page of ['index.html', 'working-on/index.html', '404.html']) {
     const html = readFileSync(new URL(`../dist/${page}`, import.meta.url), 'utf8');
     assert.match(html, /<p id="where-i-am" class="where-i-am" hidden><\/p>/, page);
     assert.doesNotMatch(html, /Last seen in Beijing/, page);
@@ -423,7 +423,7 @@ test('hidden builds leave the city out of the HTML', { timeout: 180_000 }, () =>
           dateTimeOf(build.record.since),
           dateTimeOf(build.record.updated_at),
         ];
-        for (const page of ['index.html', 'now/index.html']) {
+        for (const page of ['index.html', 'working-on/index.html']) {
           const pageHtml = readFileSync(join(root, 'dist', page), 'utf8');
           assert.match(pageHtml, new RegExp(build.city), page);
           for (const stamp of stamps) {
