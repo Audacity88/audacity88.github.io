@@ -447,3 +447,10 @@ html:not(.js) .play { display: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Carry the portfolio palette through the tour without changing its camera or controls. */
+:root { --bg: #101f40; --lime: #ffcf48; --text: #fff9e7; --glass: #15294bf5; --edge: #526b98; --soft: #cedcf4; }
+body { background-image: linear-gradient(#fff7dc0d 1px, transparent 1px), linear-gradient(90deg,#fff7dc0d 1px, transparent 1px); background-size: 26px 26px; }
+h1, h2 { font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 850; letter-spacing: -.055em; }
+.kicker { font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+.exits .button { border: 2px solid #09142b; border-radius: .5rem; box-shadow: 3px 4px #336cff; font-weight: 750; }
