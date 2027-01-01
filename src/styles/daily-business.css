@@ -143,6 +143,22 @@
 .journal-notes section { padding:clamp(1.25rem,3vw,3rem); margin-right:6px; }
 .journal-notes section:first-child:has(.journal-actions) { background:var(--mint); }
 .journal-notes p,.journal-actions { margin-top:1rem; }
+.approval-flow figure { margin:1.25rem 0 0; }
+.approval-flow img {
+  display:block;
+  width:100%;
+  max-width:1175px;
+  height:auto;
+  border:3px solid var(--ink);
+  border-radius:12px;
+  background:#111;
+}
+.approval-flow figcaption {
+  margin-top:.65rem;
+  font-size:.95rem;
+  line-height:1.45;
+  max-width:62ch;
+}
 .journal-links { display:flex; gap:1.5rem; flex-wrap:wrap; padding-block:2rem; font-size:.9rem; }
 .journal-links a { display:flex; align-items:center; min-height:44px; text-decoration-color:var(--accent); }
 @media(max-width:900px) {

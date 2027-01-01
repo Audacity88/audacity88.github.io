@@ -45,6 +45,12 @@ test('daily business entries stay typed, unique, and ready for later days', () =
   assert.match(entryPage, /filled\(entry\.demo\)/);
   assert.match(entryPage, /filled\(entry\.summary\)/);
   assert.match(entryPage, /filled\(entry\.learnings\)/);
+  assert.match(entryPage, /approval-card-before-cropped\.png/);
+  assert.match(entryPage, /approval-card-after-cropped\.png/);
+  assert.match(entryPage, /Before clicking Approve/);
+  assert.match(entryPage, /After clicking Approve/);
+  assert.ok(existsSync(new URL('../public/images/daily-business/approval-card-before-cropped.png', import.meta.url)));
+  assert.ok(existsSync(new URL('../public/images/daily-business/approval-card-after-cropped.png', import.meta.url)));
   assert.match(sitemap, /daily-business/);
   assert.match(mainNav.slice(mainNav.indexOf('<nav'), mainNav.indexOf('</nav>')), /daily-business/);
 });
@@ -123,6 +129,13 @@ test('built journal pages publish Day 1 with SEO and no empty sections', {
   assert.match(day1, /Work in progress/);
   assert.match(day1, /A2A \(agent-to-agent\)/);
   assert.match(day1, /<h2>Demo<\/h2>/);
+  assert.match(day1, /<h2>Approval flow<\/h2>/);
+  assert.match(day1, /src="\/images\/daily-business\/approval-card-before-cropped\.png"/);
+  assert.match(day1, /src="\/images\/daily-business\/approval-card-after-cropped\.png"/);
+  assert.match(day1, /Before clicking Approve & send on Bob's test message/);
+  assert.match(day1, /After clicking Approve & send on Bob's test message/);
+  assert.ok(existsSync(new URL('../dist/images/daily-business/approval-card-before-cropped.png', import.meta.url)));
+  assert.ok(existsSync(new URL('../dist/images/daily-business/approval-card-after-cropped.png', import.meta.url)));
   assert.equal(day1.split('href="https://dangilles-eve.fly.dev"').length - 1, 2);
   assert.ok(index.includes('href="/eve/"'));
   for (const html of [index, day1]) {
