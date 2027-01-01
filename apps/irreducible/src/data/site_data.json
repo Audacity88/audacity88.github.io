@@ -1,0 +1,2872 @@
+{
+  "metadata": {
+    "pyphi_version": "2.0.0rc5.dev1415+g00b5adaf4",
+    "pyphi_commit": "00b5adaf4f7520ea19333448cc9076f7f73bf366",
+    "python_version": "3.13.5",
+    "formalism": "IIT_4_0_2026",
+    "mip_search": "EXACT",
+    "rounding_decimals": 6,
+    "notation": "phi = system integrated information (φₛ); big_phi = structure integrated information (Φ). State order is (A, B, C). In distinctions, uppercase means ON and lowercase means OFF.",
+    "reproduce": ".venv/bin/python compute_site_data.py"
+  },
+  "networks": [
+    {
+      "key": "feedforward",
+      "title": "Feedforward chain",
+      "unit_labels": [
+        "A",
+        "B",
+        "C"
+      ],
+      "connectivity": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "edges": [
+        {
+          "source": "A",
+          "target": "B",
+          "copy_probability": 0.9
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "copy_probability": 0.9
+        }
+      ],
+      "states": [
+        {
+          "state": [
+            0,
+            0,
+            0
+          ],
+          "next_on_probability": [
+            0.5,
+            0.1,
+            0.1
+          ],
+          "complexes": [],
+          "ties": 0,
+          "whole": {
+            "unit_labels": [
+              "A",
+              "B",
+              "C"
+            ],
+            "is_complex": false,
+            "phi": 0.0,
+            "big_phi": 0.763197,
+            "distinctions_count": 1,
+            "relations_count": 0,
+            "distinctions": [
+              {
+                "mechanism": "b",
+                "cause": "a",
+                "effect": "c",
+                "phi": 0.763197
+              }
+            ]
+          },
+          "candidates": [
+            {
+              "unit_labels": [
+                "B"
+              ],
+              "phi": 0.0
+            }
+          ]
+        },
+        {
+          "state": [
+            0,
+            0,
+            1
+          ],
+          "next_on_probability": [
+            0.5,
+            0.1,
+            0.1
+          ],
+          "complexes": [],
+          "ties": 0,
+          "whole": {
+            "unit_labels": [
+              "A",
+              "B",
+              "C"
+            ],
+            "is_complex": false,
+            "phi": 0.0,
+            "big_phi": 0.763197,
+            "distinctions_count": 1,
+            "relations_count": 0,
+            "distinctions": [
+              {
+                "mechanism": "b",
+                "cause": "a",
+                "effect": "c",
+                "phi": 0.763197
+              }
+            ]
+          },
+          "candidates": [
+            {
+              "unit_labels": [
+                "B"
+              ],
+              "phi": 0.0
+            }
+          ]
+        },
+        {
+          "state": [
+            0,
+            1,
+            0
+          ],
+          "next_on_probability": [
+            0.5,
+            0.1,
+            0.9
+          ],
+          "complexes": [],
+          "ties": 0,
+          "whole": {
+            "unit_labels": [
+              "A",
+              "B",
+              "C"
+            ],
+            "is_complex": false,
+            "phi": 0.0,
+            "big_phi": 0.763197,
+            "distinctions_count": 1,
+            "relations_count": 0,
+            "distinctions": [
+              {
+                "mechanism": "B",
+                "cause": "A",
+                "effect": "C",
+                "phi": 0.763197
+              }
+            ]
+          },
+          "candidates": [
+            {
+              "unit_labels": [
+                "B"
+              ],
+              "phi": 0.0
+            }
+          ]
+        },
+        {
+          "state": [
+            0,
+            1,
+            1
+          ],
+          "next_on_probability": [
+            0.5,
+            0.1,
+            0.9
+          ],
+          "complexes": [],
+          "ties": 0,
+          "whole": {
+            "unit_labels": [
+              "A",
+              "B",
+              "C"
+            ],
+            "is_complex": false,
+            "phi": 0.0,
+            "big_phi": 0.763197,
+            "distinctions_count": 1,
+            "relations_count": 0,
+            "distinctions": [
+              {
+                "mechanism": "B",
+                "cause": "A",
+                "effect": "C",
+                "phi": 0.763197
+              }
+            ]
+          },
+          "candidates": [
+            {
+              "unit_labels": [
+                "B"
+              ],
+              "phi": 0.0
+            }
+          ]
+        },
+        {
+          "state": [
+            1,
+            0,
+            0
+          ],
+          "next_on_probability": [
+            0.5,
+            0.9,
+            0.1
+          ],
+          "complexes": [],
+          "ties": 0,
+          "whole": {
+            "unit_labels": [
+              "A",
+              "B",
+              "C"
+            ],
+            "is_complex": false,
+            "phi": 0.0,
+            "big_phi": 0.763197,
+            "distinctions_count": 1,
+            "relations_count": 0,
+            "distinctions": [
+              {
+                "mechanism": "b",
+                "cause": "a",
+                "effect": "c",
+                "phi": 0.763197
+              }
+            ]
+          },
+          "candidates": [
+            {
+              "unit_labels": [
+                "B"
+              ],
+              "phi": 0.0
+            }
+          ]
+        },
+        {
+          "state": [
+            1,
+            0,
+            1
+          ],
+          "next_on_probability": [
+            0.5,
+            0.9,
+            0.1
+          ],
+          "complexes": [],
+          "ties": 0,
+          "whole": {
+            "unit_labels": [
+              "A",
+              "B",
+              "C"
+            ],
+            "is_complex": false,
+            "phi": 0.0,
+            "big_phi": 0.763197,
+            "distinctions_count": 1,
+            "relations_count": 0,
+            "distinctions": [
+              {
+                "mechanism": "b",
+                "cause": "a",
+                "effect": "c",
+                "phi": 0.763197
+              }
+            ]
+          },
+          "candidates": [
+            {
+              "unit_labels": [
+                "B"
+              ],
+              "phi": 0.0
+            }
+          ]
+        },
+        {
+          "state": [
+            1,
+            1,
+            0
+          ],
+          "next_on_probability": [
+            0.5,
+            0.9,
+            0.9
+          ],
+          "complexes": [],
+          "ties": 0,
+          "whole": {
+            "unit_labels": [
+              "A",
+              "B",
+              "C"
+            ],
+            "is_complex": false,
+            "phi": 0.0,
+            "big_phi": 0.763197,
+            "distinctions_count": 1,
+            "relations_count": 0,
+            "distinctions": [
+              {
+                "mechanism": "B",
+                "cause": "A",
+                "effect": "C",
+                "phi": 0.763197
+              }
+            ]
+          },
+          "candidates": [
+            {
+              "unit_labels": [
+                "B"
+              ],
+              "phi": 0.0
+            }
+          ]
+        },
+        {
+          "state": [
+            1,
+            1,
+            1
+          ],
+          "next_on_probability": [
+            0.5,
+            0.9,
+            0.9
+          ],
+          "complexes": [],
+          "ties": 0,
+          "whole": {
+            "unit_labels": [
+              "A",
+              "B",
+              "C"
+            ],
+            "is_complex": false,
+            "phi": 0.0,
+            "big_phi": 0.763197,
+            "distinctions_count": 1,
+            "relations_count": 0,
+            "distinctions": [
+              {
+                "mechanism": "B",
+                "cause": "A",
+                "effect": "C",
+                "phi": 0.763197
+              }
+            ]
+          },
+          "candidates": [
+            {
+              "unit_labels": [
+                "B"
+              ],
+              "phi": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "recurrent",
+      "title": "Recurrent ring",
+      "unit_labels": [
+        "A",
+        "B",
+        "C"
+      ],
+      "connectivity": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "edges": [
+        {
+          "source": "A",
+          "target": "B",
+          "copy_probability": 0.9
+        },
+        {
+          "source": "B",
+          "target": "C",
+          "copy_probability": 0.9
+        },
+        {
+          "source": "C",
+          "target": "A",
+          "copy_probability": 0.9
+        }
+      ],
+      "states": [
+        {
+          "state": [
+            0,
+            0,
+            0
+          ],
+          "next_on_probability": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "complexes": [
+            {
+              "unit_labels": [
+                "A",
+                "B",
+                "C"
+              ],
+              "phi": 0.456009,
+              "big_phi": 3.434387,
+              "distinctions_count": 3,
+              "relations_count": 3,
+              "distinctions": [
+                {
+                  "mechanism": "a",
+                  "cause": "c",
+                  "effect": "b",
+                  "phi": 0.763197
+                },
+                {
+                  "mechanism": "b",
+                  "cause": "a",
+                  "effect": "c",
+                  "phi": 0.763197
+                },
+                {
+                  "mechanism": "c",
+                  "cause": "b",
+                  "effect": "a",
+                  "phi": 0.763197
+                }
+              ],
+              "excluded": []
+            }
+          ],
+          "ties": 0,
+          "whole": {
+            "unit_labels": [
+              "A",
+              "B",
+              "C"
+            ],
+            "is_complex": true,
+            "phi": 0.456009,
+            "big_phi": 3.434387,
+            "distinctions_count": 3,
+            "relations_count": 3,
+            "distinctions": [
+              {
+                "mechanism": "a",
+                "cause": "c",
+                "effect": "b",
+                "phi": 0.763197
+              },
+              {
+                "mechanism": "b",
+                "cause": "a",
+                "effect": "c",
+                "phi": 0.763197
+              },
+              {
+                "mechanism": "c",
+                "cause": "b",
+                "effect": "a",
+                "phi": 0.763197
+              }
+            ]
+          },
+          "candidates": [
+            {
+              "unit_labels": [
+                "A",
+                "B",
+                "C"
+              ],
+              "phi": 0.456009
+            },
+            {
+              "unit_labels": [
+                "B",
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "A",
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "A",
+                "B"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "B"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "A"
+              ],
+              "phi": 0.0
+            }
+          ]
+        },
+        {
+          "state": [
+            0,
+            0,
+            1
+          ],
+          "next_on_probability": [
+            0.9,
+            0.1,
+            0.1
+          ],
+          "complexes": [
+            {
+              "unit_labels": [
+                "A",
+                "B",
+                "C"
+              ],
+              "phi": 0.456009,
+              "big_phi": 2.67119,
+              "distinctions_count": 3,
+              "relations_count": 1,
+              "distinctions": [
+                {
+                  "mechanism": "a",
+                  "cause": "c",
+                  "effect": "b",
+                  "phi": 0.763197
+                },
+                {
+                  "mechanism": "b",
+                  "cause": "a",
+                  "effect": "c",
+                  "phi": 0.763197
+                },
+                {
+                  "mechanism": "C",
+                  "cause": "B",
+                  "effect": "A",
+                  "phi": 0.763197
+                }
+              ],
+              "excluded": []
+            }
+          ],
+          "ties": 0,
+          "whole": {
+            "unit_labels": [
+              "A",
+              "B",
+              "C"
+            ],
+            "is_complex": true,
+            "phi": 0.456009,
+            "big_phi": 2.67119,
+            "distinctions_count": 3,
+            "relations_count": 1,
+            "distinctions": [
+              {
+                "mechanism": "a",
+                "cause": "c",
+                "effect": "b",
+                "phi": 0.763197
+              },
+              {
+                "mechanism": "b",
+                "cause": "a",
+                "effect": "c",
+                "phi": 0.763197
+              },
+              {
+                "mechanism": "C",
+                "cause": "B",
+                "effect": "A",
+                "phi": 0.763197
+              }
+            ]
+          },
+          "candidates": [
+            {
+              "unit_labels": [
+                "A",
+                "B",
+                "C"
+              ],
+              "phi": 0.456009
+            },
+            {
+              "unit_labels": [
+                "B",
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "A",
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "A",
+                "B"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "B"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "A"
+              ],
+              "phi": 0.0
+            }
+          ]
+        },
+        {
+          "state": [
+            0,
+            1,
+            0
+          ],
+          "next_on_probability": [
+            0.1,
+            0.1,
+            0.9
+          ],
+          "complexes": [
+            {
+              "unit_labels": [
+                "A",
+                "B",
+                "C"
+              ],
+              "phi": 0.456009,
+              "big_phi": 2.67119,
+              "distinctions_count": 3,
+              "relations_count": 1,
+              "distinctions": [
+                {
+                  "mechanism": "a",
+                  "cause": "c",
+                  "effect": "b",
+                  "phi": 0.763197
+                },
+                {
+                  "mechanism": "B",
+                  "cause": "A",
+                  "effect": "C",
+                  "phi": 0.763197
+                },
+                {
+                  "mechanism": "c",
+                  "cause": "b",
+                  "effect": "a",
+                  "phi": 0.763197
+                }
+              ],
+              "excluded": []
+            }
+          ],
+          "ties": 0,
+          "whole": {
+            "unit_labels": [
+              "A",
+              "B",
+              "C"
+            ],
+            "is_complex": true,
+            "phi": 0.456009,
+            "big_phi": 2.67119,
+            "distinctions_count": 3,
+            "relations_count": 1,
+            "distinctions": [
+              {
+                "mechanism": "a",
+                "cause": "c",
+                "effect": "b",
+                "phi": 0.763197
+              },
+              {
+                "mechanism": "B",
+                "cause": "A",
+                "effect": "C",
+                "phi": 0.763197
+              },
+              {
+                "mechanism": "c",
+                "cause": "b",
+                "effect": "a",
+                "phi": 0.763197
+              }
+            ]
+          },
+          "candidates": [
+            {
+              "unit_labels": [
+                "A",
+                "B",
+                "C"
+              ],
+              "phi": 0.456009
+            },
+            {
+              "unit_labels": [
+                "B",
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "A",
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "A",
+                "B"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "B"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "A"
+              ],
+              "phi": 0.0
+            }
+          ]
+        },
+        {
+          "state": [
+            0,
+            1,
+            1
+          ],
+          "next_on_probability": [
+            0.9,
+            0.1,
+            0.9
+          ],
+          "complexes": [
+            {
+              "unit_labels": [
+                "A",
+                "B",
+                "C"
+              ],
+              "phi": 0.456009,
+              "big_phi": 2.67119,
+              "distinctions_count": 3,
+              "relations_count": 1,
+              "distinctions": [
+                {
+                  "mechanism": "a",
+                  "cause": "c",
+                  "effect": "b",
+                  "phi": 0.763197
+                },
+                {
+                  "mechanism": "B",
+                  "cause": "A",
+                  "effect": "C",
+                  "phi": 0.763197
+                },
+                {
+                  "mechanism": "C",
+                  "cause": "B",
+                  "effect": "A",
+                  "phi": 0.763197
+                }
+              ],
+              "excluded": []
+            }
+          ],
+          "ties": 0,
+          "whole": {
+            "unit_labels": [
+              "A",
+              "B",
+              "C"
+            ],
+            "is_complex": true,
+            "phi": 0.456009,
+            "big_phi": 2.67119,
+            "distinctions_count": 3,
+            "relations_count": 1,
+            "distinctions": [
+              {
+                "mechanism": "a",
+                "cause": "c",
+                "effect": "b",
+                "phi": 0.763197
+              },
+              {
+                "mechanism": "B",
+                "cause": "A",
+                "effect": "C",
+                "phi": 0.763197
+              },
+              {
+                "mechanism": "C",
+                "cause": "B",
+                "effect": "A",
+                "phi": 0.763197
+              }
+            ]
+          },
+          "candidates": [
+            {
+              "unit_labels": [
+                "A",
+                "B",
+                "C"
+              ],
+              "phi": 0.456009
+            },
+            {
+              "unit_labels": [
+                "B",
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "A",
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "A",
+                "B"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "B"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "A"
+              ],
+              "phi": 0.0
+            }
+          ]
+        },
+        {
+          "state": [
+            1,
+            0,
+            0
+          ],
+          "next_on_probability": [
+            0.1,
+            0.9,
+            0.1
+          ],
+          "complexes": [
+            {
+              "unit_labels": [
+                "A",
+                "B",
+                "C"
+              ],
+              "phi": 0.456009,
+              "big_phi": 2.67119,
+              "distinctions_count": 3,
+              "relations_count": 1,
+              "distinctions": [
+                {
+                  "mechanism": "A",
+                  "cause": "C",
+                  "effect": "B",
+                  "phi": 0.763197
+                },
+                {
+                  "mechanism": "b",
+                  "cause": "a",
+                  "effect": "c",
+                  "phi": 0.763197
+                },
+                {
+                  "mechanism": "c",
+                  "cause": "b",
+                  "effect": "a",
+                  "phi": 0.763197
+                }
+              ],
+              "excluded": []
+            }
+          ],
+          "ties": 0,
+          "whole": {
+            "unit_labels": [
+              "A",
+              "B",
+              "C"
+            ],
+            "is_complex": true,
+            "phi": 0.456009,
+            "big_phi": 2.67119,
+            "distinctions_count": 3,
+            "relations_count": 1,
+            "distinctions": [
+              {
+                "mechanism": "A",
+                "cause": "C",
+                "effect": "B",
+                "phi": 0.763197
+              },
+              {
+                "mechanism": "b",
+                "cause": "a",
+                "effect": "c",
+                "phi": 0.763197
+              },
+              {
+                "mechanism": "c",
+                "cause": "b",
+                "effect": "a",
+                "phi": 0.763197
+              }
+            ]
+          },
+          "candidates": [
+            {
+              "unit_labels": [
+                "A",
+                "B",
+                "C"
+              ],
+              "phi": 0.456009
+            },
+            {
+              "unit_labels": [
+                "B",
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "A",
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "A",
+                "B"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "B"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "A"
+              ],
+              "phi": 0.0
+            }
+          ]
+        },
+        {
+          "state": [
+            1,
+            0,
+            1
+          ],
+          "next_on_probability": [
+            0.9,
+            0.9,
+            0.1
+          ],
+          "complexes": [
+            {
+              "unit_labels": [
+                "A",
+                "B",
+                "C"
+              ],
+              "phi": 0.456009,
+              "big_phi": 2.67119,
+              "distinctions_count": 3,
+              "relations_count": 1,
+              "distinctions": [
+                {
+                  "mechanism": "A",
+                  "cause": "C",
+                  "effect": "B",
+                  "phi": 0.763197
+                },
+                {
+                  "mechanism": "b",
+                  "cause": "a",
+                  "effect": "c",
+                  "phi": 0.763197
+                },
+                {
+                  "mechanism": "C",
+                  "cause": "B",
+                  "effect": "A",
+                  "phi": 0.763197
+                }
+              ],
+              "excluded": []
+            }
+          ],
+          "ties": 0,
+          "whole": {
+            "unit_labels": [
+              "A",
+              "B",
+              "C"
+            ],
+            "is_complex": true,
+            "phi": 0.456009,
+            "big_phi": 2.67119,
+            "distinctions_count": 3,
+            "relations_count": 1,
+            "distinctions": [
+              {
+                "mechanism": "A",
+                "cause": "C",
+                "effect": "B",
+                "phi": 0.763197
+              },
+              {
+                "mechanism": "b",
+                "cause": "a",
+                "effect": "c",
+                "phi": 0.763197
+              },
+              {
+                "mechanism": "C",
+                "cause": "B",
+                "effect": "A",
+                "phi": 0.763197
+              }
+            ]
+          },
+          "candidates": [
+            {
+              "unit_labels": [
+                "A",
+                "B",
+                "C"
+              ],
+              "phi": 0.456009
+            },
+            {
+              "unit_labels": [
+                "B",
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "A",
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "A",
+                "B"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "B"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "A"
+              ],
+              "phi": 0.0
+            }
+          ]
+        },
+        {
+          "state": [
+            1,
+            1,
+            0
+          ],
+          "next_on_probability": [
+            0.1,
+            0.9,
+            0.9
+          ],
+          "complexes": [
+            {
+              "unit_labels": [
+                "A",
+                "B",
+                "C"
+              ],
+              "phi": 0.456009,
+              "big_phi": 2.67119,
+              "distinctions_count": 3,
+              "relations_count": 1,
+              "distinctions": [
+                {
+                  "mechanism": "A",
+                  "cause": "C",
+                  "effect": "B",
+                  "phi": 0.763197
+                },
+                {
+                  "mechanism": "B",
+                  "cause": "A",
+                  "effect": "C",
+                  "phi": 0.763197
+                },
+                {
+                  "mechanism": "c",
+                  "cause": "b",
+                  "effect": "a",
+                  "phi": 0.763197
+                }
+              ],
+              "excluded": []
+            }
+          ],
+          "ties": 0,
+          "whole": {
+            "unit_labels": [
+              "A",
+              "B",
+              "C"
+            ],
+            "is_complex": true,
+            "phi": 0.456009,
+            "big_phi": 2.67119,
+            "distinctions_count": 3,
+            "relations_count": 1,
+            "distinctions": [
+              {
+                "mechanism": "A",
+                "cause": "C",
+                "effect": "B",
+                "phi": 0.763197
+              },
+              {
+                "mechanism": "B",
+                "cause": "A",
+                "effect": "C",
+                "phi": 0.763197
+              },
+              {
+                "mechanism": "c",
+                "cause": "b",
+                "effect": "a",
+                "phi": 0.763197
+              }
+            ]
+          },
+          "candidates": [
+            {
+              "unit_labels": [
+                "A",
+                "B",
+                "C"
+              ],
+              "phi": 0.456009
+            },
+            {
+              "unit_labels": [
+                "B",
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "A",
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "A",
+                "B"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "B"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "A"
+              ],
+              "phi": 0.0
+            }
+          ]
+        },
+        {
+          "state": [
+            1,
+            1,
+            1
+          ],
+          "next_on_probability": [
+            0.9,
+            0.9,
+            0.9
+          ],
+          "complexes": [
+            {
+              "unit_labels": [
+                "A",
+                "B",
+                "C"
+              ],
+              "phi": 0.456009,
+              "big_phi": 3.434387,
+              "distinctions_count": 3,
+              "relations_count": 3,
+              "distinctions": [
+                {
+                  "mechanism": "A",
+                  "cause": "C",
+                  "effect": "B",
+                  "phi": 0.763197
+                },
+                {
+                  "mechanism": "B",
+                  "cause": "A",
+                  "effect": "C",
+                  "phi": 0.763197
+                },
+                {
+                  "mechanism": "C",
+                  "cause": "B",
+                  "effect": "A",
+                  "phi": 0.763197
+                }
+              ],
+              "excluded": []
+            }
+          ],
+          "ties": 0,
+          "whole": {
+            "unit_labels": [
+              "A",
+              "B",
+              "C"
+            ],
+            "is_complex": true,
+            "phi": 0.456009,
+            "big_phi": 3.434387,
+            "distinctions_count": 3,
+            "relations_count": 3,
+            "distinctions": [
+              {
+                "mechanism": "A",
+                "cause": "C",
+                "effect": "B",
+                "phi": 0.763197
+              },
+              {
+                "mechanism": "B",
+                "cause": "A",
+                "effect": "C",
+                "phi": 0.763197
+              },
+              {
+                "mechanism": "C",
+                "cause": "B",
+                "effect": "A",
+                "phi": 0.763197
+              }
+            ]
+          },
+          "candidates": [
+            {
+              "unit_labels": [
+                "A",
+                "B",
+                "C"
+              ],
+              "phi": 0.456009
+            },
+            {
+              "unit_labels": [
+                "B",
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "A",
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "A",
+                "B"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "B"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "A"
+              ],
+              "phi": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "fig1a",
+      "title": "IIT 4.0 Fig. 1A",
+      "unit_labels": [
+        "A",
+        "B",
+        "C"
+      ],
+      "connectivity": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "edges": [
+        {
+          "source": "A",
+          "target": "A",
+          "weight": -0.2
+        },
+        {
+          "source": "A",
+          "target": "B",
+          "weight": 0.7
+        },
+        {
+          "source": "A",
+          "target": "C",
+          "weight": 0.2
+        },
+        {
+          "source": "B",
+          "target": "A",
+          "weight": 0.7
+        },
+        {
+          "source": "B",
+          "target": "B",
+          "weight": -0.2
+        },
+        {
+          "source": "C",
+          "target": "B",
+          "weight": -0.8
+        },
+        {
+          "source": "C",
+          "target": "C",
+          "weight": 0.2
+        }
+      ],
+      "states": [
+        {
+          "state": [
+            0,
+            0,
+            0
+          ],
+          "next_on_probability": [
+            0.119203,
+            0.768525,
+            0.167982
+          ],
+          "complexes": [
+            {
+              "unit_labels": [
+                "C"
+              ],
+              "phi": 0.213906,
+              "big_phi": 0.427811,
+              "distinctions_count": 1,
+              "relations_count": 1,
+              "distinctions": [
+                {
+                  "mechanism": "c",
+                  "cause": "c",
+                  "effect": "c",
+                  "phi": 0.213906
+                }
+              ],
+              "excluded": [
+                {
+                  "unit_labels": [
+                    "A",
+                    "B",
+                    "C"
+                  ],
+                  "phi": 0.067358
+                }
+              ]
+            },
+            {
+              "unit_labels": [
+                "B"
+              ],
+              "phi": 0.064843,
+              "big_phi": 0.129687,
+              "distinctions_count": 1,
+              "relations_count": 1,
+              "distinctions": [
+                {
+                  "mechanism": "b",
+                  "cause": "B",
+                  "effect": "B",
+                  "phi": 0.064843
+                }
+              ],
+              "excluded": [
+                {
+                  "unit_labels": [
+                    "A",
+                    "B",
+                    "C"
+                  ],
+                  "phi": 0.067358
+                }
+              ]
+            },
+            {
+              "unit_labels": [
+                "A"
+              ],
+              "phi": 0.039087,
+              "big_phi": 0.078174,
+              "distinctions_count": 1,
+              "relations_count": 1,
+              "distinctions": [
+                {
+                  "mechanism": "a",
+                  "cause": "A",
+                  "effect": "A",
+                  "phi": 0.039087
+                }
+              ],
+              "excluded": [
+                {
+                  "unit_labels": [
+                    "A",
+                    "B",
+                    "C"
+                  ],
+                  "phi": 0.067358
+                }
+              ]
+            }
+          ],
+          "ties": 0,
+          "whole": {
+            "unit_labels": [
+              "A",
+              "B",
+              "C"
+            ],
+            "is_complex": false,
+            "phi": 0.067358,
+            "big_phi": 0.735446,
+            "distinctions_count": 2,
+            "relations_count": 1,
+            "distinctions": [
+              {
+                "mechanism": "b",
+                "cause": "C",
+                "effect": "a",
+                "phi": 0.523043
+              },
+              {
+                "mechanism": "bc",
+                "cause": "a",
+                "effect": "B",
+                "phi": 0.141602
+              }
+            ]
+          },
+          "candidates": [
+            {
+              "unit_labels": [
+                "A",
+                "B",
+                "C"
+              ],
+              "phi": 0.067358
+            },
+            {
+              "unit_labels": [
+                "B",
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "A",
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "A",
+                "B"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "C"
+              ],
+              "phi": 0.213906
+            },
+            {
+              "unit_labels": [
+                "B"
+              ],
+              "phi": 0.064843
+            },
+            {
+              "unit_labels": [
+                "A"
+              ],
+              "phi": 0.039087
+            }
+          ]
+        },
+        {
+          "state": [
+            0,
+            0,
+            1
+          ],
+          "next_on_probability": [
+            0.119203,
+            0.005486,
+            0.5
+          ],
+          "complexes": [
+            {
+              "unit_labels": [
+                "C"
+              ],
+              "phi": 0.285724,
+              "big_phi": 0.571449,
+              "distinctions_count": 1,
+              "relations_count": 1,
+              "distinctions": [
+                {
+                  "mechanism": "C",
+                  "cause": "C",
+                  "effect": "C",
+                  "phi": 0.285724
+                }
+              ],
+              "excluded": []
+            },
+            {
+              "unit_labels": [
+                "A",
+                "B"
+              ],
+              "phi": 0.191055,
+              "big_phi": 1.101146,
+              "distinctions_count": 2,
+              "relations_count": 2,
+              "distinctions": [
+                {
+                  "mechanism": "a",
+                  "cause": "b",
+                  "effect": "b",
+                  "phi": 0.332728
+                },
+                {
+                  "mechanism": "b",
+                  "cause": "a",
+                  "effect": "a",
+                  "phi": 0.217845
+                }
+              ],
+              "excluded": [
+                {
+                  "unit_labels": [
+                    "B"
+                  ],
+                  "phi": 0.004025
+                },
+                {
+                  "unit_labels": [
+                    "A"
+                  ],
+                  "phi": 0.040922
+                }
+              ]
+            }
+          ],
+          "ties": 0,
+          "whole": {
+            "unit_labels": [
+              "A",
+              "B",
+              "C"
+            ],
+            "is_complex": false,
+            "phi": 0.0,
+            "big_phi": 1.165568,
+            "distinctions_count": 2,
+            "relations_count": 1,
+            "distinctions": [
+              {
+                "mechanism": "a",
+                "cause": "b",
+                "effect": "bc",
+                "phi": 0.42835
+              },
+              {
+                "mechanism": "b",
+                "cause": "C",
+                "effect": "a",
+                "phi": 0.523043
+              }
+            ]
+          },
+          "candidates": [
+            {
+              "unit_labels": [
+                "A",
+                "B",
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "B",
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "A",
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "A",
+                "B"
+              ],
+              "phi": 0.191055
+            },
+            {
+              "unit_labels": [
+                "C"
+              ],
+              "phi": 0.285724
+            },
+            {
+              "unit_labels": [
+                "B"
+              ],
+              "phi": 0.004025
+            },
+            {
+              "unit_labels": [
+                "A"
+              ],
+              "phi": 0.040922
+            }
+          ]
+        },
+        {
+          "state": [
+            0,
+            1,
+            0
+          ],
+          "next_on_probability": [
+            0.973403,
+            0.401312,
+            0.167982
+          ],
+          "complexes": [
+            {
+              "unit_labels": [
+                "C"
+              ],
+              "phi": 0.265313,
+              "big_phi": 0.534278,
+              "distinctions_count": 1,
+              "relations_count": 1,
+              "distinctions": [
+                {
+                  "mechanism": "c",
+                  "cause": "c",
+                  "effect": "c",
+                  "phi": 0.267139
+                }
+              ],
+              "excluded": []
+            },
+            {
+              "unit_labels": [
+                "A",
+                "B"
+              ],
+              "phi": 0.117555,
+              "big_phi": 1.674294,
+              "distinctions_count": 3,
+              "relations_count": 5,
+              "distinctions": [
+                {
+                  "mechanism": "a",
+                  "cause": "b",
+                  "effect": "b",
+                  "phi": 0.41034
+                },
+                {
+                  "mechanism": "B",
+                  "cause": "A",
+                  "effect": "A",
+                  "phi": 0.226047
+                },
+                {
+                  "mechanism": "aB",
+                  "cause": "b",
+                  "effect": "Ab",
+                  "phi": 0.160608
+                }
+              ],
+              "excluded": [
+                {
+                  "unit_labels": [
+                    "B"
+                  ],
+                  "phi": 0.10434
+                },
+                {
+                  "unit_labels": [
+                    "A"
+                  ],
+                  "phi": 0.038891
+                }
+              ]
+            }
+          ],
+          "ties": 0,
+          "whole": {
+            "unit_labels": [
+              "A",
+              "B",
+              "C"
+            ],
+            "is_complex": false,
+            "phi": 0.0,
+            "big_phi": 2.109901,
+            "distinctions_count": 4,
+            "relations_count": 12,
+            "distinctions": [
+              {
+                "mechanism": "a",
+                "cause": "b",
+                "effect": "bc",
+                "phi": 0.42835
+              },
+              {
+                "mechanism": "B",
+                "cause": "c",
+                "effect": "A",
+                "phi": 0.523043
+              },
+              {
+                "mechanism": "aB",
+                "cause": "b",
+                "effect": "Ab",
+                "phi": 0.193358
+              },
+              {
+                "mechanism": "aBc",
+                "cause": "bc",
+                "effect": "Ac",
+                "phi": 0.056945
+              }
+            ]
+          },
+          "candidates": [
+            {
+              "unit_labels": [
+                "A",
+                "B",
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "B",
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "A",
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "A",
+                "B"
+              ],
+              "phi": 0.117555
+            },
+            {
+              "unit_labels": [
+                "C"
+              ],
+              "phi": 0.265313
+            },
+            {
+              "unit_labels": [
+                "B"
+              ],
+              "phi": 0.10434
+            },
+            {
+              "unit_labels": [
+                "A"
+              ],
+              "phi": 0.038891
+            }
+          ]
+        },
+        {
+          "state": [
+            0,
+            1,
+            1
+          ],
+          "next_on_probability": [
+            0.973403,
+            0.001113,
+            0.5
+          ],
+          "complexes": [
+            {
+              "unit_labels": [
+                "C"
+              ],
+              "phi": 0.21222,
+              "big_phi": 0.424439,
+              "distinctions_count": 1,
+              "relations_count": 1,
+              "distinctions": [
+                {
+                  "mechanism": "C",
+                  "cause": "C",
+                  "effect": "C",
+                  "phi": 0.21222
+                }
+              ],
+              "excluded": [
+                {
+                  "unit_labels": [
+                    "A",
+                    "B",
+                    "C"
+                  ],
+                  "phi": 0.133873
+                }
+              ]
+            },
+            {
+              "unit_labels": [
+                "A",
+                "B"
+              ],
+              "phi": 0.040497,
+              "big_phi": 1.562686,
+              "distinctions_count": 3,
+              "relations_count": 7,
+              "distinctions": [
+                {
+                  "mechanism": "a",
+                  "cause": "b",
+                  "effect": "b",
+                  "phi": 0.332728
+                },
+                {
+                  "mechanism": "B",
+                  "cause": "A",
+                  "effect": "Ab",
+                  "phi": 0.323594
+                },
+                {
+                  "mechanism": "aB",
+                  "cause": "b",
+                  "effect": "Ab",
+                  "phi": 0.07144
+                }
+              ],
+              "excluded": [
+                {
+                  "unit_labels": [
+                    "A",
+                    "B",
+                    "C"
+                  ],
+                  "phi": 0.133873
+                },
+                {
+                  "unit_labels": [
+                    "B"
+                  ],
+                  "phi": 0.001606
+                },
+                {
+                  "unit_labels": [
+                    "A"
+                  ],
+                  "phi": 0.038891
+                }
+              ]
+            }
+          ],
+          "ties": 0,
+          "whole": {
+            "unit_labels": [
+              "A",
+              "B",
+              "C"
+            ],
+            "is_complex": false,
+            "phi": 0.133873,
+            "big_phi": 4.365675,
+            "distinctions_count": 6,
+            "relations_count": 45,
+            "distinctions": [
+              {
+                "mechanism": "a",
+                "cause": "b",
+                "effect": "bc",
+                "phi": 0.42835
+              },
+              {
+                "mechanism": "B",
+                "cause": "c",
+                "effect": "A",
+                "phi": 0.523043
+              },
+              {
+                "mechanism": "aB",
+                "cause": "b",
+                "effect": "Ab",
+                "phi": 0.193358
+              },
+              {
+                "mechanism": "aC",
+                "cause": "A",
+                "effect": "b",
+                "phi": 0.090205
+              },
+              {
+                "mechanism": "BC",
+                "cause": "A",
+                "effect": "b",
+                "phi": 0.141602
+              },
+              {
+                "mechanism": "aBC",
+                "cause": "Ab",
+                "effect": "Ab",
+                "phi": 0.07144
+              }
+            ]
+          },
+          "candidates": [
+            {
+              "unit_labels": [
+                "A",
+                "B",
+                "C"
+              ],
+              "phi": 0.133873
+            },
+            {
+              "unit_labels": [
+                "B",
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "A",
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "A",
+                "B"
+              ],
+              "phi": 0.040497
+            },
+            {
+              "unit_labels": [
+                "C"
+              ],
+              "phi": 0.21222
+            },
+            {
+              "unit_labels": [
+                "B"
+              ],
+              "phi": 0.001606
+            },
+            {
+              "unit_labels": [
+                "A"
+              ],
+              "phi": 0.038891
+            }
+          ]
+        },
+        {
+          "state": [
+            1,
+            0,
+            0
+          ],
+          "next_on_probability": [
+            0.026597,
+            0.998887,
+            0.5
+          ],
+          "complexes": [
+            {
+              "unit_labels": [
+                "C"
+              ],
+              "phi": 0.21222,
+              "big_phi": 0.424439,
+              "distinctions_count": 1,
+              "relations_count": 1,
+              "distinctions": [
+                {
+                  "mechanism": "c",
+                  "cause": "c",
+                  "effect": "c",
+                  "phi": 0.21222
+                }
+              ],
+              "excluded": [
+                {
+                  "unit_labels": [
+                    "A",
+                    "B",
+                    "C"
+                  ],
+                  "phi": 0.133873
+                }
+              ]
+            },
+            {
+              "unit_labels": [
+                "A",
+                "B"
+              ],
+              "phi": 0.040497,
+              "big_phi": 1.562686,
+              "distinctions_count": 3,
+              "relations_count": 7,
+              "distinctions": [
+                {
+                  "mechanism": "A",
+                  "cause": "B",
+                  "effect": "B",
+                  "phi": 0.332728
+                },
+                {
+                  "mechanism": "b",
+                  "cause": "a",
+                  "effect": "aB",
+                  "phi": 0.323594
+                },
+                {
+                  "mechanism": "Ab",
+                  "cause": "B",
+                  "effect": "aB",
+                  "phi": 0.07144
+                }
+              ],
+              "excluded": [
+                {
+                  "unit_labels": [
+                    "A",
+                    "B",
+                    "C"
+                  ],
+                  "phi": 0.133873
+                },
+                {
+                  "unit_labels": [
+                    "B"
+                  ],
+                  "phi": 0.001606
+                },
+                {
+                  "unit_labels": [
+                    "A"
+                  ],
+                  "phi": 0.038891
+                }
+              ]
+            }
+          ],
+          "ties": 0,
+          "whole": {
+            "unit_labels": [
+              "A",
+              "B",
+              "C"
+            ],
+            "is_complex": false,
+            "phi": 0.133873,
+            "big_phi": 4.365675,
+            "distinctions_count": 6,
+            "relations_count": 45,
+            "distinctions": [
+              {
+                "mechanism": "A",
+                "cause": "B",
+                "effect": "BC",
+                "phi": 0.42835
+              },
+              {
+                "mechanism": "b",
+                "cause": "C",
+                "effect": "a",
+                "phi": 0.523043
+              },
+              {
+                "mechanism": "Ab",
+                "cause": "B",
+                "effect": "aB",
+                "phi": 0.193358
+              },
+              {
+                "mechanism": "Ac",
+                "cause": "a",
+                "effect": "B",
+                "phi": 0.090205
+              },
+              {
+                "mechanism": "bc",
+                "cause": "a",
+                "effect": "B",
+                "phi": 0.141602
+              },
+              {
+                "mechanism": "Abc",
+                "cause": "aB",
+                "effect": "aB",
+                "phi": 0.07144
+              }
+            ]
+          },
+          "candidates": [
+            {
+              "unit_labels": [
+                "A",
+                "B",
+                "C"
+              ],
+              "phi": 0.133873
+            },
+            {
+              "unit_labels": [
+                "B",
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "A",
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "A",
+                "B"
+              ],
+              "phi": 0.040497
+            },
+            {
+              "unit_labels": [
+                "C"
+              ],
+              "phi": 0.21222
+            },
+            {
+              "unit_labels": [
+                "B"
+              ],
+              "phi": 0.001606
+            },
+            {
+              "unit_labels": [
+                "A"
+              ],
+              "phi": 0.038891
+            }
+          ]
+        },
+        {
+          "state": [
+            1,
+            0,
+            1
+          ],
+          "next_on_probability": [
+            0.026597,
+            0.598688,
+            0.832018
+          ],
+          "complexes": [
+            {
+              "unit_labels": [
+                "C"
+              ],
+              "phi": 0.265313,
+              "big_phi": 0.534278,
+              "distinctions_count": 1,
+              "relations_count": 1,
+              "distinctions": [
+                {
+                  "mechanism": "C",
+                  "cause": "C",
+                  "effect": "C",
+                  "phi": 0.267139
+                }
+              ],
+              "excluded": []
+            },
+            {
+              "unit_labels": [
+                "A",
+                "B"
+              ],
+              "phi": 0.117555,
+              "big_phi": 1.674294,
+              "distinctions_count": 3,
+              "relations_count": 5,
+              "distinctions": [
+                {
+                  "mechanism": "A",
+                  "cause": "B",
+                  "effect": "B",
+                  "phi": 0.41034
+                },
+                {
+                  "mechanism": "b",
+                  "cause": "a",
+                  "effect": "a",
+                  "phi": 0.226047
+                },
+                {
+                  "mechanism": "Ab",
+                  "cause": "B",
+                  "effect": "aB",
+                  "phi": 0.160608
+                }
+              ],
+              "excluded": [
+                {
+                  "unit_labels": [
+                    "B"
+                  ],
+                  "phi": 0.10434
+                },
+                {
+                  "unit_labels": [
+                    "A"
+                  ],
+                  "phi": 0.038891
+                }
+              ]
+            }
+          ],
+          "ties": 0,
+          "whole": {
+            "unit_labels": [
+              "A",
+              "B",
+              "C"
+            ],
+            "is_complex": false,
+            "phi": 0.0,
+            "big_phi": 2.109901,
+            "distinctions_count": 4,
+            "relations_count": 12,
+            "distinctions": [
+              {
+                "mechanism": "A",
+                "cause": "B",
+                "effect": "BC",
+                "phi": 0.42835
+              },
+              {
+                "mechanism": "b",
+                "cause": "C",
+                "effect": "a",
+                "phi": 0.523043
+              },
+              {
+                "mechanism": "Ab",
+                "cause": "B",
+                "effect": "aB",
+                "phi": 0.193358
+              },
+              {
+                "mechanism": "AbC",
+                "cause": "BC",
+                "effect": "aC",
+                "phi": 0.056945
+              }
+            ]
+          },
+          "candidates": [
+            {
+              "unit_labels": [
+                "A",
+                "B",
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "B",
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "A",
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "A",
+                "B"
+              ],
+              "phi": 0.117555
+            },
+            {
+              "unit_labels": [
+                "C"
+              ],
+              "phi": 0.265313
+            },
+            {
+              "unit_labels": [
+                "B"
+              ],
+              "phi": 0.10434
+            },
+            {
+              "unit_labels": [
+                "A"
+              ],
+              "phi": 0.038891
+            }
+          ]
+        },
+        {
+          "state": [
+            1,
+            1,
+            0
+          ],
+          "next_on_probability": [
+            0.880797,
+            0.994514,
+            0.5
+          ],
+          "complexes": [
+            {
+              "unit_labels": [
+                "C"
+              ],
+              "phi": 0.285724,
+              "big_phi": 0.571449,
+              "distinctions_count": 1,
+              "relations_count": 1,
+              "distinctions": [
+                {
+                  "mechanism": "c",
+                  "cause": "c",
+                  "effect": "c",
+                  "phi": 0.285724
+                }
+              ],
+              "excluded": []
+            },
+            {
+              "unit_labels": [
+                "A",
+                "B"
+              ],
+              "phi": 0.191055,
+              "big_phi": 1.101146,
+              "distinctions_count": 2,
+              "relations_count": 2,
+              "distinctions": [
+                {
+                  "mechanism": "A",
+                  "cause": "B",
+                  "effect": "B",
+                  "phi": 0.332728
+                },
+                {
+                  "mechanism": "B",
+                  "cause": "A",
+                  "effect": "A",
+                  "phi": 0.217845
+                }
+              ],
+              "excluded": [
+                {
+                  "unit_labels": [
+                    "B"
+                  ],
+                  "phi": 0.004025
+                },
+                {
+                  "unit_labels": [
+                    "A"
+                  ],
+                  "phi": 0.040922
+                }
+              ]
+            }
+          ],
+          "ties": 0,
+          "whole": {
+            "unit_labels": [
+              "A",
+              "B",
+              "C"
+            ],
+            "is_complex": false,
+            "phi": 0.0,
+            "big_phi": 1.165568,
+            "distinctions_count": 2,
+            "relations_count": 1,
+            "distinctions": [
+              {
+                "mechanism": "A",
+                "cause": "B",
+                "effect": "BC",
+                "phi": 0.42835
+              },
+              {
+                "mechanism": "B",
+                "cause": "c",
+                "effect": "A",
+                "phi": 0.523043
+              }
+            ]
+          },
+          "candidates": [
+            {
+              "unit_labels": [
+                "A",
+                "B",
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "B",
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "A",
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "A",
+                "B"
+              ],
+              "phi": 0.191055
+            },
+            {
+              "unit_labels": [
+                "C"
+              ],
+              "phi": 0.285724
+            },
+            {
+              "unit_labels": [
+                "B"
+              ],
+              "phi": 0.004025
+            },
+            {
+              "unit_labels": [
+                "A"
+              ],
+              "phi": 0.040922
+            }
+          ]
+        },
+        {
+          "state": [
+            1,
+            1,
+            1
+          ],
+          "next_on_probability": [
+            0.880797,
+            0.231475,
+            0.832018
+          ],
+          "complexes": [
+            {
+              "unit_labels": [
+                "C"
+              ],
+              "phi": 0.213906,
+              "big_phi": 0.427811,
+              "distinctions_count": 1,
+              "relations_count": 1,
+              "distinctions": [
+                {
+                  "mechanism": "C",
+                  "cause": "C",
+                  "effect": "C",
+                  "phi": 0.213906
+                }
+              ],
+              "excluded": [
+                {
+                  "unit_labels": [
+                    "A",
+                    "B",
+                    "C"
+                  ],
+                  "phi": 0.067358
+                }
+              ]
+            },
+            {
+              "unit_labels": [
+                "B"
+              ],
+              "phi": 0.064843,
+              "big_phi": 0.129687,
+              "distinctions_count": 1,
+              "relations_count": 1,
+              "distinctions": [
+                {
+                  "mechanism": "B",
+                  "cause": "b",
+                  "effect": "b",
+                  "phi": 0.064843
+                }
+              ],
+              "excluded": [
+                {
+                  "unit_labels": [
+                    "A",
+                    "B",
+                    "C"
+                  ],
+                  "phi": 0.067358
+                }
+              ]
+            },
+            {
+              "unit_labels": [
+                "A"
+              ],
+              "phi": 0.039087,
+              "big_phi": 0.078174,
+              "distinctions_count": 1,
+              "relations_count": 1,
+              "distinctions": [
+                {
+                  "mechanism": "A",
+                  "cause": "a",
+                  "effect": "a",
+                  "phi": 0.039087
+                }
+              ],
+              "excluded": [
+                {
+                  "unit_labels": [
+                    "A",
+                    "B",
+                    "C"
+                  ],
+                  "phi": 0.067358
+                }
+              ]
+            }
+          ],
+          "ties": 0,
+          "whole": {
+            "unit_labels": [
+              "A",
+              "B",
+              "C"
+            ],
+            "is_complex": false,
+            "phi": 0.067358,
+            "big_phi": 0.735446,
+            "distinctions_count": 2,
+            "relations_count": 1,
+            "distinctions": [
+              {
+                "mechanism": "B",
+                "cause": "c",
+                "effect": "A",
+                "phi": 0.523043
+              },
+              {
+                "mechanism": "BC",
+                "cause": "A",
+                "effect": "b",
+                "phi": 0.141602
+              }
+            ]
+          },
+          "candidates": [
+            {
+              "unit_labels": [
+                "A",
+                "B",
+                "C"
+              ],
+              "phi": 0.067358
+            },
+            {
+              "unit_labels": [
+                "B",
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "A",
+                "C"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "A",
+                "B"
+              ],
+              "phi": 0.0
+            },
+            {
+              "unit_labels": [
+                "C"
+              ],
+              "phi": 0.213906
+            },
+            {
+              "unit_labels": [
+                "B"
+              ],
+              "phi": 0.064843
+            },
+            {
+              "unit_labels": [
+                "A"
+              ],
+              "phi": 0.039087
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

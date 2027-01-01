@@ -9,7 +9,8 @@
     "test": "node --test tests/*.test.mjs",
     "check:links": "node scripts/check-links.mjs",
     "fetch:pulse": "node scripts/fetch-repo-pulse.mjs",
-    "build": "npm run fetch:pulse && astro check && astro build && npm run check:links",
+    "build:irreducible": "node scripts/build-irreducible.mjs",
+    "build": "npm run build:irreducible && npm run fetch:pulse && astro check && astro build && npm run check:links",
     "preview": "astro preview",
     "project:verify": "node scripts/verify-project.mjs"
   },

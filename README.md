@@ -38,7 +38,7 @@ npm run build
 npm run preview
 ```
 
-`test` uses Node's built-in test runner with no additional dependencies. It checks JSON fields, project states, URLs, approval flags, prohibited links, and the link checker's root and subpath handling. `build` checks Astro and TypeScript, validates the content data, generates static files in `dist/`, and checks local links.
+`test` uses Node's built-in test runner with no additional dependencies. It checks JSON fields, project states, URLs, approval flags, prohibited links, and the link checker's root and subpath handling. `build` first compiles the standalone Irreducible explainer into `public/irreducible/`, then checks Astro and TypeScript, validates the content data, generates static files in `dist/`, and checks local links. The live page is `/irreducible/`.
 
 Run `npm run check:links` to recheck existing build output. The checker reads the built canonical URL and checks local page links, fragments, assets, sitemap entries, and manifest URLs, including links on the 404 page. It does not request external services or verify project demos. CI runs it as part of `npm run build`.
 
