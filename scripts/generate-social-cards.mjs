@@ -33,6 +33,7 @@ const art = {
   art: camera+repeat(7,i=>`<g transform="rotate(${i*51.43} 211 220)">${path('M211 220q-47-33 0-60 43 27 0 60',i%2?coral:sun)}</g>`),
   now: circle(200,200,153,blue)+circle(200,200,125,cream)+repeat(12,i=>`<path transform="rotate(${i*30} 200 200)" d="M200 91v13"/>`)+path('M200 132v68l62 43')+circle(200,200,15,coral),
   property: path('M45 330V138l132-83 119 78v197z',blue)+path('M160 330V184l102-70 104 70v146z',sun)+repeat(3,i=>box(75,153+i*55,36,28,cream,3))+box(200,205,42,40,cream,3)+box(285,205,42,40,cream,3)+box(240,276,44,54,coral,3),
+  'working-on': path('M45 330V138l132-83 119 78v197z',blue)+path('M160 330V184l102-70 104 70v146z',sun)+repeat(3,i=>box(75,153+i*55,36,28,cream,3))+box(200,205,42,40,cream,3)+box(285,205,42,40,cream,3)+box(240,276,44,54,coral,3),
   universe: circle(200,200,123,sun)+path('M91 140q-174 137 12 102 167-31 251-124 35-40-63-17 196-25 28 97-189 135-293 89-55-38 65-147',blue)+circle(318,298,33,mint)+circle(65,74,23,coral),
   eyrie: box(32,55,336,240,ink)+box(53,76,294,196,blue)+path('M200 299v40m-78 0h156M100 193l100-71 103 71-103 34z')+circle(100,193,25,sun)+circle(200,122,27,cream)+circle(303,193,25,mint)+circle(200,227,22,coral),
   'swift-ship': box(44,100,310,220,cream)+path('M48 113l151 120 151-120',sun)+path('M56 307l109-99m177 99L235 208')+circle(302,109,64,blue)+path('M271 111l22 21 41-48'),

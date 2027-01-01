@@ -1,11 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-const base = import.meta.env.BASE_URL;
-
 const tracks = [
   {
     id: 'audit',
+    anchor: 'ai-workflow-audit',
     index: '01',
     title: 'AI workflow audit',
     price: 'Priced per project. Ask for a quote.',
@@ -19,6 +18,7 @@ const tracks = [
   },
   {
     id: 'phone',
+    anchor: 'ai-phone-line',
     index: '02',
     title: 'AI phone-line setup',
     price: '$500 one-time',
@@ -32,8 +32,10 @@ const tracks = [
   },
   {
     id: 'agents',
+    anchor: 'agent-team-setup',
     index: '03',
     title: 'Agent team setup',
+    body: 'I set up named agents on the tools you already use, such as email, calendar, Slack, docs, and GitHub.',
     price: 'Priced per project. Ask for a quote.',
     length: 'Three to six weeks.',
     note: 'Your team pays its own model and tool costs.',
@@ -45,8 +47,10 @@ const tracks = [
   },
   {
     id: 'fractional',
+    anchor: 'fractional-ai-engineer',
     index: '04',
     title: 'Fractional AI engineer',
+    body: 'For a team that needs an AI engineer a few days a week, not a full-time hire.',
     price: 'Monthly rate on request.',
     length: 'Monthly. A three-month minimum is suggested.',
     note: 'Remote. One AI product or agent workstream, from requirements through what ships.',
@@ -57,8 +61,10 @@ const tracks = [
   },
   {
     id: 'grok',
+    anchor: 'grok-bot-setup',
     index: '05',
     title: 'Grok Bot assistant setup',
+    body: 'One session to set up a personal AI assistant with accounts, routines, and approvals.',
     price: '~$300–600 · $150/hr',
     length: 'One session.',
     note: 'About $300–600 depending on how long it takes, at $150/hr. Remote is possible; in-person is probably ideal.',
@@ -73,15 +79,13 @@ const tracks = [
 <Layout
   title="Work with me | Dan Gilles"
   description="Pick a consulting track and build a project brief on this page. Nothing is stored or sent until you email it."
-  noindex
-  robots="noindex"
 >
   <main id="main" class="container work-page" tabindex="-1">
     <section class="brief-hero" aria-labelledby="work-title">
       <div class="brief-hero-copy">
         <p class="eyebrow">Engagement scope &amp; brief builder</p>
         <h1 id="work-title">Work with me</h1>
-        <p class="lede">Pick a track from the live consulting list, answer three questions, and leave with a project brief. The full write-ups stay on <a href={`${base}consulting/`}>Consulting</a>.</p>
+        <p class="lede">Pick a track from the live consulting list, answer three questions, and leave with a project brief. Every setup comes with handover documentation you can run and modify yourself.</p>
       </div>
       <aside class="method" aria-label="How this page works">
         <p class="eyebrow">On this page</p>
@@ -101,7 +105,7 @@ const tracks = [
       </div>
       <div class="track-grid" role="radiogroup" aria-labelledby="tracks-title">
         {tracks.map((track, index) => (
-          <article class:list={['track-card', { 'has-demo': track.id === 'phone' }]}>
+          <article class:list={['track-card', { 'has-demo': track.id === 'phone' }]} id={track.anchor}>
             <label class="track">
               <input
                 type="radio"
@@ -123,6 +127,7 @@ const tracks = [
                   <span class="track-price">{track.price}</span>
                 </span>
                 <span class="track-length">{track.length}</span>
+                {track.body && <span class="track-body">{track.body}</span>}
                 <ul>
                   {track.items.map((item) => <li>{item}</li>)}
                 </ul>
@@ -484,6 +489,13 @@ const tracks = [
     font-size: 0.72rem;
     letter-spacing: 0.04em;
     text-transform: uppercase;
+  }
+
+  .track-body {
+    display: block;
+    margin-top: 0.55rem;
+    color: var(--muted);
+    line-height: 1.5;
   }
 
   .track ul {

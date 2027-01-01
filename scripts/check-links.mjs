@@ -79,7 +79,7 @@ export function checkSite(directory = 'dist') {
     if (error.code !== 'ENOENT') throw error;
   }
   const markdownFiles = [
-    'index.md', 'consulting.md', 'hire.md', 'background.md', 'property.md', 'now.md', 'resume.md', 'art.md',
+    'index.md', 'work-with-me.md', 'background.md', 'working-on.md', 'now.md', 'art.md', 'consulting.md', 'resume.md', 'property.md',
     ...projectData.filter((project) => project.hidden !== true).map((project) => `projects/${project.id}/index.md`),
   ];
   for (const name of markdownFiles) {

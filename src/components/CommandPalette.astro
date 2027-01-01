@@ -97,7 +97,7 @@
         description: 'View work experience',
         action: () => {
           setLastCommand(':experience');
-          window.location.href = `${base}resume/#resume-experience-title`;
+          window.location.href = `${base}background/#resume-experience-title`;
           closePalette();
         },
       },
@@ -124,16 +124,16 @@
         description: 'View resume',
         action: () => {
           setLastCommand(':resume');
-          window.location.href = `${base}resume/`;
+          window.location.href = `${base}background/#resume`;
           closePalette();
         },
       },
       {
         name: 'consulting',
-        description: 'View consulting page',
+        description: 'View work with me page',
         action: () => {
           setLastCommand(':consulting');
-          window.location.href = `${base}consulting/`;
+          window.location.href = `${base}work-with-me/`;
           closePalette();
         },
       },
@@ -147,11 +147,11 @@
         },
       },
       {
-        name: 'hire',
-        description: 'View hire page',
+        name: 'working-on',
+        description: 'View what I am working on',
         action: () => {
-          setLastCommand(':hire');
-          window.location.href = `${base}hire/`;
+          setLastCommand(':working-on');
+          window.location.href = `${base}working-on/`;
           closePalette();
         },
       },

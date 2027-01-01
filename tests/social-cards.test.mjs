@@ -4,8 +4,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { cards, previewFor } from '../src/data/social-cards.mjs';
 import { lockedProjectIds } from '../src/lib/agent-discovery.mjs';
 
-const routes = ['', 'daily-business', 'background', 'consulting', 'hire', 'work-with-me', 'resume', 'meet-eve',
-  'eve', 'art', 'now', 'property', 'universe', ...lockedProjectIds.map(id => 'projects/' + id)];
+const routes = ['', 'daily-business', 'background', 'work-with-me', 'meet-eve',
+  'eve', 'art', 'now', 'working-on', 'universe', ...lockedProjectIds.map(id => 'projects/' + id)];
 
 test('each portfolio route has its own 1200 × 630 PNG', () => {
   assert.deepEqual(new Set(cards.keys()), new Set(routes));
@@ -35,7 +35,7 @@ test('built previews use matching absolute OG and Twitter images and preserve Ev
     if (route === 'eve' || route === 'meet-eve') {
       assert.equal(html.includes('content="noindex"'), route === 'meet-eve');
       assert.match(html, /href="tel:\+18722594604"/);
-      assert.match(html, /consulting\/#ai-phone-line/);
+      assert.match(html, /work-with-me\/#ai-phone-line/);
       assert.match(html, /Want your own Eve/);
     }
   }

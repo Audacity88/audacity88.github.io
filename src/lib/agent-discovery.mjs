@@ -7,16 +7,14 @@ export const lockedProjectIds = ['eyrie', 'swift-ship', 'witness-lexington', 'mo
 
 export const indexablePages = [
   { path: '', markdown: 'index.md', title: 'Home', summary: 'Dan Gilles sets up AI agents a team can trust, with selected projects and contact links.' },
-  { path: 'consulting/', markdown: 'consulting.md', title: 'Consulting', summary: 'AI workflow audits, agent team setup, fractional AI engineering, and related services.' },
-  { path: 'hire/', markdown: 'hire.md', title: 'Hire me', summary: 'Full-time AI engineer and forward-deployed engineer roles, with two agent-system case studies.' },
-  { path: 'background/', markdown: 'background.md', title: 'Background', summary: 'Background, education, and selected ZeroClaw open-source work.' },
-  { path: 'property/', markdown: 'property.md', title: 'Property', summary: 'Help identifying US advisers for a property-operations AI platform in China.' },
+  { path: 'work-with-me/', markdown: 'work-with-me.md', title: 'Work with me', summary: 'Consulting tracks and a client-side project brief builder.' },
+  { path: 'background/', markdown: 'background.md', title: 'Background', summary: 'Background, education, resume, and selected ZeroClaw open-source work.' },
+  { path: 'working-on/', markdown: 'working-on.md', title: 'What I\'m working on', summary: 'Current work, including Eyrie, ZeroClaw, Eve, the Daily Business Challenge, and property-operations AI.' },
   { path: 'now/', markdown: 'now.md', title: 'Now', summary: 'What Dan Gilles is working on now.' },
-  { path: 'resume/', markdown: 'resume.md', title: 'Resume', summary: 'Resume: AI engineering, agent infrastructure, open-source work, and education.' },
   { path: 'art/', markdown: 'art.md', title: 'Art', summary: 'Hobby fractal art and photography, with links to the original posts.' },
 ];
 
-const unindexedMarkdown = ['meet-eve.md', 'work-with-me.md', 'offers.md', 'tested.md'];
+const unindexedMarkdown = ['meet-eve.md', 'offers.md', 'tested.md', 'consulting.md', 'hire.md', 'resume.md', 'property.md'];
 
 export function publicProjects() {
   const projects = readJson('projects').filter((project) => project.hidden !== true).sort((a, b) => a.order - b.order);
@@ -111,9 +109,9 @@ function pageMarkdown(path, href) {
       `- HTML page: ${href('')}`,
       `- Email: dan@dangilles.dev`,
       `- GitHub: https://github.com/Audacity88`,
-      `- Resume: ${href('resume/')}`,
-      `- Consulting: ${href('consulting/')}`,
-      `- Hire: ${href('hire/')}`,
+      `- Resume: ${href('background/')}#resume`,
+      `- Work with me: ${href('work-with-me/')}`,
+      `- Working on: ${href('working-on/')}`,
       '',
       '## Projects',
       '',
@@ -121,71 +119,61 @@ function pageMarkdown(path, href) {
       '',
     ].join('\n');
   }
-  if (path === 'consulting/') {
+  if (path === 'work-with-me/') {
     return [
-      '# Consulting',
+      '# Work with me',
       '',
-      '> AI workflow audits, agent team setup, fractional AI engineering, and related services.',
+      '> Pick a consulting track and build a project brief on this page. Nothing is stored or sent until you email it.',
       '',
-      `HTML page: ${href('consulting/')}`,
-      '',
-      'Every setup comes with handover documentation you can run and modify yourself.',
+      `HTML page: ${href('work-with-me/')}`,
       '',
       '## AI workflow audit',
       '',
-      'Priced per project. Typical length: one to two weeks. Includes a written audit and one working automation on a real task.',
+      'Priced per project. Ask for a quote. One to two weeks.',
       '',
       '## AI phone-line setup',
       '',
-      '$500 one-time. Setup and handover of an AI phone assistant on a dedicated number. Third-party phone, hosting, and AI usage costs are separate. Ask by email for the current demo line.',
+      '$500 one-time. Setup and handover.',
       '',
       '## Agent team setup',
       '',
-      'Priced per project. Typical length: three to six weeks, with two weeks of tuning after the agents are in daily use. Sends, payments, and deletes wait for a person to approve.',
+      'Priced per project. Ask for a quote. Three to six weeks.',
       '',
       '## Fractional AI engineer',
       '',
-      'Monthly rate on request. A few days a week on one AI product or agent workstream.',
+      'Monthly rate on request.',
       '',
-      '## Personal assistant setup',
+      '## Grok Bot assistant setup',
       '',
-      'About $300 to $600, depending on how long it takes. One session to set up a personal AI assistant with accounts, routines, and approvals.',
-      '',
-      `Contact: dan@dangilles.dev`,
-      '',
-    ].join('\n');
-  }
-  if (path === 'hire/') {
-    return [
-      '# Hire me',
-      '',
-      '> Full-time AI engineer or forward-deployed engineer roles in the US.',
-      '',
-      `HTML page: ${href('hire/')}`,
-      '',
-      'Dan Gilles is looking for US on-site, hybrid, or US-remote roles, especially in San Francisco, Austin, and New York City. US citizen, willing to relocate. English native; Mandarin professionally fluent.',
-      '',
-      '## Eyrie',
-      '',
-      `A local control room so agents on different runtimes can work in one project. ${href('projects/eyrie/index.md')}`,
-      '',
-      '## Commander',
-      '',
-      'A Git-backed team of agents with a human gate. Commander is a working system without a public link yet.',
-      '',
-      `ZeroClaw: ${openSource.count.label}. ${openSource.mergedList}`,
+      '~$300–600 · $150/hr. One session.',
       '',
       'Contact: dan@dangilles.dev',
       '',
     ].join('\n');
   }
   if (path === 'background/') {
+    const roles = experience.roles.map((job) => {
+      const clients = job.clients.map((client) => client.needsDanOk ? client.publicFallback : client.name).filter((name) => name && !name.includes('[CLIENT:'));
+      return [
+        `### ${job.role}, ${job.organization}`,
+        '',
+        job.period,
+        '',
+        job.summary,
+        '',
+        ...job.highlights.map((highlight) => `- ${highlight}`),
+        ...clients.map((name) => `- Partner: ${name}`),
+        '',
+      ].join('\n');
+    });
     return [
       '# Background and education',
       '',
-      '> Background, education, and selected ZeroClaw open-source work.',
+      '> Background, education, resume, and selected ZeroClaw open-source work.',
       '',
       `HTML page: ${href('background/')}`,
+      `Resume: ${href('background/')}#resume`,
+      `PDF: ${href('resume.pdf')}`,
       '',
       'Dan Gilles spent about a decade living and teaching in Beijing before studying computational social science at the University of Chicago. English is native; Mandarin is professionally fluent.',
       '',
@@ -193,6 +181,15 @@ function pageMarkdown(path, href) {
       "- St. John's College, M.A., Eastern Classics, 2022",
       "- St. John's College, B.A., Liberal Arts, Great Books, 2013",
       '',
+      '## Resume',
+      '',
+      'AI-native full-stack engineer who builds directly with the people who use the software. Builds agent infrastructure, including Eyrie and Commander, and contributes as a code owner to ZeroClaw.',
+      '',
+      `${openSource.count.label}: ${openSource.mergedList}`,
+      '',
+      '## Experience',
+      '',
+      ...roles,
       '## Open source',
       '',
       `At ZeroClaw, Dan owns code across runtime, tools, gateway, configuration, memory, and cost. ${openSource.count.label}: ${openSource.mergedList}`,
@@ -201,15 +198,44 @@ function pageMarkdown(path, href) {
       '',
     ].join('\n');
   }
-  if (path === 'property/') {
+  if (path === 'working-on/') {
     return [
-      '# Property operations AI',
+      "# What I'm working on",
       '',
-      '> Help identifying US advisers for a property-operations AI platform in China.',
+      '> Current work, including Eyrie, ZeroClaw, Eve, the Daily Business Challenge, and property-operations AI.',
       '',
-      `HTML page: ${href('property/')}`,
+      `HTML page: ${href('working-on/')}`,
+      '',
+      '## Eyrie',
+      '',
+      `A local control room for AI agents. ${href('projects/eyrie/index.md')}`,
+      '',
+      '## ZeroClaw',
+      '',
+      'Code owner on an open-source Rust agent runtime.',
+      '',
+      '## Eve',
+      '',
+      `Eve is Dan Gilles's AI assistant. ${href('eve/')}`,
+      '',
+      '## Daily Business Challenge',
+      '',
+      `Every day Dan takes one idea and builds something that you can try. ${href('daily-business/')}`,
+      '',
+      '## Property operations AI',
+      '',
+      `HTML section: ${href('working-on/')}#property`,
       '',
       'Dan Gilles is helping a Chinese property operator that manages about 200 residential communities identify US advisers and implementation partners. Contact: dan@dangilles.dev.',
+      '',
+    ].join('\n');
+  }
+  if (path === 'consulting/' || path === 'resume/' || path === 'property/') {
+    const target = path === 'consulting/' ? `${href('work-with-me/')}` : path === 'resume/' ? `${href('background/')}#resume` : `${href('working-on/')}#property`;
+    return [
+      `# Moved`,
+      '',
+      `This page now lives at ${target}`,
       '',
     ].join('\n');
   }
@@ -226,53 +252,9 @@ function pageMarkdown(path, href) {
       '- Helping teams put AI agents to work, with people approving sends, payments, and deletes.',
       `- Eyrie: ${href('projects/eyrie/index.md')}`,
       '- ZeroClaw: code owner on an open-source Rust agent runtime.',
-      `- Open to AI engineering roles: ${href('hire/')}`,
+      `- Resume: ${href('background/')}#resume`,
       '',
       'Contact: dan@dangilles.dev',
-      '',
-    ].join('\n');
-  }
-  if (path === 'resume/') {
-    const roles = experience.roles.map((job) => {
-      const clients = job.clients.map((client) => client.needsDanOk ? client.publicFallback : client.name).filter((name) => name && !name.includes('[CLIENT:'));
-      return [
-        `### ${job.role}, ${job.organization}`,
-        '',
-        job.period,
-        '',
-        job.summary,
-        '',
-        ...job.highlights.map((highlight) => `- ${highlight}`),
-        ...clients.map((name) => `- Partner: ${name}`),
-        '',
-      ].join('\n');
-    });
-    return [
-      '# Resume',
-      '',
-      '> AI engineer, agent infrastructure, and developer tools.',
-      '',
-      `HTML page: ${href('resume/')}`,
-      `PDF: ${href('resume.pdf')}`,
-      '',
-      'AI-native full-stack engineer who builds directly with the people who use the software. Builds agent infrastructure, including Eyrie and Commander, and contributes as a code owner to ZeroClaw.',
-      '',
-      `${openSource.count.label}: ${openSource.mergedList}`,
-      '',
-      '## Experience',
-      '',
-      ...roles,
-      '## Education',
-      '',
-      '- University of Chicago, M.A., Computational Social Science (NLP/ML), 2024',
-      "- St. John's College, Santa Fe, M.A., Eastern Classics, 2022",
-      "- St. John's College, B.A., Liberal Arts (Great Books), 2013",
-      '',
-      'Languages: English, native. Mandarin Chinese, professionally fluent.',
-      '',
-      'Contact: dan@dangilles.dev',
-      'GitHub: https://github.com/Audacity88',
-      'LinkedIn: https://www.linkedin.com/in/dfgilles',
       '',
     ].join('\n');
   }

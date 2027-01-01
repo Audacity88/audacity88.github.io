@@ -30,7 +30,7 @@ export const packages: TourItem[] = [
       'A recommendation on whether to go ahead with an agent team setup.',
     ],
     note: 'One to two weeks.',
-    links: [{ label: 'Full details', path: 'consulting/#ai-workflow-audit' }],
+    links: [{ label: 'Full details', path: 'work-with-me/#ai-workflow-audit' }],
     play: { id: 'scope', label: 'Scope this package', preset: 'audit' },
   },
   {
@@ -45,7 +45,7 @@ export const packages: TourItem[] = [
       'Instructions for changing its behavior.',
     ],
     note: 'Third-party phone, calling, hosting and AI usage costs are separate. Calendar booking and texting are subject to verified integration scope.',
-    links: [{ label: 'Full details', path: 'consulting/#ai-phone-line' }],
+    links: [{ label: 'Full details', path: 'work-with-me/#ai-phone-line' }],
     play: { id: 'scope', label: 'Scope this package', preset: 'phone' },
   },
   {
@@ -60,7 +60,7 @@ export const packages: TourItem[] = [
       'Two weeks of tuning after the agents are in daily use.',
     ],
     note: 'Three to six weeks. Your team pays its own model and tool costs.',
-    links: [{ label: 'Full details', path: 'consulting/#agent-team-setup' }],
+    links: [{ label: 'Full details', path: 'work-with-me/#agent-team-setup' }],
     play: { id: 'scope', label: 'Scope this package', preset: 'agents' },
   },
   {
@@ -71,7 +71,7 @@ export const packages: TourItem[] = [
     body: ['For a team that needs an AI engineer a few days a week, not a full-time hire.'],
     points: ['The work agreed for that month.', 'A weekly written update on what shipped and what is blocked.'],
     note: 'Monthly. A three-month minimum is suggested.',
-    links: [{ label: 'Full details', path: 'consulting/#fractional-ai-engineer' }],
+    links: [{ label: 'Full details', path: 'work-with-me/#fractional-ai-engineer' }],
     play: { id: 'scope', label: 'Scope this package', preset: 'fractional' },
   },
   {
@@ -82,7 +82,7 @@ export const packages: TourItem[] = [
     body: ['One session to set up a personal AI assistant with accounts, routines, and approvals.'],
     points: ['Presets to start, then customized to you.'],
     note: 'Remote is possible; in-person is probably ideal.',
-    links: [{ label: 'Full details', path: 'consulting/#grok-bot-setup' }],
+    links: [{ label: 'Full details', path: 'work-with-me/#grok-bot-setup' }],
     play: { id: 'scope', label: 'Scope this package', preset: 'grok' },
   },
 ];
@@ -224,7 +224,7 @@ export const chapters: Chapter[] = [
 
 export interface Card { id: string; world: string; title: string; line: string; facts: string[]; link: TourLink; total?: boolean }
 export const cards: Card[] = [
-  { id: 'consulting', world: 'consulting', title: 'Consulting', line: 'Where I can help.', facts: ['AI workflow audit', 'AI phone line, $500 one-time', 'Agent team setup', 'Fractional AI engineer', 'Grok Bot assistant setup'], link: { label: 'See packages', path: 'consulting/' } },
+  { id: 'consulting', world: 'consulting', title: 'Consulting', line: 'Where I can help.', facts: ['AI workflow audit', 'AI phone line, $500 one-time', 'Agent team setup', 'Fractional AI engineer', 'Grok Bot assistant setup'], link: { label: 'See packages', path: 'work-with-me/' } },
   { id: 'agents', world: 'workshop', title: 'Agent systems', line: 'Written limits. A person says yes.', facts: ['Thirteen workshop roles', 'Independent testing', 'Eve on the phone line'], link: { label: 'Meet Eve', path: 'meet-eve/' } },
   { id: 'open-source', world: 'open-source', title: 'Open source', line: 'ZeroClaw code owner.', facts: ['Prompt-cache hit rate 81.8% to 93.1%', 'About 51% lower effective input cost'], total: true, link: { label: 'See the work', path: '#open-source' } },
   { id: 'contact', world: 'launch', title: 'Contact', line: 'Have a problem worth working on?', facts: ['dan@dangilles.dev', 'dangilles.dev'], link: { label: 'Work with me', path: 'work-with-me/' } },

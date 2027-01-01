@@ -5,10 +5,10 @@ import Field from '../components/Field.astro';
 const base = import.meta.env.BASE_URL;
 // Sections that used to be on this page. #projects and #contact are still here.
 const moved = [
-  { id: 'consulting', label: 'Consulting services', href: `${base}consulting/` },
+  { id: 'consulting', label: 'Consulting services', href: `${base}work-with-me/` },
   { id: 'open-source', label: 'Open-source work', href: `${base}background/#open-source` },
-  { id: 'experience', label: 'Experience', href: `${base}resume/#resume-experience-title` },
-  { id: 'how-i-work', label: 'How I work', href: `${base}resume/` },
+  { id: 'experience', label: 'Experience', href: `${base}background/#resume-experience-title` },
+  { id: 'how-i-work', label: 'How I work', href: `${base}background/#resume` },
   { id: 'about', label: 'Background and education', href: `${base}background/` },
 ];
 const forwards = Object.fromEntries(moved.map(({ id, href }) => [`#${id}`, href]));
@@ -29,7 +29,6 @@ const forwards = Object.fromEntries(moved.map(({ id, href }) => [`#${id}`, href]
       <nav class="moved container" aria-label="More pages">
         <ul>
           {moved.map(({ id, label, href }) => <li id={id}><a href={href}>{label} <span aria-hidden="true">→</span></a></li>)}
-          <li><a href={`${base}hire/`}>Hire me <span aria-hidden="true">→</span></a></li>
         </ul>
       </nav>
     </noscript>

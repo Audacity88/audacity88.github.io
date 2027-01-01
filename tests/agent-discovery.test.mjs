@@ -27,7 +27,7 @@ test('agent discovery files use the locked public project list', () => {
   assert.equal(Object.keys(files).filter((name) => name.startsWith('projects/')).length, 8);
   for (const [name, content] of Object.entries(files)) {
     assert.doesNotMatch(content, phone, name);
-    assert.doesNotMatch(content, /meet-eve|work-with-me|offers\.md|\/Users\//i, name);
+    assert.doesNotMatch(content, /meet-eve|offers\.md|\/Users\//i, name);
     assert.doesNotMatch(content, /\b753\b/, name);
     assert.doesNotMatch(content, /\[CLIENT:|needs Dan OK/i, name);
   }
@@ -54,13 +54,13 @@ test('built agent discovery output stays public, linked, and crawlable', {
     assert.ok(existsSync(new URL(`projects/${id}/index.md`, root)));
     assert.ok(llms.includes(new URL(`projects/${id}/index.md`, base).href));
   }
-  for (const path of ['meet-eve/index.html', 'work-with-me/index.html']) {
+  for (const path of ['meet-eve/index.html']) {
     const html = readFileSync(new URL(path, root), 'utf8');
     assert.doesNotMatch(html, /rel="describedby"/);
     assert.doesNotMatch(html, /type="text\/markdown"/);
   }
   assert.equal(existsSync(new URL('meet-eve.md', root)), false);
-  assert.equal(existsSync(new URL('work-with-me.md', root)), false);
+  assert.equal(existsSync(new URL('work-with-me.md', root)), true);
   function inspect(folder) {
     for (const entry of readdirSync(folder, { withFileTypes: true })) {
       const file = new URL(entry.name, folder);
