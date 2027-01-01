@@ -5,7 +5,7 @@
     "title": "Eve",
     "description": "Eve is my AI assistant. She answers my personal phone line so callers get a real response instead of voicemail, tells every caller up front that she's an AI, and emails me a summary after every call.",
     "demo": "/meet-eve/",
-    "summary": "I'm proud of my current version of Eve. When someone calls while I’m busy, Eve takes a name, a reason and a callback number. If the caller prefers email, she can take that instead. I get a short summary so I know what the caller needs before I call back.\n\nEve can put a call through to me, but she won’t quote a price or make a commitment on my behalf. That’s the line I want to keep between taking a message and making a decision.\n\nI use Eve on my own line and offer to set up AI phone lines for others.",
+    "summary": "I want everyone to have their own Eve, a personal AI assistant with its own webpage and phone number. She’d be your front door for calls and messages.\n\nWith A2A (agent-to-agent), your Eve could talk directly to mine. If we wanted to meet, they could find a time that works for both of us and ask us to confirm.",
     "learnings": ""
   }
 ]

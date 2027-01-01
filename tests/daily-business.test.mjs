@@ -34,7 +34,7 @@ test('daily business entries stay typed, unique, and ready for later days', () =
   assert.match(day1.description, /^Eve is my AI assistant\./);
   assert.ok(day1.description.indexOf('AI assistant') < day1.description.indexOf('phone line'));
   assert.equal(day1.demo, '/meet-eve/');
-  assert.match(day1.summary, /takes a name, a reason and a callback number/);
+  assert.match(day1.summary, /their own Eve, a personal AI assistant/);
   assert.doesNotMatch(day1.summary, /browser-based version|structured intake|bilingual conversation/i);
   assert.equal(day1.learnings, '');
   assert.doesNotMatch(JSON.stringify(day1), floristPlaceholder);
@@ -125,7 +125,7 @@ test('built journal pages publish Day 1 with SEO and no empty sections', {
   assert.match(day1, /personal phone line/);
   assert.equal(day1.match(/Ring Eve button does not place a call/g)?.length, 1);
   assert.match(day1, /Work in progress/);
-  assert.match(day1, /takes a name, a reason and a callback number/);
+  assert.match(day1, /A2A \(agent-to-agent\)/);
   assert.match(day1, /<h2>Demo<\/h2>/);
   assert.match(day1, /href="\/meet-eve\/"/);
   assert.doesNotMatch(day1, /<h2>What I learned<\/h2>/);
