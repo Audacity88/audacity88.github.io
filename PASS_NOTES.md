@@ -1186,3 +1186,16 @@ Validation scope: clean Mac mini archive, Node 24.24.0, portfolio tests before a
 Added the unlisted, noindex issue at `/tokens-to-burn/`, with separate pages for the village replay and puzzle editor, a link to the worm simulation, and expandable usage totals. Readers review an email draft with a required project URL and an optional token estimate. No submissions are sent automatically.
 
 Built from staging at 58f53be with Node 24.24.0. All 83 post-build tests passed. The link check covered 840 references across 27 HTML pages. All eight built files matched the approved draft byte for byte. Verified the token sums, form requirements and absence from the homepage, sitemap and llms.txt. Reviewed the brief, experience flags and both resume formats; the later publication approvals and demo/pilot limits remain unchanged. No new browser, Lighthouse or live-site checks.
+
+## 2027-01-01: Restore `main` as the default branch
+
+Updated the **Branch & merge workflow** in `AGENTS.md`. GitHub's repository default branch is `main`. Small changes are committed and pushed to `main` directly. `staging` is kept for larger integrations. `main` still deploys live to `https://dangilles.dev/` through `.github/workflows/deploy.yml`. The eight-project lock, content exclusions, `facts.md` provenance, and the other existing rules are unchanged. `facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged, including approval flags and the published demo/pilot, not-production wording.
+
+Validation in `/tmp/audacity88-default-branch-main` with Node 24.24.0:
+
+- `npm test` before the build: 75 passed, 8 skipped because there was no build yet, 0 failed.
+- `ASTRO_TELEMETRY_DISABLED=1 npm run build` passed. `astro check` reported 0 errors, 0 warnings, and 3 hints. `check:links` checked 840 local references across 27 HTML pages. The build refreshed `src/data/repo-pulse.json`; that file was restored and is not part of this change.
+- `npm test` after the build passed all 83 tests, with no failures and no skips.
+- Lighthouse was not run. No preview or development server was started. Safari, Firefox, and a physical phone were not checked.
+
+The portfolio build does not verify the projects.
