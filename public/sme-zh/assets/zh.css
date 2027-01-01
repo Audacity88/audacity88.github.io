@@ -1,0 +1,23 @@
+:root { --face: "Gill Sans", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif }
+body.partner-site {line-height:1.65;line-break:strict}
+body.partner-site :is(h2,h3,h4,summary,.terms,.label,.small,td,th,.ac-line){line-height:1.5}
+body.partner-site .proof-grid {grid-template-columns:minmax(0,1fr)}
+body.partner-site .bridge-hero h1{line-height:1.18;letter-spacing:0}
+body.partner-site .agent-carousel {font-family:var(--face)}
+body.partner-site .offer.pick .price {font-size:clamp(1rem,1.45vw,1.3rem);line-height:1.45}
+body.partner-site .offer.pick h3 {font-size:1.28rem}
+body.partner-site .sections a {letter-spacing:0}
+body.partner-site :is(.table-wrap,.card,.ac-slide,.pr-panel,.pr-key) {min-width:0}
+@media(max-width:720px){
+ body.partner-site .bridge-hero h1 {font-size:clamp(2rem,10vw,3.9rem);padding-top:1.8rem}
+ body.partner-site .sections ul {gap:1rem}
+ body.partner-site .sections a {font-size:.94rem}
+}
+#published-prices .published-range .pr-key-open {margin-right:.5rem}
+@media(max-width:1199px){
+ body.partner-site .layout.with-stage > .sections ul {gap:clamp(.65rem,3.4vw,1.5rem)}
+}
+@media(max-width:360px){
+ body.partner-site .layout.with-stage > .sections{padding-inline:.65rem}
+ body.partner-site .layout.with-stage > .sections a{font-size:.85rem}
+}

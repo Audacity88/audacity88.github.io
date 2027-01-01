@@ -1,0 +1,98 @@
+/* Sideways product carousel for #eve. Every rule stays inside .agent-carousel.
+   Grounds and ink come from the tutoring prototype's palette. */
+.agent-carousel {
+  --ac-ink: #17264d; --ac-red: #c8202f; --ac-blue: #1f4fc4; --ac-cream: #fff7dc;
+  --ac-gap: 1rem; --ac-slide: 86%; --ac-stage: 30rem; --ac-pad: 1.5rem;
+  position: relative; margin: 1.4rem 0 0; color: var(--ac-ink);
+  font: 400 1.125rem/1.35 "Gill Sans", "Gill Sans MT", "Trebuchet MS", sans-serif; font-kerning: none;
+}
+.agent-carousel *, .agent-carousel *::before, .agent-carousel *::after { box-sizing: border-box; }
+
+/* ---------- Track ---------- */
+.agent-carousel .ac-track {
+  position: relative; display: flex; gap: var(--ac-gap); max-width: none; margin: 0; padding: 0; list-style: none;
+  overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scrollbar-width: none;
+}
+.agent-carousel .ac-track.is-wheeling { scroll-snap-type: none; }
+.agent-carousel .ac-track::-webkit-scrollbar { display: none; }
+.agent-carousel .ac-track:focus-visible { outline: 3px solid var(--ac-blue); outline-offset: 3px; border-radius: 4px; }
+
+/* ---------- Slide ---------- */
+.agent-carousel .ac-slide {
+  position: relative; flex: 0 0 var(--ac-slide); min-width: 0; margin: 0; display: flex; flex-direction: column;
+  scroll-snap-align: start; scroll-snap-stop: always;
+  border: 1.5px solid var(--ac-ink); border-radius: 4px; background: var(--ac-ground); overflow: hidden;
+}
+.agent-carousel .ac-slide::marker { content: ""; }
+.agent-carousel .ac-eve { --ac-ground: #ffd04d; }
+.agent-carousel .ac-muse { --ac-ground: #eaf1fb; }
+.agent-carousel .ac-grok { --ac-ground: #fff7dc; }
+.agent-carousel .ac-duet { --ac-ground: #ffb9a8; }
+
+.agent-carousel .ac-name { display: flex; align-items: center; gap: .8rem; padding: 1.2rem var(--ac-pad) 0; }
+.agent-carousel .ac-name h3 { margin: 0; font-size: clamp(1.7rem, 5vw, 2.2rem); font-weight: 600; line-height: 1.05; letter-spacing: -.01em; }
+.agent-carousel .ac-icon { flex: none; display: block; width: 3rem; height: 3rem; object-fit: contain; border-radius: 22%; }
+
+/* The picture is always shown whole, whatever its shape. */
+.agent-carousel .ac-stage { display: flex; align-items: center; justify-content: center; gap: 1.1rem; height: var(--ac-stage); padding: 1.2rem var(--ac-pad); }
+.agent-carousel .ac-shot {
+  display: block; flex: 0 1 auto; width: auto; height: auto; min-width: 0; max-width: 100%; max-height: 100%; object-fit: contain;
+  border: 1.5px solid var(--ac-ink); border-radius: 6px; background: #fff; box-shadow: 0 5px 0 rgb(23 38 77 / .16);
+}
+/* A device whose bezel fills the picture to its square corners. */
+.agent-carousel .ac-shot.is-tablet { border: 0; border-radius: 16px; }
+/* For pictures that already carry their own device outline on a clear background. */
+.agent-carousel .ac-shot.is-bare { border: 0; border-radius: 0; background: none; box-shadow: none; filter: drop-shadow(0 0 1px var(--ac-ink)) drop-shadow(0 4px 0 rgb(23 38 77 / .16)); }
+.agent-carousel .ac-zoom { appearance: none; display: flex; align-items: center; justify-content: center; min-width: 0; max-width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.agent-carousel .ac-zoom:focus-visible { outline: 3px solid var(--ac-blue); outline-offset: 2px; border-radius: 6px; }
+
+/* The corner mark belongs to the button, so it can be pressed too. */
+.agent-carousel .ac-zoom::after {
+  content: ""; position: absolute; right: calc(var(--ac-pad) - .5rem); bottom: .75rem; width: 2.75rem; height: 2.75rem; border-radius: 6px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317264d' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 5h5v5M19 5l-6 6M10 19H5v-5M5 19l6-6'/%3E%3C/svg%3E") center / 1.6rem no-repeat;
+}
+.agent-carousel .ac-zoom:hover::after { background-color: rgb(255 255 255 / .6); }
+.agent-carousel .ac-slide:has(.ac-shot) .ac-line { padding-right: calc(var(--ac-pad) + 2.75rem); }
+
+/* ---------- Enlarged view ---------- */
+.agent-carousel .ac-big { width: fit-content; max-width: 96vw; max-height: 96vh; margin: auto; padding: 0; border: 1.5px solid var(--ac-ink); border-radius: 6px; background: var(--ac-cream); overflow: auto; overscroll-behavior: contain; }
+.agent-carousel .ac-big::backdrop { background: rgb(23 38 77 / .72); }
+.agent-carousel .ac-big img { display: block; width: auto; height: min(90vh, 75rem); max-width: none; }
+.agent-carousel .ac-close { position: sticky; z-index: 1; left: calc(100% - 3.5rem); top: .5rem; display: grid; place-items: center; width: 3rem; height: 3rem; margin: 0 0 -3rem; padding: 0; border: 0; border-radius: 6px; background: var(--ac-ink); color: #fff; font-size: 1.8rem; line-height: 1; cursor: pointer; }
+.agent-carousel .ac-close:focus-visible { outline: 3px solid var(--ac-blue); outline-offset: 2px; }
+
+.agent-carousel .ac-line { max-width: none; margin: auto 0 0; padding: 0 var(--ac-pad) 1.3rem; font-size: 1.2rem; line-height: 1.3; text-wrap: balance; }
+
+/* ---------- Arrows and position ---------- */
+.agent-carousel .ac-bar { display: none; align-items: center; gap: .6rem; margin-top: .9rem; }
+.agent-carousel.is-ready .ac-bar { display: flex; }
+.agent-carousel .ac-pips { display: flex; gap: .5rem; margin-right: auto; }
+.agent-carousel .ac-pips i { width: .7rem; height: .7rem; border: 1.5px solid var(--ac-ink); border-radius: 99px; background: transparent; transition: width .25s, background-color .25s; }
+.agent-carousel .ac-pips i.is-on { width: 2rem; background: var(--ac-ink); }
+.agent-carousel .ac-bar button {
+  appearance: none; display: grid; place-items: center; width: 3.25rem; height: 3.25rem; margin: 0; padding: 0;
+  border: 2px solid var(--ac-ink); border-radius: 6px; background: var(--ac-ink); color: #fff; cursor: pointer;
+}
+.agent-carousel .ac-bar button:hover { background: #24386e; }
+.agent-carousel .ac-bar button:focus-visible { outline: 3px solid var(--ac-blue); outline-offset: 3px; }
+.agent-carousel .ac-bar button[aria-disabled="true"] { background: transparent; color: var(--ac-ink); opacity: .45; cursor: default; }
+.agent-carousel .ac-bar svg { display: block; width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.agent-carousel .ac-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Phones: the track runs to both screen edges, past the page's 1.25rem gutter. */
+@media (max-width: 720px) {
+  .agent-carousel { --ac-gap: .75rem; --ac-slide: calc(100% - 2.6rem); --ac-stage: 24rem; --ac-pad: 1rem; }
+  .agent-carousel .ac-track { margin: 0 -1.25rem; padding: 0 1.25rem; scroll-padding: 0 1.25rem; }
+  .agent-carousel .ac-track:focus-visible { outline-offset: -3px; }
+  .agent-carousel .ac-name { padding-top: 1rem; gap: .65rem; flex-wrap: wrap; }
+  .agent-carousel .ac-icon { width: 2.6rem; height: 2.6rem; }
+  .agent-carousel .ac-stage { gap: .7rem; padding-block: 1rem; }
+  .agent-carousel .ac-line { font-size: 1.125rem; padding-bottom: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .agent-carousel .ac-pips i { transition: none; } }
+@media print {
+  .agent-carousel .ac-track { flex-wrap: wrap; overflow: visible; }
+  .agent-carousel .ac-slide { flex: 0 0 calc(50% - var(--ac-gap)); break-inside: avoid; }
+  .agent-carousel .ac-bar { display: none !important; }
+}

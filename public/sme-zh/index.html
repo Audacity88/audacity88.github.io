@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+<title>伦敦中小企业 AI｜智能体与业务流程自动化</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffd04d'/%3E%3Crect x='7' y='8' width='4' height='16' fill='%2317264d'/%3E%3Crect x='21' y='8' width='4' height='16' fill='%2317264d'/%3E%3Crect x='7' y='14' width='18' height='4' fill='%2317264d'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/prototype.css">
+  <link rel="stylesheet" href="assets/stage.css">
+  <link rel="stylesheet" href="assets/inline-marks.css">
+  <style>
+/* Example-tool strips for #workflows. Scoped; no remote assets. */
+#workflows .job-tools-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+#workflows .job-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.28rem;
+  margin: 0.42rem 0 0;
+  padding: 0;
+  list-style: none;
+  max-width: 100%;
+}
+
+#workflows .job-tools > li {
+  margin: 0;
+  min-width: 0;
+}
+
+#workflows .job-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28rem;
+  max-width: 100%;
+  color: var(--muted);
+  line-height: 1;
+}
+
+#workflows .job-tool svg {
+  display: block;
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: 0 0 auto;
+  overflow: visible;
+  shape-rendering: geometricPrecision;
+}
+
+/* Wordmark needs more pixels than the other 18px marks. */
+#workflows .job-tool-xero svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+#workflows .job-tool-xero .job-tool-name {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+#workflows .job-tool-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+#workflows .job-tools-kicker {
+  display: block;
+  margin: 0.38rem 0 0;
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+#workflows .job-tools-note {
+  margin: 0.7rem 0 0;
+}
+
+/* Narrow table: keep the strip inside the Workflow cell. */
+#workflows .table-wrap,
+#workflows table,
+#workflows td.lead-col {
+  max-width: 100%;
+}
+
+#workflows td.lead-col {
+  min-width: 8.5rem;
+}
+
+@media (max-width: 720px) {
+  #workflows .job-tool {
+    padding: 0.16rem 0.42rem 0.16rem 0.2rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #fffdf8;
+    font-family: var(--sans);
+    font-size: 0.75rem;
+  }
+
+  #workflows .job-tool-name {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: nowrap;
+  }
+
+  #workflows td.lead-col {
+    min-width: 0;
+  }
+}
+
+@media print {
+  #workflows .job-tool-name {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+}
+  </style>
+  <style>
+    .supplement details { margin: 0.8rem 0 0; }
+    .supplement summary { cursor: pointer; font-weight: 600; }
+    .supplement details[open] summary { margin-bottom: 0.6rem; }
+  </style>
+  <link rel="stylesheet" href="assets/agent-carousel.css">
+  <link rel="stylesheet" href="assets/partner-theme.css">
+  <link rel="stylesheet" href="assets/published-range.css">
+  <link rel="stylesheet" href="assets/hero-navy.css">
+  <style>
+    /* Original solid side jumps. Scoped so the partner theme cannot flatten them. */
+    @media (min-width: 1200px) {
+      body.partner-site .layout.with-stage > .sections {
+        position: sticky;
+        top: calc(var(--pages-h, 0rem) + 1.2rem);
+        align-self: start;
+        z-index: 2;
+        max-height: calc(100vh - var(--pages-h, 0rem) - 2.4rem);
+        margin-top: 1.2rem;
+        padding: 0.4rem;
+        overflow-x: hidden;
+        overflow-y: auto;
+        background: var(--card, #fff);
+        border: 1px solid var(--line, #b9c5dd);
+        border-radius: 16px;
+        box-shadow: 0 4px 16px rgb(23 38 77 / 14%);
+        font-family: var(--sans, var(--face));
+        font-size: 0.9rem;
+      }
+      body.partner-site .layout.with-stage > .sections ul {
+        display: grid;
+        gap: 0;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      body.partner-site .layout.with-stage > .sections a {
+        display: flex;
+        align-items: center;
+        min-height: 2.5rem;
+        padding: 0.35rem 0.75rem;
+        border: 0;
+        border-radius: 12px;
+        color: var(--ink);
+        line-height: 1.25;
+        text-decoration: none;
+        white-space: normal;
+      }
+      body.partner-site .layout.with-stage > .sections a:hover { background: var(--accent-soft, #fff7dc); }
+      body.partner-site .layout.with-stage > .sections a[aria-current] {
+        background: var(--accent, #17264d);
+        color: #fff;
+        font-weight: 600;
+      }
+      body.partner-site .layout.with-stage > .sections a[aria-current]::before { content: none; }
+      body.partner-site .layout.with-stage > .sections a:focus-visible,
+      body.partner-site .layout.with-stage > .sections a[aria-current]:focus-visible { outline-offset: -3px; }
+      body.partner-site .layout.with-stage > .sections a[aria-current]:focus-visible { outline-color: #fff; }
+    }
+    @media (max-width: 1199px) {
+      body.partner-site .layout.with-stage > .sections {
+        max-width: 100%;
+        overflow-x: auto;
+        background: var(--paper, var(--ground, #ffd04d));
+        border: 0;
+        border-bottom: 1px solid var(--line, #b9c5dd);
+        border-radius: 0;
+        box-shadow: none;
+      }
+      body.partner-site .layout.with-stage > .sections ul {
+        display: flex;
+        justify-content: flex-start;
+        gap: 0.35rem;
+        max-width: 100%;
+      }
+      body.partner-site .layout.with-stage > .sections a {
+        white-space: nowrap;
+        border-radius: 0;
+      }
+      body.partner-site .layout.with-stage > .sections a[aria-current] {
+        background: none;
+        color: var(--accent, #17264d);
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 0.35em;
+      }
+      body.partner-site .layout.with-stage > .sections a[aria-current]::before { content: none; }
+    }
+    body.partner-site .supplement > details {
+      margin: 0.8rem 0 0;
+      border: 1.5px solid var(--ink, #17264d);
+      border-radius: 4px;
+      background: var(--card, #fff);
+    }
+    body.partner-site .supplement > details > summary {
+      padding: 0.95rem 1.1rem;
+      font: 600 1.35rem/1.25 var(--face, var(--sans));
+      cursor: pointer;
+    }
+    body.partner-site .supplement > details[open] { padding: 0 1.1rem 1.2rem; }
+    body.partner-site .supplement > details[open] > summary {
+      margin: 0 -1.1rem 0.8rem;
+      border-bottom: 1.5px solid var(--ink, #17264d);
+    }
+    #offer > .overview-ready { font-weight: 600; }
+    /* Brief Overview reading beat: hold The first sprint a little lower. */
+    #sprint { margin-top: clamp(4.5rem, 10vh, 6.5rem); }
+    @media (max-width: 1199px) {
+      #sprint { margin-top: clamp(3rem, 7vh, 4.5rem); }
+    }
+    @media (max-width: 720px) {
+      #sprint { margin-top: clamp(2.25rem, 5vh, 3rem); }
+    }
+  </style>
+<link rel="stylesheet" href="assets/zh.css">
+</head>
+<body class="partner-site">
+  <canvas id="marks" aria-hidden="true"></canvas>
+
+  <header class="bridge-hero">
+    <h1>伦敦中小企业 AI</h1>
+    <div class="hero-bridge" data-marks="bridge" aria-hidden="true"></div>
+  </header>
+
+  <div class="layout with-stage">
+    <nav class="sections" aria-label="本页目录">
+      <ul>
+        <li><a href="#offer">概览</a></li>
+        <li><a href="#sprint">首期实施</a></li>
+        <li><a href="#workflows">工作流程</a></li>
+        <li><a href="#eve">智能体</a></li>
+        <li><a href="#proof">实践成果</a></li>
+      </ul>
+    </nav>
+
+  <main>
+    <section id="offer">
+      <h2>概览</h2>
+      <p>办公室里的每位同事都有自己的 AI 智能体，接入日常使用的工具，协助处理手头的工作。所有对外消息都须经本人确认后再发送。</p>
+      <p>首期先由一个小组试用，随后再逐步推广到整个办公室。</p>
+      <p class="overview-ready">服务范围和费用已明确，可以开始实施。</p>
+    </section>
+
+    <section id="sprint">
+      <figure class="sprint-stage inline-stage" data-scenes="bridge cross audit"><canvas aria-hidden="true"></canvas><figcaption><span data-say></span></figcaption></figure>
+
+      <div class="offer-head" data-scene="cross">
+        <h2>首期实施</h2>
+      </div>
+      <p>只要日常有重复性的行政工作，各行各业的中小企业都可以参与。例如安装维修公司、诊所、专业服务机构，以及招聘、房地产、制造、课外辅导和教育科技企业。</p>
+      <p>交付成果归客户所有，并附简明操作手册。客户通过自己的账号支付运行费用。项目启动前，双方先确认所需工具及费用。</p>
+      <p class="principle"><strong>对外操作须经人工批准。</strong>常规步骤可以自动执行，发给客户的消息则须等负责人确认。</p>
+      <p class="small">选择下方方案，查看具体安排。</p>
+
+      <div class="offer-grid" role="tablist" aria-label="实施方案">
+        <button type="button" class="card offer pick" role="tab" id="plan-tab-starter" data-plan="starter" aria-controls="plan-panel-starter" aria-selected="false">
+          <span class="label">小范围起步</span>
+          <h3>入门方案</h3>
+          <p class="price">£2,500–£3,500</p>
+          <p class="terms">首批客户优惠价 · 约 2 周</p>
+        </button>
+        <button type="button" class="card offer pick" role="tab" id="plan-tab-month" data-plan="month" aria-controls="plan-panel-month" aria-selected="true">
+          <span class="label">主要方案</span>
+          <h3>四周方案</h3>
+          <p class="price">£4,500–£6,000</p>
+          <p class="terms">首批客户优惠价 · 约 4 周，视具体情况调整</p>
+        </button>
+        <button type="button" class="card offer pick" role="tab" id="plan-tab-care" data-plan="care" aria-controls="plan-panel-care" aria-selected="false">
+          <span class="label">交付后可选</span>
+          <h3>维护与改进</h3>
+          <p class="price">每月 £350–£750</p>
+          <p class="terms">按月续订，自愿选择</p>
+          <p class="terms">适合没有内部技术负责人、需要维护系统连接或定期检查运行情况的团队。</p>
+        </button>
+      </div>
+      <p class="small">以上为拟向首批一至两家客户提供的优惠价。律所项目或接入 WhatsApp 等需要 6 周实施的项目，费用为 £6,000–£8,000。</p>
+      <p class="small">以下公开价格仅供参考，不代表市场均价或项目报价。<a href="https://fulminous.co.uk/top-ai-agent-development-companies-uk">Fulminous 英国项目规划指南</a>估计，单项任务试点需 3–6 周，费用为 £8,000–£15,000（未含增值税）。<a href="https://www.augustova.co.uk/pricing">Augustova</a>公布的单个正式上线的智能体或工作流程价格为 £4,000–£15,000（未含增值税）。该公司另列的 £8,000–£15,000 是初创企业开发最小可行产品的费用，并非智能体报价。</p>
+
+      <div class="panel plan" id="plan-panel-starter" data-scene="audit" data-plan-panel="starter" role="tabpanel" aria-labelledby="plan-tab-starter" tabindex="0">
+        <p class="label plan-kicker">入门方案</p>
+        <h3 class="panel-name">入门方案（约 2 周）</h3>
+        <p>简要梳理现有流程，在客户使用的工具上配置首个个人智能体，并交付简明操作手册。</p>
+        <p><strong>准备就绪后开始计时。</strong>双方需开通账号权限，指定审批人，明确可使用的数据范围。</p>
+        <div class="week-grid two">
+          <article class="card">
+            <span class="label">第 1 周</span>
+            <h3>梳理流程与搭建</h3>
+            <p>简要梳理工作流程，根据现有记录确定比较基准。随后接入客户自己的工具，配置首个个人智能体，设置人工审批环节。</p>
+          </article>
+          <article class="card">
+            <span class="label">第 2 周</span>
+            <h3>测试与交付</h3>
+            <p>用以往的真实案例测试并纠错。测试通过、客户确认后再上线，同时移交简明操作手册。</p>
+          </article>
+        </div>
+        <div class="card after" data-scene="map">
+          <span class="label">交付数周后</span>
+          <h3>复核成效</h3>
+          <p>根据客户原有记录做一次简短的前后对比。实施期间采集的数据仅供初步判断。</p>
+        </div>
+        <p class="plan-diff"><strong>与四周方案相比，</strong>入门方案的试用范围更小，不单独安排一周试点。</p>
+        <p class="small costs">如需缴纳增值税，税款另计。工具费用在启动前确认，由客户通过自己的账号支付。同行报价详见<a href="#published-prices">公开价格</a>。</p>
+        <div class="market">
+          <span class="label">同行公开报价</span>
+          <ul>
+            <li>Intrao：初始配置费 £750 起，另须订购 3 个月维护服务，每月 £190 起。实施约需 2 周。</li>
+            <li>Vexo：每个工作流程 £1,450 起，含增值税，需 1–3 周。</li>
+            <li>AI Agency Plus：£1,500–£5,000，需 1–3 周。</li>
+          </ul>
+          <p>入门方案的价格高于 Intrao 配置加必选维护的最低总价，也高于 Vexo 的含税起价。比较时应一并考虑前几个月的服务范围和总费用。</p>
+        </div>
+      </div>
+
+      <div class="panel plan" id="plan-panel-month" data-scene="audit" data-plan-panel="month" role="tabpanel" aria-labelledby="plan-tab-month" tabindex="0">
+        <p class="label plan-kicker">四周方案</p>
+        <h3 class="panel-name">四周方案（约一个月）</h3>
+        <p>首期费用为 £4,500–£6,000。每位参与者都有自己的智能体，接入本人账号，协助日常工作。智能体与现有流程并行试用，经调整后交付。</p>
+        <p>以下按 4 周安排，实际周期可根据客户情况缩短或延长。</p>
+        <p><strong>准备就绪后开始计时。</strong>双方需开通账号权限，指定审批人，明确可使用的数据范围。</p>
+        <div class="week-grid">
+          <article class="card">
+            <span class="label">第 1 周</span>
+            <h3>调研与流程梳理</h3>
+            <p>与一线员工一起了解每个人的工作和常用工具。商定首期范围、衡量指标和审批规则，依据已有记录确定比较基准。</p>
+          </article>
+          <article class="card">
+            <span class="label">第 2 周</span>
+            <h3>搭建</h3>
+            <p>在客户选定的平台上使用客户自己的账号，接入首批工具，设置审批环节，并用以往的真实案例测试。</p>
+          </article>
+          <article class="card">
+            <span class="label">第 3 周</span>
+            <h3>小范围试用</h3>
+            <p>让一个小组在保留原有流程的同时试用智能体。修正错误，调整表达语气和处理规则，初步对比试用前后的表现。</p>
+          </article>
+          <article class="card">
+            <span class="label">第 4 周</span>
+            <h3>交付</h3>
+            <p>测试通过并获批准后，才转入日常使用。操作手册说明运行方式、停用方法及费用。双方商定下一步的重点。</p>
+          </article>
+        </div>
+        <div class="card after">
+          <span class="label">交付数周后</span>
+          <h3>复核成效</h3>
+          <p>根据客户原有记录做一次简短的前后对比。试点期间的数据仅供初步判断。</p>
+        </div>
+        <div class="lengths" id="lengths" data-scene="map">
+          <h3>四周方案在不同行业的预计周期</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>客户类型</th><th>预计周期</th></tr></thead>
+              <tbody>
+                <tr><td class="lead-col" data-label="客户类型">数学辅导机构</td><td data-label="预计周期">使用电子邮件约需 4 周，接入 WhatsApp 约需 6 周。</td></tr>
+                <tr><td class="lead-col" data-label="客户类型">小型律师事务所</td><td data-label="预计周期">约 6 周。首期范围较小，仅涵盖咨询受理和利益冲突核查的准备工作。</td></tr>
+                <tr><td class="lead-col" data-label="客户类型">传统会计师事务所</td><td data-label="预计周期">约 4 周，避开申报截止期。最早于 2027 年 2 月 7 日开始实际业务试点。</td></tr>
+                <tr><td class="lead-col" data-label="客户类型">小型咨询公司</td><td data-label="预计周期">3–4 周。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small">周期根据公开资料估算，并非已交付项目的实际用时。</p>
+        </div>
+        <p class="small costs">如需缴纳增值税，税款另计。工具费用在启动前确认，由客户通过自己的账号支付。同行报价详见<a href="#published-prices">公开价格</a>。</p>
+        <div class="market">
+          <span class="label">同行公开报价</span>
+          <ul>
+            <li>Delatrix：£1,950，涵盖 2–3 项自动化任务，需 3–4 周。</li>
+            <li>Pro AI：£2,500 起，搭建一套系统，需 1 个月。</li>
+            <li>SyncBridge：£4,950 起，涵盖一个流程，需 4 周。</li>
+          </ul>
+          <p>Delatrix 的 £1,950 报价包括两三项自动化任务。我们的方案涵盖为每位参与者配置智能体、接入实际使用的工具、在人工监督下并行试用，以及交付。</p>
+        </div>
+      </div>
+
+      <div class="panel plan" id="plan-panel-care" data-scene="audit" data-plan-panel="care" role="tabpanel" aria-labelledby="plan-tab-care" tabindex="0">
+        <p class="label plan-kicker">维护与改进</p>
+        <h3 class="panel-name">维护与改进</h3>
+        <p>每月 £350–£750，按月续订，自愿选择。</p>
+        <p><strong>适合以下团队</strong></p>
+        <ul>
+          <li>没有内部技术负责人的企业</li>
+          <li>依赖 WhatsApp、客户关系管理系统（CRM）或预约系统，需要持续维护接口的团队</li>
+          <li>需要定期检查提示词和权限设置的律师事务所及会计师事务所</li>
+          <li>需要为新员工配置智能体或扩展工作流程的企业</li>
+        </ul>
+        <div class="care-grid">
+          <article class="card">
+            <h3>交付后如何衔接</h3>
+            <p>客户可在项目交付后选择开通维护服务，也可在交付时直接结束项目，无需按月付费。</p>
+          </article>
+          <article class="card">
+            <h3>每月可提供的服务</h3>
+            <ul>
+              <li>运行监测、故障修复及小幅调整</li>
+              <li>每月一次沟通回顾</li>
+              <li>在约定工时内，为一名新员工配置智能体、接入新工具或扩展现有流程</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>服务范围与额外费用</h3>
+            <ul>
+              <li>即使不订购维护服务，客户仍保留已交付的成果</li>
+              <li>软件、许可、托管及使用费仍由客户通过自己的账号支付</li>
+              <li>规模较大的开发项目另行报价</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>双方另行约定</h3>
+            <ul>
+              <li>每月包含的服务工时</li>
+              <li>响应时间</li>
+              <li>提前通知期限</li>
+            </ul>
+          </article>
+        </div>
+        <div class="market">
+          <span class="label">同行公开报价</span>
+          <ul>
+            <li>BioCircuit：监测服务每月 £49 起。</li>
+            <li>CodeLeap：维护服务通常每月 £400 起。</li>
+            <li>Pro AI：合作方案每月 £3,500 起。</li>
+          </ul>
+          <p>价格与 CodeLeap 接近，高于仅提供监测的方案。</p>
+        </div>
+      </div>
+
+
+    <section id="market-offers" class="supplement">
+      <details>
+        <summary>市场服务方案</summary>
+      <p>2027 年 1 月 1 日，我们查阅了伦敦、英国其他地区及国际市场共 58 家服务商的公开资料，未直接联系任何一家。周期约为一个月的方案通常只覆盖一项工作流程。Intrao 公布的初始配置费为 £750 起，随后须购买 3 个月的维护服务，每月 £190 起。Vexo 公布的价格为每项工作流程 £1,450 起，含增值税。</p>
+      <h3>五类常见服务</h3>
+      <div class="table-wrap">
+            <table>
+              <thead><tr><th>服务类型</th><th>市场公开的服务内容</th><th>我们的对应服务</th></tr></thead>
+              <tbody>
+                <tr><td class="lead-col" data-label="服务类型">付费调研</td><td data-label="市场公开的服务内容">通过电话、研讨会或简短评估，梳理可改进之处、风险和下一步建议，形成书面报告。调研费通常可在 30、60 或 90 天内抵扣后续开发费用。部分机构在收费评估之外，也提供免费初谈。</td><td data-label="我们的对应服务">每个短期实施项目都包含业务评估</td></tr>
+                <tr><td class="lead-col" data-label="服务类型">单项工作流程</td><td data-label="市场公开的服务内容">在客户现有工具中实现一项任务或流程，经测试后交付。这是小企业首次付费委托时常选的服务。</td><td data-label="我们的对应服务">入门短期实施项目，初步验证个人智能体的用法</td></tr>
+                <tr><td class="lead-col" data-label="服务类型">短期实施项目或首次开发</td><td data-label="市场公开的服务内容">在约定期限内完成一项明确的工作，例如制作原型、开发首个智能体、开展试点或深化一项工作流程。通常包含培训、文档和短期支持。</td><td data-label="我们的对应服务">为期一个月的短期实施项目，从小范围团队开始</td></tr>
+                <tr><td class="lead-col" data-label="服务类型">较大规模的开发</td><td data-label="市场公开的服务内容">面向正式运行环境或多个系统，可能包括多项流程、系统集成、治理、监控、员工培训，或派驻团队。周期往往超过一个月。</td><td data-label="我们的对应服务">后续推广至整个办公室，另行报价</td></tr>
+                <tr><td class="lead-col" data-label="服务类型">按月维护</td><td data-label="市场公开的服务内容">提供监控、修复、小幅调整、托管或兼职项目负责人服务。有的机构允许客户在交付后自行选择，有的要求在最初几个月或聊天机器人使用其平台期间购买维护服务。</td><td data-label="我们的对应服务">维护与改进服务，可选</td></tr>
+              </tbody>
+            </table>
+          </div>
+      <details>
+        <summary>各地区公开的一个月左右的方案</summary>
+        <h3>伦敦</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>服务商</th>
+                <th>方案与价格</th>
+                <th>周期</th>
+                <th>公开列明的服务内容</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="服务商">Kelriva AI</td><td data-label="方案与价格">文档流程短期实施项目，£1,950</td><td data-label="周期">1 周</td><td data-label="服务内容">用客户的文档制作可运行的原型。若在 60 天内启动试点，可全额抵扣试点费用。</td></tr>
+              <tr><td data-label="服务商">Delatrix</td><td data-label="方案与价格">AI 快速入门，固定价 £1,950</td><td data-label="周期">3–4 周</td><td data-label="服务内容">半天需求调研、2–3 项自动化任务、数据与隐私检查、培训和书面指南。</td></tr>
+              <tr><td data-label="服务商">Delatrix</td><td data-label="方案与价格">AI 快速入门加强版，固定价 £3,500</td><td data-label="周期">5–6 周</td><td data-label="服务内容">最多 5 项自动化任务、网站助手、客户关系管理（CRM）或预约系统集成，以及两次培训。</td></tr>
+              <tr><td data-label="服务商">Digital Signet</td><td data-label="方案与价格">小型专项 AI 开发，£3,000–£8,000</td><td data-label="周期">2–4 周</td><td data-label="服务内容">一个团队、一个系统、一项工作流程。</td></tr>
+              <tr><td data-label="服务商">Digital Signet</td><td data-label="方案与价格">项目范围界定，£1,500–£4,000</td><td data-label="周期">1–2 周</td><td data-label="服务内容">提供书面交付计划，确定开发范围及固定报价。</td></tr>
+              <tr><td data-label="服务商">Augustova</td><td data-label="方案与价格">AI 智能体与自动化，£4,000–£15,000</td><td data-label="周期">2–4 周</td><td data-label="服务内容">此为首个智能体的公开价格区间。入门套餐需 5–10 个工作日。</td></tr>
+              <tr><td data-label="服务商">The AI Consultancy</td><td data-label="方案与价格">AI 应用准备度评估，£3,500 起</td><td data-label="周期">2 周</td><td data-label="服务内容">与最多 3 位相关人员梳理业务，审核数据，核查英国法规要求，列出 3–5 个应用场景，提供 15–25 页报告。不含开发。</td></tr>
+              <tr><td data-label="服务商">Tenhaw</td><td data-label="方案与价格">应用场景诊断，£9,500</td><td data-label="周期">2 周</td><td data-label="服务内容">梳理一项工作流程，提供含成本估算的开发计划、风险及控制措施和书面建议。</td></tr>
+              <tr><td data-label="服务商">Fifty One Degrees</td><td data-label="方案与价格">概念验证，通常低于 £15,000</td><td data-label="周期">中小企业页面标注 2 周，首页标注 2–4 周</td><td data-label="服务内容">交付可运行的概念验证原型。两个页面标注的周期不同。</td></tr>
+              <tr><td data-label="服务商">Logica HQ</td><td data-label="方案与价格">简易智能体，£1,450 起</td><td data-label="周期">1–3 周</td><td data-label="服务内容">处理一项任务，最多接入一个系统。</td></tr>
+              <tr><td data-label="服务商">Intrao</td><td data-label="方案与价格">初始配置费 £750 起，随后须购买 3 个月维护服务，每月 £190 起</td><td data-label="周期">约 2 周</td><td data-label="服务内容">在现有工具中开发，用实际案例测试，约两周上线。前三个月须购买维护服务。</td></tr>
+              <tr><td data-label="服务商">CodeLeap</td><td data-label="方案与价格">AI 应用准备度评估，£1,500 起</td><td data-label="周期">1 周</td><td data-label="服务内容">针对一个部门，进行三次通话，梳理数据、流程和人员技能，提交附预期回报估算的方案。</td></tr>
+              <tr><td data-label="服务商">SIMARA AI</td><td data-label="方案与价格">快速原型开发</td><td data-label="周期">10–14 个工作日</td><td data-label="服务内容">一项工作流程、样本数据、人工审批流程、试点评估指标及演示。未公布价格。</td></tr>
+              <tr><td data-label="服务商">Hartz AI</td><td data-label="方案与价格">AI 自动化短期实施项目，£3,000 起，另加增值税</td><td data-label="周期">未公布</td><td data-label="服务内容">实施服务页面未列明这一档服务的周期。</td></tr>
+            </tbody>
+          </table>
+          </div>
+        <h3>英国其他地区</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>服务商</th>
+                <th>方案与价格</th>
+                <th>周期</th>
+                <th>公开列明的服务内容</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="服务商">Pro AI</td><td data-label="方案与价格">自动化短期实施项目，£2,500 起</td><td data-label="周期">1 个月</td><td data-label="服务内容">开发、测试并上线一个专项系统，每周报告节省的时间。</td></tr>
+              <tr><td data-label="服务商">SyncBridge</td><td data-label="方案与价格">单项功能上线，£4,950 起</td><td data-label="周期">4 周</td><td data-label="服务内容">第 1–5 天诊断，围绕一项运营决策或一个待办队列，接入一个主要系统，设置一个人工审批环节。包含验收测试、日志、回退方案和操作手册。第 4 周复盘，决定扩大应用还是停止。</td></tr>
+              <tr><td data-label="服务商">Cogent Intelligence</td><td data-label="方案与价格">标准配置，£1,997 起，另收月费</td><td data-label="周期">完成流程梳理后 14 天内上线</td><td data-label="服务内容">绘制业务流程图，接入邮箱、日历、财务系统和 CRM，用已测试的模板配置一个智能体并设置审批规则。</td></tr>
+              <tr><td data-label="服务商">Neura North</td><td data-label="方案与价格">销售线索与运营短期实施项目，配置费 £1,950，另收每月 £750</td><td data-label="周期">通常约 2 周</td><td data-label="服务内容">在线聊天及邮件接待、预约（视系统能否对接而定）、后续跟进、CRM 记录、一项运营自动化任务，以及日报或周报。</td></tr>
+              <tr><td data-label="服务商">BioCircuit</td><td data-label="方案与价格">定制模块 £199 起，工作流程 £750 起</td><td data-label="周期">模块 1–2 周，工作流程 2–4 周</td><td data-label="服务内容">一项范围明确的自动化任务或一项附文档的工作流程，含 30–60 天支持或优化服务。</td></tr>
+              <tr><td data-label="服务商">Quantaum</td><td data-label="方案与价格">工作流程 £650 起，定制智能体 £2,950 起</td><td data-label="周期">工作流程 1–2 周，定制智能体 3–6 周</td><td data-label="服务内容">一项完整的工作流程，或一个范围明确的智能体，含测试及 30 天支持。</td></tr>
+              <tr><td data-label="服务商">AI Agency Plus</td><td data-label="方案与价格">首项流程或 n8n 开发，£1,500–£5,000</td><td data-label="周期">1–3 周</td><td data-label="服务内容">完成首项自动化任务或 n8n 开发。</td></tr>
+              <tr><td data-label="服务商">Vexo the Agency</td><td data-label="方案与价格">AI 自动化，每项工作流程 £1,450 起，含增值税</td><td data-label="周期">1–3 周</td><td data-label="服务内容">梳理任务，按流程固定报价，用实际案例开发和测试，随后持续监控。价格页所列金额含增值税。</td></tr>
+              <tr><td data-label="服务商">Zeelee</td><td data-label="方案与价格">试点 £3,000 起</td><td data-label="周期">2–4 周内上线</td><td data-label="服务内容">一个智能体处理一项流程，在客户现有工具中上线，费用含上线后首月服务。</td></tr>
+              <tr><td data-label="服务商">Cobalt</td><td data-label="方案与价格">先做 £2,750 的评估，再实施首批自动化任务</td><td data-label="周期">通常在评估后的一个月内交付</td><td data-label="服务内容">未公布实施价格。</td></tr>
+            </tbody>
+          </table>
+          </div>
+        <h3>国际市场</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>服务商</th>
+                <th>方案与价格</th>
+                <th>周期</th>
+                <th>公开列明的服务内容</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="服务商">Seth Brand Tech</td><td data-label="方案与价格">AI 快速入门，$1,250</td><td data-label="周期">通常 1–2 周</td><td data-label="服务内容">开发一项 AI 工作流程并编写文档。提示词、文档和账号归客户所有。</td></tr>
+              <tr><td data-label="服务商">Seth Brand Tech</td><td data-label="方案与价格">AI 战略规划，$2,500</td><td data-label="周期">2 周</td><td data-label="服务内容">提供路线图、3 项可直接开发的流程设计、实施计划及供应商和工具成本模型。</td></tr>
+              <tr><td data-label="服务商">Layer3Labs</td><td data-label="方案与价格">架构与投资回报评估，$2,500</td><td data-label="周期">14 天</td><td data-label="服务内容">绘制流程图，核查按席位计费的支出，审查数据处理协议及隐私条款，按投资回报排序，提供架构图和固定开发报价。</td></tr>
+              <tr><td data-label="服务商">Layer3Labs</td><td data-label="方案与价格">定制 AI 智能体开发，$5,000 起</td><td data-label="周期">30 天内上线</td><td data-label="服务内容">交付可正式运行的智能体，用于 CRM、业务受理、文档处理或客户支持。</td></tr>
+              <tr><td data-label="服务商">Wargo &amp; Wolford</td><td data-label="方案与价格">AI 试点，首批客户价 $5,600–$10,500，标价 $8,000–$15,000</td><td data-label="周期">30 天</td><td data-label="服务内容">一项工作流程，含开发、培训及 30 天支持，在第 30 天前评估成效。</td></tr>
+              <tr><td data-label="服务商">Gigabit</td><td data-label="方案与价格">快速见效项目，$490</td><td data-label="周期">3 周</td><td data-label="服务内容">一项工作流程、两款工具、异常处理、部署和 30 天基础支持。AI 环节另收费。</td></tr>
+              <tr><td data-label="服务商">Gigabit</td><td data-label="方案与价格">转型短期实施项目，$1,790</td><td data-label="周期">2 周</td><td data-label="服务内容">使用客户数据开展试点，建立投资回报模型，比较自建与采购方案，制定含成本估算的开发计划。</td></tr>
+              <tr><td data-label="服务商">Justin McKelvey</td><td data-label="方案与价格">团队部署 AI，$4,500 起</td><td data-label="周期">约 2 周</td><td data-label="服务内容">一至两套工作流程、工具、培训和 30 天支持。</td></tr>
+              <tr><td data-label="服务商">Nexus Security Advisors</td><td data-label="方案与价格">应用准备度评估，$2,500 起</td><td data-label="周期">2–3 周</td><td data-label="服务内容">按优先级排列的应用场景及 90 天计划。</td></tr>
+              <tr><td data-label="服务商">Aethon Automation</td><td data-label="方案与价格">智能体部署短期实施项目，$1,500 起</td><td data-label="周期">以周计，无需数月</td><td data-label="服务内容">开发一项完整的工作流程，提供现场指导交接、文档和培训。</td></tr>
+              <tr><td data-label="服务商">Free Me Up AI</td><td data-label="方案与价格">首项工作流程，$2,500 起，另加商品及服务税</td><td data-label="周期">2–3 周</td><td data-label="服务内容">一项工作流程、两至三款工具、风险说明及交接。</td></tr>
+              <tr><td data-label="服务商">Sandlabs</td><td data-label="方案与价格">最小可行产品或智能体开发，A$5,000 起</td><td data-label="周期">2–6 周</td><td data-label="服务内容">固定报价，代码归客户所有。上线后 30 天内提供缺陷修复。</td></tr>
+              <tr><td data-label="服务商">AI 4 Business</td><td data-label="方案与价格">快速入门，1,500 加元起</td><td data-label="周期">2 周</td><td data-label="服务内容">评估、1–2 个简易 AI 智能体、流程梳理、使用指南、60 分钟培训及 14 天邮件支持。</td></tr>
+              <tr><td data-label="服务商">AI 4 Business</td><td data-label="方案与价格">业务加速方案，4,500 加元</td><td data-label="周期">30 天</td><td data-label="服务内容">评估、CRM 和销售线索配置、后续跟进、3–5 项工作流程或智能体、聊天机器人、关键绩效指标看板、两次通话和 30 天支持。</td></tr>
+              <tr><td data-label="服务商">FluxHuman</td><td data-label="方案与价格">耗时任务优化，€3,900 起</td><td data-label="周期">1–2 周</td><td data-label="服务内容">将一项任务自动化。涉及 AI 环节或个人数据时，价格为 €4,900。</td></tr>
+              <tr><td data-label="服务商">FluxHuman</td><td data-label="方案与价格">流程架构设计，€9,800</td><td data-label="周期">2–4 周</td><td data-label="服务内容">一项流程，最多涉及三个系统。</td></tr>
+              <tr><td data-label="服务商">Ben Glyn</td><td data-label="方案与价格">工作流程短期实施项目，$1,900 起，另加商品及服务税</td><td data-label="周期">顾问投入约 6 小时</td><td data-label="服务内容">梳理、开发和测试一项任务。未公布从开始到交付的总时长。</td></tr>
+            </tbody>
+          </table>
+          </div>
+      </details>
+      <details id="cases">
+        <summary>案例披露情况</summary>
+        <p>不少服务商公布了价格，却没有同时给出客户名称和实测结果。下列案例的成效均由服务商自行披露，未经独立核实，因此这里不引用具体成效数字。</p>
+        <div class="case-grid">
+        <article class="card">
+          <span class="label">伦敦 · 20 家</span>
+          <h3>量化案例不多，但比其他地区常见</h3>
+          <p>公布客户名称和量化结果的有 Tenhaw（PPL）、Kelriva（bettercoach）、CodeLeap（SBU）、HoursBack（Inside Out、Watson Textiles）、SIMARA（The Menu Partners）、Fifty One Degrees（多家具名客户）、AI Consultants London（Cad Facilities、Wycombe Wanderers FC）及 Faculty（Cera）。Softomate 公布了匿名案例的量化结果。AferStudio 按行业列出实施前后的耗时。Augustova 的数据来自自家产品。Digital Signet 注明其伦敦工作流程仅为示例。还有几家展示了具名项目或客户评价，但未披露量化结果。在查阅的 Intrao、Delatrix、XCONS、Ronins 和 Logica 页面中，未见列明实际节省量的具名客户案例。</p>
+        </article>
+        <article class="card">
+          <span class="label">英国其他地区 · 18 家</span>
+          <h3>鲜有具名的量化案例</h3>
+          <p>Norloch 公布了 Órsona 的浏览和点击数据，还介绍了爱丁堡一家会计师事务所的工时及初稿质量数据。Pro AI 公布了匿名案例的量化结果。在所查阅的 18 家服务商中，多数未同时披露客户名称和量化成效。部分服务商展示了行业介绍、客户评价、代表性示例或自用系统。</p>
+        </article>
+        <article class="card">
+          <span class="label">国际市场 · 20 家</span>
+          <h3>量化结果有限</h3>
+          <p>国际市场资料中，带有实测数字的案例很少。大多数页面介绍服务流程、客户评价、能力示例或自用系统。Chromex 的具名案例仅作定性描述。Mahnoor 称一家诊所的常规来电量有所下降，未说明降幅。Aethon 表示尚未公开客户项目，FluxHuman 表示尚无可供参考的客户案例。Gigabit 展示了客户出镜的视频，但在查阅的页面上未见自动化成效的量化数据。</p>
+        </article>
+      </div>
+      </details>
+      </details>
+    </section>
+
+    <section id="published-prices" class="supplement">
+      <details>
+        <summary>公开价格</summary>
+      <p>所有金额均保留原币种。调查涵盖 58 家企业，其中 57 家至少公布了一项价格，只有 Faculty 未公布价格。起价只代表最低收费，许多网站也未注明是否含税。</p>
+      <p>以下价格仅供比较，不代表市场均价或实际成交价。上方服务卡片另列首批客户的拟议价格。图表仅采用伦敦地区的数据。</p>
+<figure class="published-range" id="published-range-chart">
+  <figcaption>
+    <strong>伦敦地区公开价格区间</strong>
+    数据来自下方的“伦敦 · 英镑”表。每张图只比较同类服务，计费单位相同。起价只表示下限，不能据此推算价格区间。其他地区和币种的数据见下表。
+  </figcaption>
+  <ul class="pr-legend">
+    <li><span class="pr-key pr-key-range" aria-hidden="true"></span> 实心条：已公布上下限</li>
+    <li><span class="pr-key pr-key-note" aria-hidden="true"></span> 斜线条：仅供参考的区间，不构成报价</li>
+    <li><span class="pr-key pr-key-open" aria-hidden="true"></span> 带加号的条形：未限定最高价</li>
+    <li><span class="pr-key pr-key-point" aria-hidden="true"></span> 菱形：单一标价</li>
+    <li><span class="pr-key pr-key-floor" aria-hidden="true"></span> 刻度与箭头：起价</li>
+  </ul>
+
+  <section class="pr-panel" aria-labelledby="pr-discovery-low">
+  <h4 id="pr-discovery-low">需求调研或评估 · 较低标价</h4>
+  <p class="pr-unit">一次性收费，单位为英镑。刻度范围 £0 至 £999。</p>
+  <p class="pr-lead">伦敦的需求调研服务均未同时公布价格上下限，因此分列三项标价，不合并为一个区间。</p>
+  <div class="pr-axis" aria-hidden="true"><span class="pr-tick start" style="left:0%">£0</span><span class="pr-tick end" style="left:100%">£999</span></div>
+  <ul class="pr-rows"><li class="pr-row"><p class="pr-label"><span class="pr-who">Logica HQ 短期需求调研</span> <span class="pr-fig">£495</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /></svg><span class="pr-mark pr-mark-point" style="left:49.55%"></span></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">HoursBack 企业主评估</span> <span class="pr-fig">£799</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /></svg><span class="pr-mark pr-mark-point" style="left:79.98%"></span></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">AI Consultants London 评估服务</span> <span class="pr-fig">£999 起</span> <span class="pr-note">销售与营销评估、合规评估的起价。</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /></svg><span class="pr-mark pr-mark-floor" style="left:100%"></span></div></li></ul>
+</section>
+
+  <section class="pr-panel" aria-labelledby="pr-discovery-high">
+  <h4 id="pr-discovery-high">需求调研或评估 · 较高标价</h4>
+  <p class="pr-unit">一次性收费，单位为英镑。刻度范围 £0 至 £44,000。</p>
+  <p class="pr-lead">此处为 £44,000 单独设定刻度，方便读者看清 £495 至 £999 之间的价格差异，也避免把不同企业的标价误读为一家企业的报价区间。</p>
+  <div class="pr-axis" aria-hidden="true"><span class="pr-tick start" style="left:0%">£0</span><span class="pr-tick end" style="left:100%">£44,000</span></div>
+  <ul class="pr-rows"><li class="pr-row"><p class="pr-label"><span class="pr-who">Tenhaw AI 应用准备度评估</span> <span class="pr-fig">£44,000</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /></svg><span class="pr-mark pr-mark-point" style="left:100%"></span></div></li></ul>
+</section>
+
+  <section class="pr-panel" aria-labelledby="pr-workflow-low">
+  <h4 id="pr-workflow-low">单一流程或模块 · 起价与单一标价</h4>
+  <p class="pr-unit">一次性收费，单位为英镑。刻度范围 £0 至 £750。</p>
+  <p class="pr-lead">这些标价均未同时列出上下限。另收的月费不计入一次性费用。</p>
+  <div class="pr-axis" aria-hidden="true"><span class="pr-tick start" style="left:0%">£0</span><span class="pr-tick end" style="left:100%">£750</span></div>
+  <ul class="pr-rows"><li class="pr-row"><p class="pr-label"><span class="pr-who">Logica HQ 客户评价管理系统</span> <span class="pr-fig">£195 起</span> <span class="pr-note">起价。</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /></svg><span class="pr-mark pr-mark-floor" style="left:26%"></span></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">Augustova 单项自动化</span> <span class="pr-fig">£595</span> <span class="pr-note">此后每月 £39，详见月度维护费用。</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /></svg><span class="pr-mark pr-mark-point" style="left:79.33%"></span></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">Intrao 单项自动化</span> <span class="pr-fig">£750 起</span> <span class="pr-note">起价。此后每月 £190 起，前三个月必须购买维护服务。</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /></svg><span class="pr-mark pr-mark-floor" style="left:100%"></span></div></li></ul>
+</section>
+
+  <section class="pr-panel" aria-labelledby="pr-workflow-range">
+  <h4 id="pr-workflow-range">单一流程或模块 · 已公布上下限</h4>
+  <p class="pr-unit">一次性收费，单位为英镑。刻度范围 £0 至 £10,000。</p>
+  
+  <div class="pr-axis" aria-hidden="true"><span class="pr-tick start" style="left:0%">£0</span><span class="pr-tick" style="left:50%">£5,000</span><span class="pr-tick end" style="left:100%">£10,000</span></div>
+  <ul class="pr-rows"><li class="pr-row"><p class="pr-label"><span class="pr-who">CodeLeap 单一流程开发</span> <span class="pr-fig">£2,000–£10,000</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /><rect class="pr-bar" x="200" y="7" width="800" height="10" /><line class="pr-cap" x1="200" y1="4" x2="200" y2="20" /><line class="pr-cap" x1="1000" y1="4" x2="1000" y2="20" /></svg></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">Digital Signet 小型专项 AI 开发</span> <span class="pr-fig">£3,000–£8,000</span> <span class="pr-note">伦敦地区的流程开发价格示例，不构成报价。</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /><line class="pr-cap" x1="300" y1="4" x2="300" y2="20" /><line class="pr-cap" x1="800" y1="4" x2="800" y2="20" /></svg><span class="pr-bar-html" style="left:30%;width:50%"></span></div></li></ul>
+</section>
+
+  <section class="pr-panel" aria-labelledby="pr-sprint-low">
+  <h4 id="pr-sprint-low">短期实施项目或首次开发 · 起价与单一标价</h4>
+  <p class="pr-unit">一次性收费，单位为英镑。刻度范围 £0 至 £1,950。</p>
+  
+  <div class="pr-axis" aria-hidden="true"><span class="pr-tick start" style="left:0%">£0</span><span class="pr-tick end" style="left:100%">£1,950</span></div>
+  <ul class="pr-rows"><li class="pr-row"><p class="pr-label"><span class="pr-who">XCONS 聊天机器人与流程自动化</span> <span class="pr-fig">£1,200 起</span> <span class="pr-note">起价。</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /></svg><span class="pr-mark pr-mark-floor" style="left:61.54%"></span></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">Kelriva 文档流程短期实施项目</span> <span class="pr-fig">£1,950</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /></svg><span class="pr-mark pr-mark-point" style="left:100%"></span></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">Delatrix AI 快速入门</span> <span class="pr-fig">£1,950</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /></svg><span class="pr-mark pr-mark-point" style="left:100%"></span></div></li></ul>
+</section>
+
+  <section class="pr-panel" aria-labelledby="pr-sprint-range">
+  <h4 id="pr-sprint-range">短期实施项目或首次开发 · 价格区间与较高起价</h4>
+  <p class="pr-unit">一次性收费，单位为英镑。刻度范围 £0 至 £35,000。</p>
+  
+  <div class="pr-axis" aria-hidden="true"><span class="pr-tick start" style="left:0%">£0</span><span class="pr-tick" style="left:42.86%">£15,000</span><span class="pr-tick end" style="left:100%">£35,000</span></div>
+  <ul class="pr-rows"><li class="pr-row"><p class="pr-label"><span class="pr-who">Augustova AI 智能体与自动化</span> <span class="pr-fig">£4,000–£15,000</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /><rect class="pr-bar" x="114.29" y="7" width="314.28" height="10" /><line class="pr-cap" x1="114.29" y1="4" x2="114.29" y2="20" /><line class="pr-cap" x1="428.57" y1="4" x2="428.57" y2="20" /></svg></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">Softomate 概念验证</span> <span class="pr-fig">£5,000 起</span> <span class="pr-note">起价。</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /></svg><span class="pr-mark pr-mark-floor" style="left:14.29%"></span></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">The AI Consultancy 需求调研与试点</span> <span class="pr-fig">£15,000 起</span> <span class="pr-note">起价。</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /></svg><span class="pr-mark pr-mark-floor" style="left:42.86%"></span></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">The AI Consultancy 英国中小企业常见价格区间</span> <span class="pr-fig">£15,000–£35,000</span> <span class="pr-note">该公司公布的常见价格区间，并非另一项起价。</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /><rect class="pr-bar" x="428.57" y="7" width="571.4300000000001" height="10" /><line class="pr-cap" x1="428.57" y1="4" x2="428.57" y2="20" /><line class="pr-cap" x1="1000" y1="4" x2="1000" y2="20" /></svg></div></li></ul>
+</section>
+
+  <section class="pr-panel" aria-labelledby="pr-larger">
+  <h4 id="pr-larger">较大规模开发</h4>
+  <p class="pr-unit">一次性收费，单位为英镑。刻度范围 £0 至 £200,000。</p>
+  
+  <div class="pr-axis" aria-hidden="true"><span class="pr-tick start" style="left:0%">£0</span><span class="pr-tick" style="left:25%">£50,000</span><span class="pr-tick" style="left:50%">£100,000</span><span class="pr-tick" style="left:75%">£150,000</span><span class="pr-tick end" style="left:100%">£200,000</span></div>
+  <ul class="pr-rows"><li class="pr-row"><p class="pr-label"><span class="pr-who">Augustova 定制 AI 系统</span> <span class="pr-fig">£8,000–£25,000</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /><rect class="pr-bar" x="40" y="7" width="85" height="10" /><line class="pr-cap" x1="40" y1="4" x2="40" y2="20" /><line class="pr-cap" x1="125" y1="4" x2="125" y2="20" /></svg></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">SIMARA 生产环境部署预算区间</span> <span class="pr-fig">£8,000–£25,000</span> <span class="pr-note">该公司明确说明这不是报价。</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /><line class="pr-cap" x1="40" y1="4" x2="40" y2="20" /><line class="pr-cap" x1="125" y1="4" x2="125" y2="20" /></svg><span class="pr-bar-html" style="left:4%;width:8.5%"></span></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">AferStudio 开发服务</span> <span class="pr-fig">£10,000–£30,000+</span> <span class="pr-note">未限定最高价。</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /><rect class="pr-bar" x="50" y="7" width="100" height="10" /><line class="pr-cap" x1="50" y1="4" x2="50" y2="20" /><line class="pr-cap" x1="150" y1="4" x2="150" y2="20" /></svg><span class="pr-mark pr-mark-open" style="left:15%">+</span></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">Digital Signet 多系统项目价格区间</span> <span class="pr-fig">£12,000–£40,000</span> <span class="pr-note">仅作示例，不构成报价。</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /><line class="pr-cap" x1="60" y1="4" x2="60" y2="20" /><line class="pr-cap" x1="200" y1="4" x2="200" y2="20" /></svg><span class="pr-bar-html" style="left:6%;width:14%"></span></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">Brainpool 概念验证</span> <span class="pr-fig">£15,000–£35,000</span> <span class="pr-note">见该公司网站的 llms.txt 文件。</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /><rect class="pr-bar" x="75" y="7" width="100" height="10" /><line class="pr-cap" x1="75" y1="4" x2="75" y2="20" /><line class="pr-cap" x1="175" y1="4" x2="175" y2="20" /></svg></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">Softomate 完整实施</span> <span class="pr-fig">£15,000–£80,000</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /><rect class="pr-bar" x="75" y="7" width="325" height="10" /><line class="pr-cap" x1="75" y1="4" x2="75" y2="20" /><line class="pr-cap" x1="400" y1="4" x2="400" y2="20" /></svg></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">Fifty One Degrees 的 Claude 套餐</span> <span class="pr-fig">£25,000; £38,000; £50,000–£70,000</span> <span class="pr-note">两项单一标价和一个有上下限的区间。</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /><rect class="pr-bar" x="250" y="7" width="100" height="10" /><line class="pr-cap" x1="250" y1="4" x2="250" y2="20" /><line class="pr-cap" x1="350" y1="4" x2="350" y2="20" /></svg><span class="pr-mark pr-mark-point" style="left:12.5%"></span><span class="pr-mark pr-mark-point" style="left:19%"></span></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">Kelriva 定制开发</span> <span class="pr-fig">£40,000 起</span> <span class="pr-note">起价。</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /></svg><span class="pr-mark pr-mark-floor" style="left:20%"></span></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">Brainpool 最小可行产品</span> <span class="pr-fig">£50,000–£200,000</span> <span class="pr-note">见该公司网站的 llms.txt 文件。</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /><rect class="pr-bar" x="250" y="7" width="750" height="10" /><line class="pr-cap" x1="250" y1="4" x2="250" y2="20" /><line class="pr-cap" x1="1000" y1="4" x2="1000" y2="20" /></svg></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">Tenhaw 90 天驻场开发</span> <span class="pr-fig">£120,000; £180,000</span> <span class="pr-note">两人团队 £120,000，三人团队 £180,000。</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /></svg><span class="pr-mark pr-mark-point" style="left:60%"></span><span class="pr-mark pr-mark-point" style="left:90%"></span></div></li></ul>
+</section>
+
+  <section class="pr-panel" aria-labelledby="pr-month-low">
+  <h4 id="pr-month-low">月度维护 · 较低标价</h4>
+  <p class="pr-unit">每月收费，单位为英镑。刻度范围 £0 至 £190。</p>
+  <p class="pr-lead">月费与一次性项目费用分开列示。伦敦地区未见同时公布上下限的月费区间。</p>
+  <div class="pr-axis" aria-hidden="true"><span class="pr-tick start" style="left:0%">£0</span><span class="pr-tick end" style="left:100%">£190</span></div>
+  <ul class="pr-rows"><li class="pr-row"><p class="pr-label"><span class="pr-who">Augustova</span> <span class="pr-fig">每月 £39</span> <span class="pr-note">基础维护套餐及单项自动化交付后的月费均为此价。</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /></svg><span class="pr-mark pr-mark-point" style="left:20.53%"></span></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">Softomate 可选维护服务</span> <span class="pr-fig">每月 £99 起</span> <span class="pr-note">起价。</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /></svg><span class="pr-mark pr-mark-floor" style="left:52.11%"></span></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">Intrao 维护服务</span> <span class="pr-fig">每月 £190 起</span> <span class="pr-note">起价。前三个月必须购买。</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /></svg><span class="pr-mark pr-mark-floor" style="left:100%"></span></div></li></ul>
+</section>
+
+  <section class="pr-panel" aria-labelledby="pr-month-high">
+  <h4 id="pr-month-high">月度维护 · 较高标价</h4>
+  <p class="pr-unit">每月收费，单位为英镑。刻度范围 £0 至 £6,000。</p>
+  
+  <div class="pr-axis" aria-hidden="true"><span class="pr-tick start" style="left:0%">£0</span><span class="pr-tick" style="left:44.17%">£2,650</span><span class="pr-tick end" style="left:100%">£6,000</span></div>
+  <ul class="pr-rows"><li class="pr-row"><p class="pr-label"><span class="pr-who">XCONS 自主运行套餐</span> <span class="pr-fig">每月 £2,650</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /></svg><span class="pr-mark pr-mark-point" style="left:44.17%"></span></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">CodeLeap 滚动实施项目</span> <span class="pr-fig">每月 £4,000 起</span> <span class="pr-note">起价。</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /></svg><span class="pr-mark pr-mark-floor" style="left:66.67%"></span></div></li><li class="pr-row"><p class="pr-label"><span class="pr-who">Hartz 驻场支持</span> <span class="pr-fig">每月 £6,000，另加增值税</span></p><div class="pr-plot"><svg class="pr-track" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line class="pr-base" x1="0" y1="12" x2="1000" y2="12" /></svg><span class="pr-mark pr-mark-point" style="left:100%"></span></div></li></ul>
+</section>
+
+  <p class="pr-foot">详细数据和适用条件见下方伦敦及其他地区的表格与说明。日常运行成本估算不属于服务商收费，未纳入图表。拟议的短期实施项目费用也未列入本节。</p>
+</figure>
+      <h3>伦敦 · 英镑（GBP）</h3>
+      <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>服务类型</th><th>较低公开标价</th><th>较高公开标价</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="服务类型">需求调研或评估</td><td data-label="较低标价">Logica HQ 短期需求调研 £495。HoursBack 企业主评估 £799。AI Consultants London 销售与营销评估、合规评估均为 £999 起。</td><td data-label="较高标价">Tenhaw AI 应用准备度评估 £44,000。</td></tr>
+              <tr><td data-label="服务类型">单一流程或模块</td><td data-label="较低标价">Logica HQ 客户评价管理系统 £195 起。Augustova 单项自动化 £595，此后每月 £39。Intrao 单项自动化 £750 起，此后每月 £190 起，前三个月必须购买维护服务。</td><td data-label="较高标价">CodeLeap 单一流程开发 £2,000–£10,000。Digital Signet 小型专项 AI 开发 £3,000–£8,000。</td></tr>
+              <tr><td data-label="服务类型">短期实施项目或首次开发</td><td data-label="较低标价">XCONS 聊天机器人与流程自动化 £1,200 起。Kelriva 文档流程短期实施项目 £1,950。Delatrix AI 快速入门 £1,950。</td><td data-label="较高标价">Augustova AI 智能体与自动化 £4,000–£15,000。Softomate 概念验证 £5,000 起。The AI Consultancy 需求调研与试点 £15,000 起，该公司给出的英国中小企业常见价格区间为 £15,000–£35,000。</td></tr>
+              <tr><td data-label="服务类型">较大规模开发</td><td data-label="较低标价">Augustova 定制 AI 系统 £8,000–£25,000。SIMARA 生产环境部署预算为 £8,000–£25,000，该公司明确说明这不是报价。</td><td data-label="较高标价">Kelriva 定制开发 £40,000 起。Digital Signet 多系统项目 £12,000–£40,000。AferStudio 开发服务 £10,000–£30,000+。Softomate 完整实施 £15,000–£80,000。Fifty One Degrees 的 Claude 套餐分别为 £25,000、£38,000 和 £50,000–£70,000。Tenhaw 90 天驻场开发，两人团队 £120,000，三人团队 £180,000。Brainpool 的 llms.txt 列明概念验证 £15,000–£35,000，最小可行产品 £50,000–£200,000。</td></tr>
+              <tr><td data-label="服务类型">月度维护</td><td data-label="较低标价">Augustova 基础维护每月 £39。Softomate 可选维护服务每月 £99 起。</td><td data-label="较高标价">Hartz 驻场支持每月 £6,000，另加增值税。CodeLeap 滚动实施项目每月 £4,000 起。XCONS 自主运行套餐每月 £2,650。</td></tr>
+            </tbody>
+          </table>
+          </div>
+      <details>
+        <summary>其他地区与币种</summary>
+        <h3>英国伦敦以外地区 · 英镑（GBP）</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>服务类型</th><th>较低公开标价</th><th>较高公开标价</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="服务类型">需求调研或评估</td><td data-label="较低标价">Make Automations 45 分钟需求访谈 £150。Quantaum 战略咨询 £295。Manchester AI Agency 流程评估 £350–£750。</td><td data-label="较高标价">Make Automations AI 应用准备度评估 £3,200 起。AI Business Systems 机会分析方案面向 21–50 人的企业，£2,950 起。Cobalt AI 评估 £2,750。AI Agency Plus 准备度评估 £2,500。</td></tr>
+              <tr><td data-label="服务类型">单一流程或模块</td><td data-label="较低标价">BioCircuit 定制 AI 模块一次性收费 £199 起。Amica 流程自动化开发 £495 起，另收月费 £199 起。Quantaum 流程开发 £650 起。</td><td data-label="较高标价">Norloch 首项自动化开发 £1,500–£5,000。AI Agency Plus 首个流程或 n8n 开发 £1,500–£5,000。Manchester AI Agency 自动化最小可行产品 £2k–£5k。Butler Automate 后台业务开发通常为 £2,000–£5,000。</td></tr>
+              <tr><td data-label="服务类型">短期实施项目或首次开发</td><td data-label="较低标价">Neura North 轻量版初装费 £995，月费 £395。Cogent 标准配置 £1,997 起。Neura North 销售线索与运营短期实施项目初装费 £1,950，月费 £750。Pro AI 自动化短期实施项目 £2,500 起。</td><td data-label="较高标价">Norloch AI 智能体开发 £5,000–£15,000。AI Agency Plus 首页列出的 AI 智能体价格为 £5,000–£20,000。Pro AI 专栏列出的 AI 智能体价格为 £5,000–£20,000。SyncBridge 四周内交付可上线的部分功能，£4,950 起。</td></tr>
+              <tr><td data-label="服务类型">较大规模开发</td><td data-label="较低标价">FlowNest 高级版 £7,000 起，企业版 £15,000 起。</td><td data-label="较高标价">FlowNest 完整交接方案 £25,000 起。Pro AI 专栏列出的文档处理或定制平台价格为 £10,000–£40,000。Norloch 定制应用或数据平台的一期费用通常不超过 £15,000，含智能体的完整平台为 £50,000–£100,000。</td></tr>
+              <tr><td data-label="服务类型">月度维护</td><td data-label="较低标价">BioCircuit 监控每月 £49 起。Quantaum 聊天机器人托管及 AI 使用费每月 £49 起。WiseRobot 监控每月 £75。</td><td data-label="较高标价">AI Business Systems 驻场服务每月 £7,500 起。Norloch 兼职首席技术官每周工作一天，每月约 £6,500。Pro AI 自动化合作方案每月 £3,500 起。</td></tr>
+            </tbody>
+          </table>
+          </div>
+        <h3>国际市场 · 美元（USD）</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>服务类型</th><th>较低公开标价</th><th>较高公开标价</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="服务类型">需求调研或评估</td><td data-label="较低标价">Seth Brand Tech AI 应用准备度评估 $299。Aethon 自动化蓝图 $299。</td><td data-label="较高标价">Tzvi Boxer AI 应用准备度评估 $4,500。Gigabit AI 安全评估 $4,900 起。KyperX AI 机会评估 US$3,000 起。</td></tr>
+              <tr><td data-label="服务类型">短期战略规划项目</td><td data-label="较低标价">Gigabit AI 转型短期实施项目为期 2 周，收费 $1,790。Seth Brand、Czemeres AI、Layer3Labs 和 Nexus 有的标价为 $2,500，有的为 $2,500 起。Wargo &amp; Wolford 短期调研项目首批客户价 $1,750–$3,500，原价 $2,500–$5,000。</td><td data-label="较高标价">同左。Wargo 公布的原价上限为 $5,000。</td></tr>
+              <tr><td data-label="服务类型">单一流程或首次开发</td><td data-label="较低标价">Gigabit AI 快速见效项目 $490，AI 环节另收费。Seth Brand AI 入门项目 $1,250。Aethon AI 智能体配置项目 $1,500 起。</td><td data-label="较高标价">Tzvi Boxer 短期实施项目 $18,000 起，常见价格为 $18,000–$34,000。MKAIN 自动化开发 $9,950。Layer3Labs 定制智能体开发 $5,000 起。KyperX AI 自动化 US$8,000 起。</td></tr>
+              <tr><td data-label="服务类型">较大规模开发</td><td data-label="较低标价">MKAIN 定制应用或内部工具 $12,500 起。KyperX 定制 AI 系统初期开发 US$10,000 起。</td><td data-label="较高标价">Gigabit 高级智能体中最复杂的项目约达 $150,000。Justin McKelvey 的 Vibe Code Rescue 代码修复服务通常为 $25K–$50K，轻度修复 $15K 起。Wargo 完整实施原价 $20,000–$45,000，首批客户价 $14,000–$31,500。MKAIN 定制应用加 AI 功能 $19,500。</td></tr>
+              <tr><td data-label="服务类型">按小时收费</td><td data-label="较低标价">Czemeres 首小时辅导 $150。MKAIN 咨询每小时 $150。</td><td data-label="较高标价">Nexus 短时咨询每小时 $350。Tzvi 顾问服务每小时 $285。Czemeres 咨询与开发每小时 $175–$250。</td></tr>
+              <tr><td data-label="服务类型">月度维护或常年顾问</td><td data-label="较低标价">Aethon 设施管理方案每月 $297 起，服务总览仅链接到设施管理页面，未列明细。Gigabit AI 托管运营轻量版每月 $490。Seth Brand 常年顾问每月 $599。</td><td data-label="较高标价">Tzvi 兼职顾问每月 $6,500 起。Justin McKelvey 兼职首席技术官每月 $5,000–$15,000，仅向已有合作经历的客户提供。Czemeres 兼职 AI 负责人每月 $4,000 起。Layer3Labs 兼职首席 AI 官每月 $3,500 起。</td></tr>
+            </tbody>
+          </table>
+          </div>
+        <h3>国际市场 · 澳元（AUD）</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>服务商</th><th>公开标价</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="服务商">Ben Glyn</td><td data-label="公开标价">一小时战略咨询 $395。流程短期实施项目 $1,900 起。按小时购买的服务包每小时 $300 起。常年顾问每月 $1,000 起。以上均另加商品与服务税（GST）。</td></tr>
+              <tr><td data-label="服务商">Free Me Up AI</td><td data-label="公开标价">准备度检查 $500。首个流程 $2,500 起。90 天试点 $5,500 起，员工人数为 20–50 人的企业 $8,500 起。固定范围项目 $5,500 起。常年顾问每月 $1,500 起。按小时收费为 $200。以上均另加 GST。</td></tr>
+              <tr><td data-label="服务商">Sandlabs</td><td data-label="公开标价">评估 A$2,999，不含 GST。最小可行产品或智能体开发 A$5K 起。Claude 配置 A$1,499，另加 GST。未公布托管月费。</td></tr>
+              <tr><td data-label="服务商">KyperX</td><td data-label="公开标价">评估 US$3,000 起。自动化 US$8,000 起。定制系统 US$10,000 起。除非书面服务范围另有说明，否则不含税费、差旅费、基础设施和第三方费用。</td></tr>
+            </tbody>
+          </table>
+          </div>
+        <h3>国际市场 · 加元（CAD）</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>服务商</th><th>公开标价</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="服务商">Chromex</td><td data-label="公开标价">入门版配置 $1,500 起，管理费每月 $300 起，均为税前价格。成长版管理费每月 $750 起。运营合作方案每月 $1,500 起。成长版和运营版均未公布配置费用。</td></tr>
+              <tr><td data-label="服务商">AI 4 Business</td><td data-label="公开标价">快速入门方案为期 2 周，CAD $1,500 起。加速方案为期 30 天，CAD $4,500。规模与利润提升方案为期 90 天，CAD $9,000。月度方案 $297–$1,497。</td></tr>
+            </tbody>
+          </table>
+          </div>
+        <h3>国际市场 · 欧元（EUR）</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>服务商</th><th>公开标价</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="服务商">iReclam</td><td data-label="公开标价">快速检查 €349。流程开发 €395 起。聊天机器人入门版 €595，另收月费 €69。快速入门与路线图 €1,499。聊天机器人商业版 €1,495 起，另收月费 €129 起。未说明税费。</td></tr>
+              <tr><td data-label="服务商">TSMONDO KI</td><td data-label="公开标价">单个含 AI 功能的 n8n 流程税前 €1,980，运维费每月税前 €129。IONOS 服务器由客户付费，含增值税每月约 €15。</td></tr>
+              <tr><td data-label="服务商">Mahnoor Ltd</td><td data-label="公开标价">聊天机器人 €2,950 起，流程自动化 €5,500 起，均不含增值税。运营平台按需定制，未公布价格。</td></tr>
+              <tr><td data-label="服务商">FluxHuman</td><td data-label="公开标价">评估 €1,490。单项任务 €3,900 起，涉及 AI 环节或个人数据时为 €4,900。完整流程 €9,800。智能助理 €11,900。每套系统运维费每月 €290，私有模型每月 €490。维也纳页面注明以上为最终价格，不收增值税。</td></tr>
+            </tbody>
+          </table>
+          </div>
+      </details>
+      <details>
+        <summary>额外费用与数据局限</summary>
+        
+      <h2>额外费用与数据局限</h2>
+      <p class="small">服务商另收哪些费用，如何理解公开数据</p>
+          <h3>常见的额外收费项目</h3>
+      <p>这里只列出服务商在网页上明确提及的额外费用。未提及的项目不能视为已包含在价格中。</p>
+      <ul>
+        <li><strong>增值税、商品与服务税或销售税。</strong> 部分英国服务商注明价格不含增值税，另一些则表示因未登记为增值税纳税人而不另收此税。Vexo 的定价页标明含增值税。Intrao 表示如适用，报价单将列明增值税。伦敦和美国的许多网站未作说明。澳大利亚网站凡提及 GST，通常均需另加。Chromex 标明税前价格，TSMONDO 标明净价，FluxHuman 不收增值税。本次查阅的 iReclam 和 AI 4 Business 页面未说明税费。</li>
+        <li><strong>软件、许可和用户席位。</strong> Claude、微软产品、客户关系管理系统、聊天机器人平台等订阅通常由客户以自己的名义购买并承担费用。Tenhaw 表示不会转售模型、平台或许可证，也不会加价。</li>
+        <li><strong>托管与基础设施。</strong> 托管、电话线路、域名和服务器通常单独收费。TSMONDO 使用的 IONOS 服务器由客户付费。Logica 的接待助理月费包含托管、电话线路和 500 分钟通话。</li>
+        <li><strong>按用量计费的项目。</strong> 模型或 AI 用量、通话时长、短信、WhatsApp 及额外消息通常按成本收费，有时套餐内含一定额度，超出后另计。Augustova 的接待助理维护服务包含 300 分钟 AI 通话，超出后每分钟 20 便士。iReclam 对超额用量按成本加收 20%。</li>
+        <li><strong>超出书面约定的工作。</strong> 新增流程、系统和集成、定制连接器、变更请求及套餐以外的工作均单独报价。</li>
+        <li><strong>差旅、硬件和现场服务。</strong> 仅列明网站明确说明的项目。The AI Consultancy 在英国境内通常不收差旅费，长期驻场交付除外。FluxHuman 对自有硬件另行收费。KyperX 的价格不含差旅费，除非书面服务范围另有说明。</li>
+        <li><strong>交接后的维护。</strong> 维护通常可选，部分服务商规定了最低购买期限。Intrao 要求购买前三个月的维护服务。只要聊天机器人仍在 iReclam 平台上运行，就必须购买维护。Zeelee 包含上线后首月服务，后续月度方案列在项目建议书中。</li>
+      </ul>
+      <p>以下为服务商估算的常见运行成本，不是其自身服务费。BioCircuit 的工具费用通常为每月 £25–£90。Pro AI 的首套系统通常为每月 £30–£400。Sandlabs 使用 Claude API 的费用为每月 A$200–A$600，托管费每月 A$50–A$300。SIMARA 的持续运行费用为每月 £50–£500，仅供编制预算，不构成报价。</p>
+
+      <h3 id="gaps">解读公开价格时还需注意什么</h3>
+      <ul>
+        <li>Faculty 未公开价格。Brainpool 首页提示联系询价。另有多项套餐仅公布起价，实际费用需另行咨询。</li>
+        <li>SIMARA 的预算区间、Manchester AI Agency 的项目筛选指南、Czemeres 的参考价、SyncBridge 的示例区间及 Digital Signet 的伦敦流程开发示例均不构成正式报价。</li>
+        <li>Brainpool 的概念验证和最小可行产品价格区间见 llms.txt 文件，首页未列出。Pro AI 的开发价格区间来自 2026 年 9 月 14 日的专栏文章。Make Automations 的定价链接返回 404，因此改用首页、费用指南和 Claude 培训页的数据。</li>
+        <li>Wargo &amp; Wolford 在首批客户优惠价旁以删除线标示原价。FluxHuman 的前 5 个项目享受 30% 的折扣。Quantaum 的推广价在前 10 个项目完成后或 2027 年 6 月 30 日截止。</li>
+        <li>Fifty One Degrees 的中小企业页面称概念验证需 2 周，首页则写明 2–4 周。</li>
+        <li>伦敦有多家企业只公布了注册地址，例如 71–75 Shelton Street，未另列有人员办公的实际地址。</li>
+        <li>英国样本中的 18 家企业不包括 OmniABI、flowio 和 Expedient AI。国际样本也未纳入 Orkany AI 等企业。上述企业的价格未计入本次统计区间。</li>
+      </ul>
+    
+      </details>
+      </details>
+    </section>
+
+    </section>
+    <section id="workflows" data-scene="build">
+      <h2>工作流程示例</h2>
+      <p>以课外辅导机构为例，教务人员的智能体可以结合邮件、WhatsApp 消息和日历，处理家长咨询、核对老师的空闲时段、起草确认通知和学习进度报告。所有对外发送的内容都须由教务人员审核确认。</p>
+      <figure class="sprint-stage inline-stage" data-scenes="build gate"><canvas aria-hidden="true"></canvas><figcaption><span data-say></span></figcaption></figure>
+      <svg class="job-tools-sprite" aria-hidden="true" focusable="false">
+  <symbol id="job-tool-whatsapp" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="12" fill="#25D366"/>
+    <path fill="#fff" d="M12.05 4.55c-4.1 0-7.43 3.27-7.43 7.3 0 1.29.34 2.54 1 3.64L4.5 19.45l4.08-1.06a7.5 7.5 0 0 0 3.47.86c4.1 0 7.43-3.27 7.43-7.3s-3.33-7.4-7.43-7.4zm4.32 10.4c-.18.5-1.04.95-1.46 1.01-.37.05-.85.07-1.37-.09-.32-.1-.72-.24-1.24-.47-2.19-.95-3.61-3.17-3.72-3.32-.11-.15-.89-1.19-.89-2.27s.56-1.61.76-1.83c.2-.21.43-.27.58-.27h.42c.13 0 .31-.02.49.38.18.41.61 1.5.66 1.61s.09.24.02.38-.1.23-.21.36-.22.28-.31.37c-.11.11-.22.22-.09.43.12.21.56.93 1.21 1.51.84.74 1.54.97 1.76 1.08.21.11.34.09.47-.05.13-.14.55-.63.69-.85.15-.22.29-.18.49-.11.21.07 1.27.6 1.49.71.22.1.36.16.42.25.05.09.05.51-.13 1.01z"/>
+  </symbol>
+  <symbol id="job-tool-gmail" viewBox="0 0 24 24">
+    <path fill="#4285F4" d="M3.2 18.6h2.7V9.35L2 6.7v10.4c0 .83.67 1.5 1.2 1.5z"/>
+    <path fill="#34A853" d="M18.1 18.6h2.7c.83 0 1.2-.67 1.2-1.5V6.7l-3.9 2.65z"/>
+    <path fill="#FBBC04" d="M18.1 5.55v3.8L22 6.7V5.7c0-1.55-1.77-2.43-3.01-1.5z"/>
+    <path fill="#EA4335" d="M5.9 9.35V5.55L12 10.1l6.1-4.55v3.8L12 13.9z"/>
+    <path fill="#C5221F" d="M2 5.7v1L5.9 9.35v-3.8L4.99 4.2C3.75 3.27 2 4.15 2 5.7z"/>
+  </symbol>
+  <symbol id="job-tool-outlook" viewBox="0 0 24 24">
+    <rect width="24" height="24" rx="4.2" fill="#0F6CBD"/>
+    <path fill="#fff" d="M11.1 6.1h8.1c.7 0 1.25.55 1.25 1.25v9.3c0 .7-.55 1.25-1.25 1.25h-8.1z"/>
+    <path fill="#0F6CBD" d="M12.35 8.05h6.55v1.35h-6.55zm0 2.55h6.55v1.2h-6.55zm0 2.4h4.7v1.2h-4.7z"/>
+    <path fill="#fff" d="M3.55 7.15h7.7v9.7H3.55c-.7 0-1.25-.55-1.25-1.25V8.4c0-.7.55-1.25 1.25-1.25z"/>
+    <path fill="#0F6CBD" d="M7.4 9.15c-1.72 0-2.95 1.22-2.95 2.85s1.23 2.85 2.95 2.85 2.95-1.22 2.95-2.85-1.23-2.85-2.95-2.85zm0 4.45c-.9 0-1.5-.68-1.5-1.6s.6-1.6 1.5-1.6 1.5.68 1.5 1.6-.6 1.6-1.5 1.6z"/>
+  </symbol>
+  <symbol id="job-tool-calendar" viewBox="0 0 24 24">
+    <rect x="2.2" y="3.4" width="19.6" height="18.2" rx="2.4" fill="#fff" stroke="#DADCE0" stroke-width="1.1"/>
+    <path fill="#1A73E8" d="M2.2 5.8c0-1.33 1.07-2.4 2.4-2.4h14.8c1.33 0 2.4 1.07 2.4 2.4v3.15H2.2z"/>
+    <rect x="6.1" y="2.1" width="1.7" height="3.5" rx="0.85" fill="#1A73E8"/>
+    <rect x="16.2" y="2.1" width="1.7" height="3.5" rx="0.85" fill="#1A73E8"/>
+    <path fill="#1A73E8" d="M7.15 12.15h3.05c.95 0 1.62.58 1.62 1.42 0 .55-.3 1-.78 1.22.58.22.92.7.92 1.32 0 .92-.74 1.54-1.82 1.54H7.15v-1.28h2.78c.38 0 .64-.22.64-.56s-.26-.56-.64-.56H8.55v-1.2h1.28c.34 0 .58-.2.58-.52s-.24-.5-.58-.5H7.15zm5.05.18 1.55-.28v5.6h-1.4v-4.28l-1.05.22v-1.12z"/>
+    <circle cx="17.7" cy="16.7" r="0.95" fill="#EA4335"/>
+    <circle cx="19.55" cy="16.7" r="0.95" fill="#FBBC04"/>
+    <circle cx="17.7" cy="18.55" r="0.95" fill="#34A853"/>
+    <circle cx="19.55" cy="18.55" r="0.95" fill="#4285F4"/>
+  </symbol>
+  <symbol id="job-tool-hubspot" viewBox="0 0 24 24">
+    <circle cx="16.55" cy="12.15" r="4.55" fill="#FF7A59"/>
+    <circle cx="6.35" cy="7.15" r="2.35" fill="#FF7A59"/>
+    <circle cx="6.35" cy="17.05" r="2.35" fill="#FF7A59"/>
+    <path fill="none" stroke="#FF7A59" stroke-width="2.15" stroke-linecap="round" d="M8.45 8.15 13.1 10.7M8.45 16.05 13.1 13.55"/>
+    <circle cx="16.55" cy="12.15" r="1.85" fill="#fff"/>
+  </symbol>
+  <symbol id="job-tool-xero" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="12" fill="#13B5EA"/>
+    <path fill="#fff" d="M3.55 9.15h1.55l1.05 1.85 1.05-1.85h1.55L7.05 12l1.75 2.85H7.2L6.15 13.05 5.1 14.85H3.55L5.3 12z"/>
+    <path fill="#fff" d="M10.95 9.05c1.55 0 2.55 1.05 2.55 2.55v.55h-3.35c.08.78.58 1.25 1.32 1.25.52 0 .95-.22 1.22-.62l1.05.62c-.5.82-1.32 1.28-2.32 1.28-1.62 0-2.7-1.12-2.7-2.82 0-1.68 1.05-2.81 2.23-2.81zm1.18 2.42c-.08-.7-.52-1.15-1.18-1.15-.68 0-1.15.48-1.25 1.15z"/>
+    <path fill="#fff" d="M14.15 9.15h1.28v.95c.32-.7.88-1.08 1.62-1.08v1.38c-.95 0-1.55.55-1.55 1.55v2.9h-1.35z"/>
+    <path fill="#fff" d="M19.05 9.05c1.58 0 2.62 1.12 2.62 2.95s-1.04 2.95-2.62 2.95-2.62-1.12-2.62-2.95 1.04-2.95 2.62-2.95zm0 1.28c-.78 0-1.28.62-1.28 1.67s.5 1.67 1.28 1.67 1.28-.62 1.28-1.67-.5-1.67-1.28-1.67z"/>
+  </symbol>
+  <symbol id="job-tool-drive" viewBox="0 0 24 24">
+    <path fill="#0066DA" d="M8.05 3.15h7.9L22.55 14.7h-7.9z"/>
+    <path fill="#00AC47" d="M1.45 14.7 8.05 3.15l3.95 6.95L5.4 21.55z"/>
+    <path fill="#FFBA00" d="M5.4 21.55h13.2l3.95-6.85H9.35z"/>
+    <path fill="#E8F0FE" d="M12 10.1 8.95 15.45h6.1z"/>
+  </symbol>
+  <symbol id="job-tool-slack" viewBox="0 0 24 24">
+    <g transform="scale(0.188976)">
+      <path fill="#36C5F0" d="M27.2 80c0 4.4-3.6 8-8 8s-8-3.6-8-8 3.6-8 8-8h8v8zm4 0c0-4.4 3.6-8 8-8s8 3.6 8 8v20c0 4.4-3.6 8-8 8s-8-3.6-8-8V80z"/>
+      <path fill="#2EB67D" d="M39.2 27.2c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8v8h-8zm0 4c4.4 0 8 3.6 8 8s-3.6 8-8 8H19.2c-4.4 0-8-3.6-8-8s3.6-8 8-8h20z"/>
+      <path fill="#ECB22E" d="M99.8 39.2c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8-8 8h-8v-8zm-4 0c0 4.4-3.6 8-8 8s-8-3.6-8-8v-20c0-4.4 3.6-8 8-8s8 3.6 8 8v20z"/>
+      <path fill="#E01E5A" d="M87.8 99.8c4.4 0 8 3.6 8 8s-3.6 8-8 8-8-3.6-8-8v-8h8zm0-4c-4.4 0-8-3.6-8-8s3.6-8 8-8h20c4.4 0 8 3.6 8 8s-3.6 8-8 8h-20z"/>
+    </g>
+  </symbol>
+</svg>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>工作流程</th><th>智能体自动处理</th><th>需人工确认</th><th>预期改善</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="lead-col" data-label="工作流程">接收并回复客户咨询
+                <span class="job-tools-kicker">工具示例</span>
+                <ul class="job-tools" aria-label="接收并回复客户咨询的工具示例，不代表已完成系统对接。">
+                  <li><span class="job-tool" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-whatsapp"/></svg><span class="job-tool-name">WhatsApp</span></span></li>
+                  <li><span class="job-tool" title="Gmail"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-gmail"/></svg><span class="job-tool-name">Gmail</span></span></li>
+                  <li><span class="job-tool" title="Outlook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-outlook"/></svg><span class="job-tool-name">Outlook</span></span></li>
+                  <li><span class="job-tool" title="HubSpot"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-hubspot"/></svg><span class="job-tool-name">HubSpot</span></span></li>
+                </ul>
+              </td>
+              <td data-label="智能体自动处理">查看网站、电子邮件和 WhatsApp 收到的咨询，记录关键信息，起草回复。</td>
+              <td data-label="需人工确认">发送回复</td>
+              <td data-label="预期改善">更快回复，减少遗漏</td>
+            </tr>
+            <tr>
+              <td class="lead-col" data-label="工作流程">安排日程与匹配人选
+                <span class="job-tools-kicker">工具示例</span>
+                <ul class="job-tools" aria-label="安排日程与匹配人选的工具示例，不代表已完成系统对接。">
+                  <li><span class="job-tool" title="Google Calendar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-calendar"/></svg><span class="job-tool-name">Google Calendar</span></span></li>
+                  <li><span class="job-tool" title="Outlook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-outlook"/></svg><span class="job-tool-name">Outlook</span></span></li>
+                  <li><span class="job-tool" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-whatsapp"/></svg><span class="job-tool-name">WhatsApp</span></span></li>
+                </ul>
+              </td>
+              <td data-label="智能体自动处理">推荐合适的人选和时段，起草确认或变更通知。例如，辅导机构可以据此为每节课安排合适的老师。</td>
+              <td data-label="需人工确认">发送确认或变更通知</td>
+              <td data-label="预期改善">减少来回沟通</td>
+            </tr>
+            <tr>
+              <td class="lead-col" data-label="工作流程">向客户通报进展
+                <span class="job-tools-kicker">工具示例</span>
+                <ul class="job-tools" aria-label="向客户通报进展的工具示例，不代表已完成系统对接。">
+                  <li><span class="job-tool" title="Gmail"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-gmail"/></svg><span class="job-tool-name">Gmail</span></span></li>
+                  <li><span class="job-tool" title="Outlook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-outlook"/></svg><span class="job-tool-name">Outlook</span></span></li>
+                  <li><span class="job-tool" title="Google Drive"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-drive"/></svg><span class="job-tool-name">Drive</span></span></li>
+                  <li><span class="job-tool" title="Slack"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-slack"/></svg><span class="job-tool-name">Slack</span></span></li>
+                </ul>
+              </td>
+              <td data-label="智能体自动处理">根据工作记录，按公司惯用的口吻起草进展报告。例如，辅导机构可以为家长准备孩子的学习情况报告。</td>
+              <td data-label="需人工确认">核对并发送报告</td>
+              <td data-label="预期改善">更早完成报告</td>
+            </tr>
+            <tr data-scene="gate">
+              <td class="lead-col" data-label="工作流程">内勤与开票
+                <span class="job-tools-kicker">工具示例</span>
+                <ul class="job-tools" aria-label="内勤与开票的工具示例，不代表已完成系统对接。">
+                  <li><span class="job-tool job-tool-xero" title="Xero"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-xero"/></svg><span class="job-tool-name">Xero</span></span></li>
+                  <li><span class="job-tool" title="HubSpot"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-hubspot"/></svg><span class="job-tool-name">HubSpot</span></span></li>
+                  <li><span class="job-tool" title="Gmail"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-gmail"/></svg><span class="job-tool-name">Gmail</span></span></li>
+                  <li><span class="job-tool" title="Outlook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-outlook"/></svg><span class="job-tool-name">Outlook</span></span></li>
+                </ul>
+              </td>
+              <td data-label="智能体自动处理">拟好发票和付款提醒，标出客户关系管理系统中重复或过时的记录。</td>
+              <td data-label="需人工确认">发送发票和付款提醒</td>
+              <td data-label="预期改善">减少人工催款</td>
+            </tr>
+            <tr>
+              <td class="lead-col" data-label="工作流程">内部知识助手
+                <span class="job-tools-kicker">工具示例</span>
+                <ul class="job-tools" aria-label="内部知识助手的工具示例，不代表已完成系统对接。">
+                  <li><span class="job-tool" title="Google Drive"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-drive"/></svg><span class="job-tool-name">Drive</span></span></li>
+                  <li><span class="job-tool" title="Slack"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-slack"/></svg><span class="job-tool-name">Slack</span></span></li>
+                  <li><span class="job-tool" title="Outlook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-outlook"/></svg><span class="job-tool-name">Outlook</span></span></li>
+                </ul>
+              </td>
+              <td data-label="智能体自动处理">根据员工手册和公司制度回答员工提问，并注明出处。</td>
+              <td data-label="需人工确认">员工查阅原文后再采纳答复。</td>
+              <td data-label="预期改善">省去手动翻查资料的工夫</td>
+            </tr>
+            <tr>
+              <td class="lead-col" data-label="工作流程">每周经营看板
+                <span class="job-tools-kicker">工具示例</span>
+                <ul class="job-tools" aria-label="每周经营看板的工具示例，不代表已完成系统对接。">
+                  <li><span class="job-tool" title="HubSpot"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-hubspot"/></svg><span class="job-tool-name">HubSpot</span></span></li>
+                  <li><span class="job-tool job-tool-xero" title="Xero"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-xero"/></svg><span class="job-tool-name">Xero</span></span></li>
+                  <li><span class="job-tool" title="Google Drive"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-drive"/></svg><span class="job-tool-name">Drive</span></span></li>
+                  <li><span class="job-tool" title="Slack"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#job-tool-slack"/></svg><span class="job-tool-name">Slack</span></span></li>
+                </ul>
+              </td>
+              <td data-label="智能体自动处理">汇总客户咨询、成交转化、业务交付和未收款发票的情况。</td>
+              <td data-label="需人工确认">无需审批，仅供内部使用</td>
+              <td data-label="预期改善">更早掌握一周经营情况</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small costs">表中列出的是各项工作的改进目标，实际效果尚未测量。</p>
+      <p class="small costs job-tools-note">图标仅用于举例说明英国企业已在使用的软件，不代表已完成系统对接，也不表示存在任何合作或关联。</p>
+    </section>
+
+    <section id="eve" data-scene="gate">
+      <h2>智能体</h2>
+      <p>客户自行选择平台，账号归客户所有。搭建前，我们会核实工具接入方式、审批流程和数据使用规则。</p>
+      
+      <div id="agent-carousel" class="agent-carousel" data-agent-carousel data-scene="choose">
+        <ul class="ac-track" tabindex="0" role="list" aria-label="智能体平台，可左右滑动">
+          <li class="ac-slide ac-eve">
+            <div class="ac-name"><img class="ac-icon" src="assets/platforms/eve/icon.png" width="1024" height="1024" alt=""><h3>Eve</h3></div>
+            <div class="ac-stage"><img class="ac-shot" src="assets/platforms/eve/screenshot.png" width="1440" height="900" alt="Eve 的消息草稿等待用户审核并点击发送。"></div>
+            <p class="ac-line">Dan 自行开发的智能体。本地演示中，用户可以修改草稿，确认后点击发送。</p>
+          </li>
+          <li class="ac-slide ac-muse">
+            <div class="ac-name"><img class="ac-icon" src="assets/platforms/muse/icon.png" width="1024" height="1024" alt=""><h3>Muse</h3></div>
+            <div class="ac-stage"><img class="ac-shot" src="assets/platforms/muse/screenshot.webp" width="2731" height="2048" alt="Muse 填好学校出游表格，发送确认邮件前征求用户同意。"></div>
+            <p class="ac-line">Meta 的个人智能体。在英国，用户须年满 18 岁。</p>
+          </li>
+          <li class="ac-slide ac-grok">
+            <div class="ac-name"><img class="ac-icon" src="assets/platforms/grok/icon.png" width="1024" height="1024" alt=""><h3>Grok Bot</h3></div>
+            <div class="ac-stage"><img class="ac-shot is-tablet" src="assets/platforms/grok/screenshot.webp" width="1300" height="1716" alt="Grok Bot 在对话中请求审批董事会演示文稿。"></div>
+            <p class="ac-line">多个智能体分工协作。审批流程由我们配置。</p>
+          </li>
+          <li class="ac-slide ac-duet">
+            <div class="ac-name"><img class="ac-icon" src="assets/platforms/duet/icon.png" width="1024" height="1024" alt=""><h3>Claude Duet</h3></div>
+            <div class="ac-stage"><img class="ac-shot is-bare" src="assets/platforms/duet/screenshot.png" width="964" height="1808" alt="Claude Duet 晨报列出四项任务，其中一条合同条款等待确认。"></div>
+            <p class="ac-line">Anthropic 的工作智能体。<strong>暂不适用于在英国结算的订阅方案。 </strong></p>
+          </li>
+        </ul>
+        <div class="ac-bar">
+          <span class="ac-pips" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <button type="button" aria-label="上一个平台"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button type="button" aria-label="下一个平台"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+        <span class="ac-sr" role="status" data-ac-say></span>
+      </div>
+    </section>
+
+
+    <section id="proof" data-scene="pilot">
+      <h2>实践成果</h2>
+      <div class="proof-grid">
+        <article class="card">
+          <span class="label">开源项目与受托开发</span>
+          <h3>ZeroClaw 与 SuperBuilders</h3>
+          <ul>
+            <li>担任 ZeroClaw 代码负责人，已有 <a style="color:inherit;text-decoration:underline" href="https://github.com/zeroclaw-labs/zeroclaw/pulls?q=is%3Apr+author%3AAudacity88+is%3Amerged">750 多个合并请求获采纳</a>。</li>
+            <li>使用相同的 30 条提示词进行对照测试，提示词缓存命中率从 81.8% 升至 93.1%，实际输入成本下降约 51%。</li>
+            <li>与 SuperBuilders 团队共同开发 AI 试点项目。其中一款公民教育应用已在课堂试用，参与学生共 39 人。</li>
+          </ul>
+        </article>
+      </div>
+      <figure class="sprint-stage inline-stage" data-scenes="gate pilot"><canvas aria-hidden="true"></canvas><figcaption><span data-say></span></figcaption></figure>
+      <p>我们在项目开始前和交付后分别记录耗时、错误及延误情况，以便比较。</p>
+    </section>
+
+    <figure class="sprint-stage inline-stage" data-scenes="handover home"><canvas aria-hidden="true"></canvas><figcaption><span data-say></span></figcaption></figure>
+
+    <footer data-scene="handover">
+方案及价格依据 2026 年 12 月伦敦自动化项目说明整理。市场数据来自对 58 家服务商公开资料的比较。
+  </footer>
+  </main>
+
+    <figure class="sprint-stage side-stage" data-follow-page data-scenes="bridge cross audit map build gate pilot handover home">
+      <canvas aria-hidden="true"></canvas>
+      <figcaption><span data-say></span><button type="button" class="motion" data-pause-motion hidden>暂停动画</button></figcaption>
+    </figure>
+  </div>
+
+  <script>
+    document.documentElement.classList.add("js");
+    function bindTabs(name, initial) {
+      const tabs = Array.from(document.querySelectorAll("[data-" + name + "]"));
+      function select(tab, show) {
+        tabs.forEach(function (other) {
+          const on = other === tab;
+          other.setAttribute("aria-selected", String(on));
+          other.tabIndex = on ? 0 : -1;
+          document.getElementById(other.getAttribute("aria-controls")).hidden = !on;
+        });
+        if (show) {
+          const panel = document.getElementById(tab.getAttribute("aria-controls"));
+          const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          panel.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
+        }
+      }
+      tabs.forEach(function (tab, i) {
+        const key = tab.getAttribute("data-" + name);
+        const panel = document.querySelector("[data-" + name + "-panel='" + key + "']");
+        tab.id = name + "-tab-" + key;
+        panel.id = name + "-panel-" + key;
+        panel.setAttribute("role", "tabpanel");
+        panel.setAttribute("aria-labelledby", tab.id);
+        tab.setAttribute("aria-controls", panel.id);
+        tab.addEventListener("click", function () { select(tab, name === "plan"); });
+        panel.reveal = function () { select(tab); };
+        tab.addEventListener("keydown", function (event) {
+          const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 1, ArrowUp: -1 }[event.key];
+          if (!step) return;
+          event.preventDefault();
+          const next = tabs[(i + step + tabs.length) % tabs.length];
+          select(next, name === "plan");
+          next.focus();
+        });
+      });
+      const fromHash = { "#plan-panel-starter": "starter", "#plan-panel-month": "month", "#plan-panel-care": "care", "#sprint": "month", "#lengths": "month" }[location.hash];
+      select(tabs.find(function (tab) { return tab.getAttribute("data-" + name) === (fromHash || initial); }) || tabs[0]);
+    }
+    bindTabs("plan", "month");
+
+    // A link into a hidden tab must show it before the browser scrolls, or it lands in the wrong place.
+    function reveal(hash) {
+      const target = hash.length > 1 && document.getElementById(hash.slice(1));
+      const panel = target && target.closest(".panel");
+      if (panel && panel.reveal) panel.reveal();
+      return target;
+    }
+    function closeSupplements() {
+      document.querySelectorAll("#market-offers details, #published-prices details").forEach(function (box) {
+        box.open = false;
+      });
+    }
+    function openSupplementTarget(hash) {
+      const target = hash.length > 1 && document.getElementById(hash.slice(1));
+      if (!target) return null;
+      const section = target.matches("section.supplement") ? target : target.closest("section.supplement");
+      const box = section && section.querySelector(":scope > details");
+      if (box) box.open = true;
+      // Explicit click only: open the case-study details and any collapsed parent.
+      if (target.tagName === "DETAILS") target.open = true;
+      let parent = target.parentElement && target.parentElement.closest("details");
+      while (parent) {
+        parent.open = true;
+        parent = parent.parentElement && parent.parentElement.closest("details");
+      }
+      return target;
+    }
+    function visibleHashTarget(target) {
+      if (!target) return null;
+      let node = target;
+      while (node) {
+        if (node.tagName === "DETAILS" && !node.open) return node.closest("section.supplement") || node;
+        node = node.parentElement;
+      }
+      return target;
+    }
+    let openedByClick = "";
+    document.addEventListener("click", function (event) {
+      const link = event.target.closest("a[href^='#']");
+      if (!link) return;
+      const hash = link.getAttribute("href");
+      reveal(hash);
+      // A click on a link into a supplement may open it. Load and hash changes do not.
+      openSupplementTarget(hash);
+      openedByClick = hash;
+    });
+    function goToHash() {
+      const target = reveal(location.hash);
+      const keepOpen = openedByClick && openedByClick === location.hash;
+      openedByClick = "";
+      if (!keepOpen) closeSupplements();
+      const shown = visibleHashTarget(target);
+      if (shown) shown.scrollIntoView();
+    }
+    window.addEventListener("hashchange", goToHash);
+    window.addEventListener("load", function () {
+      if (!openedByClick) closeSupplements();
+    });
+    goToHash();
+
+    // Marks the current section in the side list.
+    (function () {
+      const links = Array.from(document.querySelectorAll(".sections a"));
+      const sections = links.map(function (link) { return document.querySelector(link.getAttribute("href")); });
+      // After a jump the chosen section stays marked until the reader scrolls,
+      // because sections near the end of the page cannot reach the top.
+      let chosen = -1;
+      function choose(hash) {
+        const target = hash.length > 1 && document.getElementById(hash.slice(1));
+        chosen = target ? sections.indexOf(target) : -1;
+        if (target && chosen < 0) chosen = sections.indexOf(target.closest("section"));
+      }
+      function mark() {
+        let current = chosen;
+        if (current < 0) {
+          // The reading line drops to the bottom of the screen over the last stretch,
+          // so short final sections get marked too.
+          const left = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
+          const line = Math.max(window.innerHeight * 0.3, window.innerHeight - left);
+          current = 0;
+          sections.forEach(function (section, i) {
+            if (section.getBoundingClientRect().top <= line) current = i;
+          });
+        }
+        links.forEach(function (link, i) {
+          if (i === current) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        });
+        // Keep the current jump in the sideways bar without moving the page.
+        const nav = document.querySelector(".sections");
+        const currentLink = links[current];
+        if (nav && currentLink && nav.scrollWidth > nav.clientWidth + 1) {
+          const left = currentLink.offsetLeft - (nav.clientWidth - currentLink.offsetWidth) / 2;
+          nav.scrollLeft = Math.max(0, left);
+        }
+      }
+      ["wheel", "touchmove", "keydown", "mousedown"].forEach(function (type) {
+        window.addEventListener(type, function () { chosen = -1; }, { passive: true });
+      });
+      document.addEventListener("click", function (event) {
+        const link = event.target.closest("a[href^='#']");
+        if (link) { choose(link.getAttribute("href")); mark(); }
+      });
+      window.addEventListener("hashchange", function () { choose(location.hash); mark(); });
+      window.addEventListener("scroll", mark, { passive: true });
+      window.addEventListener("resize", mark);
+      choose(location.hash);
+      mark();
+    })();
+  </script>
+  <script src="assets/marks.js"></script>
+  <script src="assets/sprint-marks.js"></script>
+  <script src="assets/inline-marks.js"></script>
+  <script src="assets/agent-carousel.js"></script>
+  <script src="assets/hero-navy.js"></script>
+</body>
+</html>

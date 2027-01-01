@@ -1,0 +1,229 @@
+/* Fits both single-page offers (root and /side-frame/) into the tutoring prototype's design (prototype.css).
+   Load last. Element rules stay at low specificity so stage.css and original-marks.css keep their heroes, scenes and columns. */
+/* No page bar. stage.css still reads --pages-h, so it stays defined as zero. */
+:root { --pages-h: 0rem; --jump-h: 0rem; }
+
+body.partner-site {
+  --muted: var(--soft); --paper: var(--ground); --card: var(--sheet); --line: var(--rule); --rule: #c9d3e6;
+  --accent: var(--ink); --accent-soft: var(--cream); --proposal: var(--ink); --warn: var(--red); --warn-soft: var(--cream);
+  --sans: var(--face); --cream: #fff7dc; --hair: rgb(23 38 77 / .25);
+  font: 400 1.125rem/1.5 var(--face); color: var(--ink); overflow-wrap: break-word;
+  background-color: var(--ground);
+  background-image: linear-gradient(rgb(23 38 77 / .07) 1px, transparent 1px), linear-gradient(90deg, rgb(23 38 77 / .07) 1px, transparent 1px);
+}
+/* The font shorthand resets kerning, so this has to cover everything. */
+body.partner-site, body.partner-site * { font-kerning: none; }
+html { scroll-padding-top: calc(var(--pages-h) + var(--jump-h) + 1rem); scrollbar-gutter: stable; }
+
+/* Grounds change by section, as in the prototype. The page's own script marks the current jump link. */
+body.partner-site:has(.sections a:is([href="#workflows"], [href="#market-offers"], [href="#published-prices"])[aria-current]) { --ground: #eaf1fb; }
+body.partner-site:has(.sections a[href="#eve"][aria-current]) { --ground: #a9dcc6; }
+body.partner-site:has(.sections a[href="#proof"][aria-current]) { --ground: #ffb9a8; }
+
+/* ---------- Type ---------- */
+h1, h2, h3, h4 { margin: 0; font-weight: 600; line-height: 1.1; text-wrap: balance; }
+strong, b { font-weight: 600; }
+h2 { font-size: clamp(1.7rem, 2.8vw, 2.2rem); letter-spacing: -.01em; }
+h3 { font-size: 1.3rem; letter-spacing: 0; }
+h4 { font-size: 1.15rem; }
+p { margin: .7rem 0 0; }
+ul { margin: .6rem 0 0; padding-left: 1.1rem; display: grid; gap: .4rem; }
+li { margin: 0; }
+li::marker { color: var(--red); }
+main a, footer a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+main a:hover, footer a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, button:focus-visible, .plan:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.label, #workflows .job-tools-kicker { display: block; margin: 0 0 .25rem; font: 400 1rem/1.3 var(--face); letter-spacing: 0; text-transform: none; color: var(--soft); }
+.small, .status, .terms, .muted { min-height: 0; padding: 0; font: 400 1rem/1.45 var(--face); color: var(--soft); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- Columns ---------- */
+/* stage.css and original-marks.css lay out .with-stage. */
+.layout { margin: 0 auto; }
+.layout > main { min-width: 0; }
+
+/* ---------- Side jumps: the prototype's ticked list ---------- */
+.sections {
+  position: sticky; top: calc(var(--pages-h) + 1.2rem); align-self: start; z-index: 2; margin-top: 4.1rem; padding: 0;
+  max-height: calc(100vh - var(--pages-h) - 2.4rem); overflow-y: auto;
+  background: none; border: 0; border-radius: 0; box-shadow: none; font: 400 1.05rem/1.25 var(--face);
+}
+.sections ul { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.sections a { position: relative; display: flex; align-items: center; min-height: 2.9rem; padding: .5rem .25rem .5rem 1.6rem; border-bottom: 1.5px solid var(--hair); border-radius: 0; color: inherit; text-decoration: none; }
+.sections a:hover { background: rgb(255 255 255 / .6); }
+.sections a[aria-current] { background: none; color: inherit; font-weight: 600; border-bottom-color: var(--ink); }
+.sections a[aria-current]::before { content: "✓"; position: absolute; left: .25rem; color: var(--red); font-weight: 700; }
+.sections a:focus-visible, .sections a[aria-current]:focus-visible { outline-color: var(--blue); outline-offset: -3px; }
+
+/* ---------- Sections ---------- */
+section { width: 100%; max-width: none; margin: 0; padding: 4rem 0; border: 0; scroll-margin-top: 0; }
+section + section { padding-top: 3rem; }
+main section > h2 + * { margin-top: .7rem; }
+main section > * + h3 { margin-top: 2rem; }
+.costs { margin-top: 1.2rem; }
+footer { padding: 1rem 0 4rem; font-size: 1rem; color: var(--soft); }
+
+/* ---------- White sheets ---------- */
+.card, .note-box, .table-wrap { background: var(--sheet); border: 1.5px solid var(--ink); border-radius: 4px; }
+.card, .note-box { padding: 1.3rem 1.4rem; }
+.card h3 + *, .card h4 + * { margin-top: .5rem; }
+.note-box { margin-top: 1.4rem; background: var(--cream); }
+.note-box strong { color: inherit; }
+.include-grid, .case-grid, .proof-grid, .care-grid { display: grid; gap: 1rem; margin-top: 1.4rem; }
+.include-grid, .case-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.care-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Track A's tick sits beside the heading, so the cards start straight below it. */
+#proof { position: relative; }
+#proof .original-stage.stage-tick { position: absolute; top: 1.6rem; right: 0; float: none; width: 7rem; height: 5.5rem; margin: 0; }
+#proof > h2 { padding-right: 7.5rem; }
+/* Three matched cards: labels, titles and bullets share the same rows. */
+.proof-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto 1fr; clear: both; }
+.proof-grid .card { display: grid; grid-row: span 3; grid-template-rows: subgrid; gap: 0; align-content: start; margin: 0; padding: 1.2rem 1.2rem 1.3rem; }
+.proof-grid .card h3 { font-size: 1.25rem; }
+.proof-grid .card h3 + ul { margin-top: .8rem; align-content: start; }
+body:has(.side-stage[data-live]) .proof-grid { gap: .8rem; }
+body:has(.side-stage[data-live]) .proof-grid .card { padding-inline: 1rem; }
+.with-stage .include-grid:has(> :nth-child(5):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.with-stage .include-grid > :nth-child(5):last-child { grid-column: 1 / -1; }
+.principle { margin: 1.5rem 0; padding: .2rem 0 .2rem 1.1rem; background: none; border: 0; border-left: 4px solid var(--red); border-radius: 0; font-size: 1.25rem; }
+.principle strong { color: inherit; }
+
+/* ---------- Offer cards: the prototype's tickets ---------- */
+.offer-head { display: block; margin: 3.2rem 0 0; }
+.offer-head + .small { margin-top: 1.2rem; color: var(--ink); font-weight: 600; }
+.offer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; margin: .7rem 0 1rem; }
+.offer.pick {
+  appearance: none; position: relative; display: flex; flex-direction: column; justify-content: flex-start; width: 100%; margin: 0; padding: .9rem 1rem 1.15rem;
+  text-align: left; font: inherit; line-height: 1.3; color: inherit; cursor: pointer; background: var(--sheet); border: 1.5px solid #8b9abd; border-radius: 4px;
+}
+.offer.pick:hover { background: var(--cream); }
+.offer.pick[aria-selected="true"] { border: 1.5px solid var(--ink); background: var(--cream); box-shadow: inset 0 -5px 0 var(--red); }
+.offer.pick[aria-selected="true"] .label::after { content: none; }
+.offer.pick[aria-selected="true"]::after { content: "✓"; position: absolute; right: .9rem; top: .7rem; color: var(--red); font-size: 1.25rem; font-weight: 700; line-height: 1; }
+.offer.pick h3 { margin: 0; }
+.price { margin: .5rem 0 0; font-size: 1.35rem; font-weight: 600; line-height: 1.2; color: var(--ink); }
+.terms { margin: .15rem 0 0; line-height: 1.3; }
+
+/* ---------- The chosen plan: one sheet, with the weeks as stops ---------- */
+.panel[hidden] { display: none; }
+.js .panel-name { display: none; }
+html:not(.js) .panel + .panel { margin-top: 1.5rem; }
+.plan, .js .plan { padding: 1.7rem 1.9rem 1.9rem; background: var(--sheet); border: 1.5px solid var(--ink); border-radius: 4px; scroll-margin-top: 9.6rem; }
+.plan-kicker { margin: 0; font-size: 1.3rem; font-weight: 600; line-height: 1.1; color: var(--ink); }
+.plan .week-grid, .plan .week-grid.two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin: 1.6rem 0 0; }
+.week-grid .card, .plan .after { position: relative; margin: 0; padding: 0 0 1.3rem 2.3rem; background: none; border: 0; border-radius: 0; }
+.week-grid .card::before, .plan .after::before { content: ""; position: absolute; z-index: 1; left: 0; top: .15rem; width: 1.05rem; height: 1.05rem; border: 4px solid var(--ink); border-radius: 50%; background: #fff; }
+.week-grid .card::after { content: ""; position: absolute; left: .4rem; top: 1rem; bottom: -.3rem; width: 5px; background: var(--ink); }
+.plan .after { padding-bottom: 0; }
+.plan .after::before { border-color: var(--red); }
+.week-grid .card p, .plan .after p { margin-top: .2rem; line-height: 1.4; }
+.plan .card .label { margin: 0; }
+.plan .card h3 { font-size: 1.125rem; }
+.plan-diff { margin-top: 1.5rem; }
+.lengths { margin-top: 2rem; max-width: none; scroll-margin-top: 1rem; }
+.plan .table-wrap { margin-top: .6rem; padding: 0; background: none; border: 0; border-radius: 0; }
+.plan .care-grid { gap: 1.2rem 2rem; }
+.plan .care-grid .card { padding: .9rem 0 0; background: none; border: 0; border-top: 1px solid var(--rule); border-radius: 0; }
+.market { margin: 1.4rem 0 0; padding: 1rem 0 0; border-top: 1.5px solid var(--ink); font: 400 1rem/1.45 var(--face); color: var(--soft); }
+.market .label { color: var(--ink); font-weight: 600; }
+.market ul { margin: .2rem 0 0; padding: 0; list-style: none; gap: .15rem; }
+.market p { margin: .6rem 0 0; color: var(--ink); }
+
+/* ---------- Tables: the prototype's ledger ---------- */
+.table-wrap { margin-top: 1.4rem; padding: .9rem 1.4rem 1rem; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 1.05rem; line-height: 1.4; }
+.partner-site th, .partner-site td { text-align: left; vertical-align: top; padding: .75rem 1.1rem .75rem 0; border: 0; border-top: 1px solid var(--rule); }
+.partner-site th:last-child, .partner-site td:last-child { padding-right: 0; }
+.partner-site thead th { padding-block: .3rem .45rem; border-top: 0; background: none; font: 400 1rem/1.3 var(--face); letter-spacing: 0; text-transform: none; color: var(--soft); }
+.lead-col { font-weight: 600; }
+@media (min-width: 721px) {
+  #workflows table { table-layout: fixed; }
+  #workflows th:nth-child(1) { width: 26%; }
+  #workflows th:nth-child(2) { width: 32%; }
+}
+#workflows .job-tools-kicker { margin-top: .35rem; font-size: .95rem; }
+
+/* ---------- Claims and decisions ---------- */
+.claims { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 2rem; margin: 2rem 0 0; }
+.claims > div { padding-top: .8rem; border-top: 1.5px solid var(--ink); }
+.claims > :first-child { grid-column: 1 / -1; }
+.claims dt { font-weight: 600; }
+.claims dd { margin: .2rem 0 0; }
+.decisions { display: grid; gap: 0; margin: 1.4rem 0 0; padding: 0; list-style: none; counter-reset: decision; }
+.decisions li { counter-increment: decision; position: relative; margin: 0; padding: 1rem 0 1rem 2.6rem; border-top: 1.5px solid var(--hair); }
+.decisions li::before { content: counter(decision); position: absolute; left: .2rem; top: .75rem; font-size: 1.5rem; font-weight: 600; color: var(--red); }
+.decisions p { margin: .2rem 0 0; max-width: 39rem; color: inherit; }
+
+/* ---------- Supplements: market offers and published prices ---------- */
+.supplement { padding: 2rem 0; }
+.supplement > p { max-width: 46rem; }
+.supplement table { font-size: 1rem; }
+.supplement h3 { font-size: 1.15rem; }
+main .supplement > * + h3 { margin-top: 1.3rem; }
+.supplement .table-wrap { margin-top: .6rem; }
+.supplement details { margin: .9rem 0 0; border-top: 1.5px solid var(--hair); }
+.supplement details + details { margin-top: 0; }
+.supplement details:last-child { border-bottom: 1.5px solid var(--hair); }
+.supplement summary { padding: .85rem 0; font: 600 1.125rem/1.3 var(--face); cursor: pointer; }
+.supplement summary::marker { color: var(--red); }
+.supplement summary:hover { text-decoration: underline; text-underline-offset: 4px; }
+.supplement summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.supplement details[open] { padding-bottom: 1.4rem; }
+.supplement details[open] summary { margin: 0; }
+.supplement details h3 { margin-top: 1.3rem; }
+.supplement details summary + h3 { margin-top: .2rem; }
+
+/* ---------- Motion controls ---------- */
+.motion { color: inherit; font: 400 1rem/1.3 var(--face); }
+
+/* Under this width the jumps become a row at the top of the screen. */
+@media (max-width: 1199px) {
+  :root { --jump-h: 2.9rem; }
+  .layout > .sections { top: var(--pages-h); z-index: 5; max-height: none; margin: 0; padding: 0 1.25rem; overflow-x: auto; scrollbar-width: none; background: var(--ground); border-bottom: 1.5px solid var(--ink); }
+  .sections ul { display: flex; justify-content: flex-start; gap: 1.4rem; max-width: 1160px; margin: 0 auto; }
+  .sections a { height: var(--jump-h); min-height: 0; padding: 0; border: 0; white-space: nowrap; }
+  .sections a[aria-current] { text-decoration: none; }
+  .sections a[aria-current]::before { position: static; margin-right: .3rem; }
+}
+@media (min-width: 960px) and (max-width: 1199px) { body:has(.side-stage[data-live]) .layout > .sections { margin: 0 -1.25rem; } }
+@media (max-width: 959px) { .with-stage > main { width: calc(100% - 2.5rem); margin: 0 auto; } }
+/* Too narrow for three columns beside the cutaway, or on a phone. */
+@media (max-width: 1199px) { body:has(.side-stage[data-live]) .proof-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .proof-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) {
+  :root { --jump-h: 2.75rem; }
+  .sections { font-size: .95rem; }
+  .sections ul { gap: 1.1rem; }
+  .sections a[aria-current] { background: linear-gradient(var(--red), var(--red)) 0 calc(100% - .45rem) / 100% 2.5px no-repeat; }
+  .sections a[aria-current]::before { content: none; }
+  section { padding: 3.2rem 0; }
+  section + section { padding-top: 2rem; }
+  #proof .original-stage.stage-tick { top: 1rem; width: 5rem; height: 4rem; }
+  #proof > h2 { padding-right: 5.5rem; }
+  .with-stage .include-grid:has(> :nth-child(5):last-child), .offer-grid, .care-grid, .claims { grid-template-columns: minmax(0, 1fr); }
+  .plan, .js .plan { padding: 1.2rem 1rem 1.4rem; }
+  .plan { scroll-margin-top: 14rem; }
+  .card { padding: 1.1rem 1rem; }
+  .principle { font-size: 1.15rem; }
+
+  .table-wrap { padding: .2rem 1rem; }
+  table, tbody, tr, .partner-site td { display: block; }
+  thead { display: none; }
+  .partner-site tr { padding: .9rem 0; border: 0; }
+  .partner-site tr + tr { border-top: 1px solid var(--rule); }
+  .partner-site td { padding: .3rem 0; border: 0; }
+  .partner-site td::before { content: attr(data-label); display: block; font: 400 1rem/1.3 var(--face); letter-spacing: 0; text-transform: none; color: var(--soft); }
+  .partner-site td:first-child { font-size: 1.15rem; }
+  .partner-site td:first-child::before { content: none; }
+}
+
+@media print {
+  body.partner-site { background: #fff; }
+  .sections { display: none; }
+  .layout, .layout.with-stage { display: block; width: auto; }
+  .panel[hidden] { display: block; }
+  .js .panel-name { display: block; }
+  .panel + .panel { margin-top: 1.5rem; }
+  .card, tr { break-inside: avoid; }
+}
+
