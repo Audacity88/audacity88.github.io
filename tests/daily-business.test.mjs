@@ -48,6 +48,7 @@ test('daily business entries stay typed, unique, and ready for later days', () =
   assert.match(indexPage, /80% working prototype/);
   assert.match(indexPage, /hard final 20%/);
   assert.match(entryPage, /filled\(entry\.demo\)/);
+  assert.match(entryPage, /entry\.demo === '\/meet-eve\/'/);
   assert.match(entryPage, /filled\(entry\.summary\)/);
   assert.match(entryPage, /filled\(entry\.learnings\)/);
   assert.match(sitemap, /daily-business/);

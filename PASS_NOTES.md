@@ -1202,7 +1202,7 @@ The portfolio build does not verify the projects.
 
 ## 2027-01-01: Day 1 Eve and journal restyle
 
-Replaced the Day 1 florist placeholder with Eve, grounded in the public Meet Eve and consulting copy. The journal introduces Eve as an AI assistant before the phone-line details, links the demo to `/meet-eve/`, and leaves the phone number, private details, and unreleased browser version unpublished. Learnings stay empty.
+Replaced the Day 1 florist placeholder with Eve, grounded in the public Meet Eve and consulting copy. The journal introduces Eve as an AI assistant before the phone-line details, links the demo to `/meet-eve/`, and leaves the phone number and private details out. The summary repeats the public Meet Eve status that a browser version is a work in progress and isn't publicly available yet. Learnings stay empty. The Eve demo notice on the entry page is shown only when the demo is `/meet-eve/`.
 
 Restyled `/daily-business/` and Day 1 to match the rest of dangilles.dev and the Meet Eve page: site header, palette, and footer; mono eyebrows; calm surface cards; and a small assistant mark in place of the paper-and-flower journal look. `src/layouts/Layout.astro` now accepts optional Open Graph type and image alt text so Day 1 can stay an article. The eight-project lock and content exclusions are unchanged. `facts.md` at `/Users/natalie/Development/portfolio-brief/facts.md` is not on this machine. `src/data/experience.json` was re-read and left unchanged, including approval flags and the published demo/pilot, not-production wording.
 
