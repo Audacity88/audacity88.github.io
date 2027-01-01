@@ -1,0 +1,32 @@
+---
+import type { DailyBusinessEntry } from '../data/daily-business';
+interface Props { entries: DailyBusinessEntry[]; single?: boolean }
+const { entries, single } = Astro.props;
+function total(field: 'hours' | 'spendCents' | 'revenueCents' | 'netCents') {
+  let sum = 0;
+  for (const entry of entries) {
+    const value = entry[field];
+    if (value === undefined) return undefined;
+    sum += value;
+  }
+  return sum;
+}
+const money = (value?: number) => value === undefined ? undefined :
+  (value / 100).toLocaleString('en-US', {style:'currency', currency:'USD', minimumFractionDigits:value % 100 ? 2 : 0});
+const hours = total('hours');
+const rows = [
+  single ? ['Build day', entries[0].day] : ['Days shipped · 2027', entries.length],
+  ['Hours', hours === undefined ? undefined : hours + (entries.some(e => e.hoursEstimated) ? ' (estimated)' : '')],
+  ['Spend', money(total('spendCents'))],
+  ['Revenue', money(total('revenueCents'))],
+  ['Net', money(total('netCents'))],
+];
+---
+<div class="journal-ledger">
+  <dl class="score-strip" aria-label={single ? 'Build figures' : 'Challenge totals'}>
+    {rows.map(([label, value]) => <div><dt>{label}</dt><dd>{value ?? 'Not logged yet'}</dd></div>)}
+  </dl>
+  {entries.some(e => e.day === 1) && (
+    <p>Day 1 · I rounded the evening’s work on the site to 2 hours. The $2.38 is a prorated share of existing monthly subscriptions (2 of 160 hours × $190). I paid nothing extra, so cash net is $0.</p>
+  )}
+</div>

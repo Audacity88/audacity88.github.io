@@ -1,30 +1,11 @@
 ---
+import JournalLedger from '../../components/JournalLedger.astro';
 import JournalLayout from '../../layouts/JournalLayout.astro';
 import ShipCalendar from '../../components/ShipCalendar.astro';
 import JournalFeedback from '../../components/JournalFeedback.astro';
 import JournalArt from '../../components/JournalArt.astro';
 import { dailyBusinessEntries, dayLabel, entryPath } from '../../data/daily-business';
 
-function total(field: 'hours' | 'spendCents' | 'revenueCents') {
-  let sum = 0;
-  for (const entry of dailyBusinessEntries) {
-    const value = entry[field];
-    if (value === undefined) return undefined;
-    sum += value;
-  }
-  return sum;
-}
-const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
-const money = (cents?: number) => cents === undefined ? undefined : dollars.format(cents / 100);
-const spend = total('spendCents');
-const revenue = total('revenueCents');
-const ledger = [
-  ['Days shipped · 2027', dailyBusinessEntries.length],
-  ['Hours', total('hours')],
-  ['Spend', money(spend)],
-  ['Revenue', money(revenue)],
-  ['Net', spend === undefined || revenue === undefined ? undefined : money(revenue - spend)],
-];
 const base = import.meta.env.BASE_URL;
 const title = 'Daily Business Challenge 2027 | Dan Gilles';
 const description = 'Follow the days Dan Gilles ships a new business experiment in 2027, starting with Eve, his AI assistant.';
@@ -45,11 +26,7 @@ const description = 'Follow the days Dan Gilles ships a new business experiment 
     </div>
     <div class="paper">
       <div class="container">
-        <dl class="score-strip" aria-label="Challenge totals">
-          {ledger.map(([label, value]) => (
-            <div><dt>{label}</dt><dd>{value ?? 'Not logged yet'}</dd></div>
-          ))}
-        </dl>
+        <JournalLedger entries={dailyBusinessEntries} />
         <h2 class="ledger" id="build-log" tabindex="-1">Build log <span>{String(dailyBusinessEntries.length).padStart(2,'0')}</span></h2>
         {dailyBusinessEntries.map((entry) => (
           <article class="journal-card">
@@ -58,6 +35,7 @@ const description = 'Follow the days Dan Gilles ships a new business experiment 
               <p class="journal-status">{entry.status}</p>
               <h3>{entry.title}</h3>
               <p>{entry.description}</p>
+              {entry.day === 1 && <a class="about-eve" href={`${base}eve/`}>How Eve works ↗</a>}
             </div>
             <div class="reader-actions">
               <a class="ticket-link" href={entryPath(entry.day, base)} aria-label={`Read about ${entry.title}`}>Read entry ↗</a>

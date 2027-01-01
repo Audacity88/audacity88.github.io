@@ -1242,3 +1242,9 @@ Node 24 build and link check passed. All 83 tests passed. Local Chrome checked g
 Added 20 route-specific social cards. Run `node scripts/generate-social-cards.mjs` with local Chrome to regenerate the checked-in PNGs and Eve illustration. Bump the filename version in src/data/social-cards.mjs when replacing cards. The journal retains its own preview settings. The public /eve/ page and noindex /meet-eve/ alias share one component. The live line and setup links replace the disabled demo control. Assistant-to-assistant scheduling remains an idea.
 
 Node 24.24.0 build checked 1,072 references in 30 HTML pages. All 85 tests passed. Checked both Eve routes in local Chrome at 320, 375, 800 and 1300 CSS pixels and reviewed the card sheet. No calls, emails, social posts, physical devices or Lighthouse runs. Rechecked the experience approval and pilot wording. Excluded rate-limited repo-pulse output.
+
+## Day 1 figures, live Eve links and reader votes
+
+Recorded estimated time, allocated spend and cash net separately. Both journal routes share a 1200 × 630 card and distinguish Eve’s website launch from the existing assistant. Added the live app beside Eve’s setup link. Votes use the public Worker, remember only confirmed choices and keep the email request in a dialog.
+
+Node 24.24.0 build checked 1,072 local references across 30 pages. All 85 tests passed. The optional repository activity refresh hit public API rate limits and its generated changes were excluded. Reviewed experience flags and pilot wording against the brief. Headless Chrome at 320, 390, 768 and 1440 px verified fixed control positions, overlay, switching, reload and offline handling with simulated votes. Live GET and CORS preflight passed. No production votes or emails submitted. No physical device or Discord client check.

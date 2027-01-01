@@ -16,6 +16,8 @@ const entrySchema = z.object({
   learnings: z.string(),
   prediction: z.string().trim().min(1).optional(),
   hours: z.number().nonnegative().optional(),
+  hoursEstimated: z.boolean().optional(),
+  netCents: z.number().int().optional(), // Cash net excludes allocated subscription costs.
   spendCents: z.number().int().nonnegative().optional(),
   revenueCents: z.number().int().nonnegative().optional(),
 });

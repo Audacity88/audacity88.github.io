@@ -1,5 +1,6 @@
 ---
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import JournalLedger from '../../components/JournalLedger.astro';
 import JournalLayout from '../../layouts/JournalLayout.astro';
 import JournalArt from '../../components/JournalArt.astro';
 import { dailyBusinessEntries, dayLabel, entrySlug, filled } from '../../data/daily-business';
@@ -36,12 +37,13 @@ const learningParagraphs = filled(entry.learnings) ? entry.learnings.split(/\n\n
       </div>
     </article>
     <div class="paper">
+      <div class="container"><JournalLedger entries={[entry]} single /></div>
     <div class="container journal-notes">
       {filled(entry.demo) && (
         <section>
           <h2>Demo</h2>
-          {entry.demo === '/meet-eve/' && (
-            <p>The Meet Eve page is a public demo. The Ring Eve button does not place a call.</p>
+          {entry.day === 1 && (
+            <p><a href={`${base}eve/`}>See how Eve works</a> or try the live app.</p>
           )}
           <div class="journal-actions">
             <a class="ticket-link" href={demoHref}>Try the demo <span aria-hidden="true">→</span></a>

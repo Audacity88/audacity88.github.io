@@ -3,9 +3,14 @@
     "day": 1,
     "status": "Work in progress",
     "title": "Eve",
-    "description": "Eve is my AI assistant. She answers my personal phone line so callers get a real response instead of voicemail, tells every caller up front that she's an AI, and emails me a summary after every call.",
-    "demo": "/meet-eve/",
+    "description": "Eve is my AI assistant. She’s been answering my calls for a while. Today I built and published her website so you can see what she does and ask for an Eve of your own.",
+    "demo": "https://dangilles-eve.fly.dev",
     "summary": "I want everyone to have their own Eve, a personal AI assistant with its own webpage and phone number. She’d be your front door for calls and messages.\n\nWith A2A (agent-to-agent), your Eve could talk directly to mine. If we wanted to meet, they could find a time that works for both of us and ask us to confirm.",
-    "learnings": ""
+    "learnings": "",
+    "hours": 2,
+    "hoursEstimated": true,
+    "spendCents": 238,
+    "revenueCents": 0,
+    "netCents": 0
   }
 ]

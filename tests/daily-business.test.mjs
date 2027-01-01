@@ -30,17 +30,15 @@ test('daily business entries stay typed, unique, and ready for later days', () =
   assert.ok(day1);
   assert.equal(day1.title, 'Eve');
   assert.equal(day1.status, 'Work in progress');
-  assert.equal(day1.description, "Eve is my AI assistant. She answers my personal phone line so callers get a real response instead of voicemail, tells every caller up front that she's an AI, and emails me a summary after every call.");
   assert.match(day1.description, /^Eve is my AI assistant\./);
-  assert.ok(day1.description.indexOf('AI assistant') < day1.description.indexOf('phone line'));
-  assert.equal(day1.demo, '/meet-eve/');
+  assert.match(day1.description, /published her website/);
+  assert.equal(day1.demo, 'https://dangilles-eve.fly.dev');
   assert.match(day1.summary, /their own Eve, a personal AI assistant/);
   assert.doesNotMatch(day1.summary, /browser-based version|structured intake|bilingual conversation/i);
   assert.equal(day1.learnings, '');
   assert.doesNotMatch(JSON.stringify(day1), floristPlaceholder);
   assert.doesNotMatch(JSON.stringify(day1), phoneNumber);
   assert.match(art, /aria-pressed/);
-  assert.match(entryPage, /entry\.demo === '\/meet-eve\/'/);
   assert.doesNotMatch(art, /journal-grain|#f7cbb6|#bc401d|#354ed7/);
   assert.match(source, /entrySlug/);
   assert.match(source, /daily-business\/\$\{entrySlug\(day\)\}/);
@@ -122,12 +120,16 @@ test('built journal pages publish Day 1 with SEO and no empty sections', {
   assert.match(day1, />Eve</);
   assert.match(day1, /journal-entry/);
   assert.match(day1, /Eve is my AI assistant/);
-  assert.match(day1, /personal phone line/);
-  assert.equal(day1.match(/Ring Eve button does not place a call/g)?.length, 1);
   assert.match(day1, /Work in progress/);
   assert.match(day1, /A2A \(agent-to-agent\)/);
   assert.match(day1, /<h2>Demo<\/h2>/);
-  assert.match(day1, /href="\/meet-eve\/"/);
+  assert.equal(day1.split('href="https://dangilles-eve.fly.dev"').length - 1, 2);
+  assert.ok(index.includes('href="/eve/"'));
+  for (const html of [index, day1]) {
+    assert.ok(html.includes('2 (estimated)'));
+    assert.ok(html.includes('$2.38'));
+    assert.match(html, /Net<\/dt>\s*<dd>\$0<\/dd>/);
+  }
   assert.doesNotMatch(day1, /<h2>What I learned<\/h2>/);
   assert.match(day1, /<h2>Summary<\/h2>/);
   assert.match(builtSitemap, /daily-business\//);

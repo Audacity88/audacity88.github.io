@@ -4,64 +4,137 @@ const { day, title } = Astro.props;
 ---
 <div class="journal-feedback" hidden data-day={day} data-project={title}>
   <div class="vote-pair" role="group" aria-label={`Would you use ${title}?`}>
-    <button type="button" data-choice="yes" aria-pressed="false" aria-expanded="false" aria-controls={`updates-${day}`}>✓ I would use this</button>
-    <button type="button" data-choice="no" aria-pressed="false">✕ I would not use this</button>
+    <button type="button" data-choice="yes" aria-pressed="false" aria-haspopup="dialog" aria-controls={`updates-${day}`}>
+      <b aria-hidden="true">✓</b> <strong>Would use</strong> <span>—</span>
+    </button>
+    <button type="button" data-choice="no" aria-pressed="false">
+      <b aria-hidden="true">✕</b> <strong>Would not use</strong> <span>—</span>
+    </button>
   </div>
   <p role="status"></p>
-  <form hidden id={`updates-${day}`}>
-    <label>Request {title} updates
-      <input type="email" autocomplete="email" placeholder="you@example.com" required />
-    </label>
-    <button type="submit">Open email draft ↗</button>
-    <p>Send the draft to dan@dangilles.dev to request updates. This page doesn’t save your email or subscribe you.</p>
-  </form>
+  <dialog id={`updates-${day}`} aria-label={`Request ${title} updates`}>
+    <form>
+      <label>Request {title} updates
+        <input type="email" autocomplete="email" placeholder="you@example.com" required />
+      </label>
+      <button type="submit">Open email draft ↗</button>
+      <p>Send the draft to dan@dangilles.dev to request updates. This page doesn’t save your email or subscribe you.</p>
+      <button type="button">Close</button>
+    </form>
+  </dialog>
 </div>
 <script>
+  type Choice = 'yes' | 'no';
+  type Counts = Record<Choice, number>;
+  const endpoint = 'https://daily-business-votes.dg-quizzes.workers.dev/votes';
+  async function votes(url: string, options?: RequestInit): Promise<Counts> {
+    const response = await fetch(url, { ...options, signal: AbortSignal.timeout(8000), cache: 'no-store' });
+    if (!response.ok) throw new Error('Vote service unavailable');
+    const data = await response.json();
+    if (![data.yes, data.no].every(n => Number.isSafeInteger(n) && n >= 0)) throw new Error('Invalid tally');
+    return data;
+  }
+
   for (const panel of document.querySelectorAll<HTMLElement>('.journal-feedback')) {
     const project = panel.dataset.project!;
-    const key = `daily-business:day-${panel.dataset.day}:interest`;
+    const day = 'day-' + panel.dataset.day;
+    // Older local-only preferences were never counted by the Worker.
+    const key = `daily-business:${day}:confirmed`;
     const choices = panel.querySelectorAll<HTMLButtonElement>('[data-choice]');
-    const yes = panel.querySelector<HTMLButtonElement>('[data-choice="yes"]')!;
     const status = panel.querySelector<HTMLElement>('[role="status"]')!;
+    const dialog = panel.querySelector('dialog')!;
     const form = panel.querySelector('form')!;
     const email = form.querySelector('input')!;
-    let selection: string | null = null;
-    try { selection = localStorage.getItem(key); } catch { /* Storage is optional. */ }
+    let confirmed: Choice | null = null;
+    try {
+      const value = localStorage.getItem(key);
+      if (value === 'yes' || value === 'no') confirmed = value;
+    } catch { /* Keep the confirmed choice in memory if storage is blocked. */ }
+    let selected = confirmed;
+    let counts: Counts | null = null;
+    let saving = false;
+    let failed = false;
+    let revision = 0;
 
-    function render(saved: boolean) {
+    function render() {
       for (const button of choices) {
-        button.setAttribute('aria-pressed', String(button.dataset.choice === selection));
+        const option = button.dataset.choice as Choice;
+        button.setAttribute('aria-pressed', String(option === selected));
+        button.querySelector('span')!.textContent = counts ? counts[option].toLocaleString() : '—';
       }
-      yes.setAttribute('aria-expanded', String(!form.hidden));
-      status.textContent = selection === 'yes' || selection === 'no'
-        ? 'Thanks! ' + (saved ? 'Saved only in this browser.' : 'Only visible on this page. Not saved.')
-          + (selection === 'yes' && form.hidden ? ` Press ✓ again to get updates on ${project}.` : '')
-        : 'Your choice stays in this browser.';
+      const prompt = selected === 'yes' ? ` Press ✓ again for ${project} updates.` : '';
+      const message = saving ? 'Saving…' : failed ? 'Vote unconfirmed.' :
+        !counts ? 'Counts unavailable.' : selected ? 'Thanks for voting!' : 'Would you use this?';
+      status.textContent = message + prompt;
     }
 
-    let saved = true;
+    async function refresh() {
+      if (saving || document.hidden) return;
+      const request = ++revision;
+      const result = await votes(endpoint + '?day=' + day).catch(() => null);
+      if (request !== revision) return;
+      counts = result;
+      render();
+    }
+
+    // Serialize switches so each POST uses the last choice accepted by the Worker.
+    async function save() {
+      if (saving) return;
+      ++revision;
+      saving = true;
+      failed = false;
+      render();
+      try {
+        while (selected && selected !== confirmed) {
+          const choice: Choice = selected;
+          counts = await votes(endpoint, {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ day, choice, previous: confirmed }),
+          });
+          confirmed = choice;
+          try { localStorage.setItem(key, choice); } catch { /* Session only. */ }
+        }
+      } catch {
+        counts = null;
+        failed = true;
+      } finally {
+        saving = false;
+        render();
+      }
+    }
+
     for (const button of choices) {
       button.addEventListener('click', () => {
-        if (selection === 'yes' && button === yes) {
-          form.hidden = !form.hidden;
-          if (!form.hidden) email.focus();
-        } else {
-          selection = button.dataset.choice!;
-          form.hidden = true;
-          form.reset();
-          try { localStorage.setItem(key, selection); saved = true; }
-          catch { saved = false; }
+        const choice = button.dataset.choice as Choice;
+        if (selected === 'yes' && choice === 'yes') {
+          dialog.showModal();
+          return;
         }
-        render(saved);
+        selected = choice;
+        render();
+        if (choice !== confirmed || failed) void save();
       });
     }
+    dialog.querySelector('button[type="button"]')!.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => form.reset());
     form.addEventListener('submit', event => {
       event.preventDefault();
       const subject = encodeURIComponent(`Updates on ${project}`);
       const body = encodeURIComponent(`Hi Dan, please send me updates on ${project} at ${email.value.trim()}. Thanks!`);
       window.location.href = `mailto:dan@dangilles.dev?subject=${subject}&body=${body}`;
     });
-    render(saved);
+    window.addEventListener('storage', event => {
+      if (event.key !== key || saving) return;
+      confirmed = selected = event.newValue === 'yes' || event.newValue === 'no' ? event.newValue : null;
+      failed = false;
+      render();
+      void refresh();
+    });
+    document.addEventListener('visibilitychange', refresh);
+    setInterval(refresh, 30000);
     panel.hidden = false;
+    status.textContent = 'Loading votes…';
+    void refresh();
   }
 </script>

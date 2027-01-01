@@ -19,6 +19,9 @@ const camera = box(44,115,315,212,blue,30)+box(77,85,72,30,sun,6)+circle(211,220
 const sheet = box(78,43,244,310,cream)+box(135,24,130,55,sun,10);
 const lines = repeat(3,i=>path(`M158 ${135+i*71}h117`));
 const art = {
+  'daily-business': path('M0 0H400V330L330 400H0Z',sun)+path('M330 400V330H400',cream)
+    + '<g fill="#0d1938" stroke="none" text-anchor="middle"><text x="200" y="105" font-family="Menlo" font-size="44" font-weight="bold">Day 1:</text><text x="200" y="234" font-family="Georgia" font-style="italic" font-weight="bold" font-size="132">Eve</text></g>'
+    + path('M70 270q119-18 254 0') + '<g transform="translate(112 232) scale(.44)">'+eyes+'</g>',
   home: box(46,102,308,202,blue,60)+box(76,132,248,138,cream,44)+eyes+path('M200 102V61M44 183H22v45h22m312-45h22v45h-22')+circle(200,49,22,sun)+path('M125 305v35h150v-35',sun),
   background: circle(148,157,107,sun)+path('M25 312H373M57 303V202h123v101M85 207v95m63-95v95',cream)+path('M18 201q68-15 100-60 36 49 100 60l-20 10H37zM48 147q52-19 70-51 27 38 73 51l-16 12H64z',coral)+path('M202 312V173h31V93h58V160h22v152zm45-219V48m31 45V48m35 264V196h44v116',blue)+path('M251 130v147m21-147v147m61-55v55'),
   consulting: path('M101 96h194v205H101z',cream)+box(37,46,130,106,blue)+box(227,248,139,107,sun)+circle(296,98,62,mint)+path('M268 96l21 21 37-41M72 99h59m-29-29v58M259 299h75m-26-26 26 26-26 26')+circle(100,299,49,coral),
@@ -53,9 +56,10 @@ function render(route,[first,last,caption]) {
     </g>
     ${title(first,263,false)}${title(last,390,true)}
     ${path('M68 426q237-23 471-7l-75 9q-196-5-396 9z',coral)}
-    <text x="70" y="502" font-family="Helvetica Neue,Arial" font-size="29" font-weight="500" fill="${cream}">${caption}</text>
+    ${(key === 'daily-business' ? caption.split(/ (?=something )/) : [caption]).map((line,i) =>
+      `<text x="70" y="${(key === 'daily-business' ? 488 : 502)+i*38}" font-family="Helvetica Neue,Arial" font-size="29" font-weight="500" fill="${cream}">${line}</text>`).join('')}
     <g transform="translate(747 98) rotate(7 200 200)" stroke="${ink}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
-      ${box(7,15,400,400,ink,36)}${box(0,0,400,400,cream,36)}
+      ${box(7,15,400,400,ink,36)}${key === 'daily-business' ? '' : box(0,0,400,400,cream,36)}
       ${art[key]}
       ${path('M150-20h108l-10 17 10 17-10 15H140l10-16-10-16z',coral)}
     </g>
@@ -67,6 +71,7 @@ writeFileSync(new URL('../public/social/eve-headset.svg', import.meta.url),
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" stroke="${ink}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">${art.eve}</svg>`);
 try {
   for(const [route,copy] of cards){
+    if (process.argv[2] && process.argv[2] !== route) continue;
     const file = fileURLToPath(new URL('../public/'+previewFor(route).file, import.meta.url));
     const html = join(temp,'preview.html');
     writeFileSync(html,render(route,copy));

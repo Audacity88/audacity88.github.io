@@ -1,6 +1,7 @@
 // Route, top line, highlighted line, caption. The same copy supplies image alt text.
 export const cards = new Map([
   ['', ['AI agents', 'you can trust.', 'From an ambiguous brief to a working pilot.']],
+  ['daily-business', ['Build days', 'of 2027', 'Every day I take one idea and build something that you can try.']],
   ['background', ['Background', '& education.', 'Beijing, Chicago and open source.']],
   ['consulting', ['AI', 'consulting.', 'Workflow audits, agent teams and phone lines.']],
   ['hire', ['Hire', 'Dan Gilles.', 'AI engineering and forward-deployed roles.']],
@@ -23,10 +24,11 @@ export const cards = new Map([
 ]);
 
 export function previewFor(route) {
+  if (route === 'daily-business/day-1') route = 'daily-business';
   const copy = cards.get(route);
   if (!copy) return null;
   return {
     file: `social/${route.replace('projects/', '') || 'home'}-graph-v1.png`,
-    alt: `Dan Gilles — ${copy.join(' ')}`,
+    alt: `Dan Gilles — ${copy.join(' ')}${route === 'daily-business' ? ' Day 1: Eve' : ''}`,
   };
 }
