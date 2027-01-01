@@ -1236,3 +1236,9 @@ The Node 24.24.0 build checked 954 references across 29 pages. All 83 tests pass
 Added a screen-only portfolio stylesheet, a Beijing–Chicago illustration, a service index with a direct brief-builder link, and Consulting and Hire in the portfolio header and footer. Kept the brief URL, journal layout, print stylesheet and standalone demos intact. Updated the tour palette and exits.
 
 Node 24 build and link check passed. All 83 tests passed. Local Chrome checked generated pages at 320, 375, 800 and 1300 CSS pixels and exercised the brief form. Compared generated journal HTML with the pre-edit build. No physical device or Lighthouse run. The public repo-pulse refresh encountered API rate limiting on a repeat build, so its generated change was excluded.
+
+## Portfolio previews and public Eve page
+
+Added 20 route-specific social cards. Run `node scripts/generate-social-cards.mjs` with local Chrome to regenerate the checked-in PNGs and Eve illustration. Bump the filename version in src/data/social-cards.mjs when replacing cards. The journal retains its own preview settings. The public /eve/ page and noindex /meet-eve/ alias share one component. The live line and setup links replace the disabled demo control. Assistant-to-assistant scheduling remains an idea.
+
+Node 24.24.0 build checked 1,072 references in 30 HTML pages. All 85 tests passed. Checked both Eve routes in local Chrome at 320, 375, 800 and 1300 CSS pixels and reviewed the card sheet. No calls, emails, social posts, physical devices or Lighthouse runs. Rechecked the experience approval and pilot wording. Excluded rate-limited repo-pulse output.

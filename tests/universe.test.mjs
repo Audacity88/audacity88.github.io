@@ -35,7 +35,7 @@ test('tour workshop roles match the published diagram', () => {
     assert.ok(diagram.includes(job1 ?? job2), `${name} job`);
     assert.ok(diagram.includes(alone1 ?? alone2), `${name} limit`);
   }
-  const eve = plain(read('src/pages/meet-eve.astro'));
+  const eve = plain(read('src/components/EvePage.astro'));
   const copy = data.slice(data.indexOf('export const eve'), data.indexOf('export const cache '));
   for (const text of strings(copy).filter((s) => /[.]$/.test(s))) assert.ok(eve.includes(text), text);
 });

@@ -286,7 +286,7 @@ test('built pages retain the locked project list, evidence, attribution, and app
   assert.deepEqual([...home.matchAll(/<li[^>]*data-island="([^"]+)"/g)].map((match) => match[1]), expectedIds);
   assert.deepEqual(readdirSync(new URL('projects/', root)).sort(), [...expectedIds].sort());
   const journal = JSON.parse(readFileSync(new URL('../src/data/daily-business.json', import.meta.url), 'utf8'));
-  const indexedPaths = ['', 'consulting/', 'hire/', 'background/', 'property/', 'now/', 'resume/', 'art/', 'daily-business/', ...journal.slice().sort((a, b) => b.day - a.day).map((entry) => `daily-business/day-${entry.day}/`), ...expectedIds.map((id) => `projects/${id}/`)];
+  const indexedPaths = ['', 'consulting/', 'hire/', 'background/', 'property/', 'now/', 'resume/', 'art/', 'eve/', 'daily-business/', ...journal.slice().sort((a, b) => b.day - a.day).map((entry) => `daily-business/day-${entry.day}/`), ...expectedIds.map((id) => `projects/${id}/`)];
   const unindexedPaths = ['meet-eve/'];
   const locations = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
   assert.deepEqual(locations, indexedPaths.map((path) => new URL(path, base).href));
@@ -296,11 +296,8 @@ test('built pages retain the locked project list, evidence, attribution, and app
     const html = readFileSync(new URL(`${path}index.html`, root), 'utf8');
     assert.match(html, /<meta name="robots" content="noindex"\s*\/?>/);
     assert.doesNotMatch(html, /<meta name="robots" content="noindex,/);
-    const ring = html.match(/<button\b[^>]*>Ring Eve<\/button>/);
-    assert.ok(ring, `${path} must keep the disabled Ring Eve button`);
-    assert.match(ring[0], /\bdisabled\b/);
-    assert.match(ring[0], /aria-disabled="true"/);
-    assert.doesNotMatch(ring[0], /href|tel:/i);
+    assert.ok(html.includes('Want your own Eve?'));
+    assert.ok(html.includes('mailto:dan@dangilles.dev'));
     assert.match(html, /href="tel:\+18722594604"/);
     assert.ok(html.includes('+1 (872) 259-4604'));
     assert.ok(html.includes('How the workshop works'));
@@ -443,16 +440,17 @@ test('art page lists only sourced works with links back and stays out of the mai
   assert.match(layout.slice(layout.indexOf('<footer')), /art\//);
 });
 
-test('meet-eve demo is an unlisted noindex page opened by :eve', () => {
-  const page = readFileSync(new URL('../src/pages/meet-eve.astro', import.meta.url), 'utf8');
+test('meet-eve stays an unlisted alias for the public Eve page', () => {
+  const alias = readFileSync(new URL('../src/pages/meet-eve.astro', import.meta.url), 'utf8');
+  const page = readFileSync(new URL('../src/components/EvePage.astro', import.meta.url), 'utf8');
   const layout = readFileSync(new URL('../src/layouts/Layout.astro', import.meta.url), 'utf8');
   const sitemap = readFileSync(new URL('../src/pages/sitemap.xml.ts', import.meta.url), 'utf8');
   const palette = readFileSync(new URL('../src/components/CommandPalette.astro', import.meta.url), 'utf8');
   const nav = layout.slice(layout.indexOf('<nav'), layout.indexOf('</nav>'));
   const footer = layout.slice(layout.indexOf('<footer'));
-  assert.match(page, /<Layout /);
-  assert.match(page, /robots="noindex"/);
-  assert.ok(page.includes('Meet Eve, the AI who answers my phone.'));
+  assert.match(alias, /<EvePage /);
+  assert.match(alias, /robots="noindex"/);
+  assert.ok(page.includes('English or Chinese'));
   assert.ok(page.includes("Eve is my AI assistant. She answers my personal phone line so callers get a real response instead of voicemail. She tells every caller up front that she's an AI. She takes a name, a reason and a callback number, and can transfer a call to me when it's right. After every call I get an email with a summary and what I need to do."));
   assert.ok(page.includes('Example call, fictional caller'));
   assert.ok(page.includes("Hi, you've reached Dan's phone. I'm Eve, his AI assistant. How can I help?"));
@@ -460,15 +458,10 @@ test('meet-eve demo is an unlisted noindex page opened by :eve', () => {
   assert.ok(page.includes('What Eve will do'));
   assert.ok(page.includes("What Eve won't do"));
   assert.ok(page.includes('People Dan trusts get more help than strangers, and strangers get a polite message-taker.'));
-  assert.ok(page.includes('QR code from my LinkedIn banner'));
-  assert.ok(page.includes('Demo only.'));
-  assert.match(page, /<button\b[^>]*\bdisabled\b[^>]*\baria-disabled="true"/);
-  assert.match(page, />Ring Eve</);
-  const ringButton = page.match(/<button\b[^>]*>Ring Eve<\/button>/)[0];
-  assert.doesNotMatch(ringButton, /\bhref\s*=|tel:/i);
+  assert.ok(page.includes('Want your own Eve?'));
+  assert.ok(page.includes('mailto:dan@dangilles.dev'));
   assert.ok(page.includes('Ongoing work'));
   assert.ok(page.includes('What Eve runs right now.'));
-  assert.ok(page.includes('The Ring Eve button above is a demo and does not place a call.'));
   assert.ok(page.includes('+1 (872) 259-4604'));
   assert.match(page, /href="tel:\+18722594604"/);
   assert.ok(page.includes('consulting/#ai-phone-line'));
