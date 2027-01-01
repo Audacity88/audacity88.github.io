@@ -1,0 +1,67 @@
+---
+interface Props { day: number; title: string }
+const { day, title } = Astro.props;
+---
+<div class="journal-feedback" hidden data-day={day} data-project={title}>
+  <div class="vote-pair" role="group" aria-label={`Would you use ${title}?`}>
+    <button type="button" data-choice="yes" aria-pressed="false" aria-expanded="false" aria-controls={`updates-${day}`}>✓ I would use this</button>
+    <button type="button" data-choice="no" aria-pressed="false">✕ I would not use this</button>
+  </div>
+  <p role="status"></p>
+  <form hidden id={`updates-${day}`}>
+    <label>Request {title} updates
+      <input type="email" autocomplete="email" placeholder="you@example.com" required />
+    </label>
+    <button type="submit">Open email draft ↗</button>
+    <p>Send the draft to dan@dangilles.dev to request updates. This page doesn’t save your email or subscribe you.</p>
+  </form>
+</div>
+<script>
+  for (const panel of document.querySelectorAll<HTMLElement>('.journal-feedback')) {
+    const project = panel.dataset.project!;
+    const key = `daily-business:day-${panel.dataset.day}:interest`;
+    const choices = panel.querySelectorAll<HTMLButtonElement>('[data-choice]');
+    const yes = panel.querySelector<HTMLButtonElement>('[data-choice="yes"]')!;
+    const status = panel.querySelector<HTMLElement>('[role="status"]')!;
+    const form = panel.querySelector('form')!;
+    const email = form.querySelector('input')!;
+    let selection: string | null = null;
+    try { selection = localStorage.getItem(key); } catch { /* Storage is optional. */ }
+
+    function render(saved: boolean) {
+      for (const button of choices) {
+        button.setAttribute('aria-pressed', String(button.dataset.choice === selection));
+      }
+      yes.setAttribute('aria-expanded', String(!form.hidden));
+      status.textContent = selection === 'yes' || selection === 'no'
+        ? 'Thanks! ' + (saved ? 'Saved only in this browser.' : 'Only visible on this page. Not saved.')
+          + (selection === 'yes' && form.hidden ? ` Press ✓ again to get updates on ${project}.` : '')
+        : 'Your choice stays in this browser.';
+    }
+
+    let saved = true;
+    for (const button of choices) {
+      button.addEventListener('click', () => {
+        if (selection === 'yes' && button === yes) {
+          form.hidden = !form.hidden;
+          if (!form.hidden) email.focus();
+        } else {
+          selection = button.dataset.choice!;
+          form.hidden = true;
+          form.reset();
+          try { localStorage.setItem(key, selection); saved = true; }
+          catch { saved = false; }
+        }
+        render(saved);
+      });
+    }
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const subject = encodeURIComponent(`Updates on ${project}`);
+      const body = encodeURIComponent(`Hi Dan, please send me updates on ${project} at ${email.value.trim()}. Thanks!`);
+      window.location.href = `mailto:dan@dangilles.dev?subject=${subject}&body=${body}`;
+    });
+    render(saved);
+    panel.hidden = false;
+  }
+</script>

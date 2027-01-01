@@ -1,11 +1,33 @@
 ---
 import JournalLayout from '../../layouts/JournalLayout.astro';
+import ShipCalendar from '../../components/ShipCalendar.astro';
+import JournalFeedback from '../../components/JournalFeedback.astro';
 import JournalArt from '../../components/JournalArt.astro';
 import { dailyBusinessEntries, dayLabel, entryPath } from '../../data/daily-business';
 
+function total(field: 'hours' | 'spendCents' | 'revenueCents') {
+  let sum = 0;
+  for (const entry of dailyBusinessEntries) {
+    const value = entry[field];
+    if (value === undefined) return undefined;
+    sum += value;
+  }
+  return sum;
+}
+const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+const money = (cents?: number) => cents === undefined ? undefined : dollars.format(cents / 100);
+const spend = total('spendCents');
+const revenue = total('revenueCents');
+const ledger = [
+  ['Days shipped · 2027', dailyBusinessEntries.length],
+  ['Hours', total('hours')],
+  ['Spend', money(spend)],
+  ['Revenue', money(revenue)],
+  ['Net', spend === undefined || revenue === undefined ? undefined : money(revenue - spend)],
+];
 const base = import.meta.env.BASE_URL;
-const title = 'A business a day | Dan Gilles';
-const description = 'Dan Gilles is building one business experiment a day. Follow the builds, starting with Eve, his AI assistant.';
+const title = 'Daily Business Challenge 2027 | Dan Gilles';
+const description = 'Follow the days Dan Gilles ships a new business experiment in 2027, starting with Eve, his AI assistant.';
 ---
 
 <JournalLayout title={title} description={description} ogType="website">
@@ -14,16 +36,21 @@ const description = 'Dan Gilles is building one business experiment a day. Follo
       <div class="container spread">
         <div>
           <p class="stamp">Daily business challenge</p>
-          <h1>A business <em>a day.</em></h1>
-          <p class="pitch">I’m Dan. Every day I take one idea, build something you can try, and write down what still needs work.</p>
-          <a class="ticket-link" href={entryPath(1, base)}>Start with Eve <span>↗</span></a>
+          <h1>Build days <em>of 2027.</em></h1>
+          <p class="pitch">Every day I take one idea and build something that you can try.</p>
+          <a class="ticket-link" href="#build-log">See what I've built <span aria-hidden="true">↓</span></a>
         </div>
         <JournalArt day={1} />
       </div>
     </div>
     <div class="paper">
       <div class="container">
-        <h2 class="ledger">Build log <span>{String(dailyBusinessEntries.length).padStart(2,'0')}</span></h2>
+        <dl class="score-strip" aria-label="Challenge totals">
+          {ledger.map(([label, value]) => (
+            <div><dt>{label}</dt><dd>{value ?? 'Not logged yet'}</dd></div>
+          ))}
+        </dl>
+        <h2 class="ledger" id="build-log" tabindex="-1">Build log <span>{String(dailyBusinessEntries.length).padStart(2,'0')}</span></h2>
         {dailyBusinessEntries.map((entry) => (
           <article class="journal-card">
             <div class="date-tab">{dayLabel(entry.day)}</div>
@@ -32,13 +59,25 @@ const description = 'Dan Gilles is building one business experiment a day. Follo
               <h3>{entry.title}</h3>
               <p>{entry.description}</p>
             </div>
-            <a class="ticket-link" href={entryPath(entry.day, base)} aria-label={`Read about ${entry.title}`}>Read entry ↗</a>
+            <div class="reader-actions">
+              <a class="ticket-link" href={entryPath(entry.day, base)} aria-label={`Read about ${entry.title}`}>Read entry ↗</a>
+              <JournalFeedback day={entry.day} title={entry.title} />
+            </div>
           </article>
         ))}
         <aside class="why">
-          <h2>Why a day?</h2>
-          <p>It’s easy to imagine “idea in → 100% autonomous business out.” I can get to an 80% working prototype quickly. The hard final 20% is finding someone who wants to use it twice. That’s what I’m testing here.</p>
+          <h2>What counts?</h2>
+          <p>A day counts when I put something new in front of people. Will anyone want to use it twice? That’s what I’m testing here.</p>
         </aside>
+        <ShipCalendar />
+        <section class="challenge-rules">
+          <h2>The rules</h2>
+          <ol>
+            <li>Count the day a build goes public. Leave the days in between open.</li>
+            <li>Build something people can try. Say what’s still missing.</li>
+            <li>Write down a prediction before the results come in. Mark anything I haven’t measured.</li>
+          </ol>
+        </section>
       </div>
     </div>
   </main>

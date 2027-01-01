@@ -7,12 +7,12 @@ const scenes = call ? [
   ['Listen', '“Could Dan call me back about setting up an AI phone line?”'],
   ['Recap', 'For Dan · A caller wants to talk about an AI phone line. Call back requested.'],
 ] : [
-  ['Idea', 'What if a missed call could turn into a useful note?'],
-  ['Build', 'Give Eve a voice, a phone line and a way to send me a recap.'],
-  ['Test', 'Can I tell why someone called before I ring them back?'],
+  ['Idea', 'Who has this problem, and how do they solve it today?'],
+  ['Build', 'Make the smallest version someone can try.'],
+  ['Test', 'Would they come back and use it again?'],
 ];
 ---
-<figure class="press" aria-label={call ? 'Illustrated sample call' : 'How I’m building Eve'}>
+<figure class="press" aria-label={call ? 'Illustrated sample call' : 'How the challenge works'}>
   <svg viewBox="0 0 540 410" aria-hidden="true" fill="none" stroke="#101b38" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
     <ellipse cx="271" cy="375" rx="226" ry="17" fill="#0d1834" stroke="none"/>
     <g stroke="#ffe082" stroke-width="4" class="sparks">
@@ -28,7 +28,7 @@ const scenes = call ? [
     <g class="ticket">
       <path d="M173 91V12l11 7 11-7 11 7 11-7 11 7 11-7 11 7 11-7 11 7 11-7 11 7 11-7 11 7 11-7 11 7v72Z" fill="#fff6dc"/>
       <path d="M185 78h142" stroke-dasharray="5 7" stroke-width="2"/>
-      <text x="256" y="62" font-size="34" text-anchor="middle" font-weight="900" font-family="monospace" fill="#101b38" stroke="none">DAY {label}</text>
+      <text x="256" y="62" font-size="34" text-anchor="middle" font-weight="900" font-family="monospace" fill="#101b38" stroke="none">{call ? `DAY ${label}` : '2027'}</text>
     </g>
     <rect x="105" y="135" width="232" height="158" rx="34" fill="#f49644"/>
     <rect x="113" y="143" width="216" height="140" rx="30" fill="#102845"/>

@@ -7,13 +7,17 @@ const demoValue = z.string().refine(
 );
 
 const entrySchema = z.object({
-  day: z.number().int().positive(),
+  day: z.number().int().positive().max(365), // Ordinal date in 2027, including gaps.
   status: z.enum(['Work in progress', 'Complete']),
   title: z.string().min(1),
   description: z.string().min(1),
   demo: demoValue,
   summary: z.string(),
   learnings: z.string(),
+  prediction: z.string().trim().min(1).optional(),
+  hours: z.number().nonnegative().optional(),
+  spendCents: z.number().int().nonnegative().optional(),
+  revenueCents: z.number().int().nonnegative().optional(),
 });
 
 export type DailyBusinessEntry = z.infer<typeof entrySchema>;

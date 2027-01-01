@@ -1224,3 +1224,9 @@ On Node 24.24.0, npm run build passed with 0 errors, 0 warnings and 10 hints. Th
 ## Day 1 summary — Eve’s vision
 
 Updated only the Day 1 summary on the public site. The example of two personal assistants coordinating through A2A describes a goal. Rechecked the brief and experience wording. Node 24.24.0 build and 83 tests passed. Verified both rendered paragraphs locally. No agent service or call was exercised.
+
+## 2027 ship calendar and reader feedback
+
+Added an annual ship calendar, totals for logged metrics, a prediction slot and challenge rules. The printer explains the challenge. Feedback is local to the browser. A second positive press offers an email draft for project updates. No email is stored by the site and no subscription is created. The Eve entry data is unchanged from c033f7e.
+
+The Node 24.24.0 build checked 954 references across 29 pages. All 83 tests passed. The optional public repository activity refresh was rate limited and its generated changes were discarded. Reviewed the experience approval and pilot wording against the brief. Checked both built routes in headless Chrome at 320, 390, 768 and 1440 px, including the build-log jump, all 365 dates, reduced motion, saved choices, blocked storage and draft URL. No email was sent. No physical device or Lighthouse run.

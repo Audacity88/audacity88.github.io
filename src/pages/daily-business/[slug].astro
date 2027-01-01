@@ -54,6 +54,10 @@ const learningParagraphs = filled(entry.learnings) ? entry.learnings.split(/\n\n
           {summaryParagraphs.map((paragraph) => <p>{paragraph}</p>)}
         </section>
       )}
+      <section class="prediction">
+        <h2>My guess first</h2>
+        <p>{entry.prediction ?? 'No prediction logged yet.'}</p>
+      </section>
       {learningParagraphs.length > 0 && (
         <section>
           <h2>What I learned</h2>

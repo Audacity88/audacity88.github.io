@@ -1,0 +1,43 @@
+---
+import { dailyBusinessEntries, entryPath } from '../data/daily-business';
+
+const base = import.meta.env.BASE_URL;
+const entries = new Map(dailyBusinessEntries.map(entry => [entry.day, entry]));
+const next = (dailyBusinessEntries[0]?.day ?? 0) + 1;
+const year = 2027;
+const start = Date.UTC(year, 0, 1);
+const months = Array.from({length: 12}, (_, month) => {
+  const first = new Date(Date.UTC(year, month, 1));
+  const firstDay = 1 + (first.getTime() - start) / 86400000;
+  const length = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+  const name = first.toLocaleString('en-US', {month: 'long', timeZone: 'UTC'});
+  return { name, offset: first.getUTCDay(), days: Array.from({length}, (_, i) => firstDay + i) };
+});
+---
+<section class="ship-year" aria-labelledby="ship-title">
+  <h2 id="ship-title">{entries.size} {entries.size === 1 ? 'day' : 'days'} shipped in {year} so far</h2>
+  <p>Open a sticky note to see what shipped.{next <= 365 && <span> Up next · Day {next}</span>}</p>
+  <div class="months">
+    {months.map(({ name, offset, days }) => (
+      <div class="month">
+        <h3>{name}</h3>
+        <div class="weekdays" aria-hidden="true">{'SMTWTFS'.split('').map(letter => <span>{letter}</span>)}</div>
+        <ol aria-label={name} style={`--start:${offset + 1}`}>
+          {days.map((day, index) => {
+            const entry = entries.get(day);
+            const date = `${name} ${index + 1}, Day ${day}`;
+            return <li title={date} class:list={{ upcoming: day === next }}>
+              {entry ? (
+                <a href={entryPath(day, base)} aria-label={`${date}: ${entry.title}`} title={`${date}: ${entry.title}`}>
+                  {index + 1}<span>{entry.title}</span>
+                </a>
+              ) : (
+                <span>{index + 1}<span class="sr-only"> · Day {day}{day === next && ', up next'}</span></span>
+              )}
+            </li>;
+          })}
+        </ol>
+      </div>
+    ))}
+  </div>
+</section>

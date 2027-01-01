@@ -44,9 +44,6 @@ test('daily business entries stay typed, unique, and ready for later days', () =
   assert.doesNotMatch(art, /journal-grain|#f7cbb6|#bc401d|#354ed7/);
   assert.match(source, /entrySlug/);
   assert.match(source, /daily-business\/\$\{entrySlug\(day\)\}/);
-  assert.match(indexPage, /idea in → 100% autonomous business out/);
-  assert.match(indexPage, /80% working prototype/);
-  assert.match(indexPage, /hard final 20%/);
   assert.match(entryPage, /filled\(entry\.demo\)/);
   assert.match(entryPage, /filled\(entry\.summary\)/);
   assert.match(entryPage, /filled\(entry\.learnings\)/);
@@ -109,7 +106,10 @@ test('built journal pages publish Day 1 with SEO and no empty sections', {
     assert.doesNotMatch(html, phoneNumber);
   }
 
-  assert.match(index, /A business <em>a day\.<\/em>/);
+  assert.match(index, /1 day shipped in 2027 so far|\d+ days shipped in 2027 so far/);
+  assert.equal((index.match(/<li title="[^"]+, Day \d+"/g) ?? []).length, 365);
+  assert.match(index, /January 1, Day 1: Eve/);
+  assert.match(index, /December 31, Day 365/);
   assert.match(index, /Daily business/);
   assert.doesNotMatch(index, /class="plane"/);
   assert.match(index, />Eve</);
