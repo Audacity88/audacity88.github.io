@@ -28,7 +28,7 @@ const hashMap = {
     <p><a href={fallback}>Work with me</a></p>
     <script is:inline define:vars={{ fallback, hashMap }}>
       const raw = location.hash.replace(/^#/, '');
-      const mapped = raw ? (hashMap[raw] ?? raw) : '';
+      const mapped = raw ? (Object.hasOwn(hashMap, raw) ? hashMap[raw] : raw) : '';
       location.replace(fallback + location.search + (mapped ? `#${mapped}` : ''));
     </script>
   </body>

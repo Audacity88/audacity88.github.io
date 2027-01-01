@@ -132,7 +132,7 @@
   .container { width: min(1200px, calc(100% - 6rem)); margin-inline: auto; }
   .site-header { display: flex; align-items: center; gap: 2.25rem; min-height: 100px; border-bottom: 1px solid var(--line); }
   .site-header nav { display: flex; gap: 1.05rem; margin-left: auto; font-size: .8rem; }
-  .site-header nav a { display: flex; align-items: center; position: relative; min-height: 44px; text-decoration: none; }
+  .site-header nav a { display: flex; align-items: center; position: relative; min-height: 44px; text-decoration: none; white-space: nowrap; }
   .site-header nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 5px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; }
   .site-header nav a[aria-current] { color: var(--accent-text); }
   .site-header nav a:is(:hover, :focus-visible, [aria-current])::after { transform: scaleX(1); }
@@ -333,6 +333,12 @@
 }
 
 @layer responsive {
+  /* Match portfolio.css: the seven-link header wraps before tablet widths. */
+  @media (max-width: 1180px) {
+    .site-header { flex-wrap: wrap; gap: .5rem 1rem; padding-block: .8rem .4rem; }
+    .site-header nav { order: 3; flex-basis: 100%; flex-wrap: wrap; margin-left: 0; justify-content: flex-start; gap: .15rem 1rem; min-width: 0; }
+    .desktop-toggle-control { margin-left: auto; }
+  }
   @media (max-width: 1050px) {
     .container { width: calc(100% - 4rem); }
     .hero { grid-template-columns: minmax(0, 1fr) 230px; gap: 2.5rem; padding-top: 5rem; }

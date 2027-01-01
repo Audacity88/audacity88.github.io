@@ -7,8 +7,10 @@ const source = (path) => readFileSync(new URL(`../src/${path}`, import.meta.url)
 test('theme palette menu stays inside the viewport at tablet widths', () => {
   const css = source('styles/global.css');
   const menu = source('components/PaletteMenu.astro');
-  const tablet = css.slice(css.indexOf('@media (max-width: 760px)'), css.indexOf('@media (max-width: 420px)'));
+  const tablet = css.slice(css.indexOf('@media (max-width: 1180px)'), css.indexOf('@media (max-width: 420px)'));
+  assert.match(css, /@media \(max-width: 1180px\)/);
   assert.match(tablet, /\.desktop-toggle-control \{[^}]*margin-left:\s*auto/);
+  assert.match(css, /\.site-header nav a \{[^}]*white-space:\s*nowrap/);
   assert.match(menu, /max-width:\s*calc\(100vw/);
 });
 

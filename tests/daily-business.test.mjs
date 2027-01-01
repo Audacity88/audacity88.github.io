@@ -40,6 +40,7 @@ test('daily business entries stay typed, unique, and ready for later days', () =
   assert.doesNotMatch(JSON.stringify(day1), phoneNumber);
   assert.match(art, /aria-pressed/);
   assert.doesNotMatch(art, /journal-grain|#f7cbb6|#bc401d|#354ed7/);
+  assert.match(source, /challengeDateLabel/);
   assert.match(source, /entrySlug/);
   assert.match(source, /daily-business\/\$\{entrySlug\(day\)\}/);
   assert.match(entryPage, /filled\(entry\.demo\)/);

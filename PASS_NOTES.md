@@ -1290,3 +1290,11 @@ Added Dan's cropped before-and-after captures of Eve's in-chat approval flow to 
 `facts.md` was not on this machine. `src/data/experience.json` was re-read and left unchanged, including approval flags and demo/pilot wording.
 
 Node 24.24.0 `npm test` passed 86 tests. `npx astro check` reported 0 errors, 0 warnings, and 10 existing hints. `npm run build` passed, and the link check covered 926 local references across 30 HTML pages with zero broken links. The repository activity refresh succeeded and its generated `repo-pulse.json` change was excluded. Headless Chrome at 1280×800 and 375×812 loaded both screenshots, showed the captions, and found no horizontal overflow. No Lighthouse run, physical device, call, or email.
+
+## Review follow-up: tablet header wrap and ledger nits
+
+Raised the `global.css` header wrap breakpoint to 1180px so Daily Business pages and Classic/Press homepages wrap the seven-link nav before tablet widths. Nav labels stay on one line. The consulting redirect now uses `Object.hasOwn` for hash lookup. The Desktop control’s accessible name includes “Desktop”. The Day 1 token date label is derived from the entry day.
+
+`facts.md` was not on this machine. `src/data/experience.json` was re-read and left unchanged, including approval flags and demo/pilot wording.
+
+Node 24.24.0 `npm test` passed 86 tests. `npx astro check` reported 0 errors, 0 warnings, and 10 existing hints. `npm run build` passed, and the link check covered 926 local references across 30 HTML pages with zero broken links. The repository activity refresh succeeded and its generated `repo-pulse.json` change was excluded. Headless Chrome checked the homepage and `/daily-business/` at 1280×800, 820×800, 768×800, and 375×812: no horizontal overflow, no multi-line nav labels, and the theme control stayed inside the header. `/consulting/#offers-title` still maps to `/work-with-me/#work-title`. No Lighthouse run, physical device, call, or email.

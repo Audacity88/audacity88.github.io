@@ -529,6 +529,7 @@ test('consulting and offers redirect to /work-with-me/', () => {
   assert.match(offers, /noindex/);
   assert.match(offers, /location\.replace\(fallback \+ location\.hash\)/);
   assert.match(consulting, /hashMap/);
+  assert.match(consulting, /Object\.hasOwn\(hashMap, raw\)/);
   assert.match(consulting, /ai-workflow-audit/);
   assert.match(consulting, /location\.hash/);
   assert.doesNotMatch(sitemap, /\$\{base\}consulting\//);
@@ -695,6 +696,7 @@ test('desktop toggle and :desktop open Universe', () => {
   const palette = readFileSync(new URL('../src/components/CommandPalette.astro', import.meta.url), 'utf8');
   const universe = readFileSync(new URL('../src/data/universe.ts', import.meta.url), 'utf8');
   assert.match(toggle, /universe\//);
+  assert.match(toggle, /aria-label="Desktop, open Universe"/);
   assert.doesNotMatch(toggle, /portfolioDesktop/);
   assert.match(palette, /name: 'desktop'/);
   assert.match(palette, /\$\{base\}universe\//);

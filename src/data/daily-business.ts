@@ -46,6 +46,15 @@ export function dayLabel(day: number) {
   return `Day ${String(day).padStart(2, '0')}`;
 }
 
+export function challengeDateLabel(day: number) {
+  return new Date(Date.UTC(2027, 0, day)).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
 export function filled(value: string) {
   return value.trim().length > 0;
 }
