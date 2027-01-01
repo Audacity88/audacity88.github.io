@@ -1,6 +1,8 @@
 ---
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const target = `${base}working-on/#property`;
+const canonical = new URL(`${base}working-on/`, Astro.site);
+canonical.hash = 'property';
 ---
 
 <!doctype html>
@@ -10,7 +12,7 @@ const target = `${base}working-on/#property`;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>What I'm working on</title>
     <meta http-equiv="refresh" content={`0; url=${target}`} />
-    <link rel="canonical" href="https://dangilles.dev/working-on/#property" />
+    <link rel="canonical" href={canonical.href} />
     <meta name="robots" content="noindex" />
   </head>
   <body>

@@ -116,6 +116,9 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
       window.print();
     });
   }
+  addEventListener('beforeprint', () => {
+    if (details) details.open = true;
+  });
 </script>
 
 <style>
@@ -160,7 +163,9 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
     .repo-item { padding: 0.875rem; }
   }
   @media print {
-    .resume-full { display: block; }
+    .resume-full,
+    .resume-full::details-content,
+    .resume-full > .resume { display: block; content-visibility: visible; }
     .resume-full > summary, .resume-actions, #print-resume, #resume-pdf { display: none; }
     .resume-opensource { display: none; }
     .resume-section { padding-top: 6pt; margin-top: 7pt; }

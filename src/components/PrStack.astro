@@ -80,8 +80,11 @@ const formatDate = (value: string) =>
     };
 
     const go = (nextIndex: number) => {
+      const active = document.activeElement;
+      const fromCard = cards.some((card) => card.contains(active));
       index = (nextIndex + cards.length) % cards.length;
       render();
+      if (fromCard) cards[index]?.querySelector('a')?.focus();
     };
 
     stack.classList.add('is-ready');

@@ -1256,3 +1256,13 @@ Stacked the selected ZeroClaw pull requests on `/background/` with click, tap, k
 `facts.md` was not on this machine, so experience copy was checked against `src/data/experience.json` only. Approval flags and demo/pilot wording were left unchanged. `/work-with-me/` still lists the earlier track lengths of one to two weeks and three to six weeks.
 
 Node 24.24.0 `npm test`, `npx astro check`, and `npm run build` passed. The link check covered 913 local references across 30 HTML pages. `astro check` reported 0 errors, 0 warnings, and 10 existing hints. The repository activity refresh succeeded and its generated `repo-pulse.json` change was excluded. Headless Chrome checked the homepage, background, working-on, and work-with-me pages at 1280×800 and 375×812, including the PR stack, resume expand, Meet Eve link, nav, and footer. No Lighthouse run, physical device, call, or email.
+
+## Review follow-up: print, focus, headings, and redirect canonicals
+
+Keyboard navigation on the ZeroClaw stack now moves focus to the newly active pull-request link when the previous card link had focus. Previous and Next keep focus when those buttons change the card. Printing `/background/` hides the About and Open-source sections, keeps the name and resume, and shows the full resume even when the details element is closed. Working-on section headings for Eve and property keep their local sizes; the Meet Eve page title is unchanged. `/consulting/`, `/resume/`, and `/property/` canonicals now use the configured site origin and base path.
+
+The homepage still says “Two to four weeks” for the first service step, as requested. `/work-with-me/` still lists the earlier published track lengths of one to two weeks and three to six weeks.
+
+`facts.md` was still unavailable. `src/data/experience.json` was re-read and left unchanged, including approval flags and demo/pilot wording.
+
+Node 24.24.0 `npm test`, `npx astro check`, and `npm run build` passed again. The link check covered 916 local references across 30 HTML pages. Headless Chrome measured working-on headings at 1280 and 375, confirmed Eve page title sizing, moved stack focus with ArrowRight, kept button focus on Next, and confirmed print media shows the closed resume body while hiding About and Open-source. No Lighthouse run.
