@@ -12,6 +12,7 @@ const css = readFileSync(new URL('../src/styles/daily-business.css', import.meta
 const sitemap = readFileSync(new URL('../src/pages/sitemap.xml.ts', import.meta.url), 'utf8');
 const mainNav = siteLayout;
 const art = readFileSync(new URL('../src/components/JournalArt.astro', import.meta.url), 'utf8');
+const lightbox = readFileSync(new URL('../src/components/ShotLightbox.astro', import.meta.url), 'utf8');
 
 const localEditing = /New entry|Edit entry|Save a copy|Upgrade a saved copy|data-copy|This copy runs locally|file-picker|No demo attached yet|No notes yet/i;
 const phoneNumber = /\+?1[ -(]*\d{3}[ -)]*\d{3}[ -]?\d{4}/;
@@ -50,6 +51,17 @@ test('daily business entries stay typed, unique, and ready for later days', () =
   assert.match(entryPage, /approval-card-after-cropped\.png/);
   assert.match(entryPage, /Before clicking Approve/);
   assert.match(entryPage, /After clicking Approve/);
+  assert.match(entryPage, /class="shot-open"/);
+  assert.match(entryPage, /ShotLightbox/);
+  assert.match(lightbox, /<dialog class="shot-lightbox"/);
+  assert.match(lightbox, /showModal/);
+  assert.match(lightbox, /Open full size/);
+  assert.match(lightbox, /opener\?\.focus\(\)/);
+  assert.match(lightbox, /dialog\.showModal\(\);\s*stage\.scrollTo\(0, 0\);/);
+  assert.match(lightbox, /shot-lightbox-caption/);
+  assert.match(css, /\.shot-lightbox/);
+  assert.match(css, /prefers-reduced-motion: reduce/);
+  assert.match(css, /cursor:zoom-in/);
   assert.ok(existsSync(new URL('../public/images/daily-business/approval-card-before-cropped.png', import.meta.url)));
   assert.ok(existsSync(new URL('../public/images/daily-business/approval-card-after-cropped.png', import.meta.url)));
   assert.match(sitemap, /daily-business/);
@@ -133,8 +145,15 @@ test('built journal pages publish Day 1 with SEO and no empty sections', {
   assert.match(day1, /<h2>Approval flow<\/h2>/);
   assert.match(day1, /src="\/images\/daily-business\/approval-card-before-cropped\.png"/);
   assert.match(day1, /src="\/images\/daily-business\/approval-card-after-cropped\.png"/);
+  assert.match(day1, /href="\/images\/daily-business\/approval-card-before-cropped\.png"/);
+  assert.match(day1, /href="\/images\/daily-business\/approval-card-after-cropped\.png"/);
   assert.match(day1, /Before clicking Approve & send on Bob's test message/);
   assert.match(day1, /After clicking Approve & send on Bob's test message/);
+  assert.match(day1, /Eve staging chat showing Bob's test message/);
+  assert.match(day1, /Eve staging chat after Approve &amp; send was chosen/);
+  assert.match(day1, /<dialog class="shot-lightbox"/);
+  assert.match(day1, /Open full size/);
+  assert.match(day1, /class="shot-open"/);
   assert.ok(existsSync(new URL('../dist/images/daily-business/approval-card-before-cropped.png', import.meta.url)));
   assert.ok(existsSync(new URL('../dist/images/daily-business/approval-card-after-cropped.png', import.meta.url)));
   assert.equal(day1.split('href="https://dangilles-eve.fly.dev"').length - 1, 2);

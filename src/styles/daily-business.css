@@ -144,6 +144,12 @@
 .journal-notes section:first-child:has(.journal-actions) { background:var(--mint); }
 .journal-notes p,.journal-actions { margin-top:1rem; }
 .approval-flow figure { margin:1.25rem 0 0; }
+.shot-open {
+  display:block;
+  cursor:zoom-in;
+  text-decoration:none;
+  color:inherit;
+}
 .approval-flow img {
   display:block;
   width:100%;
@@ -158,6 +164,79 @@
   font-size:.95rem;
   line-height:1.45;
   max-width:62ch;
+}
+.shot-lightbox {
+  width:min(98vw, 1240px);
+  max-width:98vw;
+  max-height:96vh;
+  padding:.75rem .75rem 1rem;
+  border:3px solid var(--ink);
+  border-radius:12px;
+  background:var(--cream);
+  color:var(--ink);
+  box-shadow:6px 7px var(--ink);
+}
+.shot-lightbox::backdrop { background:#101b38d9; }
+.shot-lightbox-bar {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:.5rem .75rem;
+  margin-bottom:.6rem;
+}
+.shot-lightbox-bar p {
+  margin:0;
+  flex:1 1 8rem;
+  min-width:0;
+  font-weight:800;
+  font-size:.95rem;
+  line-height:1.35;
+}
+.shot-close {
+  min-width:44px;
+  min-height:44px;
+  padding:0;
+  font-size:1.7rem;
+  line-height:1;
+  background:var(--sun);
+  color:var(--ink);
+  border:2px solid var(--ink);
+  border-radius:7px;
+  box-shadow:2px 3px var(--ink);
+  cursor:pointer;
+}
+.shot-stage {
+  overflow:auto;
+  max-height:calc(96vh - 9.5rem);
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  touch-action:pan-x pan-y pinch-zoom;
+  background:#111;
+  border:3px solid var(--ink);
+  border-radius:10px;
+}
+.shot-stage img {
+  display:block;
+  width:auto;
+  max-width:none;
+  height:auto;
+}
+.shot-lightbox-caption {
+  margin:.7rem 0 0;
+  font-size:.95rem;
+  line-height:1.45;
+}
+.shot-full {
+  display:inline-flex;
+  align-items:center;
+  flex:none;
+  min-height:44px;
+  font-weight:800;
+  white-space:nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .shot-lightbox, .shot-lightbox::backdrop { animation:none; transition:none; }
 }
 .journal-links { display:flex; gap:1.5rem; flex-wrap:wrap; padding-block:2rem; font-size:.9rem; }
 .journal-links a { display:flex; align-items:center; min-height:44px; text-decoration-color:var(--accent); }
