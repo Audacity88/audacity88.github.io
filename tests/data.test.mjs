@@ -464,7 +464,9 @@ test('meet-eve stays an unlisted alias for the public Eve page', () => {
   assert.ok(page.includes('screens unwanted calls, takes messages, and sends structured call summaries.'));
   assert.ok(page.includes('Running a synthetic voice test suite for live call-handling flows, ticket creation, and status checks.'));
   assert.ok(page.includes('Eve in the browser'));
-  assert.ok(page.includes("I'm exploring a browser-based version of Eve for bilingual conversation and a structured intake task. It's a work in progress, testing is underway, and it isn't publicly available yet."));
+  assert.ok(page.includes('Reach Eve is live in the browser at <a href="https://dangilles-eve.fly.dev">https://dangilles-eve.fly.dev</a>. You can talk or type to Eve, leave me a message, and invited AI agents can connect over A2A. I approve every reply before it goes out. This is still early work in progress.'));
+  assert.ok(page.includes('Open Reach Eve'));
+  assert.doesNotMatch(page, /isn't publicly available yet|not publicly available yet|coming soon/i);
   assert.ok(page.includes('with strict human-in-the-loop approval gates before any public merge, send, payment, or delete.'));
   assert.ok(page.includes('Summarizing incoming bills, renewals, and saved reading into short digests. She never replies or sends anything unasked.'));
   assert.doesNotMatch(page, /passport|social security|diagnos|immigrat|home address/i);
