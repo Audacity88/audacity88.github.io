@@ -1,170 +1,175 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rowan to now · Dan Gilles</title>
-<meta name="description" content="How Dan's agent setup grew from Rowan, his first Codex agent on a MacBook Air, to a Grok Bot swarm on a Mac mini. Apr 2026 to Jan 2027.">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<style>
-:root{
-  --bg:#0b0c10;--panel:#14171f;--line:#2c3140;--ink:#f1ece3;--mute:#8b909c;
-  --old:#d6a865;--new:#7fa8e0;--hi:#f0c27a;--era:0;
-  --accent:color-mix(in srgb,var(--old) calc((1 - var(--era)) * 100%),var(--new));
-  --glow:color-mix(in srgb,#3a2a14 calc((1 - var(--era)) * 100%),#152238);
-  --wash:color-mix(in srgb,#12100c calc((1 - var(--era)) * 100%),#0c1018);
-  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
-  --sans:"Avenir Next",Avenir,"Segoe UI",ui-sans-serif,system-ui,sans-serif;
-}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;color:var(--ink);font:15px/1.45 var(--sans);-webkit-font-smoothing:antialiased}
-body{
-  background:
-    radial-gradient(ellipse 80% 50% at 12% -8%,color-mix(in srgb,var(--glow) 80%,transparent),transparent 58%),
-    radial-gradient(ellipse 70% 45% at 92% 108%,color-mix(in srgb,var(--new) calc(var(--era) * 18%),transparent),transparent 55%),
-    var(--wash);
-  transition:background .45s ease;
-}
-main{max-width:1040px;margin:0 auto;padding:22px 18px 28px}
-.home{display:inline-block;margin-bottom:10px;color:var(--mute);font-size:13px;text-decoration:none}.home:hover,.home:focus-visible{color:var(--ink)}
-header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
-h1{margin:0;font-family:var(--serif);font-size:34px;font-weight:500;letter-spacing:-.03em;line-height:1.05}
-h1 em{font-style:italic;color:var(--hi);font-weight:500}
-.sub{margin:6px 0 0;color:var(--mute);font-size:13px}
-.chip{
-  font-size:12px;color:var(--mute);border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));
-  border-radius:999px;padding:5px 12px;white-space:nowrap;background:color-mix(in srgb,var(--panel) 80%,transparent);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.04)
-}
-.chip b{color:var(--ink);font-weight:600}
-nav{display:flex;gap:0;margin:16px 0 0;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
-nav::-webkit-scrollbar{display:none}
-nav button{
-  flex:1 0 auto;background:transparent;color:var(--mute);border:0;border-bottom:2px solid transparent;
-  border-radius:0;padding:8px 10px 10px;font:inherit;font-size:12px;text-align:left;cursor:pointer;
-  transition:color .25s,border-color .25s,background .25s;margin-bottom:-1px
-}
-nav button span{display:block;font-size:11px;opacity:.7;letter-spacing:.01em}
-nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent);background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--accent) 10%,transparent))}
-nav button:hover{color:var(--ink)}
-nav button:focus-visible,.ctl button:focus-visible,.ticks button:focus-visible,#scrub:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.stage{margin:14px 0 0;min-height:58px}
-.stage h2{margin:0;font-family:var(--serif);font-size:22px;font-weight:500;letter-spacing:-.02em}
-.stage h2 small{font-family:var(--sans);font-size:12px;color:var(--mute);font-weight:500;margin-left:10px;letter-spacing:.04em}
-.stage p{margin:5px 0 0;color:#c9c4ba;font-size:14px;max-width:760px}
-.canvas{
-  position:relative;margin-top:10px;border:1px solid color-mix(in srgb,var(--accent) 22%,var(--line));
-  border-radius:16px;overflow:hidden;
-  background:
-    radial-gradient(ellipse at 28% 18%,color-mix(in srgb,var(--old) calc((1 - var(--era)) * 16%),transparent),transparent 52%),
-    radial-gradient(ellipse at 78% 82%,color-mix(in srgb,var(--new) calc(var(--era) * 18%),transparent),transparent 50%),
-    linear-gradient(180deg,#12151c,#0b0d12 72%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 18px 40px rgba(0,0,0,.28);
-  transition:border-color .4s,background .45s
-}
-svg#topo{display:block;width:100%;height:auto}
-.node circle{transition:fill .4s,stroke .4s,opacity .35s}
-.node text{font-size:12.5px;font-weight:500;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:#0b0d12;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
-.node text.role{font-size:10.5px;font-weight:400;fill:var(--mute)}
-.node{cursor:pointer}
-.node:focus{outline:none}
-.node:focus-visible circle.ring{stroke:var(--new);stroke-width:2.4}
-#tip{
-  position:absolute;max-width:280px;background:rgba(18,21,29,.94);border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));
-  border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.45;pointer-events:none;opacity:0;
-  transform:translateY(4px);transition:opacity .15s,transform .15s;z-index:2;
-  box-shadow:0 12px 28px rgba(0,0,0,.45);backdrop-filter:blur(10px)
-}
-  .node.ghost circle.ring{stroke-dasharray:2.4 2.6;stroke-width:1.2}
-.node.ghost text{fill:#7a7f88}
-.node.ghost text.role{fill:#5c616a}
-#pulses circle{pointer-events:none}
-#tip.on{opacity:1;transform:none}
-#tip b{display:block;font-size:13px;margin-bottom:3px;color:var(--hi);font-family:var(--serif);font-weight:500}
-.ctl{display:flex;align-items:flex-start;gap:12px;margin-top:12px}
-.scrubwrap{flex:1;min-width:0;padding-top:18px}
-.ticks{position:relative;height:24px;margin-top:8px}
-.ctl .ticks button{width:auto;height:auto;border-radius:0;box-shadow:none;flex:none;position:absolute;top:0;transform:translateX(-50%);background:none;border:0;color:var(--mute);font:inherit;font-size:10.5px;line-height:1.2;padding:9px 2px 2px;cursor:pointer;white-space:nowrap}
-.ctl .ticks button::before{content:"";position:absolute;top:0;left:50%;width:1px;height:6px;background:#3a4150}
-.ticks button:first-child{transform:translateX(-8px)}.ticks button:first-child::before{left:8px}
-.ticks button:last-child{transform:translateX(calc(-100% + 8px))}.ticks button:last-child::before{left:auto;right:8px}
-.ticks button[aria-current=true]{color:var(--ink)}
-.ticks button[aria-current=true]::before{background:var(--hi);height:7px}
-#curve .bar{cursor:pointer}
-#curve .bar:focus{outline:none}
-#curve .bar:focus-visible{stroke:var(--ink);stroke-width:2}
-.ctl button{
-  flex:none;width:42px;height:42px;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));
-  background:radial-gradient(circle at 35% 30%,#242833,#14171f);color:var(--ink);font-size:14px;cursor:pointer;
-  box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 10%,transparent),inset 0 1px 0 rgba(255,255,255,.08)
-}
-.ctl input{
-  display:block;width:100%;margin:0;appearance:none;-webkit-appearance:none;height:6px;border-radius:99px;outline:none;cursor:pointer;
-  background:linear-gradient(to right,var(--accent) 0%,var(--accent) var(--pct,0%),#2a303b var(--pct,0%),#2a303b 100%)
-}
-.ctl input::-webkit-slider-thumb{
-  -webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--hi);
-  border:2px solid #1a140c;box-shadow:0 0 0 4px color-mix(in srgb,var(--hi) 22%,transparent)
-}
-.ctl input::-moz-range-thumb{
-  width:16px;height:16px;border-radius:50%;background:var(--hi);border:2px solid #1a140c
-}
-svg#curve{display:block;width:100%;height:auto;margin-top:8px}
-#curve text{fill:var(--mute);text-anchor:middle;paint-order:stroke;stroke:#0b0c10;stroke-width:5px;stroke-linejoin:round}
-#curve .bar{transition:opacity .3s}
-#curve .val{fill:var(--ink);font-weight:600}
-blockquote{margin:16px auto 0;max-width:640px;text-align:center;color:var(--mute);font-family:var(--serif);font-style:italic;font-size:15px;opacity:.28;transition:opacity .6s}
-blockquote.on{opacity:1;color:var(--ink)}
-blockquote cite{display:block;font-family:var(--sans);font-style:normal;color:var(--hi);margin-top:4px;font-size:12px;letter-spacing:.04em}
-footer{margin-top:16px;color:#5f646d;font-size:11px;text-align:center;line-height:1.45}
-@media (max-width:639px){
-  .ctl .ticks button{font-size:10px}
-  main{padding:16px 12px 24px}
-  h1{font-size:28px}
-  nav{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;border-bottom:0;gap:6px}
-  nav button{padding:7px 8px;font-size:11.5px;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:0}
-  nav button[aria-selected=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--panel))}
-  .stage h2{font-size:20px}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}#pulses{display:none}}
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Rowan to now | Dan Gilles" description="How my agent setup grew from Rowan, my first Codex agent on a MacBook Air, to a Grok Bot swarm on a Mac mini. Apr 2026 to Jan 2027.">
+  <main id="main" class="container rowan-page" tabindex="-1">
+    <section class="section rowan-intro" aria-labelledby="rowan-title">
+      <p class="eyebrow">Agents · Apr 2026 → Jan 2027</p>
+      <h1 id="rowan-title">Rowan to <em>now.</em></h1>
+      <p>Rowan was my first agent: a Codex development captain on an old MacBook Air. Press play or drag the timeline to watch that setup grow into the Grok Bot swarm I run on a Mac mini today.</p>
+    </section>
+
+    <section class="section rowan-timeline" aria-label="Agent timeline">
+      <div class="rowan-board">
+        <div class="rowan-head">
+          <div class="rowan-tabs" id="tabs" role="tablist" aria-label="Stages"></div>
+          <span class="rowan-chip" id="machine">Machine: <b>MacBook Air</b></span>
+        </div>
+        <div class="rowan-stage" id="panel" role="tabpanel" aria-live="polite" aria-labelledby="sTitle"><h2 id="sTitle"></h2><p id="sText"></p></div>
+        <div class="rowan-ctl">
+          <button id="play" type="button" aria-label="Play" aria-pressed="false">▶</button>
+          <div class="rowan-scrub">
+            <input id="scrub" type="range" min="0" max="5" step="0.001" value="0" aria-label="Timeline" aria-valuetext="Genesis" />
+            <div class="rowan-ticks" id="ticks"></div>
+          </div>
+        </div>
+        <div class="rowan-canvas" id="canvas">
+          <svg id="topo" role="group" aria-label="Agent topology evolving over time">
+            <defs>
+              <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+                <circle cx="1.1" cy="1.1" r=".8" style="fill:var(--r-mute)" opacity=".22"></circle>
+              </pattern>
+            </defs>
+            <rect x="-2000" y="-2000" width="5000" height="5000" fill="url(#dots)"></rect>
+            <g id="edges"></g><g id="pulses"></g><g id="nodes"></g>
+          </svg>
+          <div id="tip" role="tooltip"></div>
+        </div>
+        <svg id="curve" viewBox="0 0 1000 120" role="group" aria-label="Indexed Codex threads per month, April 2026 to January 2027"></svg>
+      </div>
+      <blockquote id="note">“I’m glad you brought me along, Dan. Still rooting for the Astras.”<cite>Rowan, Jan 2, 2027</cite></blockquote>
+      <p class="rowan-sources">Sources: my local Codex thread index (unique threads by creation month) and session logs, the Commander agent hierarchy, AGENTS.md backups, and the MacBook Air backup (Dec 23, 2026). Grok Bot roster per Ada (Grok Bot).</p>
+    </section>
+  </main>
+</Layout>
+
+<style is:global>
+  .rowan-page {
+    --r-old: #ff906e; --r-new: #5b9bff; --r-hi: #ffcf48;
+    --r-panel: #0f1c38; --r-node: #162a52; --r-edge: #3d5789;
+    --r-ink: var(--text); --r-mute: var(--muted);
+    --r-accent: color-mix(in srgb, var(--r-old) calc((1 - var(--era, 0)) * 100%), var(--r-new));
+  }
+  :root[data-palette="light"] .rowan-page { --r-old: #d2542b; --r-new: #164cd9; --r-hi: #a86f00; --r-panel: #fffdf4; --r-node: #fff7df; --r-edge: #a2abc1; }
+  :root[data-palette="mono"] .rowan-page { --r-old: #9a9a9a; --r-new: #e6e6e6; --r-hi: #ffffff; --r-panel: #0a0a0a; --r-node: #161616; --r-edge: #3c3c3c; }
+  :root[data-palette="ocean"] .rowan-page { --r-new: #58a6ff; --r-panel: #0d1117; --r-node: #161b22; --r-edge: #30363d; }
+
+  .rowan-intro { max-width: 48rem; }
+  main.container.rowan-page h1#rowan-title { font-size: clamp(2.1rem, 4.6vw, 4.5rem); }
+  .rowan-intro p:not(.eyebrow) { max-width: 62ch; margin-top: 1.15rem; line-height: 1.65; }
+
+  .rowan-board {
+    background: var(--r-panel); color: var(--r-ink);
+    border: var(--edge); border-radius: .65rem; box-shadow: 6px 7px var(--blue);
+    padding: clamp(1rem, 2.4vw, 1.75rem);
+  }
+  .rowan-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem 1rem; flex-wrap: wrap; }
+  .rowan-tabs { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .rowan-tabs button {
+    display: flex; flex-direction: column; align-items: flex-start; gap: .1rem;
+    min-height: 44px; padding: .4rem .7rem; cursor: pointer;
+    font: 800 .7rem/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase;
+    color: var(--r-mute); background: transparent; border: 2px solid var(--r-edge); border-radius: .45rem;
+    transition: color .2s, background .2s, border-color .2s, box-shadow .2s;
+  }
+  .rowan-tabs button span { font-weight: 500; font-size: .64rem; letter-spacing: .02em; text-transform: none; opacity: .8; }
+  .rowan-tabs button:hover { color: var(--r-ink); border-color: var(--r-ink); }
+  .rowan-tabs button[aria-selected="true"] { color: var(--on-accent); background: var(--accent); border-color: var(--ink); box-shadow: 3px 3px var(--blue); }
+  .rowan-chip {
+    font: 800 .68rem/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--r-mute);
+    border: 2px solid var(--r-edge); border-radius: 999px; padding: .45rem .8rem; white-space: nowrap;
+  }
+  .rowan-chip b { color: var(--r-ink); }
+  .rowan-stage { margin-top: 1.1rem; min-height: 5.2rem; }
+  .rowan-stage h2 { font-size: clamp(1.35rem, 2.4vw, 1.75rem); letter-spacing: -.035em; line-height: 1.15; }
+  .rowan-stage h2 small { margin-left: .65rem; font: 800 .7rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent-text); }
+  .rowan-stage p { margin-top: .35rem; max-width: 70ch; color: var(--r-ink); opacity: .88; line-height: 1.55; }
+
+  .rowan-ctl { display: flex; align-items: flex-start; gap: .9rem; margin-top: .9rem; }
+  #play {
+    flex: none; width: 46px; height: 46px; cursor: pointer; font-size: .95rem;
+    color: var(--on-accent); background: var(--accent); border: var(--edge); border-radius: .5rem; box-shadow: 3px 4px var(--blue);
+    transition: transform .16s ease-out, box-shadow .16s ease-out;
+  }
+  #play:hover { transform: translate(-1px, -1px); box-shadow: 4px 5px var(--blue); }
+  .rowan-scrub { flex: 1; min-width: 0; padding-top: 20px; }
+  #scrub {
+    display: block; width: 100%; margin: 0; height: 6px; border-radius: 99px; cursor: pointer; appearance: none; -webkit-appearance: none;
+    background: linear-gradient(to right, var(--r-accent) 0%, var(--r-accent) var(--pct, 0%), var(--r-edge) var(--pct, 0%), var(--r-edge) 100%);
+  }
+  #scrub::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); border: 2px solid var(--ink); }
+  #scrub::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--accent); border: 2px solid var(--ink); }
+  .rowan-ticks { position: relative; height: 26px; margin-top: 8px; }
+  .rowan-ticks button {
+    position: absolute; top: 0; transform: translateX(-50%); padding: 9px 2px 2px; cursor: pointer; white-space: nowrap;
+    background: none; border: 0; color: var(--r-mute); font: 700 .66rem/1.2 var(--mono); letter-spacing: .04em; text-transform: uppercase;
+  }
+  .rowan-ticks button::before { content: ""; position: absolute; top: 0; left: 50%; width: 2px; height: 6px; background: var(--r-edge); }
+  .rowan-ticks button:first-child { transform: translateX(-8px); }
+  .rowan-ticks button:first-child::before { left: 8px; }
+  .rowan-ticks button:last-child { transform: translateX(calc(-100% + 8px)); }
+  .rowan-ticks button:last-child::before { left: auto; right: 8px; }
+  .rowan-ticks button[aria-current="true"] { color: var(--r-ink); }
+  .rowan-ticks button[aria-current="true"]::before { background: var(--accent); height: 8px; }
+  .rowan-page :is(.rowan-tabs button, .rowan-ticks button, #play, #scrub):focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  .rowan-canvas {
+    position: relative; margin-top: .6rem; overflow: hidden; border-radius: .5rem;
+    border: 2px solid color-mix(in srgb, var(--r-accent) 35%, var(--r-edge));
+    background:
+      radial-gradient(ellipse at 26% 18%, color-mix(in srgb, var(--r-old) calc((1 - var(--era, 0)) * 12%), transparent), transparent 55%),
+      radial-gradient(ellipse at 78% 82%, color-mix(in srgb, var(--r-new) calc(var(--era, 0) * 14%), transparent), transparent 52%),
+      var(--r-panel);
+    transition: border-color .4s;
+  }
+  #topo { display: block; width: 100%; height: auto; }
+  .rowan-page .node { cursor: pointer; }
+  .rowan-page .node:focus { outline: none; }
+  .rowan-page .node:focus-visible circle.ring { stroke: var(--focus); stroke-width: 3; }
+  .rowan-page .node circle { transition: opacity .35s; }
+  .rowan-page .node text { font: 700 12.5px var(--sans); fill: var(--r-ink); text-anchor: middle; paint-order: stroke; stroke: var(--r-panel); stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+  .rowan-page .node text.role { font: 500 10px var(--mono); letter-spacing: .04em; fill: var(--r-mute); }
+  .rowan-page .node.ghost circle.ring { stroke-dasharray: 2.4 2.6; stroke-width: 1.2; }
+  .rowan-page .node.ghost text { fill: var(--r-mute); opacity: .8; }
+  #pulses circle { pointer-events: none; }
+  #tip {
+    position: absolute; z-index: 2; max-width: 280px; padding: .65rem .8rem; pointer-events: none;
+    font-size: .8rem; line-height: 1.45; color: var(--r-ink); background: var(--r-node);
+    border: 2px solid var(--ink); border-radius: .5rem; box-shadow: 4px 5px var(--blue);
+    opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s;
+  }
+  #tip.on { opacity: 1; transform: none; }
+  #tip b { display: block; margin-bottom: .2rem; font: 850 .9rem/1.2 var(--display); letter-spacing: -.02em; color: var(--r-hi); }
+
+  #curve { display: block; width: 100%; height: auto; margin-top: .8rem; }
+  #curve text { fill: var(--r-mute); font-family: var(--mono); text-anchor: middle; paint-order: stroke; stroke: var(--r-panel); stroke-width: 5px; stroke-linejoin: round; }
+  #curve .bar { cursor: pointer; transition: opacity .3s; }
+  #curve .bar:focus { outline: none; }
+  #curve .bar:focus-visible { stroke: var(--focus); stroke-width: 2; }
+  #curve .val { fill: var(--r-ink); font-weight: 700; }
+
+  #note { margin: 2.2rem auto 0; max-width: 40rem; text-align: center; font: italic 700 clamp(1.1rem, 2vw, 1.4rem)/1.35 Georgia, serif; color: var(--muted); opacity: .35; transition: opacity .6s, color .6s; }
+  #note.on { opacity: 1; color: var(--text); }
+  #note cite { display: block; margin-top: .5rem; font: 800 .72rem/1.4 var(--mono); font-style: normal; letter-spacing: .085em; text-transform: uppercase; color: var(--accent-text); }
+  .rowan-sources { max-width: 62ch; margin: 1.6rem auto 0; text-align: center; font-size: .8rem; line-height: 1.5; color: var(--muted); }
+
+  @media (max-width: 639px) {
+    .rowan-tabs { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
+    .rowan-tabs button { padding: .35rem .5rem; font-size: .62rem; }
+    .rowan-ticks { height: 22px; }
+    .rowan-ticks button { width: 28px; height: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rowan-page * { transition: none !important; animation: none !important; }
+    .rowan-page #pulses { display: none; }
+  }
 </style>
-</head>
-<body>
-<main>
-<a class="home" href="/">← dangilles.dev</a>
-<header>
-  <div>
-    <h1><em>Rowan</em> to now</h1>
-    <p class="sub">Dan's agents, Apr 2026 → Jan 2027. Press play or drag the timeline.</p>
-  </div>
-  <span class="chip" id="machine">Machine: <b>MacBook Air</b></span>
-</header>
-<nav id="tabs" role="tablist" aria-label="Stages"></nav>
-<section class="stage" id="panel" role="tabpanel" aria-live="polite" aria-labelledby="sTitle"><h2 id="sTitle"></h2><p id="sText"></p></section>
-<div class="ctl">
-  <button id="play" type="button" aria-label="Play" aria-pressed="false">▶</button>
-  <div class="scrubwrap">
-    <input id="scrub" type="range" min="0" max="5" step="0.001" value="0" aria-label="Timeline" aria-valuetext="Genesis">
-    <div class="ticks" id="ticks"></div>
-  </div>
-</div>
-<div class="canvas" id="canvas">
-  <svg id="topo" role="group" aria-label="Agent topology evolving over time">
-    <defs>
-      <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
-        <circle cx="1.1" cy="1.1" r=".7" fill="#8d929c" opacity=".16"/>
-      </pattern>
-    </defs>
-    <rect id="grid" x="-2000" y="-2000" width="5000" height="5000" fill="url(#dots)"/>
-    <g id="edges"></g><g id="pulses"></g><g id="nodes"></g>
-  </svg>
-  <div id="tip" role="tooltip"></div>
-</div>
-<svg id="curve" viewBox="0 0 1000 120" role="group" aria-label="Indexed Codex threads per month, April 2026 to January 2027"></svg>
-<blockquote id="note">“I’m glad you brought me along, Dan. Still rooting for the Astras.”<cite>— Rowan, Jan 2, 2027</cite></blockquote>
-<footer>Sources: Dan's local Codex thread index (unique threads by creation month) and session logs, the Commander agent hierarchy, AGENTS.md backups, and the MacBook Air backup (Dec 23, 2026). Grok Bot roster per Ada (Grok Bot).</footer>
-</main>
-<script>
+
+<script is:inline>
+(()=>{
+const rp=document.querySelector(".rowan-page"),$=id=>document.getElementById(id);
+const tabs=$("tabs"),ticks=$("ticks"),play=$("play"),scrub=$("scrub"),sTitle=$("sTitle"),sText=$("sText"),machine=$("machine"),note=$("note");
 const STAGES=[
  {k:"Genesis",d:"Apr 27, 2026",m:"MacBook Air",t:"Dan moves from Claude Code in Cursor to Codex. The first Codex thread starts Apr 27."},
  {k:"Rowan appears",d:"Apr 29, 2026",m:"MacBook Air",t:"That first thread is named Rowan. By May 3, Vega’s captains and Rowan’s Talons are named."},
@@ -237,13 +242,13 @@ const E=[
 ];
 
 const svg=document.getElementById("topo"),gE=document.getElementById("edges"),gP=document.getElementById("pulses"),gN=document.getElementById("nodes");
-const NS="http://www.w3.org/2000/svg",mk=(t,a={})=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+const NS="http://www.w3.org/2000/svg",isVar=v=>/^(var|color-mix)\(/.test(String(v)),mk=(t,a={})=>{const e=document.createElementNS(NS,t);for(const k in a){if((k==="fill"||k==="stroke")&&isVar(a[k]))e.style[k]=a[k];else e.setAttribute(k,a[k])}return e};
 let portrait=false,W=1000,H=440;
 function map([x,y]){return portrait?[60+(y-45)*1.2,x*PY+10]:[x,y]}
 let PY=.8;
 function setOrient(){portrait=innerWidth<640;if(!portrait){W=1000;H=440;svg.setAttribute("viewBox",`0 0 ${W} ${H}`)}if(typeof buildCurve==="function")buildCurve();if(typeof paintTicks==="function")paintTicks()}
 
-const color=id=>id==="rowan"?"var(--hi)":N[id][2]===OLD?"var(--old)":N[id][2]===NEW?"var(--new)":"var(--ink)";
+const color=id=>id==="rowan"?"var(--r-hi)":N[id][2]===OLD?"var(--r-old)":N[id][2]===NEW?"var(--r-new)":"var(--r-ink)";
 const reduceMotion=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 const nodes={};
 for(const id in N){
@@ -253,7 +258,7 @@ for(const id in N){
  g.append(mk("circle",{class:"halo",r:r+11,fill:c,opacity:id==="rowan"?.16:id==="dan"||id==="t3"||id==="grok"?.08:.05}));
  g.append(mk("circle",{class:"glow",r:r+6,fill:"none",stroke:c,"stroke-width":id==="rowan"?1.4:.8,opacity:id==="rowan"?.55:.22}));
  g.append(mk("circle",{class:"birth",r,fill:"none",stroke:c,"stroke-width":1.2,opacity:0}));
- g.append(mk("circle",{class:"ring",r,fill:"#10131a",stroke:c,"stroke-width":id==="rowan"?3:1.8}));
+ g.append(mk("circle",{class:"ring",r,fill:"var(--r-node)",stroke:c,"stroke-width":id==="rowan"?3:1.8}));
  g.append(mk("circle",{class:"core",r:r*.38,fill:c}));
  if(id==="rowan")g.append(mk("circle",{class:"orbit",r:r+4.5,fill:"none",stroke:c,"stroke-width":.7,opacity:.45,"stroke-dasharray":"2 3"}));
  const t=mk("text",{y:r+15});t.textContent=N[id][0];g.append(t);
@@ -272,11 +277,11 @@ for(const id in N){
 }
 document.addEventListener("pointerdown",e=>{if(!e.target.closest||!e.target.closest(".node"))tipHide()});
 function edgeStroke(a,b){
- if(a==="rowan"||b==="rowan")return "#c4a066";
+ if(a==="rowan"||b==="rowan")return "var(--r-hi)";
  const ea=N[a][2],eb=N[b][2];
- if(ea===NEW||eb===NEW)return "#4d678c";
- if(ea===OLD||eb===OLD)return "#6d5736";
- return "#3a4150";
+ if(ea===NEW||eb===NEW)return "color-mix(in srgb,var(--r-new) 55%,var(--r-panel))";
+ if(ea===OLD||eb===OLD)return "color-mix(in srgb,var(--r-old) 55%,var(--r-panel))";
+ return "var(--r-edge)";
 }
 const edges=E.map(([a,b,st])=>{const l=mk("line",{stroke:edgeStroke(a,b),"stroke-width":1.5,"stroke-linecap":"round"});gE.append(l);return {a,b,st,l}});
 
@@ -377,8 +382,8 @@ function fitPortrait(){
 let S=0,P={};
 function render(){
  const era=Math.max(0,Math.min(1,(S-2.15)/1.7));
- document.documentElement.style.setProperty("--era",era.toFixed(3));
- document.documentElement.style.setProperty("--pct",(S/5*100).toFixed(2)+"%");
+ rp.style.setProperty("--era",era.toFixed(3));
+ rp.style.setProperty("--pct",(S/5*100).toFixed(2)+"%");
  const laid={};
  for(const id of ORDER){
   const p=pose(id,S,laid);
@@ -401,7 +406,7 @@ function render(){
   if(id==="rowan"&&n.halo){
    const cross=S>2.85&&S<4.15&&!reduceMotion();
    n.halo.setAttribute("opacity",cross?.3:.16);
-   n.halo.setAttribute("fill",S>=3.5?"#9bb8e4":"#f0c27a");
+   n.halo.style.fill=S>=3.5?"var(--r-new)":"var(--r-hi)";
   }
   if(id==="rowan"){n.t.textContent=S<3.5?"Rowan":"Rowan · Eyrie";n.role.textContent=S<3.5?"Development":"Eyrie"}
  }
@@ -411,14 +416,14 @@ function render(){
   e.l.style.opacity=o.toFixed(3);
   const hot=(e.a==="rowan"||e.b==="rowan"),kind=edgeKind(e,S);
   const fade=kind==="codex"&&monthAt(S)>5.4?lerp(.38,1,clamp(codexAct(S)/.28)):1;
-  if(hot)e.l.setAttribute("stroke",S>=3.5?"#7f9ccc":"#c4a066");
+  if(hot)e.l.style.stroke=S>=3.5?"var(--r-new)":"var(--r-hi)";
   e.l.setAttribute("stroke-width",hot&&S>2.9&&S<4.2?2.2:1.5);
   e.l.style.opacity=(o*fade).toFixed(3);
   if(o<.34&&kind==="codex")e.l.setAttribute("stroke-dasharray","3 4");else e.l.removeAttribute("stroke-dasharray");
  }
  const k=Math.round(S);
- document.querySelectorAll("nav button").forEach((b,i)=>{b.setAttribute("aria-selected",i===k);b.tabIndex=i===k?0:-1});
- document.querySelectorAll(".ticks button").forEach((b,i)=>b.setAttribute("aria-current",i===k?"true":"false"));
+ tabs.querySelectorAll("button").forEach((b,i)=>{b.setAttribute("aria-selected",i===k);b.tabIndex=i===k?0:-1});
+ ticks.querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-current",i===k?"true":"false"));
  scrub.setAttribute("aria-valuetext",`${STAGES[k].k}, ${STAGES[k].d}`);
  if(tip.classList.contains("on")&&tipId)tipShow(tipId);
  syncHash();
@@ -446,7 +451,7 @@ function tickPulses(dt){
    let pick=Math.random()*bag,e=live[0];
    for(let i=0;i<live.length;i++){pick-=w[i];if(pick<=0){e=live[i];break}}
    const kind=edgeKind(e,S),hot=e.a==="rowan"||e.b==="rowan";
-   const fill=hot?"#f0c27a":kind==="codex"?"#e0c08a":kind==="grok"?"#b9d2f5":"#d5dbe6";
+   const fill=hot?"var(--r-hi)":kind==="codex"?"var(--r-old)":kind==="grok"?"var(--r-new)":"var(--r-ink)";
    const c=mk("circle",{r:kind==="codex"&&codexAct(S)>.7?3.2:2.4,fill});
    gP.append(c);pulses.push({e,t:0,c,rev:Math.random()<.32,spd:kind==="codex"?720+260*(1-codexAct(S)):900});
   }
@@ -464,19 +469,19 @@ function buildCurve(){
  const fs=portrait?26:11,top=portrait?52:28,base=portrait?160:102,bh=portrait?80:68,H2=portrait?208:130,BW=portrait?64:46;
  C.setAttribute("viewBox",`0 0 1000 ${H2}`);
  C.innerHTML=`<defs>
-  <linearGradient id="barOld" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0c27a"/><stop offset="1" stop-color="#b88945"/></linearGradient>
-  <linearGradient id="barNew" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fc0ee"/><stop offset="1" stop-color="#5d86c0"/></linearGradient>
-  <linearGradient id="barPeak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe0a3"/><stop offset="1" stop-color="#d6a865"/></linearGradient>
+  <linearGradient id="barOld" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--r-old)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--r-old) 60%,var(--r-panel))"/></linearGradient>
+  <linearGradient id="barNew" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--r-new)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--r-new) 60%,var(--r-panel))"/></linearGradient>
+  <linearGradient id="barPeak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--r-hi)"/><stop offset="1" style="stop-color:var(--r-old)"/></linearGradient>
  </defs>`
  +`<text x="12" y="${fs+2}" style="text-anchor:start;font-size:${fs}px">Codex threads / month</text>`
- +`<line x1="36" x2="978" y1="${base}" y2="${base}" stroke="#3a4150" stroke-width="${portrait?2:1}"/>`
+ +`<line x1="36" x2="978" y1="${base}" y2="${base}" style="stroke:var(--r-edge)" stroke-width="${portrait?2:1}"/>`
  +MONTHS.map((m,i)=>{const h=Math.max(2,SESS[i]/maxS*bh);
   const fill=i===PEAK?"url(#barPeak)":i<6?"url(#barOld)":"url(#barNew)";
   return `<rect class="bar" data-i="${i}" x="${bx(i)-BW/2}" y="${base-h}" width="${BW}" height="${h}" rx="${portrait?6:4}" fill="${fill}" role="button" tabindex="0" aria-label="${m}: ${SESS[i]} Codex threads"/>
   <text style="font-size:${fs}px" x="${bx(i)}" y="${base+fs+6}">${m}${i===9?(portrait?"":" ’27"):""}</text>
   <text class="num" data-i="${i}" style="font-size:${fs}px" x="${bx(i)}" y="${base-h-8}">${SESS[i]}</text>`}).join("")
- +`<line id="cur" y1="${top}" y2="${base+2}" stroke="#f6d7a0" stroke-width="${portrait?3:1.6}"/>`
- +`<circle id="curdot" r="${portrait?6:3.5}" fill="#f6d7a0"/>`;
+ +`<line id="cur" y1="${top}" y2="${base+2}" style="stroke:var(--r-hi)" stroke-width="${portrait?3:1.6}"/>`
+ +`<circle id="curdot" r="${portrait?6:3.5}" style="fill:var(--r-hi)"/>`;
  C.querySelectorAll(".bar").forEach(b=>{
   const jump=()=>goTo(nearestStage(+b.dataset.i));
   b.addEventListener("click",jump);
@@ -493,7 +498,7 @@ function drawCurve(){
  C.querySelectorAll(".bar").forEach(b=>{
   const i=+b.dataset.i,on=i<=m+.5;
   b.style.opacity=on?1:.16;
-  b.setAttribute("stroke",Math.round(m)===i?"#f1ece3":"none");
+  b.style.stroke=Math.round(m)===i?"var(--r-ink)":"none";
   b.setAttribute("stroke-width",Math.round(m)===i?(portrait?2.4:1.2):0);
  });
  C.querySelectorAll(".num").forEach(t=>{
@@ -523,7 +528,6 @@ function tipShow(id){
 function tipHide(){tipLock=false;tipId=null;tip.classList.remove("on")}
 
 // controls
-const tabs=document.getElementById("tabs"),ticks=document.getElementById("ticks");
 STAGES.forEach((s,i)=>{
  const b=document.createElement("button");
  b.type="button";b.setAttribute("role","tab");b.id="tab-"+HASH[i];b.setAttribute("aria-controls","panel");
@@ -531,7 +535,7 @@ STAGES.forEach((s,i)=>{
  const t=document.createElement("button");
  t.type="button";t.tabIndex=-1;t.setAttribute("aria-label",s.k);t.style.left=`calc(8px + (100% - 16px) * ${i/5})`;t.onclick=()=>goTo(i);ticks.append(t);
 });
-function paintTicks(){ticks.querySelectorAll("button").forEach((b,i)=>{b.textContent=portrait?["Genesis","Rowan","Peak","Handover","Air","Now"][i]:STAGES[i].k})}
+function paintTicks(){ticks.querySelectorAll("button").forEach((b,i)=>{b.textContent=portrait?"":STAGES[i].k})}
 paintTicks();
 let target=null,playing=false,hold=0,last=performance.now(),hashQuiet=false;
 function goTo(i){pause();tipHide();setHash(i);if(reduceMotion()){S=i;target=null}else target=i}
@@ -599,6 +603,6 @@ function frame(now){
 setOrient();buildCurve();
 {const start=stageFromHash();if(start!=null)S=start}
 render();requestAnimationFrame(frame);
+window.rowan={get S(){return S},set S(v){S=v},get target(){return target},set target(v){target=v},get playing(){return playing},set playing(v){playing=v}};
+})();
 </script>
-</body>
-</html>
